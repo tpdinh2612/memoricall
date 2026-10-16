@@ -1,22 +1,24 @@
-# MEM-001: data model và quyết định nội bộ v1
+# Memory data model và customer identity
 
-## Quyết định thực hiện
+Tài liệu mô tả thiết kế và phạm vi triển khai **MEM-001 — Customer identity và memory data model**.
+Phiên bản contract nội bộ: **1.0**. Mốc kiểm chứng: **16/10/2026**.
 
-Người dùng chốt PostgreSQL + pgvector ngày 16/10/2026. Dùng PostgreSQL 17, image pgvector khóa digest;
-Python 3.12, Pydantic v2, Psycopg3, SQL migration có checksum. Repo chưa có code/convention khác.
-Không thêm ORM hoặc framework agent cho MEM-001. Các quyết định dưới đây đã được triển khai local;
-đây chưa phải sign-off của Vinh/Phụng cho PM-003.
+## Công nghệ và quản lý contract
 
-- Internal `schema_version="1.0"`; W1 `0.1` là proposal, không được tự nhận tương thích v1.
-- Pydantic models là nguồn chính; script sinh JSON Schema và CI/local check drift.
-- JSON Schema kiểm tra shape/type/format và key-value rules; các quan hệ thời gian/cross-record
-  kiểm tra thêm bằng model và PostgreSQL. Không coi JSON Schema pass là chứng minh đúng nghiệp vụ.
+Module sử dụng PostgreSQL 17 + pgvector, Python 3.12, Pydantic v2 và Psycopg3.
+Docker image được khóa digest trong compose.yaml; SQL migration có version và checksum.
+MEM-001 cung cấp model, seed adapter và identity lookup độc lập với framework agent.
+
+- Contract nội bộ sử dụng `schema_version="1.0"`; thiết kế W1 `0.1` là bản đề xuất trước đó.
+- Models Pydantic là nguồn sinh JSON Schema; script verification kiểm tra schema drift.
+- JSON Schema kiểm tra cấu trúc, kiểu dữ liệu, format và key/value rules. Model bổ sung validation
+  thời gian/scope; PostgreSQL kiểm tra quan hệ giữa các bản ghi và constraints lưu trữ.
 - ID, SĐT, channel ID là string. Ngân sách VND integer; size string; diện tích số dương.
-- Bộ key Fact tối thiểu: room_area_m2, budget_vnd, has_children, size, color, blocker,
-  selected_product, order_id, payment. Mở rộng bằng version/review; advice/quote collection ở task sau.
-- Namespace gồm run_id/config/scenario_id, ID nội bộ UUID5 từ JSON canonical; mọi khóa/FK trong DB
-  bao gồm namespace để full/baseline và scenario không lẫn dữ liệu.
-- Customer ID do CRM/seed; session/turn/event/run IDs do harness; fact ID do Memory ở task sau.
+- Fact hỗ trợ room_area_m2, budget_vnd, has_children, size, color, blocker, selected_product,
+  order_id và payment. Advice/quote collection nằm ngoài model Fact hiện tại.
+- Namespace gồm run_id/config/scenario_id; UUID5 được tính ổn định từ biểu diễn JSON của model
+  Namespace. Các khóa và liên kết dữ liệu bao gồm namespace, tách full/baseline và từng scenario.
+- Quy ước ID: customer ID từ CRM/seed; session/turn/event/run IDs từ harness; fact ID từ Memory.
 
 ## Bảng và quan hệ
 
@@ -30,15 +32,18 @@ Không thêm ORM hoặc framework agent cho MEM-001. Các quyết định dướ
 | memory.seed_imports | Checksum import, version, counts và thời điểm import |
 | memory.schema_migrations | Version/checksum migration |
 
-Profile là view/tập fact hợp lệ ở MEM-002; Episode/Working store cũng thuộc MEM-002.
-Source seed có file/record_ref/hash, không bịa session/turn. Source customer bắt buộc session/turn;
-source tool có session/tool_call/result ref. Seed chỉ biết ngày nên started_at/ended_at=null.
-valid_from/to là hiệu lực fact; observed_at là thời điểm quan sát, không thay thế nhau.
+Customer có nhiều identity mapping, session và fact. Session chưa xác định customer có thể giữ
+customer_id=null. Profile là tập/view fact hợp lệ; repository Profile/Episode/Working đầy đủ thuộc MEM-002.
+
+Source seed chứa file/record_ref/hash. Source customer chứa session/turn; source tool chứa
+session/tool_call/result ref. Các phiên seed chỉ có ngày được lưu với started_at/ended_at=null.
+valid_from/to biểu diễn hiệu lực fact; observed_at biểu diễn thời điểm quan sát.
 
 Database chặn fact supersedes khác khách/scope/subject/key, self-link, khoảng hiệu lực ngược,
 hai scalar fact active cùng scope/key, sai kiểu budget/room/boolean và foreign key sai namespace.
 Transaction supersede thực tế, chống event retry và confidence/polarity policy thuộc MEM-003.
-Hàm insert_fact chỉ phục vụ validated insertion/constraint tests, chưa phải memory.write public.
+Hàm insert_fact phục vụ validated insertion và constraint tests. API memory.write được đóng gói
+trong mcp-memory ở mốc MEM-005.
 
 ## CRM seed mapping
 
@@ -46,16 +51,19 @@ Hàm insert_fact chỉ phục vụ validated insertion/constraint tests, chưa p
 |---|---|
 | customer_id/name/honorific/region | Customer giữ nguyên nghĩa |
 | phone | IdentityMapping kind=phone, giữ string 10 số |
-| zalo_id/fb_id | Mapping nếu khác null; không lowercase/bỏ dấu/suy từ tên |
+| zalo_id/fb_id | Mapping khi khác null; giữ nguyên giá trị định danh |
 | sessions[].date | Session.call_date, giữ độ chính xác ngày |
 | sessions[].summary/outcome/channel | Historical Session; không suy diễn active facts |
-| orders/shared_phone_with | Giữ nguyên trong nguồn BTC; không promote thành fact/merge rule |
+| orders/shared_phone_with | Giữ trong nguồn BTC; chưa chuyển thành record riêng |
 
-50 customers → 92 mappings (50 phone, 25 Zalo, 17 FB), 3 historical sessions, 0 inferred facts.
-Import transaction, khóa namespace khi import, duplicate checksum là no-op; seed khác checksum bị từ
-chối trong cùng namespace. Không overwrite runtime history/facts. Orders vẫn do tool nghiệp vụ xử lý.
+Seed hiện tại được nạp thành **50 customers, 92 mappings** (50 phone, 25 Zalo, 17 FB),
+**3 historical sessions và 0 fact suy diễn**. Summary được giữ dưới dạng lịch sử có nguồn.
 
-## Contract identity (để Phụng tích hợp)
+Import chạy trong transaction, khóa namespace khi import đồng thời. Cùng seed/checksum trả
+duplicate; seed khác checksum bị từ chối trong cùng namespace để bảo toàn dữ liệu runtime.
+Orders tiếp tục được xử lý qua công cụ nghiệp vụ.
+
+## Contract identity
 
 Input: IdentityRequest {schema_version, namespace, phone?, zalo_id?, fb_id?}.
 Output: IdentityResult {schema_version, status, customer_id?, candidate_ids, reason, unlinked_kinds}.
@@ -63,28 +71,40 @@ Output: IdentityResult {schema_version, status, customer_id?, candidate_ids, rea
 | Status | Ý nghĩa / hành vi |
 |---|---|
 | resolved | Một customer khớp, tất cả identifier cung cấp đã biết và nhất quán |
-| not_found | Không khớp hoặc có identifier mới chưa được liên kết; không tự tạo/link |
+| not_found | Không khớp hoặc có identifier mới chưa được liên kết |
 | ambiguous | Nhiều ứng viên, gồm C034/C035; customer_id=null |
 | conflict | Các identifier đã biết có tập ứng viên không giao nhau |
-| invalid | Thiếu identifier hoặc sai định dạng; không fuzzy repair |
+| invalid | Thiếu identifier hoặc sai định dạng |
 
-Phone nhận canonical 0xxxxxxxxx và chuyển +84/84 hợp lệ về 0; không tự đoán số thiếu hoặc bỏ ký tự lạ.
-Alias giữ exact-match. Shared phone + alias không tự resolve ở v1; harness xác minh và quy trình link
-được bổ sung sau review. Khi có alias lạ cùng phone đã biết vẫn không tự nhận là chủ alias đó.
+Phone hỗ trợ dạng nội địa 10 chữ số và chuyển prefix +84/84 hợp lệ về 0. Alias được so khớp chính xác.
+Resolver v1 giữ trạng thái ambiguous khi SĐT chung xuất hiện cùng alias. Alias mới không được tự
+liên kết với hồ sơ; trường hợp có alias lạ cùng phone đã biết trả trạng thái chưa xác định.
 
-Raw BTC `crm.get_customer` giữ nguyên OR matching và tên/args; resolver là API nội bộ an toàn hơn,
-không thay output raw tool BTC. Candidate IDs chỉ local; result.model_view() không chứa candidates.
-seed_history(request) resolve lại, trả rỗng khi unresolved hoặc baseline_no_memory; không tin customer
-ID caller khai. Baseline được lookup customer nhưng không nhận history xuyên phiên.
+Raw BTC `crm.get_customer` giữ nguyên OR matching, tên, args và output. Resolver nội bộ bổ sung
+kiểm tra nhất quán giữa các định danh. Candidate IDs thuộc dữ liệu local; result.model_view() loại
+candidates và không chứa raw identifiers.
 
-## Phần còn lại cần phối hợp (không chặn nghiệm thu local MEM-001)
+seed_history(request) thực hiện resolve trước khi đọc lịch sử, trả rỗng khi identity chưa rõ hoặc
+config là baseline_no_memory. Customer ID do client khai không thay thế bước resolve.
+Baseline vẫn có customer lookup nhưng không nhận history xuyên phiên qua API này.
 
-- PM-003: Vinh/Phụng review v1, structured conversation/event schema và ID ownership.
+Nhận diện bằng seed phục vụ mô phỏng. Authentication, permission và session binding thuộc lớp
+tích hợp; MEM-001 chưa triển khai OTP hoặc voiceprint.
+
+## Kiểm chứng và các mốc tích hợp
+
+[Báo cáo MEM-001](../reports/mem001_verification.json) tại mốc 16/10/2026 ghi nhận
+**71 tests pass, 0 failure/error/skip**, cùng lint, Pyright và schema drift pass.
+Coverage gồm seed mapping, import lặp/đồng thời, rollback, identity conflict/shared phone,
+namespace/full-baseline isolation và fact constraints trên PostgreSQL thật.
+
+- PM-003: contract chung NLP–Memory–Agent, structured conversation/event schema và ID ownership.
 - MEM-002: ba lớp store, event ID, revision và attach session đã xác minh.
 - MEM-003: policy confidence/polarity/update/confirmation; current scope từ harness.
 - MEM-004: build CallBrief đúng BTC, freshness thực và latency.
 - MEM-005: mcp-memory read/write; auth/permission/session binding.
-- AGT-002: tool registry thuộc Phụng; BTC functions không nhận on thì adapter không truyền keyword đó.
+- AGT-002: registry và adapter nghiệp vụ giữ đúng tên và chữ ký hàm BTC.
 - M2: policy chunks/vector retrieval/TTL/deletion; pgvector đã sẵn, chưa ingest RAG corpus.
 
-Không có remote push, MCP transport, agent runtime, RQR/CCR/TSR hoặc benchmark Call Brief ở MEM-001.
+Báo cáo MEM-001 xác nhận module độc lập và PostgreSQL integration. Tích hợp với NLP/harness thực tế,
+Call Brief latency và các KPI RQR/CCR/TSR được kiểm chứng ở các mốc tương ứng.
