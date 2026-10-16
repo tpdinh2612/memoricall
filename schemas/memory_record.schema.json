@@ -1,0 +1,818 @@
+{
+  "$defs": {
+    "Customer": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "customer",
+          "default": "customer",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "customer_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "honorific": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Honorific"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "enum": [
+                "bac",
+                "trung",
+                "nam"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region"
+        },
+        "source": {
+          "discriminator": {
+            "mapping": {
+              "customer": "#/$defs/CustomerSource",
+              "seed": "#/$defs/SeedSource",
+              "tool": "#/$defs/ToolSource"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SeedSource"
+            },
+            {
+              "$ref": "#/$defs/CustomerSource"
+            },
+            {
+              "$ref": "#/$defs/ToolSource"
+            }
+          ],
+          "title": "Source"
+        }
+      },
+      "required": [
+        "customer_id",
+        "source"
+      ],
+      "title": "Customer",
+      "type": "object"
+    },
+    "CustomerSource": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "customer",
+          "default": "customer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Turn Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "turn_id"
+      ],
+      "title": "CustomerSource",
+      "type": "object"
+    },
+    "Fact": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "fact",
+          "default": "fact",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "fact_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "customer_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "scope_id": {
+          "pattern": "^(customer|need:[^\\s]+|order:[^\\s]+)$",
+          "title": "Scope Id",
+          "type": "string"
+        },
+        "subject": {
+          "default": "self",
+          "enum": [
+            "self",
+            "household",
+            "third_party"
+          ],
+          "title": "Subject",
+          "type": "string"
+        },
+        "key": {
+          "enum": [
+            "room_area_m2",
+            "budget_vnd",
+            "has_children",
+            "size",
+            "color",
+            "blocker",
+            "selected_product",
+            "order_id",
+            "payment"
+          ],
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "pending",
+            "superseded",
+            "stale",
+            "retracted"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "valid_from": {
+          "format": "date-time",
+          "title": "Valid From",
+          "type": "string"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "supersedes": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Supersedes"
+        },
+        "source": {
+          "discriminator": {
+            "mapping": {
+              "customer": "#/$defs/CustomerSource",
+              "seed": "#/$defs/SeedSource",
+              "tool": "#/$defs/ToolSource"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SeedSource"
+            },
+            {
+              "$ref": "#/$defs/CustomerSource"
+            },
+            {
+              "$ref": "#/$defs/ToolSource"
+            }
+          ],
+          "title": "Source"
+        }
+      },
+      "required": [
+        "fact_id",
+        "customer_id",
+        "scope_id",
+        "key",
+        "value",
+        "status",
+        "observed_at",
+        "valid_from",
+        "source"
+      ],
+      "title": "Fact",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "budget_vnd"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "room_area_m2"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "has_children"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "not": {
+                  "enum": [
+                    "budget_vnd",
+                    "room_area_m2",
+                    "has_children"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "enum": [
+                  "budget_vnd",
+                  "room_area_m2",
+                  "selected_product"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scope_id": {
+                "pattern": "^need:\\S+$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "IdentityMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "identity_mapping",
+          "default": "identity_mapping",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "identity_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Identity Id",
+          "type": "string"
+        },
+        "customer_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "phone",
+            "zalo_id",
+            "fb_id"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "verification": {
+          "default": "seed_asserted",
+          "enum": [
+            "seed_asserted",
+            "confirmed"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "source": {
+          "discriminator": {
+            "mapping": {
+              "customer": "#/$defs/CustomerSource",
+              "seed": "#/$defs/SeedSource",
+              "tool": "#/$defs/ToolSource"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SeedSource"
+            },
+            {
+              "$ref": "#/$defs/CustomerSource"
+            },
+            {
+              "$ref": "#/$defs/ToolSource"
+            }
+          ],
+          "title": "Source"
+        }
+      },
+      "required": [
+        "identity_id",
+        "customer_id",
+        "kind",
+        "value",
+        "source"
+      ],
+      "title": "IdentityMapping",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "phone"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "pattern": "^0[0-9]{9}$"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "Namespace": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "config": {
+          "enum": [
+            "full",
+            "baseline_no_memory"
+          ],
+          "title": "Config",
+          "type": "string"
+        },
+        "scenario_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "config",
+        "scenario_id"
+      ],
+      "title": "Namespace",
+      "type": "object"
+    },
+    "SeedSource": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "seed",
+          "default": "seed",
+          "title": "Kind",
+          "type": "string"
+        },
+        "file": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "record_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Record Ref",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "record_ref",
+        "sha256"
+      ],
+      "title": "SeedSource",
+      "type": "object"
+    },
+    "Session": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "record_type": {
+          "const": "session",
+          "default": "session",
+          "title": "Record Type",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "customer_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Customer Id"
+        },
+        "need_id": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Need Id"
+        },
+        "channel": {
+          "enum": [
+            "hotline",
+            "chat_fanpage",
+            "zalo_oa",
+            "web_chat",
+            "other"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "call_date": {
+          "format": "date",
+          "title": "Call Date",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ended At"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed",
+            "handed_off"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        },
+        "outcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "hen_goi_lai",
+                "chot_don",
+                "tu_choi",
+                "chuyen_may",
+                "khac"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Outcome"
+        },
+        "source": {
+          "discriminator": {
+            "mapping": {
+              "customer": "#/$defs/CustomerSource",
+              "seed": "#/$defs/SeedSource",
+              "tool": "#/$defs/ToolSource"
+            },
+            "propertyName": "kind"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/SeedSource"
+            },
+            {
+              "$ref": "#/$defs/CustomerSource"
+            },
+            {
+              "$ref": "#/$defs/ToolSource"
+            }
+          ],
+          "title": "Source"
+        }
+      },
+      "required": [
+        "session_id",
+        "customer_id",
+        "channel",
+        "call_date",
+        "status",
+        "source"
+      ],
+      "title": "Session",
+      "type": "object"
+    },
+    "ToolSource": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "tool",
+          "default": "tool",
+          "title": "Kind",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "tool_call_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Tool Call Id",
+          "type": "string"
+        },
+        "result_ref": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Result Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "tool_call_id",
+        "result_ref"
+      ],
+      "title": "ToolSource",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "namespace": {
+      "$ref": "#/$defs/Namespace"
+    },
+    "record": {
+      "discriminator": {
+        "mapping": {
+          "customer": "#/$defs/Customer",
+          "fact": "#/$defs/Fact",
+          "identity_mapping": "#/$defs/IdentityMapping",
+          "session": "#/$defs/Session"
+        },
+        "propertyName": "record_type"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Customer"
+        },
+        {
+          "$ref": "#/$defs/IdentityMapping"
+        },
+        {
+          "$ref": "#/$defs/Session"
+        },
+        {
+          "$ref": "#/$defs/Fact"
+        }
+      ],
+      "title": "Record"
+    }
+  },
+  "required": [
+    "namespace",
+    "record"
+  ],
+  "title": "MemoryRecord",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:memory_record:1.0"
+}

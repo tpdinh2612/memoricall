@@ -1,0 +1,11 @@
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.pyc
+reports/*.xml
+reports/*local*.json
+pytest-cache-files-*/
+.pytest-tmp*/
