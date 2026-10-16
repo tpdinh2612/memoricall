@@ -47,6 +47,7 @@ def main() -> None:
             "tests",
         ],
         [sys.executable, "-m", "scripts.generate_schemas", "--check"],
+        [sys.executable, "-m", "pyright"],
         [
             sys.executable,
             "-m",
@@ -79,7 +80,7 @@ def main() -> None:
         )
         report["checks"].append(
             {
-                "stage": ["lint", "format", "schema_drift", "pytest"][index],
+                "stage": ["lint", "format", "schema_drift", "typecheck", "pytest"][index],
                 "exit_code": result.returncode,
             }
         )

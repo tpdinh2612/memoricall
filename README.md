@@ -49,6 +49,9 @@ docker compose stop
 - `docs/btc_compliance.md`: mapping chuẩn BTC và phần chưa triển khai.
 - `reports/mem001_verification.json`: bằng chứng chạy thật, không phải KPI agent.
 
+Verification gồm Ruff, schema drift, Pyright cho toàn bộ `src/` và pytest. IDE cần dùng interpreter
+`.venv/Scripts/python.exe` của repo; Pyright CLI đọc cấu hình virtualenv trong `pyproject.toml`.
+
 ## Giao tiếp tối thiểu
 
 ```python

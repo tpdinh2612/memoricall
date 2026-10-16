@@ -10,15 +10,24 @@ from uuid import NAMESPACE_URL, uuid5
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from src.memory.models import Customer, IdentityMapping, Phone, SeedSource, Session
+from src.memory.models import (
+    Channel,
+    Customer,
+    IdentityMapping,
+    Outcome,
+    Phone,
+    Region,
+    SeedSource,
+    Session,
+)
 
 
 class SeedSession(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, hide_input_in_errors=True)
     session_id: str
     date: str
-    channel: str
-    outcome: str
+    channel: Channel
+    outcome: Outcome
     summary: str
 
 
@@ -30,7 +39,7 @@ class SeedCustomer(BaseModel):
     phone: Phone
     zalo_id: str | None
     fb_id: str | None
-    region: str
+    region: Region
     orders: list[dict]
     sessions: list[SeedSession] = Field(default_factory=list)
     shared_phone_with: str | None = None

@@ -14,6 +14,7 @@ Identifier = Annotated[str, StringConstraints(min_length=1, max_length=200, stri
 Phone = Annotated[str, StringConstraints(pattern=r"^0[0-9]{9}$")]
 Channel = Literal["hotline", "chat_fanpage", "zalo_oa", "web_chat", "other"]
 Outcome = Literal["hen_goi_lai", "chot_don", "tu_choi", "chuyen_may", "khac"]
+Region = Literal["bac", "trung", "nam"]
 
 
 class Contract(BaseModel):
@@ -62,7 +63,7 @@ class Customer(Contract):
     customer_id: Identifier
     name: str | None = None
     honorific: str | None = None
-    region: Literal["bac", "trung", "nam"] | None = None
+    region: Region | None = None
     source: Source
 
 
@@ -152,7 +153,11 @@ class Fact(Contract):
             if type(self.value) is not int or self.value < 0:
                 raise ValueError("budget_vnd must be a nonnegative integer")
         elif self.key == "room_area_m2":
-            if type(self.value) not in (int, float) or self.value <= 0:
+            if (
+                not isinstance(self.value, (int, float))
+                or isinstance(self.value, bool)
+                or self.value <= 0
+            ):
                 raise ValueError("room_area_m2 must be positive")
         elif self.key == "has_children":
             if type(self.value) is not bool:

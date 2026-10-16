@@ -6,6 +6,7 @@ import hashlib
 from pathlib import Path
 
 import psycopg
+from psycopg import sql
 from psycopg.types.json import Jsonb
 
 from src.memory.identity import resolve_identity
@@ -16,8 +17,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def migrate(dsn: str) -> None:
-    sql = (ROOT / "migrations/0001_memory_identity.sql").read_text(encoding="utf-8")
-    digest = hashlib.sha256(sql.encode()).hexdigest()
+    migration = (
+        (ROOT / "migrations/0001_memory_identity.sql").read_text(encoding="utf-8").encode("utf-8")
+    )
+    digest = hashlib.sha256(migration).hexdigest()
     with psycopg.connect(dsn) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(16001001)")
         conn.execute("CREATE SCHEMA IF NOT EXISTS memory")
@@ -30,7 +33,8 @@ def migrate(dsn: str) -> None:
             if old[0] != digest:
                 raise ValueError("applied migration checksum changed; add a new migration")
             return
-        conn.execute(sql)
+        # Trusted repository migration, not a query assembled from external input.
+        conn.execute(migration)
         conn.execute("INSERT INTO memory.schema_migrations VALUES ('0001', %s)", (digest,))
 
 
@@ -180,15 +184,18 @@ class SeedStore:
     def counts(self, namespace: Namespace) -> dict[str, int]:
         with psycopg.connect(self.dsn) as conn:
             # Table names are constants, never user input.
-            return {
-                key: conn.execute(
-                    f"SELECT count(*) FROM memory.{table} WHERE namespace_id=%s",
-                    (namespace.namespace_id,),
-                ).fetchone()[0]
-                for key, table in [
-                    ("customers", "customers"),
-                    ("identities", "customer_identities"),
-                    ("sessions", "sessions"),
-                    ("facts", "facts"),
-                ]
-            }
+            result: dict[str, int] = {}
+            for key, table in [
+                ("customers", "customers"),
+                ("identities", "customer_identities"),
+                ("sessions", "sessions"),
+                ("facts", "facts"),
+            ]:
+                query = sql.SQL("SELECT count(*) FROM {} WHERE namespace_id=%s").format(
+                    sql.Identifier("memory", table)
+                )
+                row = conn.execute(query, (namespace.namespace_id,)).fetchone()
+                if row is None:
+                    raise RuntimeError("aggregate count returned no row")
+                result[key] = row[0]
+            return result
