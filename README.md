@@ -1,80 +1,171 @@
 # Call Center E-commerce Telesale
 
-MEM-001: customer identity, memory data model v1 và CRM seed adapter.
+Dự án SUDO CODE 2026 xây dựng harness agent telesale tiếng Việt, duy trì ngữ cảnh khách hàng qua
+nhiều phiên và nhiều kênh. Hệ thống hướng tới nhận diện khách quay lại, tiếp nối tư vấn bằng Call Brief,
+sử dụng công cụ nghiệp vụ và đánh giá hiệu quả so với baseline không có bộ nhớ xuyên phiên.
 
-Backend đã chọn: **PostgreSQL + pgvector**. Đây là nền identity/model/seed; store ba lớp đầy đủ,
-write policy, Call Brief generator và MCP lần lượt thuộc MEM-002 đến MEM-005.
+## Trạng thái triển khai
 
-## Chạy local (PowerShell, tại thư mục repo)
+Phiên bản hiện tại triển khai **MEM-001 — Customer identity và memory data model** trên
+**PostgreSQL + pgvector**.
 
-Cần Python 3.12, [uv](https://docs.astral.sh/uv/) và Docker Desktop đang chạy Linux containers.
-Image PostgreSQL 17 + pgvector đã khóa digest trong `compose.yaml`; dependencies khóa bằng `uv.lock`.
+| Thành phần | Khả năng hiện có |
+|---|---|
+| Data model | Customer, identity mapping, session, fact và provenance; contract nội bộ v1.0 |
+| CRM seed adapter | Nạp dữ liệu BTC bằng transaction; import lặp không nhân bản; phát hiện seed thay đổi |
+| Identity resolution | Tra phone/Zalo/Facebook; phân biệt resolved, not_found, ambiguous, invalid và conflict |
+| PostgreSQL | Migration, khóa ngoại, ràng buộc fact, index lookup và namespace isolation |
+| pgvector | Extension đã được khởi tạo và kiểm thử; chưa triển khai retrieval chính sách |
+| Verification | Ruff, Pyright, JSON Schema validation, schema drift và tests PostgreSQL |
+
+Store ba lớp đầy đủ, policy cập nhật fact, Call Brief generator và mcp-memory nằm trong các mốc
+MEM-002 đến MEM-005. Pipeline agent hoàn chỉnh và các chỉ số RQR/CCR/TSR chưa thuộc phiên bản này.
+
+## Kiến trúc Memory hiện tại
+
+```mermaid
+flowchart LR
+    A[CRM seed BTC] --> B[Seed adapter và validation]
+    B --> C[(PostgreSQL)]
+    D[Phone / Zalo ID / Facebook ID] --> E[Identity resolver]
+    E --> C
+    E --> F[IdentityResult]
+    C --> G[Seed history theo namespace]
+```
+
+Customer ID là khóa hồ sơ; phone và channel ID là các định danh liên kết. Hai khách dùng chung SĐT
+vẫn có hồ sơ riêng. Mỗi namespace gồm `run_id`, `config`, `scenario_id`, tách dữ liệu giữa các lần
+chạy, kịch bản và cấu hình `full` / `baseline_no_memory`.
+
+Seed history chỉ được truy xuất khi identity đã resolved và cấu hình cho phép memory xuyên phiên.
+Lịch sử seed được giữ cùng nguồn và độ chính xác ngày; summary không tự chuyển thành active fact.
+
+## Môi trường và khởi chạy
+
+Môi trường local sử dụng Python 3.12, [uv](https://docs.astral.sh/uv/) và Docker Desktop với Linux
+containers. PostgreSQL 17 + pgvector được khóa image digest trong [compose.yaml](compose.yaml);
+dependencies Python được khóa trong [uv.lock](uv.lock).
+
+Các lệnh PowerShell sau chạy từ thư mục gốc repository:
 
 ```powershell
 uv sync --locked --python 3.12 --cache-dir .uv-cache
 docker compose up -d --wait
 .venv\Scripts\python -m scripts.import_crm_seed
 .venv\Scripts\python -m scripts.demo_mem001
-.venv\Scripts\python -m scripts.verify_mem001 --with-postgres
 ```
 
-PostgreSQL chỉ bind `127.0.0.1:55432`. Tài khoản local demo là `telesale`, password
-`local_mem001_only`, database `telesale_memory`; không dùng credential demo ở môi trường thật.
-Các lệnh Python mặc định dùng cấu hình này. `.env.example` mô tả cấu hình; Python không tự đọc `.env`.
-Nếu đổi Compose settings, export `DATABASE_URL` và `TEST_DATABASE_URL` tương ứng trong shell.
+### Cấu hình local
 
-Lệnh import tự migrate trước; lần đầu trả 50 customers / 92 identities / 3 sessions / 0 facts.
-Lặp lại cùng seed/namespace trả `duplicate`; không overwrite memory đã có. Seed thay đổi yêu cầu
-namespace mới hoặc migration/reconciliation riêng, không tự reset dữ liệu.
+| Thuộc tính | Mặc định |
+|---|---|
+| Host / port | `127.0.0.1:55432` |
+| Database | `telesale_memory` |
+| User | `telesale` |
+| Password local demo | `local_mem001_only` |
+| Connection string | `postgresql://telesale:local_mem001_only@127.0.0.1:55432/telesale_memory` |
+
+Credential trên dành riêng cho local development. Cấu hình mẫu nằm trong [.env.example](.env.example).
+Docker Compose sử dụng các biến `POSTGRES_*`; các script Python đọc `DATABASE_URL` và
+`TEST_DATABASE_URL` từ environment, với connection string mặc định trong bảng. Python không tự nạp
+file `.env`.
+
+Script import tự chạy migration trước khi nạp seed. Namespace mặc định là
+`mem001-local / full / crm-seed`; các tùy chọn `--run-id`, `--config`, `--scenario-id`, `--seed`
+cho phép tạo lần chạy riêng. Import cùng seed vào cùng namespace trả `duplicate`; seed khác checksum
+bị từ chối để tránh ghi đè memory hiện có.
+
+`docker compose stop` dừng database và giữ dữ liệu trong volume.
+
+## Kiểm chứng
 
 ```powershell
-# Chỉ unit/schema, không cần DB; report sẽ ghi DB chưa được kiểm chứng.
+# Lint, typecheck, schema và tests trên PostgreSQL thật.
+.venv\Scripts\python -m scripts.verify_mem001 --with-postgres
+
+# Unit/schema tests; báo cáo ghi rõ database chưa được kiểm chứng.
 .venv\Scripts\python -m scripts.verify_mem001
-# Sinh schema sau khi sửa models, rồi kiểm tra drift.
-.venv\Scripts\python -m scripts.generate_schemas
-.venv\Scripts\python -m scripts.generate_schemas --check
-# Tạm dừng DB, giữ volume và dữ liệu.
-docker compose stop
 ```
 
-## Các file cần review
+Bộ kiểm chứng bao gồm dữ liệu seed, import lặp và đồng thời, rollback, identity conflict/shared phone,
+full-baseline isolation, typed facts và ràng buộc supersedes. Tests database sử dụng namespace riêng.
 
-- `src/memory/models.py`: models v1, type/scope/source/time validation.
-- `schemas/memory_record.schema.json`: JSON Schema sinh từ models; internal, không thay schema BTC.
-- `src/memory/seed_adapter.py`: CRM → customer/identity/session, giữ nguồn và date-only.
-- `src/memory/identity.py`: identity resolution conservative, không tự link alias mới.
-- `src/memory/database.py`, `migrations/`: transaction ingest, constraints và namespace isolation.
-- `fixtures/memory/v1/`: request/expected output và positive/negative record fixtures.
-- `docs/memory_data_model.md`: quyết định thiết kế, giao tiếp và giới hạn task.
-- `docs/btc_compliance.md`: mapping chuẩn BTC và phần chưa triển khai.
-- `reports/mem001_verification.json`: bằng chứng chạy thật, không phải KPI agent.
+[Báo cáo MEM-001](reports/mem001_verification.json) ghi nhận lần kiểm chứng ngày 16/10/2026:
+**71 tests pass, 0 failures, 0 errors, 0 skipped**, cùng lint, typecheck và schema drift pass.
+Đây là kết quả của module MEM-001; các KPI của agent được đo ở giai đoạn tích hợp/evaluation.
+Mỗi lần chạy verification cập nhật lại báo cáo theo phạm vi đã chọn.
 
-Verification gồm Ruff, schema drift, Pyright cho toàn bộ `src/` và pytest. IDE cần dùng interpreter
-`.venv/Scripts/python.exe` của repo; Pyright CLI đọc cấu hình virtualenv trong `pyproject.toml`.
+## Contract và tích hợp
 
-## Giao tiếp tối thiểu
+Models Pydantic là nguồn sinh JSON Schema nội bộ `1.0`. Các schema BTC được giữ riêng và nguyên bản.
+
+| Contract | Nội dung |
+|---|---|
+| [MemoryRecord](schemas/memory_record.schema.json) | Record customer, identity mapping, session hoặc fact trong một namespace |
+| [IdentityRequest](schemas/identity_request.schema.json) | Namespace và các định danh phone/Zalo/Facebook |
+| [IdentityResult](schemas/identity_result.schema.json) | Trạng thái nhận diện, customer ID hoặc candidate IDs nội bộ |
+
+Ví dụ lookup bằng dữ liệu seed:
 
 ```python
-from src.memory.database import SeedStore
-from src.memory.models import IdentityRequest, Namespace
+import os
+from pathlib import Path
 
-ns = Namespace(run_id="run-01", config="full", scenario_id="scenario-01")
-# Cần import seed cho chính namespace trước khi lookup.
-request = IdentityRequest(namespace=ns, zalo_id="zalo_hoa73")
-result = SeedStore(dsn).resolve(request)
-# result.model_view() loại candidate IDs; raw phone/alias chỉ dùng local.
+from src.memory.database import SeedStore, migrate
+from src.memory.models import IdentityRequest, Namespace
+from src.memory.seed_adapter import load_seed
+
+dsn = os.environ.get(
+    "DATABASE_URL",
+    "postgresql://telesale:local_mem001_only@127.0.0.1:55432/telesale_memory",
+)
+namespace = Namespace(run_id="example-01", config="full", scenario_id="crm-seed")
+migrate(dsn)
+store = SeedStore(dsn)
+store.import_seed(namespace, load_seed(Path("data/btc/catalog/crm_seed.json")))
+result = store.resolve(IdentityRequest(namespace=namespace, zalo_id="zalo_hoa73"))
+print(result.model_view())
 ```
 
-Customer ID từ NLP/client không được dùng để bỏ qua resolve. Candidate IDs là thông tin nội bộ;
-không trả lịch sử của ứng viên khi ambiguous/conflict. Lookup seed là nhận diện trong mô phỏng,
-không phải xác thực người dùng/OTP. Harness phải kiểm soát quyền, session binding khi tích hợp.
+`model_view()` loại candidate IDs và không chứa raw identifiers. Resolver không tự liên kết alias
+mới hoặc chọn một hồ sơ khi định danh mơ hồ/xung đột. Nhận diện bằng seed phục vụ môi trường mô phỏng;
+xác thực và session binding là trách nhiệm của lớp tích hợp. Customer ID do client cung cấp không
+thay thế bước resolve.
+
+Schema được sinh và kiểm tra đồng bộ bằng:
+
+```powershell
+.venv\Scripts\python -m scripts.generate_schemas
+.venv\Scripts\python -m scripts.generate_schemas --check
+```
 
 ## Dữ liệu BTC
 
-`data/btc/` là **subset** cần cho MEM-001, copy nguyên byte từ gói BTC local; manifest chứa SHA-256.
-Không có đủ audio, policy corpus, public scenarios hay reference evaluator trong subset này.
-File nguồn và `mock_tools.py` giữ nguyên; tests kiểm tra checksum và raw CRM ambiguous behavior.
-Lịch sử seed không được suy đoán thành profile fact; nhãn evaluator không nạp vào runtime.
-Không log raw identifiers, candidate history hoặc DSN. Audio/dataset/trace vẫn dùng file chuẩn BTC.
+[data/btc](data/btc/) chứa subset dữ liệu tham chiếu phục vụ MEM-001: catalog, CRM seed, schema,
+mock tools và tài liệu điều chỉnh/giải đáp. [SOURCE_MANIFEST.json](data/btc/SOURCE_MANIFEST.json)
+ghi checksum SHA-256; các file nguồn được giữ nguyên byte, bao gồm line endings.
 
-Branch local: `manh-mem-001-identity-model`; không push/merge trong task này.
+Seed hiện có **50 customers, 92 identity mappings và 3 historical sessions**. Adapter không suy diễn
+profile facts từ summary, nên số fact sau import là **0**. Dữ liệu có trường hợp C034/C035 dùng chung
+SĐT để kiểm tra identity ambiguity.
+
+Subset này chưa bao gồm audio, policy corpus, public scenarios và reference evaluator đầy đủ.
+Nhãn ground truth/evaluator tách khỏi runtime Memory. Raw identifiers phục vụ lookup local;
+CLI, model view và báo cáo kiểm chứng không xuất raw identifiers, lịch sử ứng viên hoặc DSN.
+
+## Cấu trúc repository
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `src/memory/` | Models, seed adapter, identity resolver và persistence tối thiểu |
+| `migrations/` | SQL migration PostgreSQL và pgvector |
+| `schemas/` | JSON Schema nội bộ sinh từ models |
+| `fixtures/memory/v1/` | Request/expected response và record fixtures hợp lệ/không hợp lệ |
+| `data/btc/` | Dữ liệu nguồn BTC và checksum manifest |
+| `scripts/` | Import, demo, sinh schema và verification |
+| `tests/` | Contract, seed, identity và PostgreSQL integration tests |
+| `reports/` | Báo cáo kiểm chứng |
+| `docs/` | Thiết kế dữ liệu và đối chiếu yêu cầu BTC |
+
+Tài liệu chi tiết: [Memory data model](docs/memory_data_model.md) và
+[BTC compliance](docs/btc_compliance.md).
