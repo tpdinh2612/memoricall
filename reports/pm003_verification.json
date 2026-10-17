@@ -1,0 +1,47 @@
+{
+  "task": "PM-003",
+  "status": "passed",
+  "generated_at": "2026-10-17T12:01:44.473959+00:00",
+  "scope": "unit/schema only",
+  "checks": [
+    {
+      "stage": "lint",
+      "exit_code": 0
+    },
+    {
+      "stage": "format",
+      "exit_code": 0
+    },
+    {
+      "stage": "schema_drift",
+      "exit_code": 0
+    },
+    {
+      "stage": "typecheck",
+      "exit_code": 0
+    },
+    {
+      "stage": "pytest",
+      "exit_code": 0
+    }
+  ],
+  "team_contract_review": "pending Vinh / Phung Dinh",
+  "tests": {
+    "tests": 68,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "schema_sha256": {
+    "context_packet.schema.json": "710ce62faa45efa8c9547884ed38061cdee2b9d0f2d0347b14fe239d394d4bdc",
+    "context_read.schema.json": "bb899572f04f2611e183966161ebf5a1272f90ffaf5a0c5bcee04061c0d92bff",
+    "identity_request.schema.json": "46999d86f5e0f92f76d4a75e5a71e0b8148e7dc724e3ec4870ab71aed52f8209",
+    "identity_result.schema.json": "014294a7c8c0bce43fa6e6c1cde9eab1ebd823f979641b820fc4b2e060ed0b2c",
+    "memory_event.schema.json": "202bc51d94dbb056dc39108aa53ffebf107079bf914b39e4ff64d6441178762b",
+    "memory_fact_command.schema.json": "4a00ed01cd990690561ccc39388b4ed03c58458a59a0d5b6dba83c0d40b54a11",
+    "memory_record.schema.json": "b10b1bc0b44b275e269f38d19dcab889950c33e75b03ca2e8659752b450ab8cf",
+    "memory_record_legacy.schema.json": "8b0350a40fade12a2ec9c3a14a095d300adf0ff1cf78a09c1d40046e8f304c9a",
+    "memory_write_ack.schema.json": "c331c77651d23ae07186bfe82b789e5b4db912f3b2217367bcc8927f549a1e58",
+    "structured_conversation.schema.json": "0a29eea763dcb9c74f65d9c58697934952ec3434134c6b700190cfa12bf31eb0"
+  }
+}

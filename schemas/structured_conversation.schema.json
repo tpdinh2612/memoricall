@@ -1,0 +1,424 @@
+{
+  "$defs": {
+    "CandidateFact": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "key": {
+          "enum": [
+            "room_area_m2",
+            "budget_vnd",
+            "has_children",
+            "size",
+            "color",
+            "blocker",
+            "selected_product",
+            "order_id",
+            "payment"
+          ],
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "VND",
+                "m2"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "scope_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope Hint"
+        },
+        "subject": {
+          "default": "self",
+          "enum": [
+            "self",
+            "household",
+            "third_party"
+          ],
+          "title": "Subject",
+          "type": "string"
+        },
+        "polarity": {
+          "default": "positive",
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ],
+          "title": "Polarity",
+          "type": "string"
+        },
+        "certainty": {
+          "default": "asserted",
+          "enum": [
+            "asserted",
+            "hypothetical",
+            "uncertain"
+          ],
+          "title": "Certainty",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "source": {
+          "$ref": "#/$defs/CustomerSource"
+        }
+      },
+      "required": [
+        "key",
+        "value",
+        "confidence",
+        "source"
+      ],
+      "title": "CandidateFact",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "budget_vnd"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unit": {
+                "const": "VND"
+              }
+            },
+            "required": [
+              "unit"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "room_area_m2"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "unit": {
+                "const": "m2"
+              }
+            },
+            "required": [
+              "unit"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "has_children"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              },
+              "unit": {
+                "type": "null"
+              }
+            },
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "not": {
+                  "enum": [
+                    "budget_vnd",
+                    "room_area_m2",
+                    "has_children"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "unit": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CustomerSource": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "kind": {
+          "const": "customer",
+          "default": "customer",
+          "title": "Kind",
+          "type": "string"
+        },
+        "session_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Session Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Turn Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "session_id",
+        "turn_id"
+      ],
+      "title": "CustomerSource",
+      "type": "object"
+    },
+    "Namespace": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "run_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Run Id",
+          "type": "string"
+        },
+        "config": {
+          "enum": [
+            "full",
+            "baseline_no_memory"
+          ],
+          "title": "Config",
+          "type": "string"
+        },
+        "scenario_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Scenario Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "config",
+        "scenario_id"
+      ],
+      "title": "Namespace",
+      "type": "object"
+    },
+    "Observation": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "turn_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Turn Id",
+          "type": "string"
+        },
+        "turn_index": {
+          "minimum": 1,
+          "title": "Turn Index",
+          "type": "integer"
+        },
+        "speaker": {
+          "const": "customer",
+          "default": "customer",
+          "title": "Speaker",
+          "type": "string"
+        },
+        "input_mode": {
+          "enum": [
+            "clean",
+            "asr_transcript",
+            "chat_teencode"
+          ],
+          "title": "Input Mode",
+          "type": "string"
+        },
+        "normalized_text_redacted": {
+          "maxLength": 8000,
+          "title": "Normalized Text Redacted",
+          "type": "string"
+        },
+        "intent": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Intent",
+          "type": "string"
+        },
+        "candidate_facts": {
+          "items": {
+            "$ref": "#/$defs/CandidateFact"
+          },
+          "maxItems": 100,
+          "title": "Candidate Facts",
+          "type": "array"
+        }
+      },
+      "required": [
+        "turn_id",
+        "turn_index",
+        "input_mode",
+        "normalized_text_redacted",
+        "intent"
+      ],
+      "title": "Observation",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "namespace": {
+      "$ref": "#/$defs/Namespace"
+    },
+    "session_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+    },
+    "call": {
+      "enum": [
+        "call_1",
+        "call_2",
+        "call_3"
+      ],
+      "title": "Call",
+      "type": "string"
+    },
+    "channel": {
+      "enum": [
+        "hotline",
+        "chat_fanpage",
+        "zalo_oa",
+        "web_chat",
+        "other"
+      ],
+      "title": "Channel",
+      "type": "string"
+    },
+    "call_date": {
+      "format": "date",
+      "title": "Call Date",
+      "type": "string"
+    },
+    "started_at": {
+      "format": "date-time",
+      "title": "Started At",
+      "type": "string"
+    },
+    "turns": {
+      "items": {
+        "$ref": "#/$defs/Observation"
+      },
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Turns",
+      "type": "array"
+    }
+  },
+  "required": [
+    "namespace",
+    "session_id",
+    "call",
+    "channel",
+    "call_date",
+    "started_at",
+    "turns"
+  ],
+  "title": "StructuredConversation",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:structured_conversation:1.0"
+}
