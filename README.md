@@ -20,9 +20,9 @@ Phiên bản hiện tại triển khai **MEM-001, PM-003 và MEM-002** trên
 | PM-003 | Contract NLP–Memory–Harness v1, request/response và BTC-compatible fixtures |
 | MEM-002 | Working từng lượt, Profile projection, Episodic store, atomic supersede/retract và retry |
 
-Policy tự quyết định cập nhật fact, Call Brief generator và mcp-memory thuộc MEM-003 đến MEM-005.
-Contracts đã có implementation và kiểm thử local; review provider/consumer với Vinh và Phụng Đình
-đang chờ xác nhận. Pipeline agent hoàn chỉnh và các chỉ số RQR/CCR/TSR chưa thuộc phiên bản này.
+Ba phần đã triển khai gồm nền định danh khách hàng (MEM-001), contract giao tiếp (PM-003) và
+repository ba lớp bộ nhớ (MEM-002). Policy cập nhật fact, Call Brief generator và mcp-memory
+là các thành phần tiếp theo trong lộ trình MEM-003 đến MEM-005.
 
 ## Kiến trúc Memory hiện tại
 
@@ -46,21 +46,11 @@ chạy, kịch bản và cấu hình `full` / `baseline_no_memory`.
 Seed history chỉ được truy xuất khi identity đã resolved và cấu hình cho phép memory xuyên phiên.
 Lịch sử seed được giữ cùng nguồn và độ chính xác ngày; summary không tự chuyển thành active fact.
 
-## Môi trường và khởi chạy
+## Môi trường và cấu hình
 
 Môi trường local sử dụng Python 3.12, [uv](https://docs.astral.sh/uv/) và Docker Desktop với Linux
 containers. PostgreSQL 17 + pgvector được khóa image digest trong [compose.yaml](compose.yaml);
 dependencies Python được khóa trong [uv.lock](uv.lock).
-
-Các lệnh PowerShell sau chạy từ thư mục gốc repository:
-
-```powershell
-uv sync --locked --python 3.12 --cache-dir .uv-cache
-docker compose up -d --wait
-.venv\Scripts\python -m scripts.import_crm_seed
-.venv\Scripts\python -m scripts.demo_mem001
-.venv\Scripts\python -m scripts.demo_mem002
-```
 
 ### Cấu hình local
 
@@ -82,32 +72,25 @@ Script import tự chạy migration trước khi nạp seed. Namespace mặc đ�
 cho phép tạo lần chạy riêng. Import cùng seed vào cùng namespace trả `duplicate`; seed khác checksum
 bị từ chối để tránh ghi đè memory hiện có.
 
-`docker compose stop` dừng database và giữ dữ liệu trong volume.
+Database lưu dữ liệu trong Docker named volume, độc lập với vòng đời container.
 
-## Kiểm chứng
+## Công cụ và kiểm thử
 
-```powershell
-# Lint, typecheck, schema và tests trên PostgreSQL thật.
-.venv\Scripts\python -m scripts.verify_mem002 --with-postgres
-
-# Bộ contracts PM-003 và BTC-compatible fixtures.
-.venv\Scripts\python -m scripts.verify_pm003
-
-# Unit/schema tests; báo cáo ghi rõ database chưa được kiểm chứng.
-.venv\Scripts\python -m scripts.verify_mem002
-```
+| Module | Chức năng |
+|---|---|
+| `scripts.import_crm_seed` | Migration và nạp CRM seed vào namespace |
+| `scripts.demo_mem001` | Minh họa import, identity resolution và lịch sử seed |
+| `scripts.demo_mem002` | Minh họa Working/Profile/Episodic qua hai phiên và đọc lại bằng process mới |
+| `scripts.generate_schemas` | Sinh JSON Schema từ models; tùy chọn `--check` phát hiện schema drift |
+| `scripts.verify_pm003` | Kiểm tra contracts, fixtures và schema BTC |
+| `scripts.verify_mem002` | Kiểm tra repository và regression MEM-001; `--with-postgres` bổ sung database integration và demo |
 
 Bộ kiểm chứng bao gồm dữ liệu seed, import lặp và đồng thời, rollback, identity conflict/shared phone,
 full-baseline isolation, typed facts và ràng buộc supersedes. Tests database sử dụng namespace riêng.
 
-[Báo cáo MEM-001](reports/mem001_verification.json) ghi nhận lần kiểm chứng ngày 16/10/2026:
-**71 tests pass, 0 failures, 0 errors, 0 skipped**, cùng lint, typecheck và schema drift pass.
-Đây là kết quả của module MEM-001; các KPI của agent được đo ở giai đoạn tích hợp/evaluation.
-Mỗi lần chạy verification cập nhật lại báo cáo theo phạm vi đã chọn.
-
-[Báo cáo PM-003](reports/pm003_verification.json) và [báo cáo MEM-002](reports/mem002_verification.json)
-ghi riêng kết quả contracts/store mới. Runner MEM-002 chạy cả regression MEM-001, database sạch/upgrade,
-transaction, concurrency và demo hai phiên được đọc lại bằng process Python mới.
+Tests bao phủ database mới và nâng cấp từ migration 0001, cập nhật Working từng lượt, supersede/retract,
+event retry, concurrent writers và phục hồi transaction khi có lỗi. Bộ kiểm tra mã nguồn gồm Ruff,
+Pyright, JSON Schema validation và schema drift.
 
 ## Contract và tích hợp
 
@@ -124,43 +107,14 @@ Models Pydantic là nguồn sinh JSON Schema nội bộ `1.0`. Các schema BTC �
 | [WriteAck](schemas/memory_write_ack.schema.json) | Revision, writes và retry acknowledgement |
 | [ContextRead](schemas/context_read.schema.json) | Lookup identity, current session, scope và as_of |
 
-Ví dụ lookup bằng dữ liệu seed:
-
-```python
-import os
-from pathlib import Path
-
-from src.memory.database import SeedStore, migrate
-from src.memory.models import IdentityRequest, Namespace
-from src.memory.seed_adapter import load_seed
-
-dsn = os.environ.get(
-    "DATABASE_URL",
-    "postgresql://telesale:local_mem001_only@127.0.0.1:55432/telesale_memory",
-)
-namespace = Namespace(run_id="example-01", config="full", scenario_id="crm-seed")
-migrate(dsn)
-store = SeedStore(dsn)
-store.import_seed(namespace, load_seed(Path("data/btc/catalog/crm_seed.json")))
-result = store.resolve(IdentityRequest(namespace=namespace, zalo_id="zalo_hoa73"))
-print(result.model_view())
-```
-
 `model_view()` loại candidate IDs và không chứa raw identifiers. Resolver không tự liên kết alias
 mới hoặc chọn một hồ sơ khi định danh mơ hồ/xung đột. Nhận diện bằng seed phục vụ môi trường mô phỏng;
 repository kiểm tra binding bằng resolver khi mở/đọc phiên. Authentication từ xa thuộc lớp tích hợp.
 Customer ID do client cung cấp không thay thế bước resolve.
 
-Schema được sinh và kiểm tra đồng bộ bằng:
-
-```powershell
-.venv\Scripts\python -m scripts.generate_schemas
-.venv\Scripts\python -m scripts.generate_schemas --check
-```
-
 ## Dữ liệu BTC
 
-[data/btc](data/btc/) chứa subset dữ liệu tham chiếu phục vụ MEM-001: catalog, CRM seed, schema,
+[data/btc](data/btc/) chứa dữ liệu tham chiếu cho identity, Memory và contracts: catalog, CRM seed, schema,
 mock tools và tài liệu điều chỉnh/giải đáp. [SOURCE_MANIFEST.json](data/btc/SOURCE_MANIFEST.json)
 ghi checksum SHA-256; các file nguồn được giữ nguyên byte, bao gồm line endings.
 
@@ -170,7 +124,7 @@ SĐT để kiểm tra identity ambiguity.
 
 Subset này chưa bao gồm audio, policy corpus, public scenarios và reference evaluator đầy đủ.
 Nhãn ground truth/evaluator tách khỏi runtime Memory. Raw identifiers phục vụ lookup local;
-CLI, model view và báo cáo kiểm chứng không xuất raw identifiers, lịch sử ứng viên hoặc DSN.
+CLI và model view loại raw identifiers, lịch sử ứng viên và thông tin kết nối database.
 
 ## Cấu trúc repository
 
@@ -185,9 +139,8 @@ CLI, model view và báo cáo kiểm chứng không xuất raw identifiers, lị
 | `data/btc/` | Dữ liệu nguồn BTC và checksum manifest |
 | `scripts/` | Import, demo, sinh schema và verification |
 | `tests/` | Contract, seed, identity và PostgreSQL integration tests |
-| `reports/` | Báo cáo kiểm chứng |
 | `docs/` | Thiết kế dữ liệu và đối chiếu yêu cầu BTC |
 
-Tài liệu chi tiết: [Memory data model](docs/memory_data_model.md) và
+Tài liệu chi tiết: [Memory data model](docs/memory_data_model.md),
 [BTC compliance](docs/btc_compliance.md), [Contracts v1](docs/contracts.md) và
 [Memory repository](docs/memory_repository.md).

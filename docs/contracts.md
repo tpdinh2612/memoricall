@@ -1,7 +1,8 @@
 # Contracts NLP–Memory–Harness v1
 
-PM-003 cung cấp schema và fixtures cho giao tiếp giữa NLP, Memory và Harness. Bộ contract local
-đã được triển khai; review provider/consumer của Vinh và Phụng Đình đang chờ xác nhận.
+Contract v1 định nghĩa cấu trúc dữ liệu trao đổi giữa NLP, Memory và Harness, gồm hội thoại có
+cấu trúc, sự kiện bộ nhớ, lệnh cập nhật fact, phản hồi ghi và context đọc. Phần triển khai PM-003
+bao gồm models, JSON Schema, request/response fixtures và bộ kiểm tra dữ liệu.
 
 ## Version và nguồn chuẩn
 
@@ -9,17 +10,16 @@ Contract nội bộ dùng `schema_version: "1.0"`, JSON Schema Draft 2020-12, `a
 `src/contracts/` và `src/memory/models.py` là nguồn sinh schema qua `scripts.generate_schemas`.
 Namespace 1.0 và thuật toán UUID5 của MEM-001 giữ nguyên. Migration 0001 không thay đổi.
 
-`memory_record.schema.json` bổ sung hai nhánh `working` và `episode` vào v1 trước mốc review chung.
-Các payload MEM-001 vẫn hợp lệ; reader mở rộng là `RepositoryRecord` trong `src/contracts/records.py`.
-`MemoryRecord` trong models cũ và `memory_record_legacy.schema.json` giữ bốn loại record cũ.
-Consumer chỉ đọc v1 cũ cần chuyển sang reader mở rộng khi nhận Working/Episode.
-Thay đổi phá tương thích sau mốc này cần version/migration và fixtures riêng.
+`memory_record.schema.json` hỗ trợ sáu loại record: customer, identity_mapping, session, fact,
+working và episode.
+`RepositoryRecord` trong `src/contracts/records.py` đọc cả sáu loại record, bao gồm payload MEM-001.
+`MemoryRecord` và `memory_record_legacy.schema.json` giữ bốn loại record của MEM-001.
 
 Schema BTC, CRM/catalog và mock gốc giữ nguyên byte theo `data/btc/SOURCE_MANIFEST.json`.
 `scenario_format.md` là tài liệu format; `tools.schema.json` là danh mục mô tả, không phải hai
 JSON Schema để đưa trực tiếp vào validator tổng quát. CallBrief, HandoffBrief và trace dùng schema BTC.
 
-## Giao tiếp và ownership
+## Luồng trao đổi dữ liệu
 
 | Boundary | Provider → consumer | Contract / fixture |
 |---|---|---|
@@ -81,11 +81,11 @@ không trả một acknowledgement thành công giả. Adapter dịch lỗi sang
 | EVENT_ID_CONFLICT | Cùng event ID nhưng payload khác |
 | CUSTOMER_MISMATCH / SCOPE_MISMATCH / SUPERSEDE_BINDING_MISMATCH | Ghi nhầm customer/need/subject/key |
 | TARGET_NOT_ACTIVE / INVALID_VALIDITY | Không có target active hoặc khoảng hiệu lực sai |
-| TOOL_EVIDENCE_REQUIRED / TOOL_CALL_CONFLICT | Thiếu evidence success hoặc tool_call_id trùng |
+| TOOL_EVIDENCE_REQUIRED / TOOL_CALL_CONFLICT | Thiếu kết quả tool thành công hoặc tool_call_id trùng |
 | CONSTRAINT_CONFLICT / STORE_BUSY | DB constraint hoặc lock timeout; transaction rollback |
 
-Các lỗi không chứa payload, DSN hoặc raw SQL. Không dùng `str(Pydantic.errors())` để xuất log transport;
-validation diagnostics có thể chứa input nếu caller chủ động yêu cầu danh sách errors.
+Repository trả mã lỗi thay cho payload, DSN hoặc raw SQL. Validation diagnostics của Pydantic
+là dữ liệu chẩn đoán nội bộ; danh sách errors có thể chứa input tùy cách lấy diagnostics.
 
 ## BTC, trace và ranh giới PII
 
@@ -99,7 +99,7 @@ Ngày `on` được đưa vào đúng các hàm raw hỗ trợ; CRM/catalog khô
 Đây chưa phải registry AGT-002 hoặc MCP server.
 
 Raw identifier chỉ dùng lookup local, không lưu trong event receipt hoặc đưa vào ContextPacket.
-Free text runtime phải được NLP xử lý PII trước. Guard Memory chặn phone/account/CCCD dạng dãy số
+NLP xử lý PII trong free text trước khi chuyển sang Memory. Guard Memory chặn phone/account/CCCD dạng dãy số
 (kể cả dấu cách/chấm/gạch nối), không thay cho bộ nhận diện tên/địa chỉ/PII đầy đủ của NLP.
 ToolState chỉ giữ allowlist, không lưu raw tool result. Dữ liệu BTC gốc giữ nguyên để đối chiếu.
 
@@ -109,17 +109,13 @@ làm raw request. Handoff phone raw bắt buộc đúng pattern BTC, bản đã 
 Retry không xuất mutation mới. `facts_used` do harness ghi từ việc agent thực sự sử dụng, không suy
 ra từ toàn bộ facts đã đọc. Fixture có số latency minh họa 0, không phải phép đo CallBrief/KPI.
 
-## Kiểm chứng và bàn giao
+## Fixtures và validation
 
 `fixtures/contracts/v1/` có flow hai phiên cùng request/response, BTC samples và negative cases.
 JSON Schema kiểm tra cấu trúc/type/unit/format; Pydantic bổ sung nguồn liên kết, thứ tự, thời gian và
-PII guard; PostgreSQL/repository kiểm tra quan hệ và transaction. Cross-field comparisons và PII
-không được tuyên bố là đã mã hóa hết trong JSON Schema.
+PII guard; PostgreSQL/repository kiểm tra quan hệ và transaction.
 
-```powershell
-.venv\Scripts\python -m scripts.verify_pm003
-.venv\Scripts\python -m scripts.generate_schemas --check
-```
-
-Bằng chứng local: `reports/pm003_verification.json`. Provider NLP thực tế và harness thực tế cần
-review mapping trước khi tích hợp; tài liệu này không thay sign-off của Vinh/Phụng Đình.
+Các negative fixtures bao gồm version không hỗ trợ, evaluator labels trong runtime payload,
+kiểu tiền hoặc đơn vị không hợp lệ, thiếu provenance, source không khớp session và PII chưa che.
+Tests trong `tests/test_pm003_contracts.py` kiểm tra round-trip payload, tương thích record MEM-001,
+required fields của BTC, ngày nghiệp vụ, lựa chọn ASR input và tính độc lập của mock tool state.

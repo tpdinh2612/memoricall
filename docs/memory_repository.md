@@ -1,8 +1,8 @@
 # Working, Profile và Episodic store
 
-MEM-002 triển khai tại `src/memory/repository.py`, sử dụng PostgreSQL 17 + pgvector của MEM-001.
-Workbook còn ghi SQLite; backend dự án hiện tại là PostgreSQL. Hai task này không cần ChromaDB,
-embedding hay LLM. Quyết định version/payload được ghi trong [Contracts v1](contracts.md).
+Memory repository quản lý ba lớp Working, Profile và Episodic trên PostgreSQL 17 + pgvector.
+Phần triển khai tại `src/memory/repository.py` hỗ trợ lưu trạng thái từng lượt, truy xuất lịch sử
+theo khách hàng và cập nhật fact bằng transaction. Dữ liệu trao đổi sử dụng [Contracts v1](contracts.md).
 
 ## Dữ liệu và pipeline
 
@@ -39,8 +39,8 @@ Migration runner duyệt theo thứ tự, kiểm tra checksum; thay đổi migra
 ## Transaction, revision và retry
 
 Mỗi batch chỉ thuộc một namespace, tối đa 100 events. Transaction khóa hàng namespace hiện hữu,
-bảo vệ cả lúc chưa có fact active; khóa được lấy theo một thứ tự. Cách này ưu tiên tính đúng và
-đơn giản cho M1, đồng thời serialize writers trong cùng run/config/scenario. Các namespace độc lập.
+bảo vệ cả lúc chưa có fact active; khóa được lấy theo một thứ tự. Writers trong cùng
+run/config/scenario được xử lý tuần tự, trong khi các namespace độc lập với nhau.
 Lock timeout 5 giây, statement timeout 10 giây. Lỗi làm rollback cả batch mới, Working, fact và receipt.
 
 Event ID unique theo namespace. Hash được tính từ payload đã validate cùng kết quả binding an toàn
@@ -88,31 +88,20 @@ Full/baseline có namespace riêng. Baseline vẫn lưu Working hiện tại, Co
 Profile/Episodes xuyên phiên. Primitive list_facts chỉ cho facts có source từ phiên hiện tại ở baseline.
 get_episode có thể lấy episode của chính phiên hiện tại để handoff, không mở history phiên khác.
 
-## Chạy local và kiểm chứng
-
-```powershell
-uv sync --locked --python 3.12 --cache-dir .uv-cache
-docker compose up -d --wait
-.venv\Scripts\python -m scripts.demo_mem002
-.venv\Scripts\python -m scripts.verify_pm003
-.venv\Scripts\python -m scripts.verify_mem002 --with-postgres
-```
+## Luồng xử lý hai phiên
 
 Demo import CRM, mở S1, lưu candidates/accepted budget 5 triệu và phòng 25 m2, lưu hai quote,
 đóng Episode, mở S2 và supersede budget lên 6 triệu. Một process Python mới đọc lại PostgreSQL,
 kiểm tra một Episode trước, hai quote và ba fact records kể cả lịch sử. Chạy lại dùng receipts,
-không thêm facts/episodes. Demo dùng namespace mem002-local/full/two-session-budget; tests dùng
-namespace UUID riêng và hai database tạm riêng để kiểm tra install/upgrade, không reset database demo.
+không thêm facts/episodes. Kết quả hiện hành gồm ngân sách 6 triệu, diện tích 25 m2, một Episode
+của phiên trước và hai quote riêng biệt. Lịch sử fact giữ cả giá trị ngân sách cũ và nguồn từng bản.
 
-`DATABASE_URL` dùng cho demo; `TEST_DATABASE_URL` dùng cho tests. Python không tự đọc .env.
-Nếu không truyền biến, script dùng DSN local trong .env.example. Báo cáo không xuất DSN/identifier.
-`verify_mem002` không có --with-postgres chỉ kiểm tra unit/schema và ghi rõ database chưa được xác minh.
-Report của MEM-001 được giữ riêng, runner mới không ghi đè.
+## Phạm vi kiểm thử
 
-Bằng chứng: `reports/mem002_verification.json`, `reports/pm003_verification.json`.
-Scope tests gồm migration sạch/upgrade, regressions MEM-001, contracts, pending/working, provenance,
+Tests gồm migration sạch/upgrade, regressions MEM-001, contracts, pending/working, provenance,
 supersede/retract, rollback sau khi UPDATE fact cũ, batch, retry/concurrent writers, scope/isolation,
 shared phone, PII guard, tool error/success và deterministic ordering.
 
-MEM-003 còn phần policy tự quyết định từ candidate; MEM-004 tạo CallBrief/freshness ≤5s; MEM-005
-đóng gói MCP. Fixtures dùng mock nội bộ, chưa chứng minh tích hợp NLP/harness thật hoặc KPI agent.
+`tests/test_memory_repository.py` bao phủ hành vi ba lớp store và transaction.
+`tests/test_memory_migrations.py` kiểm tra cài đặt mới, nâng cấp từ 0001 và phát hiện thay đổi checksum.
+Tests sử dụng namespace riêng; migration tests sử dụng database tạm để tách khỏi dữ liệu ứng dụng.
