@@ -1,7 +1,8 @@
-# Đối chiếu yêu cầu BTC — MEM-001
+# Đối chiếu yêu cầu BTC — Memory và contracts
 
 Tài liệu tổng hợp yêu cầu, cách triển khai và bằng chứng kiểm chứng của
-**MEM-001 — Customer identity và memory data model**. Mốc kiểm chứng: **16/10/2026**.
+**MEM-001, PM-003 và MEM-002**. Evidence MEM-001 giữ tại mốc **16/10/2026**;
+contracts/store có báo cáo riêng.
 
 ## Nguồn yêu cầu
 
@@ -29,6 +30,11 @@ Kế hoạch và biên bản họp là nguồn quản lý dự án, không nằm
 | Full/baseline cùng điều kiện | Namespace/config isolation; baseline history API trả rỗng |
 | PostgreSQL + pgvector | Migration bật extension; integration test thực thi vector distance |
 | Ngày nghiệp vụ | Session.call_date lấy từ seed; không thay bằng ngày máy |
+| Working mỗi lượt | Observation event persist ngay; get snapshot cho handoff |
+| Profile/Episodic có nguồn | Fact projection theo scope/as_of; Episode giữ session/turn hoặc seed ref |
+| Set/get/list/supersede | Repository có primitive, atomic revision/receipt/audit và retract |
+| Contract-first fixtures | StructuredConversation/MemoryEvent/FactCommand/WriteAck, flow hai phiên, negative cases |
+| BTC output schemas | Validate samples CallBrief/Handoff/trace bằng bản gốc; trace_writes chỉ xuất mutation thật |
 
 Các đầu ra chính nằm tại [models.py](../src/memory/models.py),
 [memory_record.schema.json](../schemas/memory_record.schema.json),
@@ -75,6 +81,9 @@ hoặc session binding đầy đủ của lớp tích hợp.
 | pgvector | Extension hoạt động; vector distance test pass |
 
 Các kết quả xác nhận model/schema, seed adapter và identity behavior trong phạm vi MEM-001.
-Store ba lớp đầy đủ, update policy, Call Brief latency, MCP transport, pipeline agent và KPI toàn hệ
-thống thuộc các mốc tiếp theo. Review contract PM-003 và tích hợp NLP–Memory–Harness chưa được
-xác nhận bởi báo cáo kiểm thử module độc lập này.
+PM-003/MEM-002 bổ sung ba lớp store, contracts, binding, transaction và fixtures. Evidence mới nằm
+tại [PM-003](../reports/pm003_verification.json) và [MEM-002](../reports/mem002_verification.json),
+gồm regression MEM-001 và PostgreSQL tests. Chi tiết: [contracts](contracts.md),
+[repository](memory_repository.md). Review contract của Vinh/Phụng Đình và tích hợp NLP/harness thật
+đang chờ xác nhận. Update policy tự động, Call Brief latency, MCP transport và KPI toàn hệ thống
+thuộc các mốc tiếp theo.
