@@ -6,7 +6,7 @@ sử dụng công cụ nghiệp vụ và đánh giá hiệu quả so với basel
 
 ## Trạng thái triển khai
 
-Phiên bản hiện tại triển khai **MEM-001, PM-003 và MEM-002** trên
+Phiên bản hiện tại triển khai **MEM-001 đến MEM-004 và PM-003** ở cấp module local trên
 **PostgreSQL + pgvector**.
 
 | Thành phần | Khả năng hiện có |
@@ -19,10 +19,13 @@ Phiên bản hiện tại triển khai **MEM-001, PM-003 và MEM-002** trên
 | Verification | Ruff, Pyright, JSON Schema validation, schema drift và tests PostgreSQL |
 | PM-003 | Contract NLP–Memory–Harness v1, request/response và BTC-compatible fixtures |
 | MEM-002 | Working từng lượt, Profile projection, Episodic store, atomic supersede/retract và retry |
+| MEM-003 | Policy ghi fact, confirmation queue, conflict resolution và reaffirmation |
+| MEM-004 | Call Brief theo schema BTC, freshness, business-tool refresh và timeout fallback |
+| Memory deletion | Xóa dữ liệu hội thoại theo khách/namespace, idempotency và chặn replay lịch sử đã xóa |
 
-Ba phần đã triển khai gồm nền định danh khách hàng (MEM-001), contract giao tiếp (PM-003) và
-repository ba lớp bộ nhớ (MEM-002). Policy cập nhật fact, Call Brief generator và mcp-memory
-là các thành phần tiếp theo trong lộ trình MEM-003 đến MEM-005.
+Các module nối tiếp từ định danh khách, contract, store đến policy cập nhật và Call Brief.
+MCP transport và tích hợp agent/UI thuộc các mốc tiếp theo. Memory deletion hiện là primitive
+cho caller local; workflow xóa tài khoản và authorization của M2-002 là phạm vi riêng.
 
 ## Kiến trúc Memory hiện tại
 
@@ -81,9 +84,11 @@ Database lưu dữ liệu trong Docker named volume, độc lập với vòng đ
 | `scripts.import_crm_seed` | Migration và nạp CRM seed vào namespace |
 | `scripts.demo_mem001` | Minh họa import, identity resolution và lịch sử seed |
 | `scripts.demo_mem002` | Minh họa Working/Profile/Episodic qua hai phiên và đọc lại bằng process mới |
+| `scripts.demo_memory_services` | Minh họa policy và Call Brief, cập nhật budget và đo latency local |
 | `scripts.generate_schemas` | Sinh JSON Schema từ models; tùy chọn `--check` phát hiện schema drift |
 | `scripts.verify_pm003` | Kiểm tra contracts, fixtures và schema BTC |
 | `scripts.verify_mem002` | Kiểm tra repository và regression MEM-001; `--with-postgres` bổ sung database integration và demo |
+| `scripts.verify_memory_services` | Kiểm tra toàn bộ modules, freshness, xóa memory và demo Call Brief với PostgreSQL |
 
 Bộ kiểm chứng bao gồm dữ liệu seed, import lặp và đồng thời, rollback, identity conflict/shared phone,
 full-baseline isolation, typed facts và ràng buộc supersedes. Tests database sử dụng namespace riêng.
@@ -106,6 +111,8 @@ Models Pydantic là nguồn sinh JSON Schema nội bộ `1.0`. Các schema BTC �
 | [FactCommand](schemas/memory_fact_command.schema.json) | Set/supersede/delete từ caller Memory nội bộ |
 | [WriteAck](schemas/memory_write_ack.schema.json) | Revision, writes và retry acknowledgement |
 | [ContextRead](schemas/context_read.schema.json) | Lookup identity, current session, scope và as_of |
+| [PolicyResult](schemas/memory_policy_result.schema.json) | Quyết định applied/held, nguồn mutations và revision sau policy |
+| [DeleteMemoryRequest](schemas/delete_memory_request.schema.json) | Identity, request ID và thời điểm xóa memory hội thoại |
 
 `model_view()` loại candidate IDs và không chứa raw identifiers. Resolver không tự liên kết alias
 mới hoặc chọn một hồ sơ khi định danh mơ hồ/xung đột. Nhận diện bằng seed phục vụ môi trường mô phỏng;
@@ -114,15 +121,18 @@ Customer ID do client cung cấp không thay thế bước resolve.
 
 ## Dữ liệu BTC
 
-[data/btc](data/btc/) chứa dữ liệu tham chiếu cho identity, Memory và contracts: catalog, CRM seed, schema,
-mock tools và tài liệu điều chỉnh/giải đáp. [SOURCE_MANIFEST.json](data/btc/SOURCE_MANIFEST.json)
-ghi checksum SHA-256; các file nguồn được giữ nguyên byte, bao gồm line endings.
+Bộ dữ liệu BTC nằm tại `catalog/`, `policy/`, `eval/`, `schemas/`, `test_set/`, `asr/`, `rag/`
+và `simulator/`, theo cấu trúc trên main. Business adapter và schema validation dùng bộ dữ liệu này.
+[data/btc](data/btc/) giữ snapshot tham chiếu của MEM-001 cùng
+[SOURCE_MANIFEST.json](data/btc/SOURCE_MANIFEST.json) để kiểm tra checksum và regression.
+Các file nguồn giữ nguyên byte; tests đối chiếu phần giao nhau giữa hai vị trí.
 
 Seed hiện có **50 customers, 92 identity mappings và 3 historical sessions**. Adapter không suy diễn
 profile facts từ summary, nên số fact sau import là **0**. Dữ liệu có trường hợp C034/C035 dùng chung
 SĐT để kiểm tra identity ambiguity.
 
-Subset này chưa bao gồm audio, policy corpus, public scenarios và reference evaluator đầy đủ.
+Package có policy corpus, public sample scenarios, ASR ground truth và reference evaluator;
+audio và bộ test ẩn không nằm trong phần dữ liệu hiện có.
 Nhãn ground truth/evaluator tách khỏi runtime Memory. Raw identifiers phục vụ lookup local;
 CLI và model view loại raw identifiers, lịch sử ứng viên và thông tin kết nối database.
 
@@ -140,7 +150,8 @@ CLI và model view loại raw identifiers, lịch sử ứng viên và thông ti
 | `scripts/` | Import, demo, sinh schema và verification |
 | `tests/` | Contract, seed, identity và PostgreSQL integration tests |
 | `docs/` | Thiết kế dữ liệu và đối chiếu yêu cầu BTC |
+| `artifacts/` | Ví dụ output Call Brief đã che identifiers |
 
 Tài liệu chi tiết: [Memory data model](docs/memory_data_model.md),
 [BTC compliance](docs/btc_compliance.md), [Contracts v1](docs/contracts.md) và
-[Memory repository](docs/memory_repository.md).
+[Memory repository](docs/memory_repository.md) và [Memory services](docs/memory_services.md).

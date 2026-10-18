@@ -36,6 +36,8 @@ MEM-001 cung cấp model, seed adapter và identity lookup độc lập với fr
 | memory.episodes | Một bản tóm tắt có nguồn theo namespace/session |
 | memory.event_receipts | Payload hash và acknowledgement để retry không ghi trùng |
 | memory.write_audit | Mutations, source, event/turn và revision |
+| memory.policy_receipts | Quyết định policy theo event và kết quả retry |
+| memory.memory_deletions | Receipt xóa tối thiểu và barrier chống phát lại lịch sử |
 
 Customer có nhiều identity mapping, session và fact. Session chưa xác định customer có thể giữ
 customer_id=null. Profile là projection fact hợp lệ; repository ba lớp đã có trong MEM-002.
@@ -46,7 +48,8 @@ valid_from/to biểu diễn hiệu lực fact; observed_at biểu diễn thời 
 
 Database chặn fact supersedes khác khách/scope/subject/key, self-link, khoảng hiệu lực ngược,
 hai scalar fact active cùng scope/key, sai kiểu budget/room/boolean và foreign key sai namespace.
-Transaction supersede và chống event retry nằm trong MEM-002. Confidence/polarity policy thuộc MEM-003.
+Transaction supersede và chống event retry nằm trong MEM-002. MEM-003 bổ sung policy confidence/polarity,
+confirmation queue và cập nhật fact tự động từ Observation hợp lệ.
 Hàm insert_fact phục vụ validated insertion và constraint tests. API memory.write được đóng gói
 trong mcp-memory ở mốc MEM-005.
 
@@ -108,6 +111,7 @@ Authentication/permission từ xa, OTP và voiceprint không thuộc repository 
 | Episodic | Lịch sử phiên có nguồn, summary/outcome, fact references và open items |
 | Contracts | Models và JSON Schema cho conversation, events, commands, acknowledgements và context |
 | Transaction | Atomic supersede/retract, revision, event receipts và write audit |
+| Memory services | Policy, freshness, Call Brief và xóa memory hội thoại theo namespace |
 
 Tests bao phủ seed mapping, import lặp/đồng thời, rollback, identity conflict/shared phone,
 namespace/full-baseline isolation và fact constraints trên PostgreSQL.

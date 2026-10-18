@@ -21,7 +21,7 @@ NLP–Memory–Harness.
 | Customer/identity/session/fact có nguồn/hiệu lực/status/supersedes | Models v1, schema, migration và tests |
 | Seed CRM/channel IDs | Import nguyên nghĩa, không sửa data nguồn; checksum manifest |
 | SĐT chung C034/C035 | Hai hồ sơ riêng, ambiguous candidates, không lộ history |
-| CallBrief schema BTC | Copy nguyên byte và giữ required fields; generator thuộc MEM-004 |
+| CallBrief schema BTC | Giữ nguyên schema; MEM-004 tạo brief, opening và must_not_ask từ memory hợp lệ |
 | Tools tên/args/kết quả BTC | Raw mock không sửa, kiểm tra raw ambiguous; registry thuộc AGT-002 |
 | Scenario / evaluator labels | Ground truth/must_not_ask/success_if tách khỏi runtime Memory |
 | Trace/Handoff schemas BTC | Copy nguyên byte; xuất trace/handoff runtime ở task sau |
@@ -34,6 +34,9 @@ NLP–Memory–Harness.
 | Set/get/list/supersede | Repository có primitive, atomic revision/receipt/audit và retract |
 | Contract-first fixtures | StructuredConversation/MemoryEvent/FactCommand/WriteAck, flow hai phiên, negative cases |
 | BTC output schemas | Validate samples CallBrief/Handoff/trace bằng bản gốc; trace_writes chỉ xuất mutation thật |
+| Fact conflict | MEM-003 kiểm tra confidence/polarity/scope, giữ queue và atomic supersede |
+| Freshness | TTL cấu hình khi đọc, cảnh báo lịch sử cũ và kiểm tra business tools theo ngày cuộc gọi |
+| Delete request | Primitive xóa memory hội thoại; giữ identity, audit xóa tối thiểu và chặn replay |
 
 Các thành phần chính gồm [models](../src/memory/models.py),
 [contracts](../src/contracts/), [seed adapter](../src/memory/seed_adapter.py),
@@ -54,8 +57,9 @@ và 3 historical sessions**. Adapter giữ summary dưới dạng lịch sử c�
 
 ## Identity và ranh giới dữ liệu
 
-Tests sử dụng seed synthetic của BTC. Repository chứa dữ liệu tham chiếu cho Memory/contracts; audio,
-policy corpus, public scenarios và reference evaluator đầy đủ chưa nằm trong subset này.
+Tests sử dụng seed synthetic của BTC. Package BTC trên main gồm catalog, policy corpus, public sample
+scenarios, ASR ground truth và reference evaluator. Snapshot `data/btc/` phục vụ regression MEM-001;
+audio và bộ test ẩn không nằm trong dữ liệu hiện có.
 
 Raw identifiers phục vụ lookup local. CLI và model_view không xuất raw identifiers,
 lịch sử ứng viên hoặc DSN. Identity chưa rõ trả history rỗng; baseline lookup customer vẫn hoạt động
@@ -77,4 +81,4 @@ người dùng, OTP/voiceprint và quyền truy cập từ xa thuộc lớp tíc
 | Database | Cài đặt mới, nâng cấp migration, ràng buộc dữ liệu và pgvector distance |
 
 Tests nằm trong [tests/](../tests/). Thiết kế giao tiếp và lưu trữ được mô tả tại
-[Contracts v1](contracts.md) và [Memory repository](memory_repository.md).
+[Contracts v1](contracts.md), [Memory repository](memory_repository.md) và [Memory services](memory_services.md).
