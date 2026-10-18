@@ -1,0 +1,104 @@
+{
+  "task": "MEM-001",
+  "status": "passed",
+  "scope": "PostgreSQL integration",
+  "generated_at": "2026-10-16T15:19:44.575368+00:00",
+  "checks": [
+    {
+      "stage": "lint",
+      "exit_code": 0
+    },
+    {
+      "stage": "format",
+      "exit_code": 0
+    },
+    {
+      "stage": "schema_drift",
+      "exit_code": 0
+    },
+    {
+      "stage": "typecheck",
+      "exit_code": 0
+    },
+    {
+      "stage": "pytest",
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "tests": 71,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "demo": {
+    "import": {
+      "status": "duplicate",
+      "counts": {
+        "facts": 0,
+        "sessions": 3,
+        "customers": 50,
+        "identities": 92
+      }
+    },
+    "reimport": {
+      "status": "duplicate",
+      "counts": {
+        "facts": 0,
+        "sessions": 3,
+        "customers": 50,
+        "identities": 92
+      }
+    },
+    "counts": {
+      "customers": 50,
+      "identities": 92,
+      "sessions": 3,
+      "facts": 0
+    },
+    "identity_results_redacted": {
+      "unique_phone": {
+        "schema_version": "1.0",
+        "status": "resolved",
+        "customer_id": "C001",
+        "reason": "unique_match"
+      },
+      "known_zalo": {
+        "schema_version": "1.0",
+        "status": "resolved",
+        "customer_id": "C001",
+        "reason": "unique_match"
+      },
+      "shared_phone": {
+        "schema_version": "1.0",
+        "status": "ambiguous",
+        "customer_id": null,
+        "reason": "multiple_matches"
+      },
+      "unknown": {
+        "schema_version": "1.0",
+        "status": "not_found",
+        "customer_id": null,
+        "reason": "no_match"
+      },
+      "conflict": {
+        "schema_version": "1.0",
+        "status": "conflict",
+        "customer_id": null,
+        "reason": "identifiers_disagree"
+      }
+    },
+    "shared_phone_history_count": 0
+  },
+  "database": {
+    "postgresql": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "pgvector": "0.8.7"
+  },
+  "environment": {
+    "python": "3.12.7",
+    "pydantic": "2.14.1",
+    "psycopg": "3.3.6",
+    "jsonschema": "4.26.0",
+    "pytest": "9.1.1"
+  }
+}

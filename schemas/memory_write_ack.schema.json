@@ -1,0 +1,124 @@
+{
+  "$defs": {
+    "MemoryWrite": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "set",
+            "supersede",
+            "delete"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "key": {
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        },
+        "customer_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Customer Id",
+          "type": "string"
+        },
+        "fact_id": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Fact Id",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "op",
+        "key",
+        "value",
+        "customer_id",
+        "fact_id",
+        "source"
+      ],
+      "title": "MemoryWrite",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "applied",
+        "duplicate",
+        "held",
+        "rejected"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "writes": {
+      "items": {
+        "$ref": "#/$defs/MemoryWrite"
+      },
+      "title": "Writes",
+      "type": "array"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "event_id",
+    "status",
+    "revision"
+  ],
+  "title": "WriteAck",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:memory_write_ack:1.0"
+}

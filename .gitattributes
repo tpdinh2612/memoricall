@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve source bytes (including line endings) for BTC checksum verification.
+data/btc/** -text
+# This generated manifest is ours, not an original BTC source.
+data/btc/SOURCE_MANIFEST.json text eol=lf

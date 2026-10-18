@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "resolved",
+        "not_found",
+        "ambiguous",
+        "invalid",
+        "conflict"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "customer_id": {
+      "anyOf": [
+        {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Customer Id"
+    },
+    "candidate_ids": {
+      "items": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Candidate Ids",
+      "type": "array"
+    },
+    "reason": {
+      "enum": [
+        "unique_match",
+        "no_match",
+        "multiple_matches",
+        "invalid_input",
+        "identifiers_disagree",
+        "unlinked_identity"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "unlinked_kinds": {
+      "items": {
+        "enum": [
+          "phone",
+          "zalo_id",
+          "fb_id"
+        ],
+        "type": "string"
+      },
+      "title": "Unlinked Kinds",
+      "type": "array"
+    }
+  },
+  "required": [
+    "status",
+    "reason"
+  ],
+  "title": "IdentityResult",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:identity_result:1.0"
+}

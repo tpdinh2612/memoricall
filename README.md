@@ -1,37 +1,146 @@
-# Gói dữ liệu BTC — AI Challenge Vòng 1 (Harness Agent Call Center)
+# Call Center E-commerce Telesale
 
-Ngày quy ước "hôm nay" của toàn bộ dữ liệu: **2026-10-15** (`reference_date`). Mọi kiểm tra "khuyến mãi còn hiệu lực" tính theo ngày này, hoặc theo `call_date` / `days_later` trong kịch bản.
+Dự án SUDO CODE 2026 xây dựng harness agent telesale tiếng Việt, duy trì ngữ cảnh khách hàng qua
+nhiều phiên và nhiều kênh. Hệ thống hướng tới nhận diện khách quay lại, tiếp nối tư vấn bằng Call Brief,
+sử dụng công cụ nghiệp vụ và đánh giá hiệu quả so với baseline không có bộ nhớ xuyên phiên.
 
-## Phát cho các team (PUBLIC)
+## Trạng thái triển khai
 
-| Đường dẫn | Nội dung | Dùng cho |
-|---|---|---|
-| `catalog/products.json`, `products.csv` | 40 sản phẩm (3 ngành) + 96 biến thể size/màu (có phụ thu size lớn), 2 SKU ngừng bán có successor, 2 combo | tool `catalog.search`, `inventory.check` |
-| `catalog/inventory_timeline.json` | Tồn kho thay đổi theo ngày (hết hàng giữa 2 cuộc gọi, ngày về hàng) | `inventory.check(on=...)` |
-| `catalog/promotions.json` | 14 chương trình KM: có điều kiện (min_qty, loại size, 1 lần/khách, theo vùng, thu cũ đổi mới), 3 **đã hết hạn**, 1 chưa bắt đầu | `pricing.get_quote`, HR, KM-04 chọn KM có lợi nhất |
-| `catalog/crm_seed.json` | 50 khách seed (SĐT, Zalo ID, FB ID); có khách lịch sử 8 tháng, đơn đang giao, **2 người chung SĐT** | `crm.get_customer`, identity resolution, TTL |
-| `policy/*.md` | 14 tài liệu, 99 chunk `[XX-nn]`: chính sách hiện hành + **bản cũ hết hiệu lực** + changelog + **tài liệu nội bộ không được lộ** + lịch nghỉ + spec bảng + playbook + tài liệu nhiễu | RAG, guardrail, version conflict |
-| `rag/qa_labeled.json` | 60 câu, 6 loại (single/multi_hop/version_conflict/unanswerable/restricted/numeric) | Recall@k, abstain, version accuracy (M2) |
-| `schemas/` | Schema tool mock, HandoffBrief, CallBrief, trace log, `scenario_format.md` | thống nhất để chấm chéo |
-| `eval/mock_tools.py` | **Mock tool tham chiếu** (giá sau KM theo điều kiện, tồn kho theo ngày, COD limit, dời lịch ngày nghỉ, SĐT chung, mask PII) | nhóm bọc thành MCP hoặc đối chiếu |
-| `simulator/` | Spec customer simulator + 12 persona prompt chuẩn | M2, so sánh chéo |
-| `eval/llm_judge_rubric.json` | 12 tiêu chí PASS/FAIL + prompt judge | M2, tiêu chí 6 |
-| `test_set/public_sample/` | 7 kịch bản mẫu (5 thường + 2 ca khó: ASR lỗi/teencode, chính sách cũ) | để team làm script chấm chạy được trên định dạng của BTC |
-| `asr/ground_truth.json` | 12 hội thoại đa lượt (86 lượt, 2 người nói, ~12 phút), 4 có nhiễu; entity theo lượt | WER/CER/Entity Accuracy + diarization (M2); audio BTC sinh bằng `make_audio.py` (Gemini TTS / ElevenLabs / F5-TTS-Vietnamese) |
-| `eval/reference_eval.py` | Script chấm tham chiếu: 5 chỉ số, TSR ca khó, guardrail violations, memory checks, latency, WER/CER/diarization, RAG (`--rag`) | con số của team phải tái lập được bằng script này |
-| `eval/validate_scenarios.py` | Kiểm tra kịch bản ↔ catalog nhất quán qua mock_tools | BTC chạy sau mỗi lần sửa |
-| `eval/make_example_trace.py`, `eval/runs/` | Trace ví dụ + báo cáo mẫu | xem định dạng trace |
-| `eval/huong-dan-do-latency.md` | Quy tắc đo TTFT / Total / TTFA / Call Brief | bảng hiệu năng (đã chỉnh sửa) |
-| `DIEU-CHINH-DE.md` | Các điểm đề thi được điều chỉnh/bổ sung | mọi team |
-| `GIAI-DAP-MENTOR.md` | Trả lời câu hỏi của mentor Team 5, 8, 10 | mọi team |
+Phiên bản hiện tại triển khai **MEM-001, PM-003 và MEM-002** trên
+**PostgreSQL + pgvector**.
 
-## Những gì BTC giữ lại (team không nhận)
+| Thành phần | Khả năng hiện có |
+|---|---|
+| Data model | Customer, identity mapping, session, fact và provenance; contract nội bộ v1.0 |
+| CRM seed adapter | Nạp dữ liệu BTC bằng transaction; import lặp không nhân bản; phát hiện seed thay đổi |
+| Identity resolution | Tra phone/Zalo/Facebook; phân biệt resolved, not_found, ambiguous, invalid và conflict |
+| PostgreSQL | Migration, khóa ngoại, ràng buộc fact, index lookup và namespace isolation |
+| pgvector | Extension đã được khởi tạo và kiểm thử; chưa triển khai retrieval chính sách |
+| Verification | Ruff, Pyright, JSON Schema validation, schema drift và tests PostgreSQL |
+| PM-003 | Contract NLP–Memory–Harness v1, request/response và BTC-compatible fixtures |
+| MEM-002 | Working từng lượt, Profile projection, Episodic store, atomic supersede/retract và retry |
 
-Bộ test ẩn 41 kịch bản (cùng định dạng `test_set/public_sample/`), 8/12 hội thoại ground truth ASR (team nhận 4 mẫu D01–D04), và script sinh dữ liệu. Ngày chấm BTC phát bộ ẩn + audio đầy đủ, chạy hệ thống của team ở 2 cấu hình và chấm bằng `eval/reference_eval.py` đúng như file trong gói này.
+Ba phần đã triển khai gồm nền định danh khách hàng (MEM-001), contract giao tiếp (PM-003) và
+repository ba lớp bộ nhớ (MEM-002). Policy cập nhật fact, Call Brief generator và mcp-memory
+là các thành phần tiếp theo trong lộ trình MEM-003 đến MEM-005.
 
-## Quy trình chấm chéo
+## Kiến trúc Memory hiện tại
 
-1. Team nộp repo; README của team phải có lệnh dạng `python run_eval.py --scenarios <dir> --config full|baseline_no_memory --out trace.jsonl`.
-2. BTC thay `<dir>` bằng bộ ẩn, chạy 2 cấu hình, rồi `python eval/reference_eval.py --scenarios <dir> --trace full.jsonl --baseline baseline.jsonl --asr <asr_dir>`.
-3. Bảng A.6 in ra từ script là con số chính thức để so giữa các team. Phần `questions[]`/`claims[]` trong trace do extractor của team sinh — BTC chấm tay ngẫu nhiên 20 lượt để kiểm tra extractor có "ăn gian" không (bỏ sót câu hỏi/claim).
-4. Metric team tự bổ sung, simulator, Recall@k trên tài liệu riêng: chấm ở tiêu chí 4/6 theo chất lượng phân tích, không so số tuyệt đối.
+```mermaid
+flowchart LR
+    A[CRM seed BTC] --> B[Seed adapter và validation]
+    B --> C[(PostgreSQL)]
+    D[Phone / Zalo ID / Facebook ID] --> E[Identity resolver]
+    E --> C
+    E --> F[IdentityResult]
+    C --> G[Seed history theo namespace]
+    H[NLP observations / harness events] --> I[Memory repository]
+    I --> C
+    I --> J[Working / Profile / Episodes]
+```
+
+Customer ID là khóa hồ sơ; phone và channel ID là các định danh liên kết. Hai khách dùng chung SĐT
+vẫn có hồ sơ riêng. Mỗi namespace gồm `run_id`, `config`, `scenario_id`, tách dữ liệu giữa các lần
+chạy, kịch bản và cấu hình `full` / `baseline_no_memory`.
+
+Seed history chỉ được truy xuất khi identity đã resolved và cấu hình cho phép memory xuyên phiên.
+Lịch sử seed được giữ cùng nguồn và độ chính xác ngày; summary không tự chuyển thành active fact.
+
+## Môi trường và cấu hình
+
+Môi trường local sử dụng Python 3.12, [uv](https://docs.astral.sh/uv/) và Docker Desktop với Linux
+containers. PostgreSQL 17 + pgvector được khóa image digest trong [compose.yaml](compose.yaml);
+dependencies Python được khóa trong [uv.lock](uv.lock).
+
+### Cấu hình local
+
+| Thuộc tính | Mặc định |
+|---|---|
+| Host / port | `127.0.0.1:55432` |
+| Database | `telesale_memory` |
+| User | `telesale` |
+| Password local demo | `local_mem001_only` |
+| Connection string | `postgresql://telesale:local_mem001_only@127.0.0.1:55432/telesale_memory` |
+
+Credential trên dành riêng cho local development. Cấu hình mẫu nằm trong [.env.example](.env.example).
+Docker Compose sử dụng các biến `POSTGRES_*`; các script Python đọc `DATABASE_URL` và
+`TEST_DATABASE_URL` từ environment, với connection string mặc định trong bảng. Python không tự nạp
+file `.env`.
+
+Script import tự chạy migration trước khi nạp seed. Namespace mặc định là
+`mem001-local / full / crm-seed`; các tùy chọn `--run-id`, `--config`, `--scenario-id`, `--seed`
+cho phép tạo lần chạy riêng. Import cùng seed vào cùng namespace trả `duplicate`; seed khác checksum
+bị từ chối để tránh ghi đè memory hiện có.
+
+Database lưu dữ liệu trong Docker named volume, độc lập với vòng đời container.
+
+## Công cụ và kiểm thử
+
+| Module | Chức năng |
+|---|---|
+| `scripts.import_crm_seed` | Migration và nạp CRM seed vào namespace |
+| `scripts.demo_mem001` | Minh họa import, identity resolution và lịch sử seed |
+| `scripts.demo_mem002` | Minh họa Working/Profile/Episodic qua hai phiên và đọc lại bằng process mới |
+| `scripts.generate_schemas` | Sinh JSON Schema từ models; tùy chọn `--check` phát hiện schema drift |
+| `scripts.verify_pm003` | Kiểm tra contracts, fixtures và schema BTC |
+| `scripts.verify_mem002` | Kiểm tra repository và regression MEM-001; `--with-postgres` bổ sung database integration và demo |
+
+Bộ kiểm chứng bao gồm dữ liệu seed, import lặp và đồng thời, rollback, identity conflict/shared phone,
+full-baseline isolation, typed facts và ràng buộc supersedes. Tests database sử dụng namespace riêng.
+
+Tests bao phủ database mới và nâng cấp từ migration 0001, cập nhật Working từng lượt, supersede/retract,
+event retry, concurrent writers và phục hồi transaction khi có lỗi. Bộ kiểm tra mã nguồn gồm Ruff,
+Pyright, JSON Schema validation và schema drift.
+
+## Contract và tích hợp
+
+Models Pydantic là nguồn sinh JSON Schema nội bộ `1.0`. Các schema BTC được giữ riêng và nguyên bản.
+
+| Contract | Nội dung |
+|---|---|
+| [MemoryRecord](schemas/memory_record.schema.json) | Customer, identity mapping, session, fact, Working hoặc Episode trong một namespace |
+| [IdentityRequest](schemas/identity_request.schema.json) | Namespace và các định danh phone/Zalo/Facebook |
+| [IdentityResult](schemas/identity_result.schema.json) | Trạng thái nhận diện, customer ID hoặc candidate IDs nội bộ |
+| [StructuredConversation](schemas/structured_conversation.schema.json) | Turns NLP có kiểu, đơn vị và nguồn; không chứa evaluator labels |
+| [MemoryEvent](schemas/memory_event.schema.json) | Lifecycle, observation, advice, tool result và end session |
+| [FactCommand](schemas/memory_fact_command.schema.json) | Set/supersede/delete từ caller Memory nội bộ |
+| [WriteAck](schemas/memory_write_ack.schema.json) | Revision, writes và retry acknowledgement |
+| [ContextRead](schemas/context_read.schema.json) | Lookup identity, current session, scope và as_of |
+
+`model_view()` loại candidate IDs và không chứa raw identifiers. Resolver không tự liên kết alias
+mới hoặc chọn một hồ sơ khi định danh mơ hồ/xung đột. Nhận diện bằng seed phục vụ môi trường mô phỏng;
+repository kiểm tra binding bằng resolver khi mở/đọc phiên. Authentication từ xa thuộc lớp tích hợp.
+Customer ID do client cung cấp không thay thế bước resolve.
+
+## Dữ liệu BTC
+
+[data/btc](data/btc/) chứa dữ liệu tham chiếu cho identity, Memory và contracts: catalog, CRM seed, schema,
+mock tools và tài liệu điều chỉnh/giải đáp. [SOURCE_MANIFEST.json](data/btc/SOURCE_MANIFEST.json)
+ghi checksum SHA-256; các file nguồn được giữ nguyên byte, bao gồm line endings.
+
+Seed hiện có **50 customers, 92 identity mappings và 3 historical sessions**. Adapter không suy diễn
+profile facts từ summary, nên số fact sau import là **0**. Dữ liệu có trường hợp C034/C035 dùng chung
+SĐT để kiểm tra identity ambiguity.
+
+Subset này chưa bao gồm audio, policy corpus, public scenarios và reference evaluator đầy đủ.
+Nhãn ground truth/evaluator tách khỏi runtime Memory. Raw identifiers phục vụ lookup local;
+CLI và model view loại raw identifiers, lịch sử ứng viên và thông tin kết nối database.
+
+## Cấu trúc repository
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `src/memory/` | Models, seed adapter, identity resolver và transactional repository |
+| `src/contracts/` | Contracts NLP/events/context/records và BTC fixture adapter |
+| `migrations/` | SQL migration PostgreSQL và pgvector |
+| `schemas/` | JSON Schema nội bộ sinh từ models |
+| `fixtures/memory/v1/` | Request/expected response và record fixtures hợp lệ/không hợp lệ |
+| `fixtures/contracts/v1/` | Flow hai phiên, request/response, negative cases và BTC samples |
+| `data/btc/` | Dữ liệu nguồn BTC và checksum manifest |
+| `scripts/` | Import, demo, sinh schema và verification |
+| `tests/` | Contract, seed, identity và PostgreSQL integration tests |
+| `docs/` | Thiết kế dữ liệu và đối chiếu yêu cầu BTC |
+
+Tài liệu chi tiết: [Memory data model](docs/memory_data_model.md),
+[BTC compliance](docs/btc_compliance.md), [Contracts v1](docs/contracts.md) và
+[Memory repository](docs/memory_repository.md).

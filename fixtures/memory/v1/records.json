@@ -1,0 +1,301 @@
+[
+  {
+    "name": "customer_seed",
+    "valid": true,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "customer",
+        "customer_id": "C001",
+        "name": "Hoa",
+        "honorific": "ch?",
+        "region": "bac",
+        "source": {
+          "schema_version": "1.0",
+          "kind": "seed",
+          "file": "crm_seed.json",
+          "record_ref": "customers/C001",
+          "sha256": "468c0401ad406c2d1186314eac4afaaf17afe34f1fa654676bc13f818faf18e3"
+        }
+      }
+    }
+  },
+  {
+    "name": "budget_fact",
+    "valid": true,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": 5000000,
+        "status": "active",
+        "observed_at": "2026-10-15T09:00:00+07:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1",
+          "turn_id": "T1"
+        }
+      }
+    }
+  },
+  {
+    "name": "negative_budget",
+    "valid": false,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": -1,
+        "status": "active",
+        "observed_at": "2026-10-15T09:00:00+07:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1",
+          "turn_id": "T1"
+        }
+      }
+    }
+  },
+  {
+    "name": "text_budget",
+    "valid": false,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": "5tr",
+        "status": "active",
+        "observed_at": "2026-10-15T09:00:00+07:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1",
+          "turn_id": "T1"
+        }
+      }
+    }
+  },
+  {
+    "name": "bool_budget",
+    "valid": false,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": true,
+        "status": "active",
+        "observed_at": "2026-10-15T09:00:00+07:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1",
+          "turn_id": "T1"
+        }
+      }
+    }
+  },
+  {
+    "name": "old_version",
+    "valid": false,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "0.1",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": 5000000,
+        "status": "active",
+        "observed_at": "2026-10-15T09:00:00+07:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1",
+          "turn_id": "T1"
+        }
+      }
+    }
+  },
+  {
+    "name": "invalid_status",
+    "valid": false,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": 5000000,
+        "status": "bad",
+        "observed_at": "2026-10-15T09:00:00+07:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1",
+          "turn_id": "T1"
+        }
+      }
+    }
+  },
+  {
+    "name": "naive_time",
+    "valid": false,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": 5000000,
+        "status": "active",
+        "observed_at": "2026-10-15T09:00:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1",
+          "turn_id": "T1"
+        }
+      }
+    }
+  },
+  {
+    "name": "missing_turn",
+    "valid": false,
+    "payload": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "record": {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F1",
+        "customer_id": "C001",
+        "scope_id": "need:N1",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": 5000000,
+        "status": "active",
+        "observed_at": "2026-10-15T09:00:00+07:00",
+        "valid_from": "2026-10-15T09:00:00+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S1"
+        }
+      }
+    }
+  }
+]
