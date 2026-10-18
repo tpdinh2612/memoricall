@@ -23,9 +23,10 @@ Phiên bản hiện tại triển khai **MEM-001 đến MEM-004 và PM-003** ở
 | MEM-004 | Call Brief theo schema BTC, freshness, business-tool refresh và timeout fallback |
 | Memory deletion | Xóa dữ liệu hội thoại theo khách/namespace, idempotency và chặn replay lịch sử đã xóa |
 
-Các module nối tiếp từ định danh khách, contract, store đến policy cập nhật và Call Brief.
-MCP transport và tích hợp agent/UI thuộc các mốc tiếp theo. Memory deletion hiện là primitive
-cho caller local; workflow xóa tài khoản và authorization của M2-002 là phạm vi riêng.
+Các module cung cấp luồng định danh khách → lưu trữ → cập nhật fact → tạo Call Brief qua API Python.
+Phạm vi hiện tại gồm các service và kiểm thử local; kết nối MCP, agent và UI chưa được tích hợp.
+Chức năng xóa memory xử lý dữ liệu hội thoại theo khách/namespace qua caller nội bộ tin cậy;
+workflow xóa tài khoản và phân quyền truy cập từ xa chưa được triển khai.
 
 ## Kiến trúc Memory hiện tại
 
@@ -122,7 +123,7 @@ Customer ID do client cung cấp không thay thế bước resolve.
 ## Dữ liệu BTC
 
 Bộ dữ liệu BTC nằm tại `catalog/`, `policy/`, `eval/`, `schemas/`, `test_set/`, `asr/`, `rag/`
-và `simulator/`, theo cấu trúc trên main. Business adapter và schema validation dùng bộ dữ liệu này.
+và `simulator/` tại gốc repository. Business adapter và schema validation dùng bộ dữ liệu này.
 [data/btc](data/btc/) giữ snapshot tham chiếu của MEM-001 cùng
 [SOURCE_MANIFEST.json](data/btc/SOURCE_MANIFEST.json) để kiểm tra checksum và regression.
 Các file nguồn giữ nguyên byte; tests đối chiếu phần giao nhau giữa hai vị trí.
@@ -140,18 +141,18 @@ CLI và model view loại raw identifiers, lịch sử ứng viên và thông ti
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `src/memory/` | Models, seed adapter, identity resolver và transactional repository |
+| `src/memory/` | Models, seed adapter, identity resolver, repository, policy, freshness, Call Brief và xóa memory |
 | `src/contracts/` | Contracts NLP/events/context/records và BTC fixture adapter |
 | `migrations/` | SQL migration PostgreSQL và pgvector |
-| `schemas/` | JSON Schema nội bộ sinh từ models |
+| `schemas/` | Schema BTC nguyên bản và JSON Schema nội bộ sinh từ models |
 | `fixtures/memory/v1/` | Request/expected response và record fixtures hợp lệ/không hợp lệ |
 | `fixtures/contracts/v1/` | Flow hai phiên, request/response, negative cases và BTC samples |
-| `data/btc/` | Dữ liệu nguồn BTC và checksum manifest |
+| `data/btc/` | Snapshot tham chiếu BTC cho regression MEM-001 và checksum manifest |
 | `scripts/` | Import, demo, sinh schema và verification |
 | `tests/` | Contract, seed, identity và PostgreSQL integration tests |
 | `docs/` | Thiết kế dữ liệu và đối chiếu yêu cầu BTC |
 | `artifacts/` | Ví dụ output Call Brief đã che identifiers |
 
 Tài liệu chi tiết: [Memory data model](docs/memory_data_model.md),
-[BTC compliance](docs/btc_compliance.md), [Contracts v1](docs/contracts.md) và
+[BTC compliance](docs/btc_compliance.md), [Contracts v1](docs/contracts.md),
 [Memory repository](docs/memory_repository.md) và [Memory services](docs/memory_services.md).

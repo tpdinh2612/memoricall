@@ -1,8 +1,8 @@
 # Đối chiếu yêu cầu BTC — Memory và contracts
 
 Các thành phần Memory và contracts sử dụng dữ liệu, schema và mock tools của BTC.
-Phần triển khai gồm ingest CRM seed, identity resolution, store ba lớp và contract giao tiếp
-NLP–Memory–Harness.
+Phần triển khai gồm ingest CRM seed, identity resolution, store ba lớp, policy cập nhật fact,
+Call Brief, freshness, xóa memory hội thoại và contract giao tiếp NLP–Memory–Harness.
 
 ## Nguồn yêu cầu
 
@@ -24,7 +24,7 @@ NLP–Memory–Harness.
 | CallBrief schema BTC | Giữ nguyên schema; MEM-004 tạo brief, opening và must_not_ask từ memory hợp lệ |
 | Tools tên/args/kết quả BTC | Raw mock không sửa, kiểm tra raw ambiguous; registry thuộc AGT-002 |
 | Scenario / evaluator labels | Ground truth/must_not_ask/success_if tách khỏi runtime Memory |
-| Trace/Handoff schemas BTC | Copy nguyên byte; xuất trace/handoff runtime ở task sau |
+| Trace/Handoff schemas BTC | Schema nguyên bản và fixtures đã có validation; chưa tích hợp xuất trace/handoff từ Harness runtime |
 | Local PII và model/export boundary | Lookup local dùng raw identifier; CLI/model_view loại identifiers và history ứng viên |
 | Full/baseline cùng điều kiện | Namespace/config isolation; baseline history API trả rỗng |
 | PostgreSQL + pgvector | Migration bật extension; integration test thực thi vector distance |
@@ -57,7 +57,7 @@ và 3 historical sessions**. Adapter giữ summary dưới dạng lịch sử c�
 
 ## Identity và ranh giới dữ liệu
 
-Tests sử dụng seed synthetic của BTC. Package BTC trên main gồm catalog, policy corpus, public sample
+Tests sử dụng seed synthetic của BTC. Package BTC tại gốc repository gồm catalog, policy corpus, public sample
 scenarios, ASR ground truth và reference evaluator. Snapshot `data/btc/` phục vụ regression MEM-001;
 audio và bộ test ẩn không nằm trong dữ liệu hiện có.
 
@@ -79,6 +79,8 @@ người dùng, OTP/voiceprint và quyền truy cập từ xa thuộc lớp tíc
 | Transaction | Atomic batch, rollback, supersede/retract, retry và concurrent writers |
 | Isolation và PII | Tách namespace/full-baseline, chặn history ứng viên và PII chưa che |
 | Database | Cài đặt mới, nâng cấp migration, ràng buộc dữ liệu và pgvector distance |
+| Policy và Call Brief | Conflict, confirmation queue, freshness, schema BTC, business-tool refresh và timeout fallback |
+| Xóa memory | Transaction, retry, cách ly khách hàng và chặn replay lịch sử đã xóa |
 
 Tests nằm trong [tests/](../tests/). Thiết kế giao tiếp và lưu trữ được mô tả tại
 [Contracts v1](contracts.md), [Memory repository](memory_repository.md) và [Memory services](memory_services.md).

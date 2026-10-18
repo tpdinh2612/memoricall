@@ -9,10 +9,10 @@ Các service bổ sung trên repository PostgreSQL gồm policy ghi fact (MEM-00
 |---|---|---|
 | MEM-003 | `MemoryPolicy`, confirmation queue, atomic set/supersede/reaffirm và policy receipts | Nhận Observation từ NLP theo contract v1 |
 | MEM-004 | `CallBriefService`, Profile/history read, must_not_ask, opening, freshness, tool refresh và timeout fallback | Harness gọi khi nhận diện và đưa model view vào context |
-| M2-002 | Primitive xóa memory hội thoại và cấu hình tuổi fact/lịch sử | Phần nền chuẩn bị; chưa bao gồm toàn bộ TTL intent/address, poisoning defense và customer/account deletion |
+| M2-002 (một phần) | Primitive xóa memory hội thoại và cấu hình tuổi fact/lịch sử | Chưa triển khai đầy đủ TTL intent/address, poisoning defense và workflow xóa tài khoản |
 
-M2-002 thuộc giai đoạn sau M1 freeze. Phần service hiện tại độc lập với MCP transport, agent prompt
-và UI; các thành phần đó sử dụng output thông qua giao tiếp đã định nghĩa.
+Các service cung cấp API Python với input/output có schema. Kết nối MCP, agent prompt và UI
+chưa được tích hợp; contract xác định dữ liệu trao đổi tại các ranh giới này.
 
 ## Policy ghi fact
 
@@ -69,9 +69,10 @@ Câu mở đầu được tạo bằng template từ facts còn hiệu lực, v�
 từ lời gọi service; region lấy từ CRM và được ghi rõ trong quote context, không thay cho xác nhận
 địa chỉ hoặc tổng đơn hàng.
 
-Business reader hỗ trợ `execute(name, args, call_date=...)`. Default là adapter mock BTC. Harness
-có thể truyền cùng business-reader instance hoặc endpoint đang dùng cho các tool nghiệp vụ trong
-cùng run/config, giúp orders và trạng thái runtime nhất quán. Full/baseline dùng các instance tách biệt.
+Business reader hỗ trợ `execute(name, args, call_date=...)`, mặc định dùng adapter mock BTC.
+Service nhận business reader qua dependency injection, hỗ trợ dùng chung instance với các tool
+nghiệp vụ của Harness trong cùng run/config để giữ trạng thái orders nhất quán.
+Full/baseline sử dụng các instance độc lập.
 
 Phone dùng chung được xử lý theo hai mức: identity chưa resolved không đọc history; identity đã
 resolved qua alias nhưng phone vẫn chung không gọi customer-specific pricing/order lookup bằng
@@ -85,7 +86,7 @@ Deadline mặc định 4,5 giây bao gồm đọc memory và business tools; tim
 cảnh báo. Tối đa bốn worker đọc cùng lúc, worker quá hạn không ghi database. `request_started_at`
 nhận clock monotonic từ harness để tính từ thời điểm nhận diện; khi omitted, latency bắt đầu tại
 service entry. Benchmark local bao gồm identity recheck, SQL, mock tools và schema validation.
-Latency của transport/agent/UI được đo tại các điểm tích hợp tương ứng.
+Benchmark hiện tại chưa bao gồm latency của transport, agent và UI.
 
 ## Xóa memory hội thoại
 

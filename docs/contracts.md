@@ -23,8 +23,8 @@ JSON Schema để đưa trực tiếp vào validator tổng quát. CallBrief, Ha
 
 | Boundary | Provider → consumer | Contract / fixture |
 |---|---|---|
-| Hội thoại có cấu trúc | Vinh → Minh Anh/Đình | `structured_conversation.schema.json`; `fixtures/contracts/v1/two_session.json` |
-| Lifecycle, observation, advice, tool result | Đình/Vinh → Memory | `memory_event.schema.json` |
+| Hội thoại có cấu trúc | NLP → Memory/Harness | `structured_conversation.schema.json`; `fixtures/contracts/v1/two_session.json` |
+| Lifecycle, observation, advice, tool result | Harness/NLP → Memory | `memory_event.schema.json` |
 | Lệnh ghi đã được Memory chấp nhận | Policy nội bộ → repository | `memory_fact_command.schema.json` |
 | Kết quả transaction | Memory → harness | `memory_write_ack.schema.json` |
 | Đọc context | Harness → Memory → harness | `context_read.schema.json`, `context_packet.schema.json` |
@@ -69,7 +69,8 @@ harness local tin cậy cung cấp; repository không gọi lại business tool 
 
 WriteAck trả event_id, status, revision, writes và warnings. Hiện thực thành công dùng `applied` hoặc
 `duplicate`; schema dành sẵn `held/rejected` cho service policy. Lỗi repository là exception có code,
-không trả một acknowledgement thành công giả. Adapter dịch lỗi sang response của transport sau này.
+không trả một acknowledgement thành công giả. API hiện tại trả exception cho caller Python;
+ánh xạ lỗi sang response MCP chưa được triển khai.
 
 | Code | Ý nghĩa |
 |---|---|

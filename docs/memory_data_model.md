@@ -50,8 +50,8 @@ Database chặn fact supersedes khác khách/scope/subject/key, self-link, kho�
 hai scalar fact active cùng scope/key, sai kiểu budget/room/boolean và foreign key sai namespace.
 Transaction supersede và chống event retry nằm trong MEM-002. MEM-003 bổ sung policy confidence/polarity,
 confirmation queue và cập nhật fact tự động từ Observation hợp lệ.
-Hàm insert_fact phục vụ validated insertion và constraint tests. API memory.write được đóng gói
-trong mcp-memory ở mốc MEM-005.
+Hàm insert_fact phục vụ validated insertion và constraint tests. Giao tiếp ghi hiện tại là API Python
+nội bộ; lớp mcp-memory (MEM-005) chưa được triển khai.
 
 ## CRM seed mapping
 
