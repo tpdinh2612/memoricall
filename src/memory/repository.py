@@ -144,6 +144,13 @@ class MemoryRepository:
             binding = self._resolve(conn, identity)
             if opening.session.customer_id != binding.customer_id:
                 raise RepositoryError("IDENTITY_BINDING_MISMATCH")
+            barrier = conn.execute(
+                "SELECT max(effective_at) FROM memory.memory_deletions "
+                "WHERE namespace_id=%s AND customer_id=%s",
+                (nid, binding.customer_id),
+            ).fetchone()
+            if barrier and barrier[0] is not None and event.occurred_at <= barrier[0]:
+                raise RepositoryError("DELETED_HISTORY")
         canonical = {"event": event.model_dump(mode="json")}
         if binding is not None:
             canonical["binding"] = binding.model_view()
@@ -557,3 +564,55 @@ class MemoryRepository:
                 ),
             ).fetchone()
             return decode(Episode, redact(row[0])) if row else None
+
+    def brief_metadata(self, request: ContextRead) -> dict:
+        """Local-only identity/count metadata; raw phone never belongs in model context."""
+        request = validated(request)
+        with psycopg.connect(
+            self.dsn, connect_timeout=2, options="-c statement_timeout=2000"
+        ) as conn:
+            conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+            ns, identity, state = self._read(conn, request)
+            if identity.status != "resolved" or ns.config == "baseline_no_memory":
+                return {"customer_id": None, "phone": "", "region": None, "count": 0}
+            row = conn.execute(
+                "SELECT value FROM memory.customer_identities "
+                "WHERE namespace_id=%s AND customer_id=%s AND kind='phone' "
+                "ORDER BY identity_id LIMIT 1",
+                (ns.namespace_id, state.customer_id),
+            ).fetchone()
+            customer = conn.execute(
+                "SELECT region FROM memory.customers WHERE namespace_id=%s AND customer_id=%s",
+                (ns.namespace_id, state.customer_id),
+            ).fetchone()
+            count = conn.execute(
+                "SELECT count(*) FROM memory.sessions WHERE namespace_id=%s "
+                "AND customer_id=%s AND session_id<>%s AND status IN ('closed','handed_off') "
+                "AND (ended_at<=%s OR (ended_at IS NULL AND call_date<%s::date))",
+                (
+                    ns.namespace_id,
+                    state.customer_id,
+                    request.session_id,
+                    request.as_of,
+                    request.as_of,
+                ),
+            ).fetchone()
+            phone_count = conn.execute(
+                "SELECT count(DISTINCT customer_id) FROM memory.customer_identities "
+                "WHERE namespace_id=%s AND kind='phone' AND value=%s",
+                (ns.namespace_id, row[0] if row else ""),
+            ).fetchone()
+            return {
+                "customer_id": state.customer_id,
+                "phone": row[0] if row else "",
+                "phone_unique": phone_count is not None and phone_count[0] == 1,
+                "region": customer[0] if customer else None,
+                "count": count[0] if count else 0,
+                "channels": dict(
+                    conn.execute(
+                        "SELECT session_id,channel FROM memory.sessions "
+                        "WHERE namespace_id=%s AND customer_id=%s",
+                        (ns.namespace_id, state.customer_id),
+                    ).fetchall()
+                ),
+            }

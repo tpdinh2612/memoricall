@@ -1,0 +1,42 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "fact_ttl_days": {
+      "additionalProperties": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "propertyNames": {
+        "enum": [
+          "room_area_m2",
+          "budget_vnd",
+          "has_children",
+          "size",
+          "color",
+          "blocker",
+          "selected_product",
+          "order_id",
+          "payment"
+        ]
+      },
+      "title": "Fact Ttl Days",
+      "type": "object"
+    },
+    "history_warning_days": {
+      "default": 180,
+      "minimum": 1,
+      "title": "History Warning Days",
+      "type": "integer"
+    }
+  },
+  "title": "FreshnessConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:freshness_config:1.0"
+}

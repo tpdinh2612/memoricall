@@ -28,6 +28,7 @@ def verify(task: str, with_postgres: bool):
     temp = ROOT / ".pytest-tmp" / str(uuid4())
     temp.parent.mkdir(exist_ok=True)
     report_path = ROOT / "reports" / f"{slug}_verification.json"
+    report_path.parent.mkdir(exist_ok=True)
     junit = ROOT / "reports" / f"{slug}-tests.xml"
     checks = [
         ("lint", ["-m", "ruff", "check", "--no-cache", "src", "scripts", "tests"]),
@@ -89,11 +90,13 @@ def verify(task: str, with_postgres: bool):
     if with_postgres and totals["skipped"]:
         save()
         raise SystemExit("PostgreSQL verification cannot skip tests")
-    if task == "MEM-002" and with_postgres:
-        from scripts.demo_mem002 import run_demo
-
+    if task in ("MEM-002", "MEMORY-SERVICES") and with_postgres:
         try:
             dsn = env["TEST_DATABASE_URL"]
+            if task == "MEM-002":
+                from scripts.demo_mem002 import run_demo
+            else:
+                from scripts.demo_memory_services import run_demo
             report["demo"] = run_demo(dsn)
             with psycopg.connect(dsn) as conn:
                 report["database"] = {
@@ -105,7 +108,7 @@ def verify(task: str, with_postgres: bool):
         except Exception:
             report["failed_stage"] = "postgres_demo"
             save()
-            raise SystemExit("Database demo failed; rerun scripts.demo_mem002 locally") from None
+            raise SystemExit("Database demo failed; rerun the task demo locally") from None
     report["schema_sha256"] = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
         for p in sorted((ROOT / "schemas").glob("*.json"))

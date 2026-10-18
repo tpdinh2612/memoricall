@@ -1,0 +1,101 @@
+{
+  "customer_phone": "[REDACTED]",
+  "customer_name": "[REDACTED]",
+  "honorific": null,
+  "is_returning": true,
+  "n_previous_sessions": 1,
+  "last_session": {
+    "session_id": "S1",
+    "date": "2026-10-15",
+    "channel": "hotline",
+    "summary": "Phiên trước đã kết thúc; kết quả: hen_goi_lai",
+    "outcome": "hen_goi_lai"
+  },
+  "profile_facts": {
+    "budget_vnd": {
+      "value": 6000000,
+      "scope_id": "need:N1",
+      "subject": "self",
+      "source": {
+        "schema_version": "1.0",
+        "kind": "customer",
+        "session_id": "S2",
+        "turn_id": "T1"
+      },
+      "observed_at": "2026-10-16T09:00:01+00:00"
+    },
+    "room_area_m2": {
+      "value": 25,
+      "scope_id": "need:N1",
+      "subject": "self",
+      "source": {
+        "schema_version": "1.0",
+        "kind": "customer",
+        "session_id": "S1",
+        "turn_id": "T1"
+      },
+      "observed_at": "2026-10-15T09:00:03+00:00"
+    }
+  },
+  "products_advised": [
+    {
+      "sku": "SKU-XM-4P",
+      "quoted_on": "2026-10-15",
+      "promo_code": null,
+      "promo_still_active": null,
+      "price_quoted_vnd": 4500000,
+      "current_quote": {
+        "final_price_vnd": 5490000,
+        "on": "2026-10-16",
+        "qty": 1,
+        "basket_skus": [],
+        "region": "bac",
+        "address_basis": "CRM region only",
+        "applied_promos": [
+          "COD-0",
+          "XM-COMBO"
+        ]
+      },
+      "in_stock": false,
+      "inventory_checked_on": "2026-10-16"
+    },
+    {
+      "sku": "SKU-AP-PRO",
+      "quoted_on": "2026-10-15",
+      "promo_code": null,
+      "promo_still_active": null,
+      "price_quoted_vnd": 4000000,
+      "current_quote": {
+        "final_price_vnd": 7690000,
+        "on": "2026-10-16",
+        "qty": 1,
+        "basket_skus": [],
+        "region": "bac",
+        "address_basis": "CRM region only",
+        "applied_promos": [
+          "COD-0",
+          "AIR-OCT"
+        ]
+      },
+      "in_stock": true,
+      "inventory_checked_on": "2026-10-16"
+    }
+  ],
+  "orders": [],
+  "open_blockers": [
+    "Cân nhắc sản phẩm"
+  ],
+  "must_not_ask": [
+    "budget_vnd",
+    "room_area_m2"
+  ],
+  "stale_warnings": [
+    "SKU-XM-4P:price_changed",
+    "SKU-XM-4P:out_of_stock",
+    "SKU-AP-PRO:price_changed"
+  ],
+  "precomputed_parts": [],
+  "suggested_opening": "Mình tiếp tục nhu cầu phòng 25 m², ngân sách 6,000,000 đồng như đã trao đổi nhé.",
+  "generated_at": "2026-10-18T08:47:33.624284+00:00",
+  "latency_ms": 123
+}

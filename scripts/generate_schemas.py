@@ -8,7 +8,10 @@ from src.contracts.context import ContextPacket, ContextRead
 from src.contracts.conversation import StructuredConversation
 from src.contracts.events import FactCommand, MemoryEvent, WriteAck
 from src.contracts.records import RepositoryRecord
+from src.contracts.services import DeleteMemoryAck, DeleteMemoryRequest, PolicyResult
+from src.memory.freshness import FreshnessConfig
 from src.memory.models import IdentityRequest, IdentityResult, MemoryRecord
+from src.memory.policy import WritePolicyConfig
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -26,6 +29,11 @@ def contracts() -> dict[str, dict]:
         ("memory_write_ack", WriteAck),
         ("context_read", ContextRead),
         ("context_packet", ContextPacket),
+        ("memory_policy_result", PolicyResult),
+        ("delete_memory_request", DeleteMemoryRequest),
+        ("delete_memory_ack", DeleteMemoryAck),
+        ("freshness_config", FreshnessConfig),
+        ("write_policy_config", WritePolicyConfig),
     ]:
         schema = model.model_json_schema()
         schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"

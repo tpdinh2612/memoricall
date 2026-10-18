@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def validate_btc(name: str, payload: dict) -> None:
     if name not in {"call_brief", "handoff_brief", "trace_log"}:
         raise ValueError("UNKNOWN_BTC_SCHEMA")
-    schema = json.loads((ROOT / f"data/btc/schemas/{name}.schema.json").read_text("utf-8"))
+    schema = json.loads((ROOT / f"schemas/{name}.schema.json").read_text("utf-8"))
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(payload)
 
 
@@ -81,7 +81,7 @@ class BTCMockTools:
 
     def __init__(self):
         spec = importlib.util.spec_from_file_location(
-            "btc_fixture_tools", ROOT / "data/btc/eval/mock_tools.py"
+            "btc_fixture_tools", ROOT / "eval/mock_tools.py"
         )
         if spec is None or spec.loader is None:
             raise RuntimeError("BTC_TOOLS_UNAVAILABLE")

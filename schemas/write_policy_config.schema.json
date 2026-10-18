@@ -1,0 +1,22 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "min_confidence": {
+      "default": 0.85,
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Min Confidence",
+      "type": "number"
+    }
+  },
+  "title": "WritePolicyConfig",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:write_policy_config:1.0"
+}
