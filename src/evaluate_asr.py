@@ -1,7 +1,7 @@
 import sys
 import io
 import time
-import re
+import json
 import argparse
 import unicodedata
 from pathlib import Path
@@ -23,6 +23,7 @@ from transformers import (
     PreTrainedTokenizerFast,
 )
 import nemo.collections.asr as nemo_asr
+from generate_report import generate_report
 
 # Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -31,19 +32,20 @@ DATA_FILE = BASE_DIR / "data" / "test" / "test_asr_performance.parquet"
 RESULTS_DIR = BASE_DIR / "results"
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
+SUMMARY_CSV_PATH = RESULTS_DIR / "asr_model_comparison_metrics.csv"
+DETAILED_CSV_PATH = RESULTS_DIR / "asr_predictions_detailed.csv"
+REPORT_MD_PATH = RESULTS_DIR / "REPORT_ASR_BENCHMARK.md"
+
 # Vietnamese Text Normalization
+import re
 PUNCTUATION_REGEX = re.compile(r"[.,?!:;\"'()\[\]{}–—\-\/…“”‘’`~@#$%^&*+=<>|\\]")
 
 def normalize_vietnamese_text(text: str) -> str:
     if not text or not isinstance(text, str):
         return ""
-    # 1. Unicode NFC
     text = unicodedata.normalize("NFC", text)
-    # 2. Lowercase
     text = text.lower()
-    # 3. Strip punctuation
     text = PUNCTUATION_REGEX.sub(" ", text)
-    # 4. Collapse consecutive whitespace
     text = " ".join(text.split())
     return text.strip()
 
@@ -80,7 +82,6 @@ class BamiBERTEvaluator:
             with torch.no_grad():
                 out = self.model(**inputs)
                 mask = inputs["attention_mask"].unsqueeze(-1)
-                # Mean pooling
                 emb = (out.last_hidden_state * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
                 emb = torch.nn.functional.normalize(emb, p=2, dim=1)
                 all_embeddings.append(emb.cpu())
@@ -101,22 +102,23 @@ def evaluate_predictions(refs_raw, hyps_raw, refs_norm, hyps_norm, bami_evaluato
     exact_matches = []
 
     for r_raw, h_raw, r_norm, h_norm in zip(refs_raw, hyps_raw, refs_norm, hyps_norm):
-        # Raw WER / CER
-        w_raw = jiwer.wer(r_raw if r_raw else " ", h_raw if h_raw else " ")
-        c_raw = jiwer.cer(r_raw if r_raw else " ", h_raw if h_raw else " ")
-        wer_raw_list.append(min(w_raw, 2.0))
-        cer_raw_list.append(min(c_raw, 2.0))
+        if not r_norm.strip():
+            wer_norm_list.append(0.0 if not h_norm.strip() else 1.0)
+            cer_norm_list.append(0.0 if not h_norm.strip() else 1.0)
+        else:
+            wer_norm_list.append(float(jiwer.wer(r_norm, h_norm)))
+            cer_norm_list.append(float(jiwer.cer(r_norm, h_norm)))
 
-        # Normalized WER / CER
-        w_norm = jiwer.wer(r_norm if r_norm else " ", h_norm if h_norm else " ")
-        c_norm = jiwer.cer(r_norm if r_norm else " ", h_norm if h_norm else " ")
-        wer_norm_list.append(min(w_norm, 2.0))
-        cer_norm_list.append(min(c_norm, 2.0))
+        if not r_raw.strip():
+            wer_raw_list.append(0.0 if not h_raw.strip() else 1.0)
+            cer_raw_list.append(0.0 if not h_raw.strip() else 1.0)
+        else:
+            wer_raw_list.append(float(jiwer.wer(r_raw, h_raw)))
+            cer_raw_list.append(float(jiwer.cer(r_raw, h_raw)))
 
-        # Exact Match
-        exact_matches.append(1.0 if r_norm == h_norm else 0.0)
+        exact_matches.append(1 if r_norm == h_norm else 0)
 
-    # Compute BamiBERT semantic cosine similarity
+    print("  Computing BamiBERT Cosine Similarities...")
     cosine_sims = bami_evaluator.compute_cosine_similarity(refs_raw, hyps_raw)
 
     return {
@@ -129,7 +131,7 @@ def evaluate_predictions(refs_raw, hyps_raw, refs_norm, hyps_norm, bami_evaluato
     }
 
 def run_parakeet_inference(model_path, audios_np, batch_size=16, device="cuda"):
-    print(f"\n[INFERENCE] Running Parakeet-CTC-0.6B on {len(audios_np)} samples...")
+    print(f"\n[INFERENCE] Running Parakeet-CTC-0.6B on {len(audios_np)} samples (Batch: {batch_size})...")
     t_start_load = time.time()
     nemo_model = nemo_asr.models.EncDecCTCModelBPE.restore_from(str(model_path), map_location=device).eval()
     print(f"  Model loaded in {time.time() - t_start_load:.2f}s")
@@ -151,42 +153,75 @@ def run_parakeet_inference(model_path, audios_np, batch_size=16, device="cuda"):
     torch.cuda.empty_cache()
     return preds_text, elapsed
 
-def run_whisper_family_inference(model_path, audios_np, srs, batch_size=8, device="cuda", model_name="Whisper"):
-    print(f"\n[INFERENCE] Running {model_name} on {len(audios_np)} samples...")
-    t_start_load = time.time()
-    processor = AutoProcessor.from_pretrained(str(model_path))
-    model = WhisperForConditionalGeneration.from_pretrained(
-        str(model_path),
-        dtype=None,
-        low_cpu_mem_usage=False
-    ).to(device, dtype=torch.float16).eval()
-    print(f"  Model loaded in {time.time() - t_start_load:.2f}s")
-
+def run_whisper_family_inference(model_path, audios_np, batch_size=4, device="cuda", model_name="Whisper", ckpt_id=""):
+    print(f"\n[INFERENCE] Running {model_name} on {len(audios_np)} samples (Batch: {batch_size})...")
+    ckpt_path = RESULTS_DIR / f".ckpt_{ckpt_id}.json"
     preds_text = []
-    t0 = time.time()
-    for i in range(0, len(audios_np), batch_size):
-        batch_audios = audios_np[i : i + batch_size]
-        inputs = processor(batch_audios, sampling_rate=16000, return_tensors="pt", padding=True)
-        input_features = inputs.input_features.to(device, dtype=torch.float16)
+    start_idx = 0
+    t_accum = 0.0
 
-        with torch.no_grad():
-            predicted_ids = model.generate(
-                input_features,
-                language="vi",
-                task="transcribe",
-                max_new_tokens=128,
-            )
-        batch_decoded = processor.batch_decode(predicted_ids, skip_special_tokens=True)
-        preds_text.extend(batch_decoded)
+    if ckpt_path.exists():
+        try:
+            with open(ckpt_path, "r", encoding="utf-8") as f:
+                ckpt = json.load(f)
+            if ckpt.get("total") == len(audios_np):
+                preds_text = ckpt.get("predictions", [])
+                t_accum = ckpt.get("elapsed", 0.0)
+                start_idx = len(preds_text)
+                print(f"  [RESUME] Found checkpoint: {start_idx}/{len(audios_np)} samples already completed.")
+        except Exception as e:
+            print(f"  [WARN] Failed reading checkpoint: {e}")
 
-    elapsed = time.time() - t0
-    del model, processor
-    torch.cuda.empty_cache()
+    if start_idx < len(audios_np):
+        t_start_load = time.time()
+        processor = AutoProcessor.from_pretrained(str(model_path))
+        model = WhisperForConditionalGeneration.from_pretrained(
+            str(model_path),
+            low_cpu_mem_usage=False
+        ).to(device, dtype=torch.float16).eval()
+        print(f"  Model loaded in {time.time() - t_start_load:.2f}s | VRAM: {torch.cuda.memory_allocated()/1e9:.2f} GB")
+
+        t0 = time.time()
+        for i in range(start_idx, len(audios_np), batch_size):
+            batch_audios = audios_np[i : i + batch_size]
+            inputs = processor(batch_audios, sampling_rate=16000, return_tensors="pt", padding=True)
+            input_features = inputs.input_features.to(device, dtype=torch.float16)
+
+            with torch.no_grad():
+                predicted_ids = model.generate(
+                    input_features,
+                    language="vi",
+                    task="transcribe",
+                    max_new_tokens=128,
+                )
+            batch_decoded = processor.batch_decode(predicted_ids, skip_special_tokens=True)
+            preds_text.extend(batch_decoded)
+
+            # Prevent memory fragmentation in PyTorch c10 allocator
+            if (i // batch_size) % 20 == 0:
+                torch.cuda.empty_cache()
+
+            # Save checkpoint every 100 samples
+            if len(preds_text) % 100 == 0 or len(preds_text) == len(audios_np):
+                t_now = time.time() - t0 + t_accum
+                rate = (len(preds_text) - start_idx) / max(time.time() - t0, 0.001)
+                eta_s = (len(audios_np) - len(preds_text)) / max(rate, 0.001)
+                print(f"  [{len(preds_text)}/{len(audios_np)}] ({(len(preds_text)/len(audios_np))*100:.1f}%) | Speed: {rate:.1f} s/s | ETA: {eta_s/60:.1f}m")
+                with open(ckpt_path, "w", encoding="utf-8") as f:
+                    json.dump({"total": len(audios_np), "predictions": preds_text, "elapsed": t_now}, f, ensure_ascii=False)
+
+        elapsed = time.time() - t0 + t_accum
+        del model, processor
+        torch.cuda.empty_cache()
+    else:
+        elapsed = t_accum
+
     return preds_text, elapsed
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate 3 ASR models on test_asr_performance.parquet")
-    parser.add_argument("--samples", type=int, default=200, help="Number of samples to evaluate (default: 200, -1 for all)")
+    parser = argparse.ArgumentParser(description="ASR Benchmark Evaluation Suite for Vietnamese")
+    parser.add_argument("--samples", type=int, default=200, help="Number of samples (-1 for all 7500)")
+    parser.add_argument("--models", type=str, default="all", help="Models to run: all, parakeet, whisper-turbo, phowhisper (comma-separated)")
     parser.add_argument("--seed", type=int, default=42, help="Random seed for sampling")
     args = parser.parse_args()
 
@@ -208,98 +243,142 @@ def main():
     else:
         df_eval = df.reset_index(drop=True)
 
-    # Decode audio bytes into numpy float32 arrays
-    print("[DATA] Decoding audio signals...")
+    print(f"[DATA] Decoding audio signals for {len(df_eval)} samples...")
     audios_np = []
     durations_sec = []
     refs_raw = []
-    refs_norm = []
 
-    for idx, row in df_eval.iterrows():
-        b = row["audio"]["bytes"]
-        data, sr = sf.read(io.BytesIO(b))
-        # Ensure float32 mono 16kHz
-        if data.dtype != np.float32:
-            data = data.astype(np.float32)
-        if data.ndim > 1:
-            data = data.mean(axis=1)
-        audios_np.append(data)
-        durations_sec.append(len(data) / sr)
+    for i in range(len(df_eval)):
+        row = df_eval.iloc[i]
+        audio_entry = row["audio"]
+        if isinstance(audio_entry, dict):
+            if "bytes" in audio_entry and audio_entry["bytes"] is not None:
+                arr, sr = sf.read(io.BytesIO(audio_entry["bytes"]))
+            elif "array" in audio_entry:
+                arr = np.array(audio_entry["array"], dtype=np.float32)
+                sr = audio_entry.get("sampling_rate", 16000)
+            else:
+                arr = np.zeros(16000, dtype=np.float32)
+                sr = 16000
+        else:
+            arr = np.zeros(16000, dtype=np.float32)
+            sr = 16000
 
-        t_raw = str(row["transcription"])
-        refs_raw.append(t_raw)
-        refs_norm.append(normalize_vietnamese_text(t_raw))
+        if len(arr.shape) > 1:
+            arr = arr.mean(axis=1)
+        durations_sec.append(len(arr) / sr)
+        audios_np.append(arr.astype(np.float32))
+        refs_raw.append(str(row["transcription"]))
 
     total_audio_duration = sum(durations_sec)
+    refs_norm = [normalize_vietnamese_text(r) for r in refs_raw]
     print(f"  Processed {len(audios_np)} samples | Total Audio: {total_audio_duration:.2f}s ({total_audio_duration/60:.2f} mins)")
-    print(f"  Mean duration: {np.mean(durations_sec):.2f}s | Min: {np.min(durations_sec):.2f}s | Max: {np.max(durations_sec):.2f}s")
 
     # 2. Init BamiBERT
     bami_evaluator = BamiBERTEvaluator(device=device)
 
     # Model definitions
-    models_config = [
+    all_models_config = [
         {
             "id": "parakeet-ctc-0.6b",
             "name": "NVIDIA Parakeet-CTC 0.6B (Vietnamese)",
-            "hf_repo": "nvidia/parakeet-ctc-0.6b-Vietnamese",
             "architecture": "FastConformer-CTC",
             "params_millions": 600,
             "path": MODELS_DIR / "parakeet-ctc-0.6b-Vietnamese" / "parakeet-ctc-0.6b-vi.nemo",
             "runner": "parakeet",
+            "batch_size": 16,
         },
         {
             "id": "whisper-large-v3-turbo",
             "name": "OpenAI Whisper Large v3 Turbo",
-            "hf_repo": "openai/whisper-large-v3-turbo",
             "architecture": "Encoder-Decoder Transformer (Seq2Seq)",
             "params_millions": 809,
             "path": MODELS_DIR / "whisper-large-v3-turbo",
             "runner": "whisper",
+            "batch_size": 8,
         },
         {
             "id": "phowhisper-large",
             "name": "VinAI PhoWhisper Large",
-            "hf_repo": "vinai/PhoWhisper-large",
             "architecture": "Encoder-Decoder Transformer (Seq2Seq)",
             "params_millions": 1550,
             "path": MODELS_DIR / "PhoWhisper-large",
             "runner": "whisper",
+            "batch_size": 4,  # Safe batch size to prevent c10.dll OOM/crashes
         },
     ]
 
-    all_model_results = {}
-    detailed_df_dict = {
-        "sample_idx": list(range(len(df_eval))),
-        "audio_duration_sec": [round(d, 3) for d in durations_sec],
-        "reference_raw": refs_raw,
-        "reference_norm": refs_norm,
-    }
+    # Filter models to run
+    selected_arg = args.models.strip().lower()
+    if selected_arg == "all":
+        models_config = all_models_config
+    else:
+        chosen_ids = [s.strip() for s in selected_arg.split(",")]
+        models_config = [m for m in all_models_config if any(c in m["id"] for c in chosen_ids)]
+        if not models_config:
+            print(f"[ERROR] No matching models found for: {args.models}")
+            return
 
-    # 3. Run Inference & Evaluation for each model
+    # Load existing detailed DataFrame if exists, or initialize
+    if DETAILED_CSV_PATH.exists():
+        try:
+            detailed_df = pd.read_csv(DETAILED_CSV_PATH)
+            if len(detailed_df) != len(df_eval):
+                detailed_df = pd.DataFrame({
+                    "sample_idx": list(range(len(df_eval))),
+                    "audio_duration_sec": [round(d, 3) for d in durations_sec],
+                    "reference_raw": refs_raw,
+                    "reference_norm": refs_norm,
+                })
+        except Exception:
+            detailed_df = pd.DataFrame({
+                "sample_idx": list(range(len(df_eval))),
+                "audio_duration_sec": [round(d, 3) for d in durations_sec],
+                "reference_raw": refs_raw,
+                "reference_norm": refs_norm,
+            })
+    else:
+        detailed_df = pd.DataFrame({
+            "sample_idx": list(range(len(df_eval))),
+            "audio_duration_sec": [round(d, 3) for d in durations_sec],
+            "reference_raw": refs_raw,
+            "reference_norm": refs_norm,
+        })
+
+    # Load existing summary metrics if exists
+    if SUMMARY_CSV_PATH.exists():
+        try:
+            summary_df = pd.read_csv(SUMMARY_CSV_PATH)
+        except Exception:
+            summary_df = pd.DataFrame()
+    else:
+        summary_df = pd.DataFrame()
+
+    # 3. Run Inference & Evaluation for each model INCREMENTALLY
     for mc in models_config:
         m_id = mc["id"]
         m_name = mc["name"]
+        col_prefix = m_id.replace("-", "_")
+
         print("\n" + "=" * 60)
         print(f" Evaluating: {m_name}")
         print("=" * 60)
 
         if mc["runner"] == "parakeet":
-            preds_raw, elapsed = run_parakeet_inference(mc["path"], audios_np, batch_size=16, device=device)
+            preds_raw, elapsed = run_parakeet_inference(mc["path"], audios_np, batch_size=mc["batch_size"], device=device)
         else:
             preds_raw, elapsed = run_whisper_family_inference(
-                mc["path"], audios_np, [16000]*len(audios_np), batch_size=8, device=device, model_name=m_name
+                mc["path"], audios_np, batch_size=mc["batch_size"], device=device, model_name=m_name, ckpt_id=m_id
             )
 
         preds_norm = [normalize_vietnamese_text(p) for p in preds_raw]
 
-        # Calculate metrics
+        # Calculate metrics strictly from predictions
         metrics = evaluate_predictions(refs_raw, preds_raw, refs_norm, preds_norm, bami_evaluator)
 
-        # Latency & RTF metrics
-        rtf = elapsed / total_audio_duration
-        latency_per_sample_ms = (elapsed / len(audios_np)) * 1000
-        throughput_x = total_audio_duration / elapsed
+        rtf = elapsed / max(total_audio_duration, 0.001)
+        latency_per_sample_ms = (elapsed / max(len(audios_np), 1)) * 1000
+        throughput_x = total_audio_duration / max(elapsed, 0.001)
 
         avg_wer_raw = np.mean(metrics["wer_raw"]) * 100
         avg_cer_raw = np.mean(metrics["cer_raw"]) * 100
@@ -319,7 +398,15 @@ def main():
         print(f"  * Real-Time Factor:     {rtf:.4f} (Speedup: {throughput_x:.1f}x real-time)")
         print(f"  * Avg Latency / Sample: {latency_per_sample_ms:.1f} ms")
 
-        all_model_results[m_id] = {
+        # Save into detailed_df
+        detailed_df[f"{col_prefix}_pred_raw"] = preds_raw
+        detailed_df[f"{col_prefix}_pred_norm"] = preds_norm
+        detailed_df[f"{col_prefix}_wer_norm"] = [round(w*100, 2) for w in metrics["wer_norm"]]
+        detailed_df[f"{col_prefix}_cer_norm"] = [round(c*100, 2) for c in metrics["cer_norm"]]
+        detailed_df[f"{col_prefix}_cosine_sim"] = [round(s, 4) for s in metrics["cosine_sim"]]
+
+        # Save into summary_df
+        row_dict = {
             "model_id": m_id,
             "model_name": m_name,
             "architecture": mc["architecture"],
@@ -336,47 +423,28 @@ def main():
             "latency_ms_per_sample": round(latency_per_sample_ms, 1),
         }
 
-        # Store in detailed table
-        col_prefix = m_id.replace("-", "_")
-        detailed_df_dict[f"{col_prefix}_pred_raw"] = preds_raw
-        detailed_df_dict[f"{col_prefix}_pred_norm"] = preds_norm
-        detailed_df_dict[f"{col_prefix}_wer_norm"] = [round(w*100, 2) for w in metrics["wer_norm"]]
-        detailed_df_dict[f"{col_prefix}_cer_norm"] = [round(c*100, 2) for c in metrics["cer_norm"]]
-        detailed_df_dict[f"{col_prefix}_cosine_sim"] = [round(s, 4) for s in metrics["cosine_sim"]]
+        if not summary_df.empty and "model_id" in summary_df.columns and (summary_df["model_id"] == m_id).any():
+            for k, v in row_dict.items():
+                summary_df.loc[summary_df["model_id"] == m_id, k] = v
+        else:
+            summary_df = pd.concat([summary_df, pd.DataFrame([row_dict])], ignore_index=True)
 
-    # 4. Save CSV Results
-    print("\n[EXPORT] Saving CSV outputs...")
-    summary_df = pd.DataFrame(list(all_model_results.values()))
-    summary_csv_path = RESULTS_DIR / "asr_model_comparison_metrics.csv"
-    summary_df.to_csv(summary_csv_path, index=False, encoding="utf-8-sig")
-    print(f"  -> Saved summary: {summary_csv_path}")
+        # 4. IMMEDIATELY EXPORT TO DISK AFTER THIS MODEL FINISHES!
+        print(f"\n[AUTO-SAVE] Saving results for {m_name}...")
+        summary_df.to_csv(SUMMARY_CSV_PATH, index=False, encoding="utf-8-sig")
+        detailed_df.to_csv(DETAILED_CSV_PATH, index=False, encoding="utf-8-sig")
+        print(f"  -> Saved {SUMMARY_CSV_PATH.name} and {DETAILED_CSV_PATH.name}")
 
-    detailed_df = pd.DataFrame(detailed_df_dict)
-    detailed_csv_path = RESULTS_DIR / "asr_predictions_detailed.csv"
-    detailed_df.to_csv(detailed_csv_path, index=False, encoding="utf-8-sig")
-    print(f"  -> Saved sample-level details: {detailed_csv_path}")
+        # 5. IMMEDIATELY UPDATE MARKDOWN REPORT!
+        print("[AUTO-REPORT] Regenerating REPORT_ASR_BENCHMARK.md...")
+        generate_report(
+            summary_csv_path=SUMMARY_CSV_PATH,
+            detailed_csv_path=DETAILED_CSV_PATH,
+            output_md_path=REPORT_MD_PATH,
+            dataset_name=DATA_FILE.name
+        )
 
-    # 5. Generate Markdown Report
-    print("\n[REPORT] Generating Markdown Report...")
-    report_md_path = RESULTS_DIR / "REPORT_ASR_BENCHMARK.md"
-
-    # Select best performers
-    best_wer_m = min(all_model_results.values(), key=lambda x: x["wer_norm_pct"])
-    best_cer_m = min(all_model_results.values(), key=lambda x: x["cer_norm_pct"])
-    best_sim_m = max(all_model_results.values(), key=lambda x: x["bamibert_cosine_sim"])
-    fastest_m = min(all_model_results.values(), key=lambda x: x["rtf"])
-
-    # 6. Generate Comprehensive Report (Sections 1, 2, 3, 4)
-    print("\n[REPORT] Generating comprehensive Markdown benchmark report...")
-    from generate_report import generate_report
-    generate_report(
-        summary_csv_path=summary_csv_path,
-        detailed_csv_path=detailed_csv_path,
-        output_md_path=report_md_path,
-        dataset_name=DATA_FILE.name,
-        gpu_info=f"{torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'} / CUDA {torch.version.cuda if torch.cuda.is_available() else 'N/A'}"
-    )
-    print("\n[COMPLETE] Evaluation pipeline completed successfully!")
+    print("\n[COMPLETE] Evaluation completed successfully!")
 
 if __name__ == "__main__":
     main()

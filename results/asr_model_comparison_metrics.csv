@@ -1,4 +1,4 @@
 ﻿model_id,model_name,architecture,parameters_m,wer_norm_pct,cer_norm_pct,wer_raw_pct,cer_raw_pct,bamibert_cosine_sim,exact_match_pct,inference_time_sec,rtf,speedup_factor,latency_ms_per_sample
-parakeet-ctc-0.6b,NVIDIA Parakeet-CTC 0.6B (Vietnamese),FastConformer-CTC,600,8.43,4.77,32.12,10.84,0.9058,53.0,10.64,0.0206,48.6,53.2
+parakeet-ctc-0.6b,NVIDIA Parakeet-CTC 0.6B (Vietnamese),FastConformer-CTC,600,7.94,4.77,31.74,10.77,0.9076,51.65,133.05,0.0069,144.3,17.7
 whisper-large-v3-turbo,OpenAI Whisper Large v3 Turbo,Encoder-Decoder Transformer (Seq2Seq),809,44.15,36.28,58.14,40.33,0.8525,42.0,49.76,0.0962,10.4,248.8
 phowhisper-large,VinAI PhoWhisper Large,Encoder-Decoder Transformer (Seq2Seq),1550,10.06,8.19,19.35,10.64,0.9373,54.0,101.81,0.1969,5.1,509.1

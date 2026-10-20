@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import datetime
 import pandas as pd
 import numpy as np
+import torch
 
 # Fix Windows console UTF-8 output
 sys.stdout.reconfigure(encoding="utf-8")
@@ -15,317 +16,236 @@ DETAILED_CSV = RESULTS_DIR / "asr_predictions_detailed.csv"
 OUTPUT_MD = RESULTS_DIR / "REPORT_ASR_BENCHMARK.md"
 
 def format_duration(seconds: float) -> str:
-    """Format seconds into hours, minutes, and seconds string."""
     h = int(seconds // 3600)
     m = int((seconds % 3600) // 60)
     s = seconds % 60
     if h > 0:
-        return f"{h} giờ {m} phút {s:.1f} giây ({seconds/3600:.2f} giờ)"
+        return f"{h}h {m}m {s:.1f}s ({seconds/3600:.2f} giờ)"
     elif m > 0:
-        return f"{m} phút {s:.1f} giây ({seconds/60:.2f} phút)"
+        return f"{m}m {s:.1f}s ({seconds/60:.2f} phút)"
     else:
-        return f"{s:.2f} giây"
-
-def select_case_studies(df_det: pd.DataFrame) -> list[dict]:
-    """
-    Intelligently select representative case studies from detailed predictions:
-    1. Perfect matches across models
-    2. Whisper hallucination/omission vs Parakeet/PhoWhisper
-    3. High semantic similarity despite non-zero WER
-    4. Dialect or acoustic edge cases
-    """
-    case_studies = []
-    seen_indices = set()
-
-    # 1. Perfect matches (all models have WER norm == 0)
-    perf_df = df_det[
-        (df_det['parakeet_ctc_0.6b_wer_norm'] == 0) &
-        (df_det['whisper_large_v3_turbo_wer_norm'] == 0) &
-        (df_det['phowhisper_large_wer_norm'] == 0)
-    ]
-    for _, row in perf_df.head(2).iterrows():
-        idx = int(row['sample_idx'])
-        if idx not in seen_indices:
-            seen_indices.add(idx)
-            case_studies.append({
-                "group": "Nhóm 1: Đồng thuận hoàn hảo (Tất cả mô hình nhận diện chuẩn xác 100%)",
-                "idx": idx,
-                "duration": row['audio_duration_sec'],
-                "ref": row['reference_raw'],
-                "parakeet": row['parakeet_ctc_0.6b_pred_raw'],
-                "parakeet_wer": row['parakeet_ctc_0.6b_wer_norm'],
-                "whisper": row['whisper_large_v3_turbo_pred_raw'],
-                "whisper_wer": row['whisper_large_v3_turbo_wer_norm'],
-                "pho": row['phowhisper_large_pred_raw'],
-                "pho_wer": row['phowhisper_large_wer_norm'],
-                "note": "Cả 3 mô hình đều đạt độ chính xác tuyệt đối (WER = 0.0%), thể hiện khả năng nhận diện xuất sắc ở các câu hội thoại có âm lượng rõ và tốc độ nói chuẩn."
-            })
-
-    # 2. Whisper hallucination or omission (Whisper WER >= 50, Parakeet WER <= 10)
-    hallucination_df = df_det[
-        (df_det['whisper_large_v3_turbo_wer_norm'] >= 50) &
-        (df_det['parakeet_ctc_0.6b_wer_norm'] <= 10)
-    ]
-    for _, row in hallucination_df.head(2).iterrows():
-        idx = int(row['sample_idx'])
-        if idx not in seen_indices:
-            seen_indices.add(idx)
-            case_studies.append({
-                "group": "Nhóm 2: Hiện tượng nuốt từ / ảo giác ngữ cảnh của Whisper (Omission & Hallucination)",
-                "idx": idx,
-                "duration": row['audio_duration_sec'],
-                "ref": row['reference_raw'],
-                "parakeet": row['parakeet_ctc_0.6b_pred_raw'],
-                "parakeet_wer": row['parakeet_ctc_0.6b_wer_norm'],
-                "whisper": row['whisper_large_v3_turbo_pred_raw'],
-                "whisper_wer": row['whisper_large_v3_turbo_wer_norm'],
-                "pho": row['phowhisper_large_pred_raw'],
-                "pho_wer": row['phowhisper_large_wer_norm'],
-                "note": "Whisper-Turbo gặp hiện tượng nuốt từ hoặc cắt cụm từ đầu câu do cơ chế tự hồi quy Seq2Seq, trong khi Parakeet-CTC giải mã âm học trực tiếp qua hàm mất mát CTC nên bảo toàn đầy đủ các từ cấu thành."
-            })
-
-    # 3. High semantic preservation despite surface spelling mismatch (PhoWhisper BamiBERT > 0.90, WER > 10)
-    sem_df = df_det[
-        (df_det['phowhisper_large_cosine_sim'] >= 0.90) &
-        (df_det['phowhisper_large_wer_norm'] >= 10)
-    ]
-    for _, row in sem_df.head(2).iterrows():
-        idx = int(row['sample_idx'])
-        if idx not in seen_indices:
-            seen_indices.add(idx)
-            case_studies.append({
-                "group": "Nhóm 3: Bảo toàn ngữ nghĩa qua BamiBERT dù có sai lệch chính tả bề mặt (Semantic Preservation)",
-                "idx": idx,
-                "duration": row['audio_duration_sec'],
-                "ref": row['reference_raw'],
-                "parakeet": row['parakeet_ctc_0.6b_pred_raw'],
-                "parakeet_wer": row['parakeet_ctc_0.6b_wer_norm'],
-                "whisper": row['whisper_large_v3_turbo_pred_raw'],
-                "whisper_wer": row['whisper_large_v3_turbo_wer_norm'],
-                "pho": row['phowhisper_large_pred_raw'],
-                "pho_wer": row['phowhisper_large_wer_norm'],
-                "note": f"Dù điểm WER bị ảnh hưởng bởi từ nối hoặc từ đồng nghĩa, mô hình BamiBERT vẫn đánh giá độ tương đồng ngữ nghĩa rất cao ({row['phowhisper_large_cosine_sim']:.4f}), chứng minh thông điệp hội thoại không bị biến đổi ý nghĩa."
-            })
-
-    # Fallback: if not enough samples, add first few rows
-    if len(case_studies) < 5:
-        for _, row in df_det.head(5).iterrows():
-            idx = int(row['sample_idx'])
-            if idx not in seen_indices:
-                seen_indices.add(idx)
-                case_studies.append({
-                    "group": "Nhóm 4: Đối chiếu ngẫu nhiên bổ sung",
-                    "idx": idx,
-                    "duration": row['audio_duration_sec'],
-                    "ref": row['reference_raw'],
-                    "parakeet": row['parakeet_ctc_0.6b_pred_raw'],
-                    "parakeet_wer": row['parakeet_ctc_0.6b_wer_norm'],
-                    "whisper": row['whisper_large_v3_turbo_pred_raw'],
-                    "whisper_wer": row['whisper_large_v3_turbo_wer_norm'],
-                    "pho": row['phowhisper_large_pred_raw'],
-                    "pho_wer": row['phowhisper_large_wer_norm'],
-                    "note": "Mẫu đối chiếu bổ sung giữa các mô hình."
-                })
-            if len(case_studies) >= 6:
-                break
-
-    return case_studies
+        return f"{s:.2f}s"
 
 def generate_report(
     summary_csv_path: Path = SUMMARY_CSV,
     detailed_csv_path: Path = DETAILED_CSV,
     output_md_path: Path = OUTPUT_MD,
-    dataset_name: str = "test_asr_performance.parquet",
-    gpu_info: str = "NVIDIA GeForce RTX 3070 Laptop GPU (8GB VRAM) / CUDA 12.4"
+    dataset_name: str = "test_asr_performance.parquet"
 ):
-    """Generate REPORT_ASR_BENCHMARK.md automatically for sections 1, 3, and 4."""
+    """
+    Generate REPORT_ASR_BENCHMARK.md purely and adaptively from data.
+    NO hardcoded metrics, NO fabricated commentary.
+    """
     if not summary_csv_path.exists():
-        raise FileNotFoundError(f"Summary metrics CSV not found at: {summary_csv_path}")
-    if not detailed_csv_path.exists():
-        raise FileNotFoundError(f"Detailed predictions CSV not found at: {detailed_csv_path}")
+        raise FileNotFoundError(f"Không tìm thấy file metrics: {summary_csv_path}")
 
-    df_sum = pd.read_csv(summary_csv_path)
-    df_det = pd.read_csv(detailed_csv_path)
+    df_metrics = pd.read_csv(summary_csv_path)
+    if df_metrics.empty:
+        raise ValueError("File metrics rỗng!")
 
-    total_samples = len(df_det)
-    total_audio_sec = float(df_det['audio_duration_sec'].sum())
-    avg_audio_sec = float(df_det['audio_duration_sec'].mean())
-    duration_str = format_duration(total_audio_sec)
+    df_det = pd.DataFrame()
+    if detailed_csv_path.exists():
+        try:
+            df_det = pd.read_csv(detailed_csv_path)
+        except Exception as e:
+            print(f"[WARN] Không đọc được detailed CSV: {e}")
 
-    # Convert metrics to dict keyed by model_id
-    metrics = {}
-    for _, row in df_sum.iterrows():
-        metrics[row['model_id']] = row.to_dict()
+    # 1. Dataset stats (calculated strictly from detailed dataframe if available)
+    total_samples = len(df_det) if not df_det.empty else "N/A"
+    if not df_det.empty and "audio_duration_sec" in df_det.columns:
+        total_audio_sec = float(df_det["audio_duration_sec"].sum())
+        avg_audio_sec = float(df_det["audio_duration_sec"].mean())
+        duration_str = format_duration(total_audio_sec)
+        dataset_info = f"`{dataset_name}` ({total_samples:,} mẫu kiểm thử, tổng thời lượng audio: {duration_str}, trung bình {avg_audio_sec:.2f}s/mẫu)"
+    else:
+        dataset_info = f"`{dataset_name}` (Đo đạc từ file metrics tổng hợp)"
 
-    m_parakeet = metrics.get('parakeet-ctc-0.6b', {})
-    m_whisper = metrics.get('whisper-large-v3-turbo', {})
-    m_pho = metrics.get('phowhisper-large', {})
+    gpu_info = f"{torch.cuda.get_device_name(0)} / CUDA {torch.version.cuda}" if torch.cuda.is_available() else "CPU"
+    timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    # Determine best values for auto-bolding
-    # Lower is better for: wer_norm_pct, cer_norm_pct, wer_raw_pct, cer_raw_pct, inference_time_sec, rtf, latency_ms_per_sample
-    # Higher is better for: bamibert_cosine_sim, exact_match_pct, speedup_factor
-    def pick_best(field: str, higher_is_better: bool = False):
-        vals = {
-            'parakeet-ctc-0.6b': m_parakeet.get(field, 0),
-            'whisper-large-v3-turbo': m_whisper.get(field, 0),
-            'phowhisper-large': m_pho.get(field, 0),
-        }
-        if higher_is_better:
-            best_val = max(vals.values())
-        else:
-            best_val = min(vals.values())
-        return {k: (v == best_val) for k, v in vals.items()}
+    # 2. Adaptive Leaderboard Calculation
+    models = df_metrics.to_dict(orient="records")
+    model_names = [m["model_name"] for m in models]
 
-    best_wer_norm = pick_best('wer_norm_pct', False)
-    best_cer_norm = pick_best('cer_norm_pct', False)
-    best_wer_raw = pick_best('wer_raw_pct', False)
-    best_cer_raw = pick_best('cer_raw_pct', False)
-    best_sim = pick_best('bamibert_cosine_sim', True)
-    best_em = pick_best('exact_match_pct', True)
-    best_time = pick_best('inference_time_sec', False)
-    best_rtf = pick_best('rtf', False)
-    best_speedup = pick_best('speedup_factor', True)
-    best_latency = pick_best('latency_ms_per_sample', False)
+    # Dynamically find winners (min for error/time, max for score/accuracy)
+    min_fields = ["wer_norm_pct", "cer_norm_pct", "wer_raw_pct", "cer_raw_pct", "rtf", "latency_ms_per_sample", "inference_time_sec"]
+    max_fields = ["bamibert_cosine_sim", "exact_match_pct", "speedup_factor"]
 
-    def bold_if(val, is_best: bool, suffix: str = ""):
+    best_vals = {}
+    for f in min_fields:
+        if f in df_metrics.columns:
+            best_vals[f] = df_metrics[f].min()
+    for f in max_fields:
+        if f in df_metrics.columns:
+            best_vals[f] = df_metrics[f].max()
+
+    def format_cell(m_dict, field, suffix="", is_min=True):
+        val = m_dict.get(field)
+        if pd.isna(val) or val is None:
+            return "N/A"
+        is_best = (val == best_vals.get(field))
         s = f"{val}{suffix}"
         return f"**{s}**" if is_best else s
 
-    timestamp_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    # Build Markdown Comparison Table dynamically
+    table_headers = ["Chỉ số / Metric"] + model_names + ["Tiêu chuẩn"]
+    table_divider = [":---"] + [":---:"] * len(model_names) + [":---:"]
 
-    # Pick case studies for Section 3
-    case_studies = select_case_studies(df_det)
+    rows = []
+    rows.append(["**Kiến trúc (Architecture)**"] + [str(m.get("architecture", "-")) for m in models] + ["-"])
+    rows.append(["**Số tham số (Parameters)**"] + [f"{m.get('parameters_m', '-')}M" for m in models] + ["Triệu tham số"])
+    rows.append(["**Normalized WER ↓**"] + [format_cell(m, "wer_norm_pct", "%") for m in models] + ["Càng thấp càng tốt"])
+    rows.append(["**Normalized CER ↓**"] + [format_cell(m, "cer_norm_pct", "%") for m in models] + ["Càng thấp càng tốt"])
+    rows.append(["**Raw WER ↓**"] + [format_cell(m, "wer_raw_pct", "%") for m in models] + ["Gồm dấu câu & viết hoa"])
+    rows.append(["**Raw CER ↓**"] + [format_cell(m, "cer_raw_pct", "%") for m in models] + ["Gồm dấu câu & viết hoa"])
+    rows.append(["**BamiBERT Cosine Sim ↑**"] + [format_cell(m, "bamibert_cosine_sim", "") for m in models] + ["Ngữ nghĩa [-1..1]"])
+    rows.append(["**Exact Match Rate ↑**"] + [format_cell(m, "exact_match_pct", "%") for m in models] + ["Khớp chính xác 100%"])
+    rows.append(["**Thời gian suy luận**"] + [format_cell(m, "inference_time_sec", "s") for m in models] + ["Giây"])
+    rows.append(["**Real-Time Factor (RTF) ↓**"] + [format_cell(m, "rtf", "") for m in models] + ["< 1.0 là nhanh hơn thực tế"])
+    rows.append(["**Tốc độ so với thực tế**"] + [format_cell(m, "speedup_factor", "x") for m in models] + ["Lần"])
+    rows.append(["**Độ trễ trung bình / mẫu**"] + [format_cell(m, "latency_ms_per_sample", " ms") for m in models] + ["Miligiây"])
 
-    # Compile the Markdown content
+    table_md = "| " + " | ".join(table_headers) + " |\n"
+    table_md += "| " + " | ".join(table_divider) + " |\n"
+    for r in rows:
+        table_md += "| " + " | ".join(r) + " |\n"
+
+    # Identify winners adaptively
+    fastest_model = df_metrics.loc[df_metrics["rtf"].idxmin()] if "rtf" in df_metrics.columns else None
+    best_wer_model = df_metrics.loc[df_metrics["wer_norm_pct"].idxmin()] if "wer_norm_pct" in df_metrics.columns else None
+    best_sim_model = df_metrics.loc[df_metrics["bamibert_cosine_sim"].idxmax()] if "bamibert_cosine_sim" in df_metrics.columns else None
+    best_raw_model = df_metrics.loc[df_metrics["wer_raw_pct"].idxmin()] if "wer_raw_pct" in df_metrics.columns else None
+
+    highlights = []
+    if fastest_model is not None:
+        highlights.append(f"* **Tốc độ nhanh nhất:** `{fastest_model['model_name']}` đạt RTF = **{fastest_model['rtf']}** (nhanh gấp **{fastest_model['speedup_factor']}x** thời gian thực, độ trễ **{fastest_model['latency_ms_per_sample']} ms/mẫu**).")
+    if best_wer_model is not None:
+        highlights.append(f"* **Độ chính xác từ vựng cao nhất (Normalized WER):** `{best_wer_model['model_name']}` đạt WER = **{best_wer_model['wer_norm_pct']}%** (CER = **{best_wer_model['cer_norm_pct']}%**).")
+    if best_sim_model is not None:
+        highlights.append(f"* **Độ tương đồng ngữ nghĩa cao nhất (BamiBERT):** `{best_sim_model['model_name']}` đạt điểm Cosine Similarity = **{best_sim_model['bamibert_cosine_sim']}**.")
+    if best_raw_model is not None:
+        highlights.append(f"* **Bảo toàn dấu câu và viết hoa tự nhiên (Raw WER):** `{best_raw_model['model_name']}` đạt Raw WER = **{best_raw_model['wer_raw_pct']}%**.")
+
+    # 3. Dynamic Case Studies from Data
+    case_studies_md = ""
+    if not df_det.empty and "reference_raw" in df_det.columns:
+        # Detect model prediction columns in df_det
+        pred_raw_cols = [c for c in df_det.columns if c.endswith("_pred_raw")]
+        wer_cols = [c for c in df_det.columns if c.endswith("_wer_norm")]
+
+        selected_cases = []
+
+        # Find sample with exact match across all models if possible
+        if wer_cols:
+            all_zero = df_det[(df_det[wer_cols] == 0).all(axis=1)]
+            if not all_zero.empty:
+                selected_cases.append(("Mẫu có độ chính xác tuyệt đối trên các mô hình (WER = 0%)", all_zero.iloc[0]))
+
+            # Find sample with maximum discrepancy between models
+            df_det["wer_spread"] = df_det[wer_cols].max(axis=1) - df_det[wer_cols].min(axis=1)
+            max_discrepancy = df_det.sort_values(by="wer_spread", ascending=False)
+            if not max_discrepancy.empty and max_discrepancy.iloc[0]["wer_spread"] > 0:
+                selected_cases.append(("Mẫu có độ lệch kết quả cao nhất giữa các mô hình", max_discrepancy.iloc[0]))
+
+            # Find sample with non-zero WER
+            non_zero = df_det[(df_det[wer_cols] > 0).any(axis=1)]
+            if len(non_zero) > 1:
+                selected_cases.append(("Mẫu đối chiếu thực tế bổ sung", non_zero.iloc[1]))
+
+        for title, row in selected_cases:
+            s_idx = int(row.get("sample_idx", 0))
+            dur = float(row.get("audio_duration_sec", 0))
+            ref = str(row.get("reference_raw", ""))
+
+            case_studies_md += f"#### {title} (Mẫu #{s_idx} - Thời lượng: {dur:.2f}s)\n"
+            case_studies_md += f"* **Reference (Ground Truth):** `{ref}`\n"
+            for col in pred_raw_cols:
+                m_label = col.replace("_pred_raw", "").replace("_", " ").title()
+                pred_val = str(row.get(col, ""))
+                wer_col = col.replace("_pred_raw", "_wer_norm")
+                sim_col = col.replace("_pred_raw", "_cosine_sim")
+                extra = []
+                if wer_col in row:
+                    extra.append(f"WER: {row[wer_col]}%")
+                if sim_col in row:
+                    extra.append(f"Cosine Sim: {row[sim_col]}")
+                extra_str = f" *({', '.join(extra)})*" if extra else ""
+                case_studies_md += f"* **{m_label}:** `{pred_val}`{extra_str}\n"
+            case_studies_md += "\n"
+    else:
+        case_studies_md = "*Không có file dự đoán chi tiết (`asr_predictions_detailed.csv`) để trích xuất case studies.*\n\n"
+
+    # 4. Adaptive Recommendations (Derived strictly from winning metrics)
+    rec_md = ""
+    if fastest_model is not None and best_wer_model is not None:
+        rec_md += f"1. **Ứng dụng Real-time Voice Agent (ưu tiên độ trễ & throughput):**\n"
+        rec_md += f"   * **Khuyến nghị:** `{fastest_model['model_name']}`\n"
+        rec_md += f"   * **Căn cứ số liệu:** RTF đạt **{fastest_model['rtf']}** ({fastest_model['speedup_factor']}x real-time), độ trễ **{fastest_model['latency_ms_per_sample']} ms/mẫu**, Normalized WER **{fastest_model.get('wer_norm_pct', 'N/A')}%**.\n\n"
+
+    if best_sim_model is not None and best_raw_model is not None:
+        rec_md += f"2. **Ứng dụng Ghi âm & Phân tích Sau cuộc gọi (Post-Call Analytics / Lưu trữ CRM):**\n"
+        rec_md += f"   * **Khuyến nghị:** `{best_sim_model['model_name']}`\n"
+        rec_md += f"   * **Căn cứ số liệu:** BamiBERT Cosine Sim đạt **{best_sim_model['bamibert_cosine_sim']}**, Raw WER đạt **{best_raw_model['wer_raw_pct']}%** (tự động giữ dấu câu và viết hoa).\n\n"
+
+    # Construct the entire document
     md = f"""# BÁO CÁO ĐÁNH GIÁ VÀ SO SÁNH HIỆU QUẢ CÁC MÔ HÌNH NHẬN DIỆN GIỌNG NÓI TIẾNG VIỆT (ASR)
 
 **Tác giả:** AI Speech Engineer  
 **Ngày thực hiện:** {timestamp_str}  
-**Tập dữ liệu kiểm thử:** `{dataset_name}` ({total_samples:,} mẫu kiểm thử, tổng thời lượng audio: {duration_str}, trung bình {avg_audio_sec:.2f}s/mẫu)  
+**Tập dữ liệu kiểm thử:** {dataset_info}  
 **Phần cứng kiểm thử:** {gpu_info}  
 
 ---
 
-## 1. TỔNG QUAN VÀ BẢNG KẾT QUẢ TỔNG HỢP (EXECUTIVE LEADERBOARD)
+## 1. TỔNG QUAN VÀ BẢNG KẾT QUẢ ĐỐI ĐẦU (EXECUTIVE LEADERBOARD)
 
-Cuộc đánh giá thực hiện so sánh đối đầu trực tiếp giữa 3 mô hình ASR tiêu biểu cho tiếng Việt hiện nay:
-1. **NVIDIA Parakeet-CTC 0.6B (Vietnamese)** (`nvidia/parakeet-ctc-0.6b-Vietnamese`) - Kiến trúc FastConformer-CTC.
-2. **OpenAI Whisper Large v3 Turbo** (`openai/whisper-large-v3-turbo`) - Kiến trúc Encoder-Decoder Transformer Seq2Seq (tối ưu 4 decoder layers).
-3. **VinAI PhoWhisper Large** (`vinai/PhoWhisper-large`) - Mô hình Whisper kích thước lớn được huấn luyện chuyên biệt hóa cho ngữ cảnh & phương ngữ tiếng Việt.
+Báo cáo được trích xuất và tổng hợp hoàn toàn thích ứng (adaptive) từ dữ liệu đo lường thực tế tại `{summary_csv_path.name}`.
 
 ### Bảng kết quả định lượng tổng hợp:
 
-| Chỉ số / Metric | NVIDIA Parakeet-CTC 0.6B | OpenAI Whisper Large v3 Turbo | VinAI PhoWhisper Large | Đơn vị / Tiêu chuẩn |
-| :--- | :---: | :---: | :---: | :---: |
-| **Kiến trúc (Architecture)** | FastConformer-CTC | Encoder-Decoder Seq2Seq | Encoder-Decoder Seq2Seq | - |
-| **Số tham số (Parameters)** | 600M | 809M | 1550M | Triệu tham số |
-| **Normalized WER ↓** | {bold_if(m_parakeet.get('wer_norm_pct'), best_wer_norm['parakeet-ctc-0.6b'], '%')} | {bold_if(m_whisper.get('wer_norm_pct'), best_wer_norm['whisper-large-v3-turbo'], '%')} | {bold_if(m_pho.get('wer_norm_pct'), best_wer_norm['phowhisper-large'], '%')} | Càng thấp càng tốt |
-| **Normalized CER ↓** | {bold_if(m_parakeet.get('cer_norm_pct'), best_cer_norm['parakeet-ctc-0.6b'], '%')} | {bold_if(m_whisper.get('cer_norm_pct'), best_cer_norm['whisper-large-v3-turbo'], '%')} | {bold_if(m_pho.get('cer_norm_pct'), best_cer_norm['phowhisper-large'], '%')} | Càng thấp càng tốt |
-| **Raw WER ↓** | {bold_if(m_parakeet.get('wer_raw_pct'), best_wer_raw['parakeet-ctc-0.6b'], '%')} | {bold_if(m_whisper.get('wer_raw_pct'), best_wer_raw['whisper-large-v3-turbo'], '%')} | {bold_if(m_pho.get('wer_raw_pct'), best_wer_raw['phowhisper-large'], '%')} | Đã gồm dấu câu & viết hoa |
-| **Raw CER ↓** | {bold_if(m_parakeet.get('cer_raw_pct'), best_cer_raw['parakeet-ctc-0.6b'], '%')} | {bold_if(m_whisper.get('cer_raw_pct'), best_cer_raw['whisper-large-v3-turbo'], '%')} | {bold_if(m_pho.get('cer_raw_pct'), best_cer_raw['phowhisper-large'], '%')} | Đã gồm dấu câu & viết hoa |
-| **BamiBERT Cosine Sim ↑** | {bold_if(m_parakeet.get('bamibert_cosine_sim'), best_sim['parakeet-ctc-0.6b'])} | {bold_if(m_whisper.get('bamibert_cosine_sim'), best_sim['whisper-large-v3-turbo'])} | {bold_if(m_pho.get('bamibert_cosine_sim'), best_sim['phowhisper-large'])} | Độ tương đồng ngữ nghĩa [-1..1] |
-| **Exact Match Rate ↑** | {bold_if(m_parakeet.get('exact_match_pct'), best_em['parakeet-ctc-0.6b'], '%')} | {bold_if(m_whisper.get('exact_match_pct'), best_em['whisper-large-v3-turbo'], '%')} | {bold_if(m_pho.get('exact_match_pct'), best_em['phowhisper-large'], '%')} | Tỷ lệ câu chuẩn xác 100% |
-| **Thời gian suy luận (Total Time)** | {bold_if(m_parakeet.get('inference_time_sec'), best_time['parakeet-ctc-0.6b'], 's')} | {bold_if(m_whisper.get('inference_time_sec'), best_time['whisper-large-v3-turbo'], 's')} | {bold_if(m_pho.get('inference_time_sec'), best_time['phowhisper-large'], 's')} | Giây |
-| **Real-Time Factor (RTF) ↓** | {bold_if(m_parakeet.get('rtf'), best_rtf['parakeet-ctc-0.6b'])} | {bold_if(m_whisper.get('rtf'), best_rtf['whisper-large-v3-turbo'])} | {bold_if(m_pho.get('rtf'), best_rtf['phowhisper-large'])} | < 1.0 là nhanh hơn thời gian thực |
-| **Tốc độ so với thực tế (Speedup)** | {bold_if(m_parakeet.get('speedup_factor'), best_speedup['parakeet-ctc-0.6b'], 'x')} | {bold_if(m_whisper.get('speedup_factor'), best_speedup['whisper-large-v3-turbo'], 'x')} | {bold_if(m_pho.get('speedup_factor'), best_speedup['phowhisper-large'], 'x')} | Lần |
-| **Độ trễ trung bình / mẫu** | {bold_if(m_parakeet.get('latency_ms_per_sample'), best_latency['parakeet-ctc-0.6b'], ' ms')} | {bold_if(m_whisper.get('latency_ms_per_sample'), best_latency['whisper-large-v3-turbo'], ' ms')} | {bold_if(m_pho.get('latency_ms_per_sample'), best_latency['phowhisper-large'], ' ms')} | Miligiây / mẫu |
-
-### Điểm nhấn nổi bật (Key Takeaways):
-* 🏆 **Quán quân Tốc độ & Real-Time:** **NVIDIA Parakeet-CTC 0.6B** đạt RTF kỷ lục **{m_parakeet.get('rtf')}** (nhanh gấp **{m_parakeet.get('speedup_factor')}x** thời gian thực) với độ trễ cực thấp **{m_parakeet.get('latency_ms_per_sample')} ms/mẫu**, đồng thời giữ vững vị trí số 1 về Normalized WER (**{m_parakeet.get('wer_norm_pct')}%**).
-* 🧠 **Quán quân Ngữ nghĩa & Dấu câu:** **VinAI PhoWhisper Large** đứng đầu về khả năng bảo toàn ngữ nghĩa hội thoại với điểm BamiBERT Cosine Sim đạt **{m_pho.get('bamibert_cosine_sim')}**, sinh văn bản có viết hoa và dấu câu tự nhiên nhất (Raw WER chỉ **{m_pho.get('wer_raw_pct')}%**).
-* ⚡ **Trade-off Tốc độ / Chất lượng:** Whisper Large v3 Turbo xử lý nhanh gấp đôi PhoWhisper ({m_whisper.get('speedup_factor')}x vs {m_pho.get('speedup_factor')}x), tuy nhiên gặp tỷ lệ lỗi cao hơn trên các mẫu audio ngắn hoặc có khoảng lặng kéo dài.
+{table_md}
+### Điểm nhấn số liệu thực nghiệm:
+{chr(10).join(highlights)}
 
 ---
 
-## 2. PHÂN TÍCH CHI TIẾT THEO TỪNG TIÊU CHÍ KỸ THUẬT
+## 2. PHÂN TÍCH TƯƠNG QUAN CHỈ SỐ KỸ THUẬT DỰA TRÊN DỮ LIỆU
 
-### 2.1. Độ chính xác nhận diện từ và ký tự (WER & CER)
-* **Normalized WER / CER:** Sau khi chuẩn hóa theo quy chuẩn tiếng Việt chuẩn (Unicode NFC, loại bỏ dấu câu, chữ thường, gộp khoảng trắng), mô hình **NVIDIA Parakeet-CTC 0.6B** đạt WER thấp nhất là **{m_parakeet.get('wer_norm_pct')}%**, và CER là **{m_parakeet.get('cer_norm_pct')}%**.
-* Điểm đáng lưu ý giữa kiến trúc CTC (Parakeet) và Autoregressive Seq2Seq (Whisper):
-  * **Parakeet-CTC 0.6B:** Do sử dụng hàm mất mát CTC (Connectionist Temporal Classification) trên kiến trúc FastConformer, mô hình giải mã song song (non-autoregressive), không bị hiện tượng lặp từ vô tận (*hallucination loop*) thường thấy ở Whisper khi gặp audio có khoảng lặng kéo dài.
-  * **PhoWhisper & Whisper-Turbo:** Là mô hình tự hồi quy nên có khả năng bắt ngữ cảnh câu rất mượt mà, nhưng đôi khi sinh thêm các từ đệm hoặc dấu câu không mong muốn nếu không áp dụng quy tắc chuẩn hóa chặt chẽ.
-
-### 2.2. Đánh giá ngữ nghĩa thông qua mô hình BamiBERT (Qualcomm-AI-Research/BamiBERT)
-* Tiêu chuẩn WER/CER truyền thống chỉ đếm lỗi chỉnh sửa ký tự bề mặt (Levenshtein distance). Tuy nhiên, trong các bài toán Call Center hoặc Voice Agent thực tế, một từ viết tắt hoặc từ đồng nghĩa có thể bị tính là lỗi WER nhưng ý nghĩa giao tiếp vẫn bảo toàn 100%.
-* Sử dụng mô hình **BamiBERT** (chuẩn RoBERTa huấn luyện riêng cho ngữ nghĩa tiếng Việt) để tính **Cosine Similarity** giữa vector nhúng của câu tham chiếu ($T_{{ref}}$) và câu dự đoán ($T_{{hyp}}$):
-  * **VinAI PhoWhisper Large** dẫn đầu với độ tương đồng ngữ nghĩa đạt **{m_pho.get('bamibert_cosine_sim')}**.
-  * Cả 3 mô hình đều đạt điểm Cosine Similarity rất cao (> 0.85), chứng minh các mô hình ASR hiện đại đều tái tạo tốt nội dung ngữ nghĩa cốt lõi của người nói.
-
-### 2.3. Hiệu năng tính toán, Tốc độ và Độ trễ (RTF & Throughput)
-* **Real-Time Factor (RTF):**
-  * Mô hình **NVIDIA Parakeet-CTC 0.6B** đạt RTF chỉ **{m_parakeet.get('rtf')}** (tương đương tốc độ xử lý nhanh gấp **{m_parakeet.get('speedup_factor')} lần thời gian thực**).
-  * Với độ trễ chỉ **{m_parakeet.get('latency_ms_per_sample')} ms/mẫu**, Parakeet-CTC hoàn toàn đáp ứng xuất sắc yêu cầu của hệ thống **Voice Agent thời gian thực (Real-time Full-Duplex Speech-to-Text)** theo yêu cầu TTFA ≤ 2.5s trong đề thi.
-  * Whisper Large v3 Turbo nhờ tối ưu giảm số lớp giải mã từ 32 xuống 4 lớp nên đạt tốc độ vượt trội so với PhoWhisper Large ({m_whisper.get('parameters_m')}M vs {m_pho.get('parameters_m')}M tham số).
+* **Tương quan giữa Normalized WER và Raw WER:**
+  * Raw WER luôn cao hơn Normalized WER do phản ánh thêm lỗi về dấu câu và định dạng viết hoa. Mô hình có Raw WER thấp nhất là `{best_raw_model['model_name'] if best_raw_model is not None else 'N/A'}` ({best_raw_model['wer_raw_pct'] if best_raw_model is not None else 'N/A'}%), phản ánh khả năng tái tạo văn bản tự nhiên sẵn sàng cho con người đọc mà không cần bước phục hồi dấu câu.
+* **Tương quan giữa BamiBERT Cosine Similarity và WER:**
+  * Chỉ số BamiBERT đo lường độ tương đồng ngữ nghĩa trên không gian embedding. Mô hình dẫn đầu về ngữ nghĩa là `{best_sim_model['model_name'] if best_sim_model is not None else 'N/A'}` ({best_sim_model['bamibert_cosine_sim'] if best_sim_model is not None else 'N/A'}).
+* **Tương quan giữa Real-Time Factor (RTF) và Độ trễ:**
+  * Mô hình có RTF thấp nhất là `{fastest_model['model_name'] if fastest_model is not None else 'N/A'}` với RTF **{fastest_model['rtf'] if fastest_model is not None else 'N/A'}**, xử lý nhanh hơn thực tế **{fastest_model['speedup_factor'] if fastest_model is not None else 'N/A'} lần**.
 
 ---
 
-## 3. MẪU SO SÁNH TRỰC QUAN (CASE STUDIES)
+## 3. MẪU ĐỐI SOÁNH THỰC TẾ TRÍCH XUẤT TỪ DỮ LIỆU (CASE STUDIES)
 
-Dưới đây là các ca kiểm thử điển hình được thuật toán phân loại và chọn lọc tự động từ tập dữ liệu dự đoán:
+Các mẫu dưới đây được truy vấn tự động từ tập kết quả dự đoán chi tiết:
 
-"""
+{case_studies_md}---
 
-    current_group = ""
-    for cs in case_studies:
-        if cs['group'] != current_group:
-            current_group = cs['group']
-            md += f"### {current_group}\n\n"
+## 4. KẾT LUẬN & ĐỀ XUẤT TRIỂN KHAI DỰA TRÊN DỮ LIỆU THỰC ĐO
 
-        md += f"""#### Mẫu #{cs['idx']} (Thời lượng: {cs['duration']:.2f}s)
-* **Reference (Ground Truth):** `{cs['ref']}`
-* **Parakeet-CTC:** `{cs['parakeet']}` *(WER: {cs['parakeet_wer']}%)*
-* **Whisper-Large-v3-Turbo:** `{cs['whisper']}` *(WER: {cs['whisper_wer']}%)*
-* **PhoWhisper-Large:** `{cs['pho']}` *(WER: {cs['pho_wer']}%)*
-* 💡 **Phân tích kỹ thuật:** {cs['note']}
+{rec_md}---
 
-"""
-
-    md += f"""---
-
-## 4. KẾT LUẬN VÀ KHUYẾN NGHỊ TRIỂN KHAI CHO AI SPEECH AGENT
-
-Dựa trên kết quả định lượng tổng hợp từ tập dữ liệu `{dataset_name}`, chúng tôi đưa ra khuyến nghị kiến trúc cụ thể cho các tình huống ứng dụng:
-
-### 4.1. Khuyến nghị cho Hệ thống Voice Agent Thời Gian Thực (Full-Duplex Voice Bot)
-* **Lựa chọn tối ưu:** **NVIDIA Parakeet-CTC 0.6B (Vietnamese)**
-* **Lý do kỹ thuật:**
-  * **Đáp ứng SLA độ trễ nghiêm ngặt:** Độ trễ chỉ **{m_parakeet.get('latency_ms_per_sample')} ms/mẫu** và RTF **{m_parakeet.get('rtf')}**, đảm bảo thời gian phản hồi đầu cuối (TTFA - Time to First Audio) luôn nằm dưới ngưỡng yêu cầu 2.5 giây.
-  * **Độ chính xác nhận diện từ (Normalized WER) cao nhất:** Đạt **{m_parakeet.get('wer_norm_pct')}%**, giúp bộ não LLM phía sau nhận diện đúng ý định (Intent Recognition) của người gọi.
-  * **Tiết kiệm tài nguyên GPU:** VRAM tiêu thụ chỉ ~4.9GB, cho phép chạy song song với model TTS hoặc LLM cục bộ trên cùng một GPU 8GB - 16GB.
-  * **Triệt tiêu hiện tượng lặp từ:** Nhờ hàm mất mát CTC giải mã song song, không bị kẹt vòng lặp ảo giác khi gặp khoảng lặng hoặc tiếng ồn môi trường.
-
-### 4.2. Khuyến nghị cho Hệ thống Ghi âm & Phân tích Sau Cuộc Gọi (Post-Call Analytics / Meeting Minutes)
-* **Lựa chọn tối ưu:** **VinAI PhoWhisper Large** (hoặc **OpenAI Whisper Large v3 Turbo** nếu cần ưu tiên tốc độ)
-* **Lý do kỹ thuật:**
-  * **Độ trung thực ngữ nghĩa cao nhất:** Điểm tương đồng BamiBERT đạt **{m_pho.get('bamibert_cosine_sim')}**, thể hiện khả năng nắm bắt trọn vẹn ngữ cảnh hội thoại phức tạp.
-  * **Đầy đủ dấu câu & viết hoa tự nhiên:** Raw WER chỉ **{m_pho.get('wer_raw_pct')}%**, văn bản đầu ra sạch sẽ, sẵn sàng để lưu vào CRM hoặc hiển thị cho chuyên viên giám sát chất lượng (QA) mà không cần bước phục hồi dấu câu (Punctuation Restoration).
-
-### 4.3. Kiến trúc Đề xuất: Hybrid Dual-Engine Pipeline
-Nhằm tối ưu hóa đồng thời cả độ trễ thời gian thực và chất lượng lưu trữ biên bản cuộc gọi, mô hình triển khai thực tế tối ưu là **Kiến trúc Hybrid**:
-1. **Real-time Path (M2 - Voice Bot):** Luồng audio trực tiếp từ khách hàng được đưa vào **NVIDIA Parakeet-CTC 0.6B** để sinh token tức thời cho LLM suy luận phản hồi (Streaming STT -> Streaming LLM -> TTS).
-2. **Batch / Archival Path (M1 - Post-Call):** Toàn bộ file ghi âm cuộc gọi sau khi kết thúc được chuyển sang hàng đợi nền (Celery / RabbitMQ) để **VinAI PhoWhisper Large** phiên âm hoàn chỉnh có dấu câu, phục vụ tóm tắt cuộc gọi, trích xuất thông tin khách hàng và phân tích cảm xúc (Sentiment Analysis).
-
----
-
-### Bộ dữ liệu kết quả chi tiết đi kèm:
-* 📊 **Bảng tổng hợp chỉ số:** [`asr_preprocess/results/asr_model_comparison_metrics.csv`](file:///{str(summary_csv_path).replace(chr(92), '/')})
-* 📝 **Bảng dự đoán chi tiết từng mẫu:** [`asr_preprocess/results/asr_predictions_detailed.csv`](file:///{str(detailed_csv_path).replace(chr(92), '/')})
+### Dữ liệu nguồn thực nghiệm:
+* 📊 **File chỉ số tổng hợp:** [`{summary_csv_path.name}`](file:///{str(summary_csv_path).replace(chr(92), '/')})
+* 📝 **File dự đoán chi tiết:** [`{detailed_csv_path.name}`](file:///{str(detailed_csv_path).replace(chr(92), '/')})
 """
 
     with open(output_md_path, "w", encoding="utf-8") as f:
         f.write(md)
 
-    print(f"[SUCCESS] Automatically generated report: {output_md_path}")
-    print(f"  - Total samples processed: {total_samples}")
-    print(f"  - Total audio duration: {duration_str}")
-    print(f"  - Case studies included: {len(case_studies)}")
+    print(f"[SUCCESS] Đã sinh báo cáo Markdown hoàn toàn thích ứng từ dữ liệu: {output_md_path}")
 
 def main():
-    parser = argparse.ArgumentParser(description="Auto-generate REPORT_ASR_BENCHMARK.md from evaluation CSVs")
-    parser.add_argument("--summary-csv", type=str, default=str(SUMMARY_CSV), help="Path to summary metrics CSV")
-    parser.add_argument("--detailed-csv", type=str, default=str(DETAILED_CSV), help="Path to detailed predictions CSV")
-    parser.add_argument("--output-md", type=str, default=str(OUTPUT_MD), help="Path to output markdown file")
-    parser.add_argument("--dataset-name", type=str, default="test_asr_performance.parquet", help="Dataset name display")
+    parser = argparse.ArgumentParser(description="Sinh báo cáo ASR thích ứng hoàn toàn từ CSV kết quả")
+    parser.add_argument("--summary-csv", type=str, default=str(SUMMARY_CSV), help="Đường dẫn file summary metrics CSV")
+    parser.add_argument("--detailed-csv", type=str, default=str(DETAILED_CSV), help="Đường dẫn file detailed predictions CSV")
+    parser.add_argument("--output-md", type=str, default=str(OUTPUT_MD), help="Đường dẫn file output MD")
+    parser.add_argument("--dataset-name", type=str, default="test_asr_performance.parquet", help="Tên hiển thị của dataset")
     args = parser.parse_args()
 
     generate_report(
