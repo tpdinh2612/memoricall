@@ -57,7 +57,7 @@ pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.
 
 ### Bước 3: Cài đặt các thư viện phụ thuộc từ `requirements.txt`
 ```powershell
-pip install -r asr_preprocess/requirements.txt
+pip install -r requirements.txt
 ```
 
 ---
@@ -83,13 +83,13 @@ Hệ thống hỗ trợ 2 chế độ đánh giá linh hoạt thông qua tham s�
 #### Chế độ A: Chạy Thử nghiệm Nhanh (Smoke Test - 200 mẫu)
 Phù hợp để kiểm tra pipeline, kiểm tra tương thích phần cứng và lấy mẫu đối chiếu nhanh trong khoảng ~2.5 phút:
 ```powershell
-.\.venv\Scripts\python.exe asr_preprocess\src\evaluate_asr.py --samples 200
+.\.venv\Scripts\python.exe src\evaluate_asr.py --samples 200
 ```
 
 #### Chế độ B: Chạy Đánh giá Trên Toàn Bộ Tập Dữ Liệu (Full Dataset - 7.500 mẫu)
 Chạy trên toàn bộ 7.500 mẫu dữ liệu kiểm thử (~5.34 giờ audio):
 ```powershell
-.\.venv\Scripts\python.exe asr_preprocess\src\evaluate_asr.py --samples -1
+.\.venv\Scripts\python.exe src\evaluate_asr.py --samples -1
 ```
 
 > [!TIP]
@@ -107,7 +107,7 @@ Khi script `evaluate_asr.py` chạy xong, nó sẽ **tự động gọi** `gener
 
 Ngoài ra, nếu bạn muốn tinh chỉnh giao diện báo cáo hoặc sinh lại báo cáo từ kết quả CSV đã có mà **không cần chạy lại inference**, chỉ cần thực thi:
 ```powershell
-.\.venv\Scripts\python.exe asr_preprocess\src\generate_report.py
+.\.venv\Scripts\python.exe src\generate_report.py
 ```
 
 Báo cáo được sinh tự động với các tính năng thông minh:
