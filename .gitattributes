@@ -3,3 +3,18 @@
 data/btc/** -text
 # This generated manifest is ours, not an original BTC source.
 data/btc/SOURCE_MANIFEST.json text eol=lf
+# Original BTC package on main; application schemas use the default LF rule.
+catalog/** -text
+policy/** -text
+eval/** -text
+asr/** -text
+rag/** -text
+simulator/** -text
+test_set/** -text
+DIEU-CHINH-DE.md -text
+GIAI-DAP-MENTOR.md -text
+schemas/call_brief.schema.json -text
+schemas/handoff_brief.schema.json -text
+schemas/tools.schema.json -text
+schemas/trace_log.schema.json -text
+schemas/scenario_format.md -text

@@ -45,7 +45,9 @@ def backfill_seed_episodes(conn: psycopg.Connection, nid: str) -> None:
           'customer_id',customer_id,'need_id',need_id,'call_date',call_date::text,
           'revision',1,'summary',COALESCE(summary,''),'outcome',outcome,
           'fact_ids','[]'::jsonb,'advice','[]'::jsonb,'open_items','[]'::jsonb,'source',source)
-        FROM memory.sessions WHERE namespace_id=%s AND source->>'kind'='seed'
+        FROM memory.sessions s WHERE namespace_id=%s AND source->>'kind'='seed'
+        AND NOT EXISTS (SELECT 1 FROM memory.memory_deletions d
+            WHERE d.namespace_id=s.namespace_id AND d.customer_id=s.customer_id)
         ON CONFLICT DO NOTHING""",
         (nid,),
     )

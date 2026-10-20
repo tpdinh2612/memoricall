@@ -23,8 +23,8 @@ JSON Schema để đưa trực tiếp vào validator tổng quát. CallBrief, Ha
 
 | Boundary | Provider → consumer | Contract / fixture |
 |---|---|---|
-| Hội thoại có cấu trúc | Vinh → Minh Anh/Đình | `structured_conversation.schema.json`; `fixtures/contracts/v1/two_session.json` |
-| Lifecycle, observation, advice, tool result | Đình/Vinh → Memory | `memory_event.schema.json` |
+| Hội thoại có cấu trúc | NLP → Memory/Harness | `structured_conversation.schema.json`; `fixtures/contracts/v1/two_session.json` |
+| Lifecycle, observation, advice, tool result | Harness/NLP → Memory | `memory_event.schema.json` |
 | Lệnh ghi đã được Memory chấp nhận | Policy nội bộ → repository | `memory_fact_command.schema.json` |
 | Kết quả transaction | Memory → harness | `memory_write_ack.schema.json` |
 | Đọc context | Harness → Memory → harness | `context_read.schema.json`, `context_packet.schema.json` |
@@ -44,12 +44,13 @@ candidate_facts. Turn index là số nguyên tăng dần, không sort theo chu�
 CandidateFact chứa key/value/unit, scope_hint, subject, polarity, certainty, confidence và nguồn
 session/turn. VND là integer, m2 là số dương, flags boolean, size/SKU string. Confidence trong [0,1]
 là thông tin NLP, không phải quyền approve hoặc ngưỡng BTC. Candidate chưa được tự ghi active.
-MEM-003 sẽ chọn promote/hold/supersede theo policy. MEM-002 chỉ lưu candidates ở Working và thực thi
+`MemoryPolicy` chọn promote/hold/supersede theo rule cấu hình của MEM-003. Repository MEM-002 lưu candidates ở Working và thực thi
 FactCommand từ caller Memory nội bộ. `approved`, evaluator labels và key ngoài contract bị từ chối.
 
 `null` chỉ hợp lệ ở field khai báo nullable. Field omitted không có nghĩa xóa fact cũ.
 Xóa nghiệp vụ là command `delete`, chuyển fact sang `retracted`, giữ audit và khoảng hiệu lực.
-GDPR/full customer deletion và TTL thuộc M2.
+`DeleteMemoryRequest` hỗ trợ xóa memory hội thoại trong namespace; `FreshnessConfig` kiểm soát
+tuổi fact khi tạo brief. Account deletion và TTL/poisoning đầy đủ thuộc M2-002.
 
 ## Event, command và phản hồi
 
@@ -68,7 +69,8 @@ harness local tin cậy cung cấp; repository không gọi lại business tool 
 
 WriteAck trả event_id, status, revision, writes và warnings. Hiện thực thành công dùng `applied` hoặc
 `duplicate`; schema dành sẵn `held/rejected` cho service policy. Lỗi repository là exception có code,
-không trả một acknowledgement thành công giả. Adapter dịch lỗi sang response của transport sau này.
+không trả một acknowledgement thành công giả. API hiện tại trả exception cho caller Python;
+ánh xạ lỗi sang response MCP chưa được triển khai.
 
 | Code | Ý nghĩa |
 |---|---|
@@ -119,3 +121,7 @@ Các negative fixtures bao gồm version không hỗ trợ, evaluator labels tro
 kiểu tiền hoặc đơn vị không hợp lệ, thiếu provenance, source không khớp session và PII chưa che.
 Tests trong `tests/test_pm003_contracts.py` kiểm tra round-trip payload, tương thích record MEM-001,
 required fields của BTC, ngày nghiệp vụ, lựa chọn ASR input và tính độc lập của mock tool state.
+
+Contracts dịch vụ gồm `memory_policy_result.schema.json`, `delete_memory_request.schema.json`,
+`delete_memory_ack.schema.json`, `write_policy_config.schema.json` và `freshness_config.schema.json`.
+Các cấu hình confidence/TTL là rule nội bộ; Observation từ NLP không mang quyền sửa cấu hình policy.
