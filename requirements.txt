@@ -1,0 +1,30 @@
+# ==============================================================================
+# ASR Vietnamese Benchmark Pipeline - Requirements
+# Python >= 3.10 (Tested on Python 3.12, Windows 11, CUDA 12.4)
+# ==============================================================================
+
+# --- Deep Learning Core (PyTorch with CUDA 12.4) ---
+# NOTE: For CUDA-accelerated PyTorch on Windows, install via:
+# pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+torch>=2.4.0
+torchaudio>=2.4.0
+
+# --- Hugging Face & Transformers Ecosystem ---
+transformers>=4.45.0
+huggingface-hub>=0.22.0
+tokenizers>=0.19.0
+accelerate>=0.30.0
+
+# --- NVIDIA NeMo Toolkit (for FastConformer Parakeet-CTC) ---
+nemo-toolkit>=3.0.0
+pytorch-lightning>=2.0.0
+
+# --- Audio Processing & I/O ---
+soundfile>=0.12.1
+scipy>=1.10.0
+
+# --- Data Processing, Metrics & Benchmark ---
+pandas>=2.0.0
+pyarrow>=15.0.0
+numpy>=1.26.0
+jiwer>=3.0.0
