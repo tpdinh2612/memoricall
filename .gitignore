@@ -1,0 +1,4 @@
+models/
+**/*.parquet
+**/*.tar.gz
+__pycache__/
