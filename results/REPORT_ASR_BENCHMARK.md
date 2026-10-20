@@ -1,7 +1,7 @@
 # BÁO CÁO ĐÁNH GIÁ VÀ SO SÁNH HIỆU QUẢ CÁC MÔ HÌNH NHẬN DIỆN GIỌNG NÓI TIẾNG VIỆT (ASR)
 
 **Tác giả:** AI Speech Engineer  
-**Ngày thực hiện:** 2026-10-20 11:43:44  
+**Ngày thực hiện:** 2026-10-20 11:51:47  
 **Tập dữ liệu kiểm thử:** `test_asr_performance.parquet` (7,500 mẫu kiểm thử, tổng thời lượng audio: 5h 20m 4.7s (5.33 giờ), trung bình 2.56s/mẫu)  
 **Phần cứng kiểm thử:** NVIDIA GeForce RTX 3070 Laptop GPU / CUDA 12.4  
 
@@ -23,13 +23,13 @@ Báo cáo được trích xuất và tổng hợp hoàn toàn thích ứng (adap
 | **Raw CER ↓** | 10.77% | 40.33% | **10.64%** | Gồm dấu câu & viết hoa |
 | **BamiBERT Cosine Sim ↑** | 0.9076 | 0.8525 | **0.9373** | Ngữ nghĩa [-1..1] |
 | **Exact Match Rate ↑** | 51.65% | 42.0% | **54.0%** | Khớp chính xác 100% |
-| **Thời gian suy luận** | 133.05s | **49.76s** | 101.81s | Giây |
-| **Real-Time Factor (RTF) ↓** | **0.0069** | 0.0962 | 0.1969 | < 1.0 là nhanh hơn thực tế |
-| **Tốc độ so với thực tế** | **144.3x** | 10.4x | 5.1x | Lần |
-| **Độ trễ trung bình / mẫu** | **17.7 ms** | 248.8 ms | 509.1 ms | Miligiây |
+| **Thời gian suy luận** | 162.68s | **49.76s** | 101.81s | Giây |
+| **Real-Time Factor (RTF) ↓** | **0.0085** | 0.0962 | 0.1969 | < 1.0 là nhanh hơn thực tế |
+| **Tốc độ so với thực tế** | **118.1x** | 10.4x | 5.1x | Lần |
+| **Độ trễ trung bình / mẫu** | **21.7 ms** | 248.8 ms | 509.1 ms | Miligiây |
 
 ### Điểm nhấn số liệu thực nghiệm:
-* **Tốc độ nhanh nhất:** `NVIDIA Parakeet-CTC 0.6B (Vietnamese)` đạt RTF = **0.0069** (nhanh gấp **144.3x** thời gian thực, độ trễ **17.7 ms/mẫu**).
+* **Tốc độ nhanh nhất:** `NVIDIA Parakeet-CTC 0.6B (Vietnamese)` đạt RTF = **0.0085** (nhanh gấp **118.1x** thời gian thực, độ trễ **21.7 ms/mẫu**).
 * **Độ chính xác từ vựng cao nhất (Normalized WER):** `NVIDIA Parakeet-CTC 0.6B (Vietnamese)` đạt WER = **7.94%** (CER = **4.77%**).
 * **Độ tương đồng ngữ nghĩa cao nhất (BamiBERT):** `VinAI PhoWhisper Large` đạt điểm Cosine Similarity = **0.9373**.
 * **Bảo toàn dấu câu và viết hoa tự nhiên (Raw WER):** `VinAI PhoWhisper Large` đạt Raw WER = **19.35%**.
@@ -43,7 +43,7 @@ Báo cáo được trích xuất và tổng hợp hoàn toàn thích ứng (adap
 * **Tương quan giữa BamiBERT Cosine Similarity và WER:**
   * Chỉ số BamiBERT đo lường độ tương đồng ngữ nghĩa trên không gian embedding. Mô hình dẫn đầu về ngữ nghĩa là `VinAI PhoWhisper Large` (0.9373).
 * **Tương quan giữa Real-Time Factor (RTF) và Độ trễ:**
-  * Mô hình có RTF thấp nhất là `NVIDIA Parakeet-CTC 0.6B (Vietnamese)` với RTF **0.0069**, xử lý nhanh hơn thực tế **144.3 lần**.
+  * Mô hình có RTF thấp nhất là `NVIDIA Parakeet-CTC 0.6B (Vietnamese)` với RTF **0.0085**, xử lý nhanh hơn thực tế **118.1 lần**.
 
 ---
 
@@ -65,7 +65,7 @@ Các mẫu dưới đây được truy vấn tự động từ tập kết quả
 
 1. **Ứng dụng Real-time Voice Agent (ưu tiên độ trễ & throughput):**
    * **Khuyến nghị:** `NVIDIA Parakeet-CTC 0.6B (Vietnamese)`
-   * **Căn cứ số liệu:** RTF đạt **0.0069** (144.3x real-time), độ trễ **17.7 ms/mẫu**, Normalized WER **7.94%**.
+   * **Căn cứ số liệu:** RTF đạt **0.0085** (118.1x real-time), độ trễ **21.7 ms/mẫu**, Normalized WER **7.94%**.
 
 2. **Ứng dụng Ghi âm & Phân tích Sau cuộc gọi (Post-Call Analytics / Lưu trữ CRM):**
    * **Khuyến nghị:** `VinAI PhoWhisper Large`
