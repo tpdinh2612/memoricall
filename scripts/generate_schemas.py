@@ -4,6 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
+from src.contracts.context import ContextPacket, ContextRead
+from src.contracts.conversation import StructuredConversation
+from src.contracts.events import FactCommand, MemoryEvent, WriteAck
+from src.contracts.records import RepositoryRecord
 from src.memory.models import IdentityRequest, IdentityResult, MemoryRecord
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,9 +16,16 @@ ROOT = Path(__file__).resolve().parents[1]
 def contracts() -> dict[str, dict]:
     result = {}
     for filename, model in [
-        ("memory_record", MemoryRecord),
+        ("memory_record", RepositoryRecord),
+        ("memory_record_legacy", MemoryRecord),
         ("identity_request", IdentityRequest),
         ("identity_result", IdentityResult),
+        ("structured_conversation", StructuredConversation),
+        ("memory_event", MemoryEvent),
+        ("memory_fact_command", FactCommand),
+        ("memory_write_ack", WriteAck),
+        ("context_read", ContextRead),
+        ("context_packet", ContextPacket),
     ]:
         schema = model.model_json_schema()
         schema["$schema"] = "https://json-schema.org/draft/2020-12/schema"
@@ -39,6 +50,44 @@ def contracts() -> dict[str, dict]:
                 {
                     "if": {"properties": {"key": {"not": {"enum": list(types)}}}},
                     "then": {"properties": {"value": {"type": "string", "pattern": r"\S"}}},
+                }
+            )
+            fact["allOf"].append(
+                {
+                    "if": {"properties": {"key": {"const": "order_id"}}},
+                    "then": {
+                        "properties": {
+                            "source": {"properties": {"kind": {"enum": ["seed", "tool"]}}}
+                        }
+                    },
+                }
+            )
+        if "CandidateFact" in schema.get("$defs", {}):
+            candidate = schema["$defs"]["CandidateFact"]
+            typed = {
+                "budget_vnd": ({"type": "integer", "minimum": 0}, {"const": "VND"}),
+                "room_area_m2": ({"type": "number", "exclusiveMinimum": 0}, {"const": "m2"}),
+                "has_children": ({"type": "boolean"}, {"type": "null"}),
+            }
+            candidate["allOf"] = [
+                {
+                    "if": {"properties": {"key": {"const": key}}},
+                    "then": {
+                        "properties": {"value": v, "unit": u},
+                        "required": ["unit"] if key != "has_children" else [],
+                    },
+                }
+                for key, (v, u) in typed.items()
+            ]
+            candidate["allOf"].append(
+                {
+                    "if": {"properties": {"key": {"not": {"enum": list(typed)}}}},
+                    "then": {
+                        "properties": {
+                            "value": {"type": "string", "pattern": r"\S"},
+                            "unit": {"type": "null"},
+                        }
+                    },
                 }
             )
             fact["allOf"].append(

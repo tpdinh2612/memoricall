@@ -1,7 +1,8 @@
 # Memory data model và customer identity
 
-Tài liệu mô tả thiết kế và phạm vi triển khai **MEM-001 — Customer identity và memory data model**.
-Phiên bản contract nội bộ: **1.0**. Mốc kiểm chứng: **16/10/2026**.
+Mô hình dữ liệu gồm Customer, IdentityMapping, Session, Fact, WorkingState và Episode.
+Các thành phần sử dụng contract nội bộ **1.0** và lưu trữ trên PostgreSQL.
+Hành vi truy xuất và cập nhật được mô tả tại [Memory repository](memory_repository.md).
 
 ## Công nghệ và quản lý contract
 
@@ -9,7 +10,7 @@ Module sử dụng PostgreSQL 17 + pgvector, Python 3.12, Pydantic v2 và Psycop
 Docker image được khóa digest trong compose.yaml; SQL migration có version và checksum.
 MEM-001 cung cấp model, seed adapter và identity lookup độc lập với framework agent.
 
-- Contract nội bộ sử dụng `schema_version="1.0"`; thiết kế W1 `0.1` là bản đề xuất trước đó.
+- Contract nội bộ sử dụng `schema_version="1.0"`.
 - Models Pydantic là nguồn sinh JSON Schema; script verification kiểm tra schema drift.
 - JSON Schema kiểm tra cấu trúc, kiểu dữ liệu, format và key/value rules. Model bổ sung validation
   thời gian/scope; PostgreSQL kiểm tra quan hệ giữa các bản ghi và constraints lưu trữ.
@@ -31,9 +32,13 @@ MEM-001 cung cấp model, seed adapter và identity lookup độc lập với fr
 | memory.facts | Typed value JSONB, scope/subject, status, validity và supersedes |
 | memory.seed_imports | Checksum import, version, counts và thời điểm import |
 | memory.schema_migrations | Version/checksum migration |
+| memory.working_states | Snapshot từng lượt, revision, pending/accepted và tool/advice state |
+| memory.episodes | Một bản tóm tắt có nguồn theo namespace/session |
+| memory.event_receipts | Payload hash và acknowledgement để retry không ghi trùng |
+| memory.write_audit | Mutations, source, event/turn và revision |
 
 Customer có nhiều identity mapping, session và fact. Session chưa xác định customer có thể giữ
-customer_id=null. Profile là tập/view fact hợp lệ; repository Profile/Episode/Working đầy đủ thuộc MEM-002.
+customer_id=null. Profile là projection fact hợp lệ; repository ba lớp đã có trong MEM-002.
 
 Source seed chứa file/record_ref/hash. Source customer chứa session/turn; source tool chứa
 session/tool_call/result ref. Các phiên seed chỉ có ngày được lưu với started_at/ended_at=null.
@@ -41,7 +46,7 @@ valid_from/to biểu diễn hiệu lực fact; observed_at biểu diễn thời 
 
 Database chặn fact supersedes khác khách/scope/subject/key, self-link, khoảng hiệu lực ngược,
 hai scalar fact active cùng scope/key, sai kiểu budget/room/boolean và foreign key sai namespace.
-Transaction supersede thực tế, chống event retry và confidence/polarity policy thuộc MEM-003.
+Transaction supersede và chống event retry nằm trong MEM-002. Confidence/polarity policy thuộc MEM-003.
 Hàm insert_fact phục vụ validated insertion và constraint tests. API memory.write được đóng gói
 trong mcp-memory ở mốc MEM-005.
 
@@ -58,6 +63,7 @@ trong mcp-memory ở mốc MEM-005.
 
 Seed hiện tại được nạp thành **50 customers, 92 mappings** (50 phone, 25 Zalo, 17 FB),
 **3 historical sessions và 0 fact suy diễn**. Summary được giữ dưới dạng lịch sử có nguồn.
+Migration 0002/import adapter tạo ba Episode tương ứng cùng session ID, không nhân số phiên.
 
 Import chạy trong transaction, khóa namespace khi import đồng thời. Cùng seed/checksum trả
 duplicate; seed khác checksum bị từ chối trong cùng namespace để bảo toàn dữ liệu runtime.
@@ -88,23 +94,20 @@ seed_history(request) thực hiện resolve trước khi đọc lịch sử, tr�
 config là baseline_no_memory. Customer ID do client khai không thay thế bước resolve.
 Baseline vẫn có customer lookup nhưng không nhận history xuyên phiên qua API này.
 
-Nhận diện bằng seed phục vụ mô phỏng. Authentication, permission và session binding thuộc lớp
-tích hợp; MEM-001 chưa triển khai OTP hoặc voiceprint.
+Nhận diện bằng seed phục vụ mô phỏng. MEM-002 kiểm tra binding qua resolver khi open/read session.
+Authentication/permission từ xa, OTP và voiceprint không thuộc repository local.
 
-## Kiểm chứng và các mốc tích hợp
+## Các thành phần đã triển khai
 
-[Báo cáo MEM-001](../reports/mem001_verification.json) tại mốc 16/10/2026 ghi nhận
-**71 tests pass, 0 failure/error/skip**, cùng lint, Pyright và schema drift pass.
-Coverage gồm seed mapping, import lặp/đồng thời, rollback, identity conflict/shared phone,
-namespace/full-baseline isolation và fact constraints trên PostgreSQL thật.
+| Thành phần | Nội dung |
+|---|---|
+| Customer và identity | CRM seed adapter, mapping phone/Zalo/FB và conservative identity resolution |
+| Session | Business date, trạng thái phiên và binding với customer đã resolve |
+| Fact | Kiểu dữ liệu theo key, scope/subject, provenance, status và khoảng hiệu lực |
+| Working | Snapshot từng lượt, pending candidates, accepted facts, advice và tool states |
+| Episodic | Lịch sử phiên có nguồn, summary/outcome, fact references và open items |
+| Contracts | Models và JSON Schema cho conversation, events, commands, acknowledgements và context |
+| Transaction | Atomic supersede/retract, revision, event receipts và write audit |
 
-- PM-003: contract chung NLP–Memory–Agent, structured conversation/event schema và ID ownership.
-- MEM-002: ba lớp store, event ID, revision và attach session đã xác minh.
-- MEM-003: policy confidence/polarity/update/confirmation; current scope từ harness.
-- MEM-004: build CallBrief đúng BTC, freshness thực và latency.
-- MEM-005: mcp-memory read/write; auth/permission/session binding.
-- AGT-002: registry và adapter nghiệp vụ giữ đúng tên và chữ ký hàm BTC.
-- M2: policy chunks/vector retrieval/TTL/deletion; pgvector đã sẵn, chưa ingest RAG corpus.
-
-Báo cáo MEM-001 xác nhận module độc lập và PostgreSQL integration. Tích hợp với NLP/harness thực tế,
-Call Brief latency và các KPI RQR/CCR/TSR được kiểm chứng ở các mốc tương ứng.
+Tests bao phủ seed mapping, import lặp/đồng thời, rollback, identity conflict/shared phone,
+namespace/full-baseline isolation và fact constraints trên PostgreSQL.

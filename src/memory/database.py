@@ -1,4 +1,4 @@
-"""Minimal persistence for MEM-001 seed/identity; full repository is MEM-002."""
+"""Checksummed ordered migrations and immutable BTC seed/identity persistence."""
 
 from __future__ import annotations
 
@@ -17,25 +17,38 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def migrate(dsn: str) -> None:
-    migration = (
-        (ROOT / "migrations/0001_memory_identity.sql").read_text(encoding="utf-8").encode("utf-8")
-    )
-    digest = hashlib.sha256(migration).hexdigest()
     with psycopg.connect(dsn) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(16001001)")
         conn.execute("CREATE SCHEMA IF NOT EXISTS memory")
         conn.execute("""CREATE TABLE IF NOT EXISTS memory.schema_migrations
                      (version text PRIMARY KEY, sha256 text NOT NULL)""")
-        old = conn.execute(
-            "SELECT sha256 FROM memory.schema_migrations WHERE version='0001'"
-        ).fetchone()
-        if old:
-            if old[0] != digest:
-                raise ValueError("applied migration checksum changed; add a new migration")
-            return
-        # Trusted repository migration, not a query assembled from external input.
-        conn.execute(migration)
-        conn.execute("INSERT INTO memory.schema_migrations VALUES ('0001', %s)", (digest,))
+        for path in sorted((ROOT / "migrations").glob("[0-9][0-9][0-9][0-9]_*.sql")):
+            version = path.name.split("_", 1)[0]
+            migration = path.read_text(encoding="utf-8").encode("utf-8")
+            digest = hashlib.sha256(migration).hexdigest()
+            old = conn.execute(
+                "SELECT sha256 FROM memory.schema_migrations WHERE version=%s", (version,)
+            ).fetchone()
+            if old:
+                if old[0] != digest:
+                    raise ValueError("applied migration checksum changed; add a new migration")
+                continue
+            conn.execute(migration)
+            conn.execute("INSERT INTO memory.schema_migrations VALUES (%s,%s)", (version, digest))
+
+
+def backfill_seed_episodes(conn: psycopg.Connection, nid: str) -> None:
+    conn.execute(
+        """INSERT INTO memory.episodes
+        SELECT namespace_id,session_id,jsonb_build_object(
+          'schema_version','1.0','record_type','episode','session_id',session_id,
+          'customer_id',customer_id,'need_id',need_id,'call_date',call_date::text,
+          'revision',1,'summary',COALESCE(summary,''),'outcome',outcome,
+          'fact_ids','[]'::jsonb,'advice','[]'::jsonb,'open_items','[]'::jsonb,'source',source)
+        FROM memory.sessions WHERE namespace_id=%s AND source->>'kind'='seed'
+        ON CONFLICT DO NOTHING""",
+        (nid,),
+    )
 
 
 class SeedStore:
@@ -64,6 +77,7 @@ class SeedStore:
                     raise ValueError(
                         "seed changed; use a new namespace, do not overwrite runtime memory"
                     )
+                backfill_seed_episodes(conn, nid)
                 return {"status": "duplicate", "counts": old[1]}
             for c in bundle.customers:
                 conn.execute(
@@ -115,6 +129,7 @@ class SeedStore:
                 " VALUES (%s,%s,%s,%s)",
                 (nid, bundle.sha256, VERSION, Jsonb(bundle.counts())),
             )
+            backfill_seed_episodes(conn, nid)
         return {"status": "imported", "counts": bundle.counts()}
 
     def resolve(self, request: IdentityRequest) -> IdentityResult:

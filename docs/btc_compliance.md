@@ -1,18 +1,18 @@
-# Đối chiếu yêu cầu BTC — MEM-001
+# Đối chiếu yêu cầu BTC — Memory và contracts
 
-Tài liệu tổng hợp yêu cầu, cách triển khai và bằng chứng kiểm chứng của
-**MEM-001 — Customer identity và memory data model**. Mốc kiểm chứng: **16/10/2026**.
+Các thành phần Memory và contracts sử dụng dữ liệu, schema và mock tools của BTC.
+Phần triển khai gồm ingest CRM seed, identity resolution, store ba lớp và contract giao tiếp
+NLP–Memory–Harness.
 
 ## Nguồn yêu cầu
 
-- project_plan_sudo_code_2026.xlsx: Master Task Plan dòng 16, Member 2 dòng 5,
-  Integration & API Contracts — contract identity INT-002.
-- Biên bản họp 15/10/2026: lựa chọn database phù hợp và ingest dữ liệu dựa trên mẫu/chuẩn BTC.
 - [README dữ liệu BTC](../data/btc/README.md), [điều chỉnh đề](../data/btc/DIEU-CHINH-DE.md)
   và [giải đáp mentor](../data/btc/GIAI-DAP-MENTOR.md).
-
-Contract identity INT-002 và task vertical slice INT-002 là hai mục riêng trong workbook.
-Kế hoạch và biên bản họp là nguồn quản lý dự án, không nằm trong subset BTC của repository.
+- [Scenario format](../data/btc/schemas/scenario_format.md),
+  [tools](../data/btc/schemas/tools.schema.json),
+  [CallBrief](../data/btc/schemas/call_brief.schema.json),
+  [HandoffBrief](../data/btc/schemas/handoff_brief.schema.json) và
+  [trace](../data/btc/schemas/trace_log.schema.json).
 
 ## Đối chiếu triển khai
 
@@ -25,15 +25,19 @@ Kế hoạch và biên bản họp là nguồn quản lý dự án, không nằm
 | Tools tên/args/kết quả BTC | Raw mock không sửa, kiểm tra raw ambiguous; registry thuộc AGT-002 |
 | Scenario / evaluator labels | Ground truth/must_not_ask/success_if tách khỏi runtime Memory |
 | Trace/Handoff schemas BTC | Copy nguyên byte; xuất trace/handoff runtime ở task sau |
-| Local PII và model/export boundary | Lookup local dùng raw identifier; CLI/report/model_view không xuất chúng |
+| Local PII và model/export boundary | Lookup local dùng raw identifier; CLI/model_view loại identifiers và history ứng viên |
 | Full/baseline cùng điều kiện | Namespace/config isolation; baseline history API trả rỗng |
 | PostgreSQL + pgvector | Migration bật extension; integration test thực thi vector distance |
 | Ngày nghiệp vụ | Session.call_date lấy từ seed; không thay bằng ngày máy |
+| Working mỗi lượt | Observation event persist ngay; get snapshot cho handoff |
+| Profile/Episodic có nguồn | Fact projection theo scope/as_of; Episode giữ session/turn hoặc seed ref |
+| Set/get/list/supersede | Repository có primitive, atomic revision/receipt/audit và retract |
+| Contract-first fixtures | StructuredConversation/MemoryEvent/FactCommand/WriteAck, flow hai phiên, negative cases |
+| BTC output schemas | Validate samples CallBrief/Handoff/trace bằng bản gốc; trace_writes chỉ xuất mutation thật |
 
-Các đầu ra chính nằm tại [models.py](../src/memory/models.py),
-[memory_record.schema.json](../schemas/memory_record.schema.json),
-[seed_adapter.py](../src/memory/seed_adapter.py) và
-[SQL migration](../migrations/0001_memory_identity.sql).
+Các thành phần chính gồm [models](../src/memory/models.py),
+[contracts](../src/contracts/), [seed adapter](../src/memory/seed_adapter.py),
+[repository](../src/memory/repository.py) và [migrations](../migrations/).
 
 ## Bảo toàn schema và dữ liệu nguồn
 
@@ -42,39 +46,35 @@ Git attributes bảo toàn line endings của dữ liệu nguồn. Internal mode
 CallBrief schema mô tả output brief, không phải schema bảng database Memory.
 
 `scenario_format.md` là tài liệu mô tả format; `tools.schema.json` là danh mục contract tool dạng mô tả.
-Hai nguồn này không phải JSON Schema object tổng quát. Phạm vi kiểm chứng MEM-001 không bao gồm
-validation toàn bộ tool/scenario runtime. Các schema CallBrief/Handoff/trace giữ nguyên bản BTC.
+Hai nguồn này mô tả cấu trúc scenario và danh mục tool. Các schema CallBrief/Handoff/trace là
+JSON Schema dùng để validate payload tương ứng trong adapter và fixtures.
 
 Database sử dụng **PostgreSQL + pgvector**. Kết quả ingest gồm **50 customers, 92 identity mappings
 và 3 historical sessions**. Adapter giữ summary dưới dạng lịch sử có nguồn; số fact suy diễn bằng 0.
 
 ## Identity và ranh giới dữ liệu
 
-Tests sử dụng seed synthetic của BTC. Repository chứa subset dữ liệu phục vụ MEM-001; audio,
+Tests sử dụng seed synthetic của BTC. Repository chứa dữ liệu tham chiếu cho Memory/contracts; audio,
 policy corpus, public scenarios và reference evaluator đầy đủ chưa nằm trong subset này.
 
-Raw identifiers phục vụ lookup local. CLI, model_view và báo cáo kiểm chứng không xuất raw identifiers,
+Raw identifiers phục vụ lookup local. CLI và model_view không xuất raw identifiers,
 lịch sử ứng viên hoặc DSN. Identity chưa rõ trả history rỗng; baseline lookup customer vẫn hoạt động
 nhưng không nhận history xuyên phiên qua API seed_history.
 
-Nhận diện seed phục vụ môi trường mô phỏng, chưa bao gồm authentication người dùng, OTP/voiceprint
-hoặc session binding đầy đủ của lớp tích hợp.
+Repository kiểm tra session binding qua identity resolver khi mở và đọc phiên. Authentication
+người dùng, OTP/voiceprint và quyền truy cập từ xa thuộc lớp tích hợp.
 
-## Kết quả kiểm chứng và phạm vi bàn giao
+## Phạm vi kiểm thử
 
-[Báo cáo MEM-001](../reports/mem001_verification.json) tại mốc 16/10/2026:
-
-| Kiểm tra | Kết quả |
+| Nhóm kiểm thử | Nội dung |
 |---|---|
-| Ruff lint và format | Pass |
-| Pyright cho src/ | Pass |
-| Schema drift | Pass |
-| Unit và PostgreSQL integration tests | 71 pass, 0 failure/error/skip |
-| Import lặp | Duplicate, không tăng số record |
-| C034/C035 chung SĐT | Ambiguous, history count bằng 0 |
-| pgvector | Extension hoạt động; vector distance test pass |
+| Dữ liệu nguồn | Checksum BTC, số lượng seed và mapping từng trường |
+| Identity | Unique match, not_found, shared phone, conflict và invalid input |
+| Contracts | Schema drift, required fields BTC, positive/negative fixtures và provenance |
+| Store | Working từng lượt, Profile theo scope/as_of và Episodic history |
+| Transaction | Atomic batch, rollback, supersede/retract, retry và concurrent writers |
+| Isolation và PII | Tách namespace/full-baseline, chặn history ứng viên và PII chưa che |
+| Database | Cài đặt mới, nâng cấp migration, ràng buộc dữ liệu và pgvector distance |
 
-Các kết quả xác nhận model/schema, seed adapter và identity behavior trong phạm vi MEM-001.
-Store ba lớp đầy đủ, update policy, Call Brief latency, MCP transport, pipeline agent và KPI toàn hệ
-thống thuộc các mốc tiếp theo. Review contract PM-003 và tích hợp NLP–Memory–Harness chưa được
-xác nhận bởi báo cáo kiểm thử module độc lập này.
+Tests nằm trong [tests/](../tests/). Thiết kế giao tiếp và lưu trữ được mô tả tại
+[Contracts v1](contracts.md) và [Memory repository](memory_repository.md).

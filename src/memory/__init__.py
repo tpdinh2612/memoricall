@@ -1,1 +1,1 @@
-"""MEM-001 contracts, seed adapter and local identity lookup."""
+"""Identity, seed adapter and transactional Working/Profile/Episodic memory."""

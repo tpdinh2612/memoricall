@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0",
+  "conversation": {
+    "schema_version": "1.0",
+    "namespace": {
+      "schema_version": "1.0",
+      "run_id": "contract-v1",
+      "config": "full",
+      "scenario_id": "two-session-budget"
+    },
+    "session_id": "S1",
+    "call": "call_1",
+    "channel": "hotline",
+    "call_date": "2026-10-15",
+    "started_at": "2026-10-15T09:00:00Z",
+    "turns": [
+      {
+        "schema_version": "1.0",
+        "turn_id": "T1",
+        "turn_index": 1,
+        "speaker": "customer",
+        "input_mode": "clean",
+        "normalized_text_redacted": "Phòng 25 m2, ngân sách 5 triệu.",
+        "intent": "product_advice",
+        "candidate_facts": [
+          {
+            "schema_version": "1.0",
+            "key": "budget_vnd",
+            "value": 5000000,
+            "unit": "VND",
+            "scope_hint": "need:N1",
+            "subject": "self",
+            "polarity": "positive",
+            "certainty": "asserted",
+            "confidence": 0.95,
+            "source": {
+              "schema_version": "1.0",
+              "kind": "customer",
+              "session_id": "S1",
+              "turn_id": "T1"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "identity_customer_id": "C001",
+  "flow": [
+    {
+      "kind": "event",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "open-1",
+        "session_id": "S1",
+        "turn_id": "T0",
+        "turn_index": 0,
+        "occurred_at": "2026-10-15T09:00:00Z",
+        "expected_revision": 0,
+        "payload": {
+          "schema_version": "1.0",
+          "type": "session_open",
+          "session": {
+            "schema_version": "1.0",
+            "record_type": "session",
+            "session_id": "S1",
+            "customer_id": "C001",
+            "need_id": "N1",
+            "channel": "hotline",
+            "call_date": "2026-10-15",
+            "started_at": "2026-10-15T09:00:00Z",
+            "ended_at": null,
+            "status": "open",
+            "summary": null,
+            "outcome": null,
+            "source": {
+              "schema_version": "1.0",
+              "kind": "customer",
+              "session_id": "S1",
+              "turn_id": "T0"
+            }
+          },
+          "call": "call_1"
+        }
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "open-1",
+        "status": "applied",
+        "revision": 1,
+        "writes": [],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "event",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "observe-1",
+        "session_id": "S1",
+        "turn_id": "T1",
+        "turn_index": 1,
+        "occurred_at": "2026-10-15T09:00:01Z",
+        "expected_revision": 1,
+        "payload": {
+          "schema_version": "1.0",
+          "type": "observation",
+          "observation": {
+            "schema_version": "1.0",
+            "turn_id": "T1",
+            "turn_index": 1,
+            "speaker": "customer",
+            "input_mode": "clean",
+            "normalized_text_redacted": "Phòng 25 m2, ngân sách 5 triệu.",
+            "intent": "product_advice",
+            "candidate_facts": [
+              {
+                "schema_version": "1.0",
+                "key": "budget_vnd",
+                "value": 5000000,
+                "unit": "VND",
+                "scope_hint": "need:N1",
+                "subject": "self",
+                "polarity": "positive",
+                "certainty": "asserted",
+                "confidence": 0.95,
+                "source": {
+                  "schema_version": "1.0",
+                  "kind": "customer",
+                  "session_id": "S1",
+                  "turn_id": "T1"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "observe-1",
+        "status": "applied",
+        "revision": 2,
+        "writes": [],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "command",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "set-budget_vnd",
+        "session_id": "S1",
+        "turn_id": "T1",
+        "turn_index": 1,
+        "occurred_at": "2026-10-15T09:00:02Z",
+        "expected_revision": 2,
+        "op": "set",
+        "fact": {
+          "schema_version": "1.0",
+          "record_type": "fact",
+          "fact_id": "F-budget_vnd",
+          "customer_id": "C001",
+          "scope_id": "need:N1",
+          "subject": "self",
+          "key": "budget_vnd",
+          "value": 5000000,
+          "status": "active",
+          "observed_at": "2026-10-15T09:00:02Z",
+          "valid_from": "2026-10-15T09:00:02Z",
+          "valid_to": null,
+          "supersedes": null,
+          "source": {
+            "schema_version": "1.0",
+            "kind": "customer",
+            "session_id": "S1",
+            "turn_id": "T1"
+          }
+        },
+        "target_fact_id": null
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "set-budget_vnd",
+        "status": "applied",
+        "revision": 3,
+        "writes": [
+          {
+            "schema_version": "1.0",
+            "op": "set",
+            "key": "budget_vnd",
+            "value": 5000000,
+            "customer_id": "C001",
+            "fact_id": "F-budget_vnd",
+            "source": "call_1#turn1"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "command",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "set-room_area_m2",
+        "session_id": "S1",
+        "turn_id": "T1",
+        "turn_index": 1,
+        "occurred_at": "2026-10-15T09:00:03Z",
+        "expected_revision": 3,
+        "op": "set",
+        "fact": {
+          "schema_version": "1.0",
+          "record_type": "fact",
+          "fact_id": "F-room_area_m2",
+          "customer_id": "C001",
+          "scope_id": "need:N1",
+          "subject": "self",
+          "key": "room_area_m2",
+          "value": 25,
+          "status": "active",
+          "observed_at": "2026-10-15T09:00:03Z",
+          "valid_from": "2026-10-15T09:00:03Z",
+          "valid_to": null,
+          "supersedes": null,
+          "source": {
+            "schema_version": "1.0",
+            "kind": "customer",
+            "session_id": "S1",
+            "turn_id": "T1"
+          }
+        },
+        "target_fact_id": null
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "set-room_area_m2",
+        "status": "applied",
+        "revision": 4,
+        "writes": [
+          {
+            "schema_version": "1.0",
+            "op": "set",
+            "key": "room_area_m2",
+            "value": 25,
+            "customer_id": "C001",
+            "fact_id": "F-room_area_m2",
+            "source": "call_1#turn1"
+          }
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "event",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "advice-1",
+        "session_id": "S1",
+        "turn_id": "T1",
+        "turn_index": 1,
+        "occurred_at": "2026-10-15T09:00:04Z",
+        "expected_revision": 4,
+        "payload": {
+          "schema_version": "1.0",
+          "type": "agent_advice",
+          "items": [
+            {
+              "schema_version": "1.0",
+              "sku": "SKU-A",
+              "price_quoted_vnd": 4000000,
+              "promo_code": null,
+              "quoted_on": "2026-10-15",
+              "session_id": "S1",
+              "turn_id": "T1",
+              "kind": "agent_advice"
+            },
+            {
+              "schema_version": "1.0",
+              "sku": "SKU-B",
+              "price_quoted_vnd": 4500000,
+              "promo_code": null,
+              "quoted_on": "2026-10-15",
+              "session_id": "S1",
+              "turn_id": "T1",
+              "kind": "agent_advice"
+            }
+          ]
+        }
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "advice-1",
+        "status": "applied",
+        "revision": 5,
+        "writes": [],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "event",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "end-1",
+        "session_id": "S1",
+        "turn_id": "T1",
+        "turn_index": 1,
+        "occurred_at": "2026-10-15T09:00:05Z",
+        "expected_revision": 5,
+        "payload": {
+          "schema_version": "1.0",
+          "type": "session_end",
+          "summary": "Khách cần máy cho phòng 25 m2, ngân sách 5 triệu.",
+          "outcome": "hen_goi_lai",
+          "handed_off": false,
+          "open_items": [
+            "Cân nhắc sản phẩm"
+          ]
+        }
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "end-1",
+        "status": "applied",
+        "revision": 6,
+        "writes": [],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "event",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "open-2",
+        "session_id": "S2",
+        "turn_id": "T0",
+        "turn_index": 0,
+        "occurred_at": "2026-10-16T09:00:00Z",
+        "expected_revision": 0,
+        "payload": {
+          "schema_version": "1.0",
+          "type": "session_open",
+          "session": {
+            "schema_version": "1.0",
+            "record_type": "session",
+            "session_id": "S2",
+            "customer_id": "C001",
+            "need_id": "N1",
+            "channel": "hotline",
+            "call_date": "2026-10-16",
+            "started_at": "2026-10-16T09:00:00Z",
+            "ended_at": null,
+            "status": "open",
+            "summary": null,
+            "outcome": null,
+            "source": {
+              "schema_version": "1.0",
+              "kind": "customer",
+              "session_id": "S2",
+              "turn_id": "T0"
+            }
+          },
+          "call": "call_2"
+        }
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "open-2",
+        "status": "applied",
+        "revision": 1,
+        "writes": [],
+        "warnings": []
+      }
+    },
+    {
+      "kind": "command",
+      "request": {
+        "schema_version": "1.0",
+        "namespace": {
+          "schema_version": "1.0",
+          "run_id": "contract-v1",
+          "config": "full",
+          "scenario_id": "two-session-budget"
+        },
+        "event_id": "budget-6",
+        "session_id": "S2",
+        "turn_id": "T1",
+        "turn_index": 1,
+        "occurred_at": "2026-10-16T09:00:01Z",
+        "expected_revision": 1,
+        "op": "supersede",
+        "fact": {
+          "schema_version": "1.0",
+          "record_type": "fact",
+          "fact_id": "F-budget-6",
+          "customer_id": "C001",
+          "scope_id": "need:N1",
+          "subject": "self",
+          "key": "budget_vnd",
+          "value": 6000000,
+          "status": "active",
+          "observed_at": "2026-10-16T09:00:01Z",
+          "valid_from": "2026-10-16T09:00:01Z",
+          "valid_to": null,
+          "supersedes": "F-budget_vnd",
+          "source": {
+            "schema_version": "1.0",
+            "kind": "customer",
+            "session_id": "S2",
+            "turn_id": "T1"
+          }
+        },
+        "target_fact_id": "F-budget_vnd"
+      },
+      "expected": {
+        "schema_version": "1.0",
+        "event_id": "budget-6",
+        "status": "applied",
+        "revision": 2,
+        "writes": [
+          {
+            "schema_version": "1.0",
+            "op": "supersede",
+            "key": "budget_vnd",
+            "value": 6000000,
+            "customer_id": "C001",
+            "fact_id": "F-budget-6",
+            "source": "call_2#turn1"
+          }
+        ],
+        "warnings": []
+      }
+    }
+  ],
+  "expected_profile": {
+    "budget_vnd": 6000000,
+    "room_area_m2": 25
+  }
+}
