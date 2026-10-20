@@ -1,0 +1,181 @@
+[
+  {
+    "name": "phone",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "phone": "0984726714"
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "resolved",
+      "customer_id": "C001",
+      "candidate_ids": [],
+      "reason": "unique_match",
+      "unlinked_kinds": []
+    }
+  },
+  {
+    "name": "zalo",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "zalo_id": "zalo_hoa73"
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "resolved",
+      "customer_id": "C001",
+      "candidate_ids": [],
+      "reason": "unique_match",
+      "unlinked_kinds": []
+    }
+  },
+  {
+    "name": "shared_phone",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "phone": "0958421083"
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "ambiguous",
+      "customer_id": null,
+      "candidate_ids": [
+        "C034",
+        "C035"
+      ],
+      "reason": "multiple_matches",
+      "unlinked_kinds": []
+    }
+  },
+  {
+    "name": "unknown",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "fb_id": "synthetic.unknown"
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "not_found",
+      "customer_id": null,
+      "candidate_ids": [],
+      "reason": "no_match",
+      "unlinked_kinds": [
+        "fb_id"
+      ]
+    }
+  },
+  {
+    "name": "conflict",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "phone": "0936270107",
+      "fb_id": "fb.hoa.479"
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "conflict",
+      "customer_id": null,
+      "candidate_ids": [
+        "C001",
+        "C002"
+      ],
+      "reason": "identifiers_disagree",
+      "unlinked_kinds": []
+    }
+  },
+  {
+    "name": "invalid",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "phone": "123"
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "invalid",
+      "customer_id": null,
+      "candidate_ids": [],
+      "reason": "invalid_input",
+      "unlinked_kinds": []
+    }
+  },
+  {
+    "name": "missing",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      }
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "invalid",
+      "customer_id": null,
+      "candidate_ids": [],
+      "reason": "invalid_input",
+      "unlinked_kinds": []
+    }
+  },
+  {
+    "name": "alias_unlinked",
+    "request": {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "fixture-v1",
+        "config": "full",
+        "scenario_id": "identity"
+      },
+      "phone": "0984726714",
+      "fb_id": "synthetic.new"
+    },
+    "expected": {
+      "schema_version": "1.0",
+      "status": "not_found",
+      "customer_id": null,
+      "candidate_ids": [],
+      "reason": "unlinked_identity",
+      "unlinked_kinds": [
+        "fb_id"
+      ]
+    }
+  }
+]
