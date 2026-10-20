@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # Gói dữ liệu BTC — AI Challenge Vòng 1 (Harness Agent Call Center)
 
 Ngày quy ước "hôm nay" của toàn bộ dữ liệu: **2026-10-15** (`reference_date`). Mọi kiểm tra "khuyến mãi còn hiệu lực" tính theo ngày này, hoặc theo `call_date` / `days_later` trong kịch bản.
