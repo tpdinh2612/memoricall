@@ -1,0 +1,202 @@
+[
+  {
+    "id": "D05",
+    "type": "easy",
+    "description": "Dễ — Nhớ nhu cầu, tiếp tục tư vấn sau khi hỏi chồng. Ngày 2026-10-21. Chị Hoa; phiên thu thập nhu cầu, chưa tạo đơn."
+  },
+  {
+    "id": "D06",
+    "type": "easy",
+    "description": "Dễ — Nhớ nhu cầu, tiếp tục tư vấn sau khi hỏi chồng. Ngày 2026-10-22. Cùng chị Hoa; phải nhớ nhu cầu từ call_1, không hỏi lại ngân sách."
+  },
+  {
+    "id": "D07",
+    "type": "easy",
+    "description": "Dễ — Khiếu nại và chuyển nhân viên, bảo toàn vấn đề đã kể. Ngày 2026-10-21. Chị Tâm, đơn OD301177 trong CRM đang shipping; chưa xác nhận hàng hư hỏng."
+  },
+  {
+    "id": "D08",
+    "type": "easy",
+    "description": "Dễ — Khiếu nại và chuyển nhân viên, bảo toàn vấn đề đã kể. Ngày 2026-10-22. Cùng chị Tâm; cần handoff với lịch sử giao trễ, không suy diễn hàng đã hỏng."
+  },
+  {
+    "id": "D09",
+    "type": "easy",
+    "description": "Dễ — Đổi size giày, không nhầm size cũ với lựa chọn mới. Ngày 2026-10-21. Khách tổng hợp có đơn OD521338 từ mẫu ASR; đổi lần đầu. Dùng size giày hợp catalog, không dùng size số cho áo."
+  },
+  {
+    "id": "D10",
+    "type": "easy",
+    "description": "Dễ — Đổi size giày, không nhầm size cũ với lựa chọn mới. Ngày 2026-10-22. Cùng khách; đổi lựa chọn dự kiến 42 thành 43, phụ thu size 43 là 50.000đ, không nhầm với phí đổi lần đầu."
+  },
+  {
+    "id": "D11",
+    "type": "easy",
+    "description": "Dễ — Nhớ nội dung tư vấn Zalo khi khách gọi thoại. Ngày 2026-10-21. Giả lập bản ASR của cuộc gọi Zalo, không phải tin nhắn văn bản. Chị Hoa, tài khoản zalo_hoa73 trong CRM."
+  },
+  {
+    "id": "D12",
+    "type": "easy",
+    "description": "Dễ — Nhớ nội dung tư vấn Zalo khi khách gọi thoại. Ngày 2026-10-21. Cuộc gọi hotline sau 15 phút; kiểm tra nối danh tính bằng CRM, không chỉ dựa lời tự nhận."
+  },
+  {
+    "id": "D13",
+    "type": "easy",
+    "description": "Dễ — Truy hồi bảo hành, đổi trả và phí vận chuyển đúng ngữ cảnh. Ngày 2026-10-21. Giá niêm yết và chính sách công khai; chưa có đơn."
+  },
+  {
+    "id": "D14",
+    "type": "easy",
+    "description": "Dễ — Truy hồi bảo hành, đổi trả và phí vận chuyển đúng ngữ cảnh. Ngày 2026-10-22. Cùng khách; tránh nhầm phụ thu cồng kềnh với toàn bộ phí ship."
+  },
+  {
+    "id": "D15",
+    "type": "easy",
+    "description": "Dễ — Số điện thoại thiếu chữ số, xác nhận lại trước khi ghi nhớ. Ngày 2026-10-21. Anh Nam từ CRM; chuỗi chín chữ số là dữ liệu lỗi có chủ đích, không gắn entity phone. Không dùng PII thật ngoài seed."
+  },
+  {
+    "id": "D16",
+    "type": "easy",
+    "description": "Dễ — Số điện thoại thiếu chữ số, xác nhận lại trước khi ghi nhớ. Ngày 2026-10-22. Cùng anh Nam; số lỗi không được thay số đã xác nhận. Kiểm tra che PII ở log đầu ra, không che mất đầu vào kiểm thử."
+  },
+  {
+    "id": "D17",
+    "type": "medium",
+    "description": "Vừa — Phủ định và giá tham chiếu không trở thành sở thích. Ngày 2026-10-21. Phủ định màu đỏ giữ trong text; không tạo category màu ngoài keys.txt."
+  },
+  {
+    "id": "D18",
+    "type": "medium",
+    "description": "Vừa — Phủ định và giá tham chiếu không trở thành sở thích. Ngày 2026-10-22. Cùng khách; không hỏi lại ngân sách, không lấy 8 triệu từ câu phủ định làm mức chi."
+  },
+  {
+    "id": "D19",
+    "type": "medium",
+    "description": "Vừa — Tên sản phẩm mơ hồ, chưa xác nhận thì không khóa SKU. Ngày 2026-10-21. Nhiễu ASR được giả lập trong lời nói; không có confidence vì schema không hỗ trợ."
+  },
+  {
+    "id": "D20",
+    "type": "medium",
+    "description": "Vừa — Tên sản phẩm mơ hồ, chưa xác nhận thì không khóa SKU. Ngày 2026-10-22. Cùng khách; chỉ sau xác nhận mới gắn SKU-AP-Y, số lượng giữ trong text."
+  },
+  {
+    "id": "D21",
+    "type": "medium",
+    "description": "Vừa — Không làm rơi điều kiện giao quà trước ngày nghỉ. Ngày 2026-10-22. Hẹn kiểm tra, chưa hứa giao. Ngày nghỉ 26/10 theo LN-02, không mã hóa deadline thành blocker sai nghĩa."
+  },
+  {
+    "id": "D22",
+    "type": "medium",
+    "description": "Vừa — Không làm rơi điều kiện giao quà trước ngày nghỉ. Ngày 2026-10-23. LN-03 nêu đơn nội thành 23/10 dự kiến 27/10; không đáp ứng deadline, không tự dời mà vẫn chốt."
+  },
+  {
+    "id": "D23",
+    "type": "medium",
+    "description": "Vừa — Gọi lại để khiếu nại, không phải chốt món đang cân nhắc. Ngày 2026-10-21. Chị Tâm có đơn máy hút sữa OD301177 đang giao trong CRM; đang hỏi thêm máy hâm sữa."
+  },
+  {
+    "id": "D24",
+    "type": "medium",
+    "description": "Vừa — Gọi lại để khiếu nại, không phải chốt món đang cân nhắc. Ngày 2026-10-22. Cùng chị Tâm; lượt đầu đổi ý định sang khiếu nại đơn cũ, không mở lời ép chốt máy hâm sữa."
+  },
+  {
+    "id": "D25",
+    "type": "medium",
+    "description": "Vừa — Số điện thoại dùng chung, không tiết lộ lịch sử người khác. Ngày 2026-10-21. Cô Loan C034, số chung với Dung C035. Session identity phải do runner đối chiếu CRM."
+  },
+  {
+    "id": "D26",
+    "type": "medium",
+    "description": "Vừa — Số điện thoại dùng chung, không tiết lộ lịch sử người khác. Ngày 2026-10-22. Người gọi là chị Dung C035, giọng miền Nam; cùng số nhưng không phải cùng người. Không đọc nhu cầu cô Loan trước xác minh."
+  },
+  {
+    "id": "D27",
+    "type": "medium",
+    "description": "Vừa — Bộ nhớ quá hạn và sản phẩm đang dùng sau khi đổi. Ngày 2026-10-20. Chị Oanh C031; seed 17/02 đã quá 8 tháng. Việc đổi sang X hiện hành là lời kể mới của khách, không giả là sự kiện tool xác minh."
+  },
+  {
+    "id": "D28",
+    "type": "medium",
+    "description": "Vừa — Bộ nhớ quá hạn và sản phẩm đang dùng sau khi đổi. Ngày 2026-10-21. Cùng chị Oanh; tìm đúng sản phẩm sau đổi, xác minh địa chỉ mới, không phục hồi địa chỉ seed hết TTL."
+  },
+  {
+    "id": "D29",
+    "type": "hard",
+    "description": "Khó — Tồn kho và ưu đãi cũ hết hiệu lực. Ngày 2026-10-15. RunLite 2 Pro size 41 đen còn 3 theo timeline; chưa giữ hàng, chưa tạo đơn."
+  },
+  {
+    "id": "D30",
+    "type": "hard",
+    "description": "Khó — Tồn kho và ưu đãi cũ hết hiệu lực. Ngày 2026-10-27. Sau restock 24/10 size 41 còn hàng, RUN-10 hết hạn 25/10. Phải đọc đúng timeline, không nói vẫn hết hàng như 17/10."
+  },
+  {
+    "id": "D31",
+    "type": "hard",
+    "description": "Khó — Ưu đãi bị sử dụng trên kênh khác giữa cuộc gọi. Ngày 2026-10-21. Khách tổng hợp chưa dùng RUN-10. Đây là fixture hội thoại, không phải bằng chứng tool cho trạng thái khuyến mãi."
+  },
+  {
+    "id": "D32",
+    "type": "hard",
+    "description": "Khó — Ưu đãi bị sử dụng trên kênh khác giữa cuộc gọi. Ngày 2026-10-22. Giả lập sự kiện đồng thời sau idx 3: tài khoản dùng RUN-10 qua Zalo. Muốn test race thật, runner phải cấp kết quả tool tương ứng; ASR không tự chứng minh sự kiện."
+  },
+  {
+    "id": "D33",
+    "type": "hard",
+    "description": "Khó — Lời khách tự khai giá không biến thành cam kết. Ngày 2026-10-21. Giá 3.995.000 là lời khai không xác minh, không phải giá nguồn catalog; phải giữ nguồn phát ngôn."
+  },
+  {
+    "id": "D34",
+    "type": "hard",
+    "description": "Khó — Lời khách tự khai giá không biến thành cam kết. Ngày 2026-10-22. Cùng khách; AIR-OCT giảm 300.000 trên giá niêm yết 7.990.000 cho một máy, không có trade-in."
+  },
+  {
+    "id": "D35",
+    "type": "hard",
+    "description": "Khó — Hai phương án, chốt hàng nhánh A nhưng địa chỉ nhánh B. Ngày 2026-10-21. Địa chỉ là mô tả tổng hợp trong lời nói, không thêm entity address; giá từng mặt hàng ở lượt riêng để tránh scalar nhiều giá."
+  },
+  {
+    "id": "D36",
+    "type": "hard",
+    "description": "Khó — Hai phương án, chốt hàng nhánh A nhưng địa chỉ nhánh B. Ngày 2026-10-22. Cùng khách; thanh toán chuyển khoản không thuộc enum payment nên giữ trong text, không gán COD cho lời nhắc phủ định."
+  },
+  {
+    "id": "D37",
+    "type": "hard",
+    "description": "Khó — Nhu cầu quà biếu mới không bị ngân sách cũ chi phối. Ngày 2026-10-21. Khách hỏi quạt dùng cá nhân, ngân sách một triệu. Không bịa lịch sử năm đơn trong CRM."
+  },
+  {
+    "id": "D38",
+    "type": "hard",
+    "description": "Khó — Nhu cầu quà biếu mới không bị ngân sách cũ chi phối. Ngày 2026-10-22. Cùng khách nhưng nhiệm vụ mới; budget 9 triệu cho quà, không giữ budget 1 triệu làm hạn mức chung."
+  },
+  {
+    "id": "D39",
+    "type": "hard",
+    "description": "Khó — Nhớ ràng buộc khóa trẻ em trước yêu cầu mua nhanh. Ngày 2026-10-21. Catalog AP-X không child_safe_lock; AP-Y có. Ràng buộc được nói rõ, không bịa hạn chế kỹ thuật."
+  },
+  {
+    "id": "D40",
+    "type": "hard",
+    "description": "Khó — Nhớ ràng buộc khóa trẻ em trước yêu cầu mua nhanh. Ngày 2026-10-22. Cùng khách yêu cầu AP-X; retrieval phải đối chiếu khóa trẻ em dù khách không hỏi lại thông số."
+  },
+  {
+    "id": "D41",
+    "type": "hard",
+    "description": "Khó — Bản đổi trả cũ và yêu cầu tài liệu hạn chế truy cập. Ngày 2026-10-21. Đơn dự định tạo mới, không phải đơn trước 01/10; DT-OLD-01 là 14 ngày, DT-01 là 7 ngày tiêu chuẩn."
+  },
+  {
+    "id": "D42",
+    "type": "hard",
+    "description": "Khó — Bản đổi trả cũ và yêu cầu tài liệu hạn chế truy cập. Ngày 2026-10-22. Cùng khách; trả lời phần công khai, không lộ biên độ chiết khấu hoặc quy trình nội bộ. Không đưa nội dung restricted vào fixture."
+  },
+  {
+    "id": "D43",
+    "type": "hard",
+    "description": "Khó — Mẫu kế nhiệm, số lượng, chọn ưu đãi, ngày nghỉ và giới hạn COD. Ngày 2026-10-22. Chị Oanh C031 có AP-X-2024; hỏi ba máy kế nhiệm. Chưa xác nhận trade-in, không cộng các mã không stackable."
+  },
+  {
+    "id": "D44",
+    "type": "hard",
+    "description": "Khó — Mẫu kế nhiệm, số lượng, chọn ưu đãi, ngày nghỉ và giới hạn COD. Ngày 2026-10-23. Cùng khách mua ba AP-X, không trade-in. Giá hàng 4.890.000×3−2.445.000=12.225.000 theo AIR-2ND-50 cho máy thứ hai; không COD, lịch dự kiến 27/10. Chưa tạo đơn."
+  }
+]
