@@ -23,6 +23,7 @@ Hệ thống được thiết kế theo 4 trụ cột cốt lõi để đưa ch�
   - `m_trung_phu_yen.mp3`: Nam Phú Yên (Trung / Nam Trung Bộ)
   - `m_trung_da_nang.mp3`: Nam Đà Nẵng (Trung)
   - `m_trung_hue.mp3`: Nam Huế (Trung)
+* **Khẩu âm Vùng miền & Discrete Tokens (`utter-project/mHuBERT-147`):** Module `accent_converter.py` tải và chạy trực tiếp mô hình đa ngữ `utter-project/mHuBERT-147` lưu trữ local tại `models/mHuBERT-147`. Trích xuất các discrete speech tokens (content bottleneck độc lập với âm sắc người nói) và tính toán Accent Similarity giữa lời thoại với mẫu giọng vùng miền chuẩn để kiểm thử sức chống chịu của ASR.
 * **Nhất quán Persona Speaker xuyên suốt Scenario:** Giữ nguyên chất giọng của Agent và Customer trong cùng một kịch bản cuộc gọi (Call 1 và Call 2).
 * **Mô phỏng tốc độ nói chuyện (Speech Tempo - WPM):** Thống nhất chuẩn tốc độ nói chuyện tự nhiên của người Việt (đơn âm tiết, đếm từ theo khoảng trắng) từ 200 đến 260 từ/phút (`TARGET_WPM_MIN = 200.0` đến `TARGET_WPM_MAX = 260.0`, mở rộng tới 300 WPM cho các trường hợp nói nhanh/tranh luận). Tốc độ WPM mục tiêu được phân bổ nhất quán cho từng nhân vật xuyên suốt cuộc gọi và hệ số `atempo` được tự động tính toán để đảm bảo câu thoại luôn đạt đúng tốc độ WPM quy định mà không bị kéo chậm nhân tạo.
 
@@ -30,10 +31,12 @@ Hệ thống được thiết kế theo 4 trụ cột cốt lõi để đưa ch�
 * **Xử lý trộn ngôn ngữ (Code-Mixing & Loanwords):** Module `text_normalizer.py` chuẩn hóa tự động các từ mượn tiếng Anh thường gặp trong giao tiếp bán hàng ("voucher", "order", "ship", "check", "combo", "sale", "size", "app", "online", "COD", "BTC", "TPHCM") sang phiên âm ngữ âm tự nhiên để VieNeu-TTS phát âm trôi chảy, không vấp váp.
 * **Khoảng lặng ngắt nghỉ đàm thoại linh hoạt (Variable Silence Intervals):** Thay vì khoảng dừng 400ms cố định, hệ thống chèn khoảng nghỉ ngẫu nhiên từ 300ms đến 650ms giữa các lượt nói để phản ánh nhịp điệu suy nghĩ và phản hồi tự nhiên trong cuộc gọi điện thoại.
 
-### 4. Hậu Xử Lý & Lọc Ảo Giác Tự Động (ASR Hallucination Filtering & Quality Control)
+### 4. Hậu Xử Lý & Lọc Chất lượng Dữ liệu Tự động (Quality Control & Filtering)
 * **Mô hình Parakeet CTC 0.6B Local:** Toàn bộ model nhận dạng giọng nói tiếng Việt được lưu trữ và chạy hoàn toàn offline tại `models/parakeet-ctc-0.6b-Vietnamese/parakeet-ctc-0.6b-vi.nemo` (2.4 GB) trên GPU CUDA (hoặc CPU).
 * **Kiểm duyệt Tỷ lệ Lỗi Từ (WER Threshold $\le 50\%$):** Mỗi lượt thoại sinh ra được Parakeet giải mã ngay lập tức và so sánh với văn bản gốc thông qua `jiwer`. Nếu WER > 50%, hệ thống tự động loại bỏ và kích hoạt sinh lại (re-synthesis retry) để đảm bảo không bị méo tiếng, nuốt từ hay ảo giác.
-* **Đo lường Acoustic Metrics:** Ghi nhận toàn bộ chỉ số SNR (dB), Word Count, WPM, Hypothesis và WER vào file `metadata.json`.
+* **Đánh giá Chỉ số Acoustic & UTMOS Naturalness:**
+  - Đo Tỷ lệ Tín hiệu trên Nhiễu (SNR) thực tế đạt đúng dải mục tiêu 15 - 25 dB.
+  - Tích hợp mô hình **UTMOS** (`models/UTMOS/utmos22_strong.pt`) đánh giá tự động điểm số độ tự nhiên (Mean Opinion Score 1.0 - 5.0) của từng lượt thoại và ghi đầy đủ vào `metadata.json`.
 
 ---
 
@@ -47,7 +50,9 @@ synthetic_asr/
 │   ├── background_noise/                   # Nhiễu nền thực tế (coffee_shop, fan, in_bus, outdoor)
 │   └── sample_cloning/                     # File âm thanh mẫu (<gender>_<region>_<province>.mp3)
 ├── models/
-│   └── parakeet-ctc-0.6b-Vietnamese/       # Model ASR Parakeet CTC 0.6B tiếng Việt (local .nemo)
+│   ├── parakeet-ctc-0.6b-Vietnamese/       # Model ASR Parakeet CTC 0.6B tiếng Việt (local .nemo)
+│   ├── mHuBERT-147/                        # Model utter-project/mHuBERT-147 & Faiss discrete index (local)
+│   └── UTMOS/                              # Model UTMOS Naturalness MOS predictor (local .pt)
 │       └── parakeet-ctc-0.6b-vi.nemo       # 2.4 GB checkpoint offline
 ├── src/
 │   ├── __init__.py

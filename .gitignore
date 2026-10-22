@@ -1,6 +1,9 @@
 logs/
-data/
+# data/
 results/
 models/
 .cache/
 __pycache__/
+.env
+.env.*
+!.env.example

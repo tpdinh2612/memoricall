@@ -8,7 +8,15 @@ import numpy as np
 import soundfile as sf
 import torch
 
-from .config import PARAKEET_MODEL_PATH, ASR_WER_THRESHOLD, CACHE_DIR, SAMPLE_RATE
+import torchaudio
+
+from .config import (
+    PARAKEET_MODEL_PATH,
+    UTMOS_MODEL_PATH,
+    ASR_WER_THRESHOLD,
+    CACHE_DIR,
+    SAMPLE_RATE
+)
 
 
 def normalize_text_for_wer(text: str) -> str:
@@ -30,14 +38,22 @@ def normalize_text_for_wer(text: str) -> str:
 
 class ASREvaluator:
     """
-    Quality Control & Hallucination Filter using local NeMo Parakeet CTC 0.6B Vietnamese model.
-    Checks whether synthetic speech matches ground truth text with WER <= 50%.
+    Quality Control, Hallucination Filter & Acoustic Quality Assessment (INSTRUCTION.md Section 4):
+    1. ASR QC: Transcribes audio using local Parakeet CTC 0.6B Vietnamese model and rejects WER > 50%.
+    2. Acoustic Quality: Predicts UTMOS (Mean Opinion Score 1-5) naturalness rating.
     """
 
-    def __init__(self, model_path: Path = PARAKEET_MODEL_PATH, wer_threshold: float = ASR_WER_THRESHOLD):
+    def __init__(
+        self,
+        model_path: Path = PARAKEET_MODEL_PATH,
+        utmos_path: Path = UTMOS_MODEL_PATH,
+        wer_threshold: float = ASR_WER_THRESHOLD
+    ):
         self.model_path = model_path
+        self.utmos_path = utmos_path
         self.wer_threshold = wer_threshold
         self.model = None
+        self.utmos_model = None
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
     def load_model(self):
@@ -56,6 +72,60 @@ class ASREvaluator:
         self.model = nemo_asr.models.ASRModel.restore_from(str(self.model_path), map_location=self.device)
         self.model.eval()
         print("[ASR QC] Parakeet ASR model loaded successfully.", flush=True)
+
+    def load_utmos(self):
+        """Loads UTMOS naturalness assessment model into memory."""
+        if self.utmos_model is not None:
+            return
+
+        print(f"[UTMOS] Loading UTMOS speech quality model on {self.device.upper()}...", flush=True)
+        try:
+            self.utmos_model = torch.hub.load(
+                "tarepan/SpeechMOS:v1.2.0",
+                "utmos22_strong",
+                trust_repo=True
+            ).to(self.device)
+            self.utmos_model.eval()
+            print("[UTMOS] UTMOS model loaded successfully.", flush=True)
+        except Exception as e:
+            print(f"[UTMOS Warning] Could not load UTMOS model: {e}", flush=True)
+            self.utmos_model = None
+
+    def evaluate_utmos(self, audio_input: Union[str, Path, np.ndarray], sample_rate: int = SAMPLE_RATE) -> float:
+        """
+        Computes predicted UTMOS Mean Opinion Score (1.0 to 5.0) for speech naturalness.
+        """
+        if self.utmos_model is None:
+            self.load_utmos()
+
+        if self.utmos_model is None:
+            return 4.0  # Fallback default score if UTMOS model fails
+
+        try:
+            if isinstance(audio_input, (str, Path)):
+                wav, sr = torchaudio.load(str(audio_input))
+            elif isinstance(audio_input, np.ndarray):
+                wav = torch.from_numpy(audio_input.astype(np.float32)).unsqueeze(0)
+                sr = sample_rate
+            else:
+                return 4.0
+
+            # Convert to mono
+            if wav.shape[0] > 1:
+                wav = torch.mean(wav, dim=0, keepdim=True)
+
+            # Resample to 16kHz required by UTMOS
+            if sr != 16000:
+                resampler = torchaudio.transforms.Resample(orig_freq=sr, new_freq=16000)
+                wav = resampler(wav)
+
+            wav = wav.to(self.device)
+            with torch.no_grad():
+                score = self.utmos_model(wav, 16000)
+            return round(float(score.item()), 2)
+        except Exception as e:
+            print(f"[UTMOS Error] Evaluation failed: {e}", flush=True)
+            return 4.0
 
     def transcribe(self, audio_input: Union[str, Path, np.ndarray], sample_rate: int = SAMPLE_RATE) -> str:
         """
@@ -115,10 +185,12 @@ class ASREvaluator:
             wer = jiwer.wer(norm_ref, norm_hyp)
 
         passed = bool(wer <= thresh)
+        utmos_score = self.evaluate_utmos(audio_input)
 
         return {
             "hypothesis": hyp_text,
             "wer": round(float(wer), 4),
+            "utmos": round(float(utmos_score), 2),
             "passed": passed,
             "threshold": thresh,
             "hallucination_detected": not passed

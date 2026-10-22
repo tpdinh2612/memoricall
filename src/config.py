@@ -10,8 +10,10 @@ MODELS_DIR = BASE_DIR / "models"
 RESULTS_DIR = BASE_DIR / "results"
 CACHE_DIR = BASE_DIR / ".cache"
 
-# Local ASR Parakeet Model Path
+# Local Model Paths
 PARAKEET_MODEL_PATH = MODELS_DIR / "parakeet-ctc-0.6b-Vietnamese" / "parakeet-ctc-0.6b-vi.nemo"
+MHUBERT_MODEL_PATH = MODELS_DIR / "mHuBERT-147"
+UTMOS_MODEL_PATH = MODELS_DIR / "UTMOS" / "utmos22_strong.pt"
 
 # Audio Synthesis Settings
 SAMPLE_RATE = 48000

@@ -144,6 +144,18 @@ def main():
         default=ASR_WER_THRESHOLD,
         help=f"WER rejection/retry threshold for ASR hallucination filter (default: {ASR_WER_THRESHOLD})"
     )
+    parser.add_argument(
+        "--no-utmos",
+        action="store_true",
+        help="Disable UTMOS speech quality naturalness MOS evaluation (Section 4)"
+    )
+
+    # Accent Representation & Discrete Units (Section 2)
+    parser.add_argument(
+        "--no-mhubert",
+        action="store_true",
+        help="Disable utter-project/mHuBERT-147 discrete speech unit extraction and accent representation (Section 2)"
+    )
 
     # Conversational Pacing & Inter-Turn Pauses (Section 3)
     parser.add_argument(
@@ -206,7 +218,8 @@ def main():
             snr_db=args.snr
         ))
         print(f"\n[Acoustic Simulation] Telephony: {not args.no_telephony}, Reverb: {not args.no_reverb}")
-        print(f"[Quality Control] Parakeet ASR QC: {not args.no_asr_qc} (WER threshold: {args.wer_threshold})")
+        print(f"[Quality Control] Parakeet ASR QC: {not args.no_asr_qc} (WER threshold: {args.wer_threshold}) | UTMOS Naturalness MOS: {not args.no_utmos}")
+        print(f"[Accent Representation] utter-project/mHuBERT-147 Discrete Units: {not args.no_mhubert}")
         print(f"[Pacing] Variable Silences: {not args.fixed_pause} (Range: {PAUSE_MIN_MS}-{PAUSE_MAX_MS}ms)\n")
         return
 
@@ -222,7 +235,8 @@ def main():
         snr_db=args.snr
     ))
     print(f"\n[Acoustic Simulation] Noise: {args.noise} (SNR: {args.snr}dB) | Telephony: {not args.no_telephony} | Reverb: {not args.no_reverb}")
-    print(f"[Quality Control] Parakeet ASR QC: {not args.no_asr_qc} (WER <= {args.wer_threshold})")
+    print(f"[Quality Control] Parakeet ASR QC: {not args.no_asr_qc} (WER <= {args.wer_threshold}) | UTMOS MOS: {not args.no_utmos}")
+    print(f"[Accent Representation] utter-project/mHuBERT-147: {not args.no_mhubert}")
     print(f"[Pacing] Variable Pauses: {not args.fixed_pause} ({PAUSE_MIN_MS}-{PAUSE_MAX_MS}ms)")
     print("\nStarting generation pipeline...\n", flush=True)
 
@@ -235,6 +249,8 @@ def main():
         reverb=not args.no_reverb,
         verify_asr=not args.no_asr_qc,
         wer_threshold=args.wer_threshold,
+        enable_utmos=not args.no_utmos,
+        enable_mhubert=not args.no_mhubert,
         variable_pauses=not args.fixed_pause,
         pause_min_ms=PAUSE_MIN_MS,
         pause_max_ms=PAUSE_MAX_MS,

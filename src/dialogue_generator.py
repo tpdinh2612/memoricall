@@ -19,6 +19,7 @@ from .voice_registry import VoiceRegistry
 from .tts_engine import TTSEngine
 from .audio_effects import AudioEffectsEngine
 from .asr_evaluator import ASREvaluator
+from .accent_converter import MHuBERTAccentModule
 from .text_normalizer import (
     normalize_code_mixing,
     count_words,
@@ -49,6 +50,7 @@ class DialogueGenerator:
         registry: Optional[VoiceRegistry] = None,
         effects_engine: Optional[AudioEffectsEngine] = None,
         asr_evaluator: Optional[ASREvaluator] = None,
+        accent_module: Optional[MHuBERTAccentModule] = None,
         seed: int = DEFAULT_RANDOM_SEED
     ):
         self.seed = seed
@@ -57,6 +59,7 @@ class DialogueGenerator:
         self.tts = tts_engine or TTSEngine(registry=self.registry)
         self.effects = effects_engine or AudioEffectsEngine(seed=seed)
         self.asr = asr_evaluator  # Lazily instantiated when verify_asr=True
+        self.accent_module = accent_module  # Lazily instantiated when enable_mhubert=True
         self.cases_data = self._load_cases()
 
     def _load_cases(self) -> Any:
@@ -81,9 +84,12 @@ class DialogueGenerator:
         snr_db: float = DEFAULT_SNR_DB,
         telephony_filter: bool = True,
         reverb: bool = True,
-        # Quality Control Options
+        # Quality Control & Acoustic Assessment Options
         verify_asr: bool = True,
         wer_threshold: float = ASR_WER_THRESHOLD,
+        enable_utmos: bool = True,
+        # Accent & Representation Options
+        enable_mhubert: bool = True,
         # Pacing Options
         variable_pauses: bool = True,
         pause_min_ms: int = PAUSE_MIN_MS,
@@ -146,10 +152,14 @@ class DialogueGenerator:
             if verify_asr and self.asr is None:
                 self.asr = ASREvaluator(wer_threshold=wer_threshold)
                 self.asr.load_model()
+            if enable_mhubert and self.accent_module is None:
+                self.accent_module = MHuBERTAccentModule()
+                self.accent_module.load_model()
 
         total_wer = 0.0
         total_wpm = 0.0
         measured_snrs = []
+        measured_utmos = []
 
         for turn in turns:
             idx = turn["idx"]
@@ -243,14 +253,27 @@ class DialogueGenerator:
                 if asr_result:
                     turn_meta["asr_hypothesis"] = asr_result["hypothesis"]
                     turn_meta["wer"] = asr_result["wer"]
+                    turn_meta["utmos_score"] = asr_result.get("utmos")
                     turn_meta["passed_qc"] = asr_result["passed"]
                     total_wer += asr_result["wer"]
+                    if "utmos" in asr_result:
+                        measured_utmos.append(asr_result["utmos"])
+
+                # Extract discrete speech tokens with mHuBERT-147
+                if enable_mhubert and self.accent_module is not None:
+                    try:
+                        accent_analysis = self.accent_module.analyze_accent_fidelity(best_audio)
+                        turn_meta["mhubert_token_count"] = accent_analysis["mhubert_token_count"]
+                        turn_meta["mhubert_sample_tokens"] = accent_analysis["mhubert_sample_tokens"]
+                    except Exception as e:
+                        print(f"    [mHuBERT Warning] Token extraction error: {e}", flush=True)
 
                 total_wpm += turn_wpm
                 print(
                     f"  [Turn {idx}/{len(turns)}] [{speaker}] Voice: {voice_used} (Target: {target_wpm_used} WPM, Measured: {turn_wpm} WPM, Factor: {calibrated_speed}x) "
                     f"| Noise: {actual_noise} (SNR: {turn_meta['measured_snr_db']}dB) "
-                    f"| WER: {turn_meta.get('wer', 'N/A')} -> {turn_filename} ({duration_sec:.2f}s)",
+                    f"| WER: {turn_meta.get('wer', 'N/A')} | UTMOS: {turn_meta.get('utmos_score', 'N/A')} "
+                    f"| mHuBERT: {turn_meta.get('mhubert_token_count', 'N/A')} tokens -> {turn_filename} ({duration_sec:.2f}s)",
                     flush=True
                 )
 
@@ -275,11 +298,14 @@ class DialogueGenerator:
                     meta["avg_wer"] = round(total_wer / len(turns), 4)
                 if measured_snrs:
                     meta["avg_snr_db"] = round(float(np.mean(measured_snrs)), 2)
+                if measured_utmos:
+                    meta["avg_utmos"] = round(float(np.mean(measured_utmos)), 2)
 
             print(
                 f"  [Total] Generated {total_mp3_path.name} "
                 f"(Length: {meta['total_duration_sec']:.2f}s, Avg WPM: {meta.get('avg_wpm', 'N/A')}, "
-                f"Avg WER: {meta.get('avg_wer', 'N/A')})",
+                f"Avg WER: {meta.get('avg_wer', 'N/A')}, Avg UTMOS: {meta.get('avg_utmos', 'N/A')}, "
+                f"Avg SNR: {meta.get('avg_snr_db', 'N/A')}dB)",
                 flush=True
             )
 
@@ -299,6 +325,8 @@ class DialogueGenerator:
         reverb: bool = True,
         verify_asr: bool = True,
         wer_threshold: float = ASR_WER_THRESHOLD,
+        enable_utmos: bool = True,
+        enable_mhubert: bool = True,
         variable_pauses: bool = True,
         pause_min_ms: int = PAUSE_MIN_MS,
         pause_max_ms: int = PAUSE_MAX_MS,
@@ -318,7 +346,8 @@ class DialogueGenerator:
         print(
             f"[*] Starting in-the-wild generation for {len(dialogues)} dialogues "
             f"(Noise: {noise_type}, SNR: {snr_db}dB, Telephony: {telephony_filter}, "
-            f"Reverb: {reverb}, ASR QC: {verify_asr}, dry_run={dry_run})...",
+            f"Reverb: {reverb}, ASR QC: {verify_asr}, UTMOS: {enable_utmos}, "
+            f"mHuBERT-147: {enable_mhubert}, dry_run={dry_run})...",
             flush=True
         )
 
@@ -333,6 +362,8 @@ class DialogueGenerator:
                 reverb=reverb,
                 verify_asr=verify_asr,
                 wer_threshold=wer_threshold,
+                enable_utmos=enable_utmos,
+                enable_mhubert=enable_mhubert,
                 variable_pauses=variable_pauses,
                 pause_min_ms=pause_min_ms,
                 pause_max_ms=pause_max_ms,
