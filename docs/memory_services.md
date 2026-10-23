@@ -1,5 +1,8 @@
 # Memory policy, freshness và Call Brief
 
+Review dataset 20 scenario/40 cuộc, JSON mẫu bàn giao và bộ replay PostgreSQL:
+[Memory scenario validation](memory_scenario_validation.md).
+
 Các service bổ sung trên repository PostgreSQL gồm policy ghi fact (MEM-003), Call Brief/freshness
 (MEM-004) và thao tác xóa memory hội thoại. API local sử dụng contracts v1 và dữ liệu BTC.
 
