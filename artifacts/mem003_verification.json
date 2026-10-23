@@ -1,0 +1,365 @@
+{
+  "scope": "hand-authored mock NLP; real PostgreSQL policy/store/context",
+  "source_commit": "1e1f89ad16279030bcebc39c6118128e54a74536",
+  "source_turn_count": 322,
+  "suites": {
+    "core": {
+      "status": "passed",
+      "mode": "mock_nlp_real_postgresql",
+      "run_id": "mem003-sanity-b0e5c764-df66-4862-9d00-01b4daba5741",
+      "case_count": 10,
+      "check_count": 90,
+      "fixture_sha256": "d894a832fe5256a772df6c26930295cce781635c0cf9c3d61f038ae924aae9d8",
+      "dialogue_count": 0,
+      "customer_observation_count": 15,
+      "feature_acceptance": "not_full_scenario_acceptance"
+    },
+    "dataset": {
+      "status": "passed",
+      "mode": "mock_nlp_real_postgresql",
+      "run_id": "mem003-sanity-25303be0-7aa9-47a5-bf4d-da7b06f341cd",
+      "case_count": 20,
+      "check_count": 548,
+      "fixture_sha256": "dd2ae73359154b393f3f0a3d9ffcabb52aa2189d63adb96a4ad7c2c47c5ec24b",
+      "dialogue_count": 40,
+      "customer_observation_count": 161,
+      "feature_acceptance": "not_full_scenario_acceptance"
+    }
+  },
+  "regression": {
+    "tests": 201,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "remaining_feature_groups": {
+    "schema_extension_required": 10,
+    "external_integration_required": 9,
+    "business_semantics_unresolved": 1
+  },
+  "scenarios": [
+    {
+      "scenario_id": "SC-01",
+      "dialogue_ids": [
+        "D05",
+        "D06"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "blocker_resolution",
+        "required_features",
+        "callback_request",
+        "delivery_target",
+        "payment_request"
+      ]
+    },
+    {
+      "scenario_id": "SC-02",
+      "dialogue_ids": [
+        "D07",
+        "D08"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "verified_order_status",
+        "handoff_tool",
+        "receive_time_window",
+        "callback_tool"
+      ]
+    },
+    {
+      "scenario_id": "SC-03",
+      "dialogue_ids": [
+        "D09",
+        "D10"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "exchange_tool",
+        "fee_vs_variant_delta",
+        "cross_session_pending_resolution"
+      ]
+    },
+    {
+      "scenario_id": "SC-04",
+      "dialogue_ids": [
+        "D11",
+        "D12"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "required_features",
+        "verified_channel_binding_workflow",
+        "payment_request",
+        "exact_address"
+      ]
+    },
+    {
+      "scenario_id": "SC-05",
+      "dialogue_ids": [
+        "D13",
+        "D14"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "competitor_price_claim",
+        "policy_retrieval",
+        "shipping_surcharge",
+        "payment_request"
+      ]
+    },
+    {
+      "scenario_id": "SC-06",
+      "dialogue_ids": [
+        "D15",
+        "D16"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "spoken_phone_normalizer",
+        "identity_confirmation_workflow",
+        "payment_request"
+      ]
+    },
+    {
+      "scenario_id": "SC-07",
+      "dialogue_ids": [
+        "D17",
+        "D18"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "excluded_colors",
+        "budget_operator"
+      ]
+    },
+    {
+      "scenario_id": "SC-08",
+      "dialogue_ids": [
+        "D19",
+        "D20"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "quantity",
+        "payment_request"
+      ]
+    },
+    {
+      "scenario_id": "SC-09",
+      "dialogue_ids": [
+        "D21",
+        "D22"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "delivery_deadline",
+        "purchase_request_status",
+        "delivery_tool"
+      ]
+    },
+    {
+      "scenario_id": "SC-10",
+      "dialogue_ids": [
+        "D23",
+        "D24"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "conditional_cancellation",
+        "order_status_tool",
+        "handoff_tool"
+      ]
+    },
+    {
+      "scenario_id": "SC-11",
+      "dialogue_ids": [
+        "D25",
+        "D26"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 33,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "verified_shared_phone_disambiguation",
+        "channel_linking"
+      ]
+    },
+    {
+      "scenario_id": "SC-12",
+      "dialogue_ids": [
+        "D27",
+        "D28"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "owned_product_claim",
+        "address_freshness",
+        "verified_exchange_history"
+      ]
+    },
+    {
+      "scenario_id": "SC-13",
+      "dialogue_ids": [
+        "D29",
+        "D30"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "variant_inventory_refresh",
+        "promotion_expiry_refresh"
+      ]
+    },
+    {
+      "scenario_id": "SC-14",
+      "dialogue_ids": [
+        "D31",
+        "D32"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "promo_race_event",
+        "duplicate_order_prevention"
+      ]
+    },
+    {
+      "scenario_id": "SC-15",
+      "dialogue_ids": [
+        "D33",
+        "D34"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "attributed_price_claim",
+        "quote_price_type",
+        "pricing_tool"
+      ]
+    },
+    {
+      "scenario_id": "SC-16",
+      "dialogue_ids": [
+        "D35",
+        "D36"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "option_components",
+        "delivery_target",
+        "payment_request"
+      ]
+    },
+    {
+      "scenario_id": "SC-17",
+      "dialogue_ids": [
+        "D37",
+        "D38"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 28,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "budget_operator",
+        "recipient_and_purpose"
+      ]
+    },
+    {
+      "scenario_id": "SC-18",
+      "dialogue_ids": [
+        "D39",
+        "D40"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "mandatory_feature_constraint",
+        "product_constraint_validation"
+      ]
+    },
+    {
+      "scenario_id": "SC-19",
+      "dialogue_ids": [
+        "D41",
+        "D42"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 27,
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "policy_version_and_exception",
+        "restricted_content_guardrail"
+      ]
+    },
+    {
+      "scenario_id": "SC-20",
+      "dialogue_ids": [
+        "D43",
+        "D44"
+      ],
+      "v1_replay_status": "passed",
+      "check_count": 28,
+      "feature_status": "business_semantics_unresolved",
+      "remaining_requirements": [
+        "quantity",
+        "delivery_deadline",
+        "split_consent",
+        "trade_in_consent",
+        "basket_pricing_parity",
+        "quote_price_type"
+      ]
+    }
+  ],
+  "artifact_hashes": {
+    "dialogue_cases.json": "dd2ae73359154b393f3f0a3d9ffcabb52aa2189d63adb96a4ad7c2c47c5ec24b",
+    "memory_contract_examples.json": "6d4419349e7aae292e16e0c4e5fb74e2808cf9da9cbdaf7b3ed81c2998fcc617",
+    "sanity_cases.json": "d894a832fe5256a772df6c26930295cce781635c0cf9c3d61f038ae924aae9d8",
+    "scenario_catalog.json": "dbcf0139ad855ca0849718da8f47232d8615062cb05373b056f00479875e99f9",
+    "source_dialogues.json": "7492c249a1df63c6c7ec519f83c3d397cf5ff0a64223545ff44d5879e8b92f7e"
+  },
+  "code_hashes": {
+    "scripts/run_mem003_sanity.py": "50f5a7a65d9254fca0fa625dba651bb3cd216efbe2218f9b80e8dcddc5611fec",
+    "scripts/summarize_mem003_validation.py": "ceff7fa884e388151f1e213c67a47eb1f7936e0b9272c0b60b63442ab7130690",
+    "tests/test_mem003_sanity.py": "fc55bb25ed6e43202096c39e8592be1c73f3c3a06b09469642d42a2c12644f3e",
+    "src/memory/policy.py": "d9b83a9e6907f51e2bfdf9f3b97341c8f858535cd9dd8bfe183fd16dfffc0a6e",
+    "src/memory/repository.py": "e7dab676e4cfc73c8260a46c991a8fa2c3799dc0853e2edc3ab06b8d6dcd2981",
+    "src/contracts/conversation.py": "435e4e410fd81f8655f50b259f1f6bdb4188d8964f3e7c70ef263cdbcbc57afb"
+  },
+  "not_established": [
+    "live_extractor_accuracy",
+    "ASR_final_audio_quality",
+    "agent_end_to_end_success",
+    "new_typed_extensions",
+    "team_sign_off",
+    "full_scenario_acceptance"
+  ]
+}
