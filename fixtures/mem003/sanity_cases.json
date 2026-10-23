@@ -1,0 +1,523 @@
+{
+  "mode": "hand_authored_mock_nlp",
+  "source_commit": "1e1f89ad16279030bcebc39c6118128e54a74536",
+  "original_source_sha256": "e481a9c3f45c6872ac7ea87ac3848f1a6157d7c8bc3f9ad84ef15e76f1d3c1a6",
+  "notes": [
+    "Not an extractor or benchmark. Intent/confidence/clock/need bindings manually assigned.",
+    "Original text references checked against pinned subset. Supplemental text identified explicitly.",
+    "Expected values are evaluator assertions; never used to construct candidates in the runner.",
+    "Fixtures use controlled CRM identity C001 except ambiguous C034. Budget below is represented as scalar v1; strict bound unsupported."
+  ],
+  "cases": [
+    {
+      "id": "vinh-continuity",
+      "origin": "Vinh D05/D06; fixture identity C001; illustrative clock",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "alo, chị muốn mua máy lọc không khí cho phòng ngủ, phòng chị khoảng hai mươi lăm mét vuông",
+              "turn_index": 2,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "room_area_m2",
+                  "value": 25,
+                  "confidence": 0.97,
+                  "unit": "m2"
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D05#2"
+            },
+            {
+              "text": "có em, bé nhà chị hai tuổi, chị tính chi khoảng năm triệu thôi",
+              "turn_index": 4,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 5000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                },
+                {
+                  "key": "has_children",
+                  "value": true,
+                  "confidence": 0.97,
+                  "scope_hint": "customer"
+                }
+              ],
+              "reasons": [
+                "SET",
+                "SET"
+              ],
+              "source_ref": "D05#4"
+            }
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "room_area_m2",
+              25
+            ],
+            [
+              "need:N1",
+              "budget_vnd",
+              5000000
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ]
+          ],
+          "expected_history_count": 3,
+          "summary": "Mock NLP sanity session; no business transaction inferred."
+        },
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "ừ em, anh nhà chị đồng ý rồi, lấy cái có khóa trẻ em ấy nhé",
+              "turn_index": 2,
+              "intent": "fixture_observation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D06#2"
+            }
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "room_area_m2",
+              25
+            ],
+            [
+              "need:N1",
+              "budget_vnd",
+              5000000
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ]
+          ],
+          "expected_history_count": 3,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "previous_episodes": 1,
+          "brief_budget": 5000000
+        }
+      ]
+    },
+    {
+      "id": "vinh-size",
+      "origin": "Vinh D09#6/D10#2; same need",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "chắc lên bốn mươi hai, vẫn màu đen nhé, nhưng để tối chị đo lại chân đã",
+              "turn_index": 6,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "size",
+                  "value": "42",
+                  "confidence": 0.97,
+                  "certainty": "uncertain"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "D09#6"
+            }
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_pending_count": 1
+        },
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "chị gọi lại vụ đôi giày hôm qua, chị đo rồi, đổi lên bốn mươi ba chứ không phải bốn mươi hai nhé",
+              "turn_index": 2,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "size",
+                  "value": "43",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D10#2"
+            }
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "size",
+              "43"
+            ]
+          ],
+          "expected_history_count": 1,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "vinh-negative",
+      "origin": "Vinh D18#6; no positive red preference",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "đúng rồi, em xem hàng thực tế màu gì trước, anh không lấy màu đỏ",
+              "turn_index": 6,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "color",
+                  "value": "do",
+                  "confidence": 0.97,
+                  "polarity": "negative"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "D18#6"
+            }
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_pending_count": 1
+        }
+      ]
+    },
+    {
+      "id": "vinh-two-needs",
+      "origin": "Vinh D37#2/D38#4; controlled identity C001, distinct needs",
+      "sessions": [
+        {
+          "need_id": "FAN",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "anh cần quạt dùng ở phòng trọ, dưới một triệu thôi, đừng tư vấn đồ đắt nhé",
+              "turn_index": 2,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 1000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D37#2"
+            }
+          ],
+          "expected_active": [
+            [
+              "need:FAN",
+              "budget_vnd",
+              1000000
+            ]
+          ],
+          "expected_history_count": 1,
+          "summary": "Mock NLP sanity session; no business transaction inferred."
+        },
+        {
+          "need_id": "GIFT",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "chín triệu, cần loại tốt, quạt phòng trọ hôm qua thì để sau, đừng gộp hai việc",
+              "turn_index": 4,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 9000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D38#4"
+            }
+          ],
+          "expected_active": [
+            [
+              "need:FAN",
+              "budget_vnd",
+              1000000
+            ],
+            [
+              "need:GIFT",
+              "budget_vnd",
+              9000000
+            ]
+          ],
+          "expected_history_count": 2,
+          "summary": "Mock NLP sanity session; no business transaction inferred."
+        }
+      ]
+    },
+    {
+      "id": "shared-phone-isolation",
+      "origin": "Controlled variant: Vinh D05#2 with ambiguous caller C034/C035; not original scenario identity",
+      "identity_customer": "C034",
+      "ambiguous": true,
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "alo, chị muốn mua máy lọc không khí cho phòng ngủ, phòng chị khoảng hai mươi lăm mét vuông",
+              "turn_index": 2,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "room_area_m2",
+                  "value": 25,
+                  "confidence": 0.97,
+                  "unit": "m2"
+                }
+              ],
+              "reasons": [
+                "IDENTITY_UNRESOLVED"
+              ],
+              "source_ref": "D05#2"
+            }
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_pending_count": 1
+        }
+      ]
+    },
+    {
+      "id": "low-confidence",
+      "origin": "Controlled variant of Vinh D05#4; changed NLP metadata explicitly",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "có em, bé nhà chị hai tuổi, chị tính chi khoảng năm triệu thôi",
+              "turn_index": 4,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 5000000,
+                  "confidence": 0.4,
+                  "unit": "VND"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_LOW_CONFIDENCE"
+              ],
+              "source_ref": "D05#4"
+            }
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_pending_count": 1
+        }
+      ]
+    },
+    {
+      "id": "wrong-scope",
+      "origin": "Controlled variant of Vinh D05#4; changed NLP metadata explicitly",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "có em, bé nhà chị hai tuổi, chị tính chi khoảng năm triệu thôi",
+              "turn_index": 4,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 5000000,
+                  "confidence": 0.97,
+                  "unit": "VND",
+                  "scope_hint": "need:OTHER"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_SCOPE"
+              ],
+              "source_ref": "D05#4"
+            }
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_pending_count": 1
+        }
+      ]
+    },
+    {
+      "id": "hypothetical",
+      "origin": "Team-authored supplement, not Vinh source",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "If my budget were six million, what could I buy?",
+              "turn_index": 1,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 6000000,
+                  "confidence": 0.97,
+                  "unit": "VND",
+                  "certainty": "hypothetical"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "team-authored"
+            }
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_pending_count": 1
+        }
+      ]
+    },
+    {
+      "id": "third-party",
+      "origin": "Team-authored supplement, not Vinh source",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "My colleague has a six million budget.",
+              "turn_index": 1,
+              "intent": "fixture_observation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 6000000,
+                  "confidence": 0.97,
+                  "unit": "VND",
+                  "subject": "third_party"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_THIRD_PARTY"
+              ],
+              "source_ref": "team-authored"
+            }
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_pending_count": 1
+        }
+      ]
+    },
+    {
+      "id": "same-need-correction",
+      "origin": "Team-authored supplement: explicit same-need correction and retry",
+      "sessions": [
+        {
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "observations": [
+            {
+              "text": "My budget is five million.",
+              "turn_index": 1,
+              "intent": "provide_budget",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 5000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "team-authored"
+            },
+            {
+              "text": "Increase it to six million, not five.",
+              "turn_index": 2,
+              "intent": "correct_budget",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 6000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                }
+              ],
+              "reasons": [
+                "SUPERSEDED"
+              ],
+              "source_ref": "team-authored",
+              "retry": true
+            }
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "budget_vnd",
+              6000000
+            ]
+          ],
+          "expected_history_count": 2,
+          "summary": "Mock NLP sanity session; no business transaction inferred.",
+          "expected_history_statuses": [
+            "superseded",
+            "active"
+          ]
+        }
+      ]
+    }
+  ]
+}

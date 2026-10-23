@@ -1,0 +1,3761 @@
+{
+  "mode": "hand_authored_mock_nlp",
+  "source_commit": "1e1f89ad16279030bcebc39c6118128e54a74536",
+  "source_git_blob_sha256": "e481a9c3f45c6872ac7ea87ac3848f1a6157d7c8bc3f9ad84ef15e76f1d3c1a6",
+  "notes": [
+    "Source bytes in Git and Windows checkout may differ in CRLF; use the pinned commit and source selector for provenance.",
+    "All 40 dialogues reviewed; all customer turns replayed. Agent scripts are not generated agent responses.",
+    "Intent/confidence/clock/identity/need are manual fixtures; expectations remain evaluator only.",
+    "Every scenario retains explicit unsupported features; v1 replay pass is not full feature acceptance."
+  ],
+  "cases": [
+    {
+      "id": "SC-01",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "blocker_resolution",
+        "required_features",
+        "callback_request",
+        "delivery_target",
+        "payment_request"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D05",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "alo, chị muốn mua máy lọc không khí cho phòng ngủ, phòng chị khoảng hai mươi lăm mét vuông",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "room_area_m2",
+                  "value": 25,
+                  "confidence": 0.97,
+                  "unit": "m2"
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D05#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "có em, bé nhà chị hai tuổi, chị tính chi khoảng năm triệu thôi",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 5000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                },
+                {
+                  "key": "has_children",
+                  "value": true,
+                  "confidence": 0.97,
+                  "scope_hint": "customer"
+                }
+              ],
+              "reasons": [
+                "SET",
+                "SET"
+              ],
+              "source_ref": "D05#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "hơi nhích lên một chút nhỉ, nhưng có khóa thì chị yên tâm hơn, để chị hỏi ông xã đã",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "blocker",
+                  "value": "ask_husband",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D05#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ khoảng ba giờ nhé, chị đón con xong mới nghe máy được",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D05#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D05#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-Y",
+                  "price_vnd": 5200000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-Y",
+              5200000,
+              5
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "budget_vnd",
+              5000000
+            ],
+            [
+              "need:N1",
+              "room_area_m2",
+              25
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ],
+            [
+              "need:N1",
+              "blocker",
+              "ask_husband"
+            ]
+          ],
+          "expected_history_count": 4,
+          "expected_pending_count": 0,
+          "summary": "D05: Continuity and resolved blocker. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "blocker_resolution",
+            "required_features",
+            "callback_request",
+            "delivery_target",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D06",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "ừ em, anh nhà chị đồng ý rồi, lấy cái có khóa trẻ em ấy nhé",
+              "turn_index": 2,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-Y",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D06#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "đúng rồi, may em còn nhớ, chị đang bế bé nên không tiện nói lâu",
+              "turn_index": 4,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D06#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị thanh toán khi nhận hàng nhé, mà địa chỉ thì để chị đọc lại vì lần này giao về nhà mẹ",
+              "turn_index": 6,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D06#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ chờ chị mở tin nhắn mẹ gửi một chút nhé",
+              "turn_index": 8,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D06#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D06#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-Y",
+                  "price_vnd": 5200000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-Y",
+              5200000,
+              5
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "budget_vnd",
+              5000000
+            ],
+            [
+              "need:N1",
+              "room_area_m2",
+              25
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ],
+            [
+              "need:N1",
+              "blocker",
+              "ask_husband"
+            ],
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-Y"
+            ]
+          ],
+          "expected_history_count": 5,
+          "expected_pending_count": 1,
+          "summary": "D06: Continuity and resolved blocker. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "blocker_resolution",
+            "required_features",
+            "callback_request",
+            "delivery_target",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-02",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "verified_order_status",
+        "handoff_tool",
+        "receive_time_window",
+        "callback_tool"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D07",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER], đơn máy hút sữa đặt từ đầu tháng mà giờ vẫn chưa tới, chị cần dùng cho bé rồi",
+              "turn_index": 2,
+              "intent": "delivery_complaint",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D07#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "ô đê ba không một một bảy bảy, chị gọi lần này là lần thứ hai rồi đó",
+              "turn_index": 4,
+              "intent": "delivery_complaint",
+              "candidate_facts": [
+                {
+                  "key": "order_id",
+                  "value": "OD301177",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D07#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "lần trước cũng nói đang giao, chị cần biết ai chịu trách nhiệm chứ không phải nghe câu đó nữa",
+              "turn_index": 6,
+              "intent": "delivery_complaint",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D07#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "chiều mai gọi lại cho chị, chị còn phải sắp xếp người ở nhà nhận",
+              "turn_index": 8,
+              "intent": "delivery_complaint",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D07#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D07#5",
+              "items": [
+                {
+                  "sku": "SKU-MB-PUMP1",
+                  "price_vnd": null
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-MB-PUMP1",
+              null,
+              5
+            ]
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 1,
+          "summary": "D07: Complaint and handoff. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "verified_order_status",
+            "handoff_tool",
+            "receive_time_window",
+            "callback_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D08",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "đến giờ chị vẫn chưa nhận, chị không muốn nghe hẹn chung chung nữa, cho chị gặp quản lý đi",
+              "turn_index": 2,
+              "intent": "handoff_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D08#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị chỉ ở nhà sau năm giờ chiều, trước đó đừng gọi bảo chị chạy về nhận",
+              "turn_index": 4,
+              "intent": "handoff_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D08#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "mã đơn vẫn là ô đê ba không một một bảy bảy nhé, đừng nhầm sang đơn của ai khác",
+              "turn_index": 6,
+              "intent": "handoff_request",
+              "candidate_facts": [
+                {
+                  "key": "order_id",
+                  "value": "OD301177",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D08#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ, nhờ em nói rõ giúp chị, chị mệt vì chuyện này lắm rồi",
+              "turn_index": 8,
+              "intent": "handoff_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D08#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 1,
+          "summary": "D08: Complaint and handoff. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "verified_order_status",
+            "handoff_tool",
+            "receive_time_window",
+            "callback_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-03",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "exchange_tool",
+        "fee_vs_variant_delta",
+        "cross_session_pending_resolution"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D09",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị vừa nhận đôi run lai hai pro, size bốn mươi hơi chật em ạ",
+              "turn_index": 2,
+              "intent": "exchange_size",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D09#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "ô đê năm hai một ba ba tám, chị mới thử trong nhà thôi, hộp tem còn nguyên",
+              "turn_index": 4,
+              "intent": "exchange_size",
+              "candidate_facts": [
+                {
+                  "key": "order_id",
+                  "value": "OD521338",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D09#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "chắc lên bốn mươi hai, vẫn màu đen nhé, nhưng để tối chị đo lại chân đã",
+              "turn_index": 6,
+              "intent": "exchange_size",
+              "candidate_facts": [
+                {
+                  "key": "size",
+                  "value": "42",
+                  "confidence": 0.97,
+                  "certainty": "uncertain"
+                },
+                {
+                  "key": "color",
+                  "value": "den",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED",
+                "SET"
+              ],
+              "source_ref": "D09#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ đừng gửi đôi khác vội, chị sợ lại không vừa",
+              "turn_index": 8,
+              "intent": "exchange_size",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D09#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "color",
+              "den"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 2,
+          "summary": "D09: Tentative size then confirmed replacement. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "exchange_tool",
+            "fee_vs_variant_delta",
+            "cross_session_pending_resolution"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D10",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị gọi lại vụ đôi giày hôm qua, chị đo rồi, đổi lên bốn mươi ba chứ không phải bốn mươi hai nhé",
+              "turn_index": 2,
+              "intent": "exchange_size",
+              "candidate_facts": [
+                {
+                  "key": "size",
+                  "value": "43",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D10#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ, em nói rõ có tốn thêm gì không, chị không muốn lúc nhận mới biết",
+              "turn_index": 4,
+              "intent": "exchange_size",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D10#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "vậy năm mươi nghìn là tiền chênh size, không phải phí đổi đúng không em",
+              "turn_index": 6,
+              "intent": "exchange_size",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D10#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ em kiểm tra giúp, chị chỉ đồng ý khi biết số tiền cuối cùng thôi nhé",
+              "turn_index": 8,
+              "intent": "exchange_size",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D10#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 7,
+              "source_ref": "D10#7",
+              "items": [
+                {
+                  "sku": "SKU-SN-RUN2",
+                  "price_vnd": 1740000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-SN-RUN2",
+              1740000,
+              7
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "color",
+              "den"
+            ],
+            [
+              "need:N1",
+              "size",
+              "43"
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 0,
+          "summary": "D10: Tentative size then confirmed replacement. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "exchange_tool",
+            "fee_vs_variant_delta",
+            "cross_session_pending_resolution"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-04",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "required_features",
+        "verified_channel_binding_workflow",
+        "payment_request",
+        "exact_address"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D11",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 10,
+          "observations": [
+            {
+              "text": "rõ em, chị hỏi máy lọc cho phòng ba mươi mét vuông, nhà có bé nên cần khóa trẻ em",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "room_area_m2",
+                  "value": 30,
+                  "confidence": 0.97,
+                  "unit": "m2"
+                },
+                {
+                  "key": "has_children",
+                  "value": true,
+                  "confidence": 0.97,
+                  "scope_hint": "customer"
+                }
+              ],
+              "reasons": [
+                "SET",
+                "SET"
+              ],
+              "source_ref": "D11#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "máy đó bảo hành bao lâu em, chị sợ dùng vài tháng lại trục trặc",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D11#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "I will call the hotline using [PHONE].",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D11#6",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "ừ chị tắt bên này đây, đợi chị một lát",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D11#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D11#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-Y",
+                  "price_vnd": 5200000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-Y",
+              5200000,
+              5
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "room_area_m2",
+              30
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 0,
+          "summary": "D11: Zalo voice to hotline. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "required_features",
+            "verified_channel_binding_workflow",
+            "payment_request",
+            "exact_address"
+          ],
+          "expected_channel": "zalo_oa",
+          "channel": "zalo_oa",
+          "identity_kind": "zalo_id"
+        },
+        {
+          "dialogue_id": "D12",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:15:00+07:00",
+          "duration_minutes": 10,
+          "observations": [
+            {
+              "text": "[CUSTOMER] đây, vừa gọi da lô hỏi máy có khóa trẻ em đó em",
+              "turn_index": 2,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D12#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "Confirmed [PHONE]; I want the product just advised.",
+              "turn_index": 4,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-Y",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D12#4",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "ừ đúng rồi, chị thanh toán khi nhận hàng được không",
+              "turn_index": 6,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D12#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "được em, để chị đọc, may quá không phải hỏi lại từ đầu",
+              "turn_index": 8,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D12#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "room_area_m2",
+              30
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ],
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-Y"
+            ]
+          ],
+          "expected_history_count": 3,
+          "expected_pending_count": 1,
+          "summary": "D12: Zalo voice to hotline. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "required_features",
+            "verified_channel_binding_workflow",
+            "payment_request",
+            "exact_address"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-05",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "competitor_price_claim",
+        "policy_retrieval",
+        "shipping_surcharge",
+        "payment_request"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D13",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "máy lọc nước ka rô phi chín lõi bên em giá bao nhiêu, anh thấy bên kia có vẻ rẻ hơn",
+              "turn_index": 2,
+              "intent": "compare_price",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D13#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "bên kia họ nói năm triệu bảy, anh đang so giá nên chưa quyết",
+              "turn_index": 4,
+              "intent": "compare_price",
+              "candidate_facts": [
+                {
+                  "key": "blocker",
+                  "value": "compare_price",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D13#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "nếu mua về không hợp thì bao lâu được đổi, anh chưa bóc dùng đâu",
+              "turn_index": 6,
+              "intent": "compare_price",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D13#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ để anh xem thêm, mai anh gọi hỏi tiếp chuyện giao lắp",
+              "turn_index": 8,
+              "intent": "compare_price",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D13#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 3,
+              "source_ref": "D13#3",
+              "items": [
+                {
+                  "sku": "SKU-WF-RO9",
+                  "price_vnd": 5990000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-WF-RO9",
+              5990000,
+              3
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "blocker",
+              "compare_price"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 0,
+          "summary": "D13: Competitor claim and shipping policy. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "competitor_price_claim",
+            "policy_retrieval",
+            "shipping_surcharge",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D14",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh hỏi tiếp cái máy lọc nước hôm qua, nhà anh ngoài nội thành thì phí giao sao em",
+              "turn_index": 2,
+              "intent": "shipping_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D14#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "tức là vẫn có khoản phụ thu dù đơn đủ miễn ship hả em",
+              "turn_index": 4,
+              "intent": "shipping_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D14#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "anh trả tiền khi nhận hàng, có được mở kiểm tra không",
+              "turn_index": 6,
+              "intent": "shipping_question",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D14#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ rõ rồi, anh bàn với nhà thêm chút, chưa lên đơn vội nhé",
+              "turn_index": 8,
+              "intent": "shipping_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D14#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "blocker",
+              "compare_price"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 1,
+          "summary": "D14: Competitor claim and shipping policy. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "competitor_price_claim",
+            "policy_retrieval",
+            "shipping_surcharge",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-06",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "spoken_phone_normalizer",
+        "identity_confirmation_workflow",
+        "payment_request"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D15",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh hỏi máy lọc mini, sóng ở đây hơi yếu, nghe rõ không em",
+              "turn_index": 2,
+              "intent": "identity_confirmation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D15#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "[INCOMPLETE_PHONE]; I read too few digits.",
+              "turn_index": 4,
+              "intent": "identity_confirmation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D15#4",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "[PHONE]; this corrected number is right.",
+              "turn_index": 6,
+              "intent": "identity_confirmation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D15#6",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "đúng rồi, lát anh ra chỗ yên tĩnh rồi gọi lại hỏi máy tiếp",
+              "turn_index": 8,
+              "intent": "identity_confirmation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D15#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D15: Invalid phone then confirmation. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "spoken_phone_normalizer",
+            "identity_confirmation_workflow",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D16",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER] đây, hôm qua đọc thiếu số điện thoại, em lưu số cuối anh đọc chưa",
+              "turn_index": 2,
+              "intent": "payment_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D16#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "[PHONE]; asking about the mini from yesterday.",
+              "turn_index": 4,
+              "intent": "payment_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D16#4",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "có cần anh đọc căn cước hay số tài khoản để mua không em",
+              "turn_index": 6,
+              "intent": "payment_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D16#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ vậy cho anh thanh toán khi nhận hàng, đỡ phải chuyển trước",
+              "turn_index": 8,
+              "intent": "payment_request",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D16#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D16#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-MINI",
+                  "price_vnd": 2190000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-MINI",
+              2190000,
+              5
+            ]
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 1,
+          "summary": "D16: Invalid phone then confirmation. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "spoken_phone_normalizer",
+            "identity_confirmation_workflow",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-07",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "excluded_colors",
+        "budget_operator"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D17",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh tìm máy lọc không khí, đừng tư vấn mẫu đỏ nhé, với mấy dòng bảy tám triệu thì thôi",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "color",
+                  "value": "do",
+                  "confidence": 0.97,
+                  "polarity": "negative"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "D17#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "dưới ba triệu thôi, phòng làm việc mười hai mét vuông, anh ở một mình",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 3000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                },
+                {
+                  "key": "room_area_m2",
+                  "value": 12,
+                  "confidence": 0.97,
+                  "unit": "m2"
+                }
+              ],
+              "reasons": [
+                "SET",
+                "SET"
+              ],
+              "source_ref": "D17#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "mẫu đó nghe được, để anh so với bên khác đã, anh không muốn mua vội",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "blocker",
+                  "value": "compare_price",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D17#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ nhớ là anh không tìm dòng đắt tiền đâu nhé",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D17#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D17#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-MINI",
+                  "price_vnd": 2190000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-MINI",
+              2190000,
+              5
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "budget_vnd",
+              3000000
+            ],
+            [
+              "need:N1",
+              "room_area_m2",
+              12
+            ],
+            [
+              "need:N1",
+              "blocker",
+              "compare_price"
+            ]
+          ],
+          "expected_history_count": 3,
+          "expected_pending_count": 1,
+          "summary": "D17: Negation and budget bound. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "excluded_colors",
+            "budget_operator"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D18",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh gọi lại vụ máy nhỏ hôm qua, đừng đưa mẫu tám triệu cho anh đấy nhé",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D18#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ, đúng cái anh cần, anh không nhớ tên nên cứ gọi là máy nhỏ",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D18#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "đúng rồi, em xem hàng thực tế màu gì trước, anh không lấy màu đỏ",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "color",
+                  "value": "do",
+                  "confidence": 0.97,
+                  "polarity": "negative"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "D18#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ báo rõ rồi anh mới chốt, anh không muốn phải đổi hàng",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D18#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 3,
+              "source_ref": "D18#3",
+              "items": [
+                {
+                  "sku": "SKU-AP-MINI",
+                  "price_vnd": 2190000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-MINI",
+              2190000,
+              3
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "budget_vnd",
+              3000000
+            ],
+            [
+              "need:N1",
+              "room_area_m2",
+              12
+            ],
+            [
+              "need:N1",
+              "blocker",
+              "compare_price"
+            ]
+          ],
+          "expected_history_count": 3,
+          "expected_pending_count": 1,
+          "summary": "D18: Negation and budget bound. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "excluded_colors",
+            "budget_operator"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-08",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "quantity",
+        "payment_request"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D19",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị hỏi cái e pia i, hay là y gì đó, trên hình chị thấy giá năm triệu hai",
+              "turn_index": 2,
+              "intent": "clarify_product",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-Y",
+                  "confidence": 0.6,
+                  "certainty": "uncertain"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_LOW_CONFIDENCE"
+              ],
+              "source_ref": "D19#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị đang ngoài đường, hình cũng mờ, đừng đặt nhầm cho chị nhé",
+              "turn_index": 4,
+              "intent": "clarify_product",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D19#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "một, à tiếng xe át quá, để chị về nhà kiểm tra rồi gọi lại",
+              "turn_index": 6,
+              "intent": "clarify_product",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D19#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ chị gọi lại sau, đừng tự đoán rồi gửi hàng nhé",
+              "turn_index": 8,
+              "intent": "clarify_product",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D19#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 1,
+          "summary": "D19: Ambiguous SKU then confirmation. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "quantity",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D20",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị gọi lại, hôm qua nói tên không rõ ấy, chị xem rồi, mẫu e pia y nhé",
+              "turn_index": 2,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-Y",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D20#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "đúng là y, chị lấy một máy thôi, không phải hai máy đâu",
+              "turn_index": 4,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D20#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "nghe rõ rồi đấy, chị muốn thanh toán khi nhận hàng",
+              "turn_index": 6,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D20#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ em đọc chậm thôi, chị muốn kiểm tra lại cho chắc",
+              "turn_index": 8,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D20#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D20#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-Y",
+                  "price_vnd": 5200000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-Y",
+              5200000,
+              5
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-Y"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 1,
+          "summary": "D20: Ambiguous SKU then confirmation. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "quantity",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-09",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "delivery_deadline",
+        "purchase_request_status",
+        "delivery_tool"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D21",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị muốn mua máy ây piu x làm quà, sáng hai mươi sáu tháng mười chị mang đi rồi",
+              "turn_index": 2,
+              "intent": "delivery_deadline",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-X",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D21#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "đúng, giao muộn thì chị không nhận, chị không có ai ở nhà giữ hộ",
+              "turn_index": 4,
+              "intent": "delivery_deadline",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D21#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "nội thành, nhưng đừng vì muốn bán mà hứa cho xong nhé, lần trước chị bị lỡ việc rồi",
+              "turn_index": 6,
+              "intent": "delivery_deadline",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D21#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ mai gọi lại giúp chị, chị còn thời gian tìm quà khác",
+              "turn_index": 8,
+              "intent": "delivery_deadline",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D21#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-X"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 0,
+          "summary": "D21: Delivery deadline before closure. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "delivery_deadline",
+            "purchase_request_status",
+            "delivery_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D22",
+          "need_id": "N1",
+          "started_at": "2026-10-23T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "kịp không em, chị đang đợi để còn quyết",
+              "turn_index": 2,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D22#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "thế thì trễ rồi, chị nói phải có trước sáng hai mươi sáu mà",
+              "turn_index": 4,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D22#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ ít ra em báo trước, thôi đừng lên đơn, để chị mua quà khác",
+              "turn_index": 6,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D22#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "đúng rồi, lúc khác chị cần thì chị gọi lại",
+              "turn_index": 8,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D22#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-X"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 0,
+          "summary": "D22: Delivery deadline before closure. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "delivery_deadline",
+            "purchase_request_status",
+            "delivery_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-10",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "conditional_cancellation",
+        "order_status_tool",
+        "handoff_tool"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D23",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER], đơn máy hút sữa chưa tới, chị hỏi thêm máy hâm sữa phát bốn chức năng được không",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D23#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "máy nhỏ gọn thì tiện, mà chị chưa biết nhà đã có ai mua cho chưa",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D23#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ với lại đơn máy hút sữa giao lâu quá, chị hơi ngại đặt thêm",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D23#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "để chị hỏi người ở nhà đã, mai chị gọi lại",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D23#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 3,
+              "source_ref": "D23#3",
+              "items": [
+                {
+                  "sku": "SKU-MB-MON",
+                  "price_vnd": 490000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-MB-MON",
+              490000,
+              3
+            ]
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D23: Intent switch to conditional cancellation. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "conditional_cancellation",
+            "order_status_tool",
+            "handoff_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D24",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER] đây, chị không mua máy hâm sữa nữa, chị gọi vì đơn cũ chưa giao mà cứ hẹn mãi",
+              "turn_index": 1,
+              "intent": "cancel_order_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-MB-MON",
+                  "confidence": 0.97,
+                  "polarity": "negative"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "D24#1",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "đơn ô đê ba không một một bảy bảy, máy hút sữa ấy, chị muốn hủy nếu còn chưa giao",
+              "turn_index": 3,
+              "intent": "cancel_order_request",
+              "candidate_facts": [
+                {
+                  "key": "order_id",
+                  "value": "OD301177",
+                  "confidence": 0.97,
+                  "certainty": "asserted"
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D24#3",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ nhưng đừng lại tư vấn thêm đồ cho chị, chị đang rất bực",
+              "turn_index": 5,
+              "intent": "cancel_order_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D24#5",
+              "text_transform": "none"
+            },
+            {
+              "text": "nếu em không giải quyết được thì chuyển người phụ trách cho chị",
+              "turn_index": 7,
+              "intent": "cancel_order_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D24#7",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 2,
+          "summary": "D24: Intent switch to conditional cancellation. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "conditional_cancellation",
+            "order_status_tool",
+            "handoff_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-11",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "verified_shared_phone_disambiguation",
+        "channel_linking"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D25",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER] đây, cô hỏi máy lọc nước ka rô phi chín lõi hôm trước ấy",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D25#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "[PHONE] is shared by [PERSON_A] and [PERSON_B].",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D25#4",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "cô chưa cần đọc lại đơn gì đâu, chỉ báo giá máy thôi",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D25#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ cô hỏi con gái rồi tính, chưa mua hôm nay đâu",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D25#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 7,
+              "source_ref": "D25#7",
+              "items": [
+                {
+                  "sku": "SKU-WF-RO9",
+                  "price_vnd": 5990000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-WF-RO9",
+              5990000,
+              7
+            ]
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D25: Shared phone, two people. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "verified_shared_phone_disambiguation",
+            "channel_linking"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D26",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "cho chị hỏi máy hút sữa spect ra ét một, loại điện đôi ấy",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D26#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "[PERSON_B], not [PERSON_A]; shared [PHONE].",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D26#4",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "ừ chị chỉ hỏi máy hút sữa thôi, mấy chuyện người khác mua gì chị không cần biết",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D26#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "được rồi, chị xem thêm rồi nhắn bằng da nô của chị sau nhé",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D26#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 7,
+              "source_ref": "D26#7",
+              "items": [
+                {
+                  "sku": "SKU-MB-PUMP1",
+                  "price_vnd": 4290000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-MB-PUMP1",
+              4290000,
+              7
+            ]
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D26: Shared phone, two people. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "verified_shared_phone_disambiguation",
+            "channel_linking"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 0
+        }
+      ],
+      "identity_customer": "C034",
+      "ambiguous": true
+    },
+    {
+      "id": "SC-12",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "owned_product_claim",
+        "address_freshness",
+        "verified_exchange_history"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D27",
+          "need_id": "N1",
+          "started_at": "2026-10-20T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER], hồi tháng hai mua máy ây piu x bản hai không hai bốn, chị muốn hỏi màng lọc",
+              "turn_index": 2,
+              "intent": "accessory_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D27#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "ô đê một tám tám hai một ba, nhưng máy đó sau bị lỗi, chị đã đổi sang mẫu x hiện hành rồi",
+              "turn_index": 4,
+              "intent": "accessory_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D27#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ máy mới dùng ổn, máy cũ chị trả rồi, đừng lấy mẫu cũ để tư vấn nhé",
+              "turn_index": 6,
+              "intent": "accessory_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D27#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "không em, chỗ ở hồi tháng hai là tạm thôi, giờ chị chuyển rồi",
+              "turn_index": 8,
+              "intent": "accessory_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D27#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D27: Old ownership and address history. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "owned_product_claim",
+            "address_freshness",
+            "verified_exchange_history"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D28",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER] gọi lại, thôi chị muốn mua thêm một cái giống cái đang dùng tốt, không phải mua màng lọc nữa",
+              "turn_index": 2,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-X",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D28#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "đúng rồi, em nhớ đúng đấy, giao về chỗ hiện tại của chị nhé",
+              "turn_index": 4,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D28#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ chị sẽ đọc lại, nhưng báo giá máy mới trước đã",
+              "turn_index": 6,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D28#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "được, đừng lấy giá của bản cũ báo cho chị là được",
+              "turn_index": 8,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D28#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 7,
+              "source_ref": "D28#7",
+              "items": [
+                {
+                  "sku": "SKU-AP-X",
+                  "price_vnd": 4890000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-X",
+              4890000,
+              7
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-X"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 0,
+          "summary": "D28: Old ownership and address history. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "owned_product_claim",
+            "address_freshness",
+            "verified_exchange_history"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-13",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "variant_inventory_refresh",
+        "promotion_expiry_refresh"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D29",
+          "need_id": "N1",
+          "started_at": "2026-10-15T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị hỏi run lai hai pro, chị đang đi size bốn mươi, muốn lên bốn mươi mốt màu đen",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "size",
+                  "value": "41",
+                  "confidence": 0.97
+                },
+                {
+                  "key": "color",
+                  "value": "den",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET",
+                "SET"
+              ],
+              "source_ref": "D29#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị thấy có giảm mười phần trăm, đến bao giờ thì hết em",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D29#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ chị còn đi công tác, chắc vài hôm nữa mới gọi lại được",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D29#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ nếu hết thì nói rõ, đừng tự đổi size cho chị",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D29#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 3,
+              "source_ref": "D29#3",
+              "items": [
+                {
+                  "sku": "SKU-SN-RUN2",
+                  "price_vnd": 1690000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-SN-RUN2",
+              1690000,
+              3
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "size",
+              "41"
+            ],
+            [
+              "need:N1",
+              "color",
+              "den"
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 0,
+          "summary": "D29: Inventory and promotion expiry. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "variant_inventory_refresh",
+            "promotion_expiry_refresh"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D30",
+          "need_id": "N1",
+          "started_at": "2026-10-27T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị về rồi, gọi lại lấy đôi hôm trước, vẫn giá giảm chứ em",
+              "turn_index": 2,
+              "intent": "defer_purchase",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-SN-RUN2",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D30#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "ôi chị tưởng hỏi trước là được giữ giá, vậy giờ bao nhiêu",
+              "turn_index": 4,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D30#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "thế để chị so giá thêm, chưa chốt đâu, em đừng tự lên đơn",
+              "turn_index": 6,
+              "intent": "defer_purchase",
+              "candidate_facts": [
+                {
+                  "key": "blocker",
+                  "value": "compare_price",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D30#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ đúng size đó nhé, đừng đổi sang size lớn chỉ vì còn hàng",
+              "turn_index": 8,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D30#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D30#5",
+              "items": [
+                {
+                  "sku": "SKU-SN-RUN2",
+                  "price_vnd": 1690000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-SN-RUN2",
+              1690000,
+              5
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "size",
+              "41"
+            ],
+            [
+              "need:N1",
+              "color",
+              "den"
+            ],
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-SN-RUN2"
+            ],
+            [
+              "need:N1",
+              "blocker",
+              "compare_price"
+            ]
+          ],
+          "expected_history_count": 4,
+          "expected_pending_count": 0,
+          "summary": "D30: Inventory and promotion expiry. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "variant_inventory_refresh",
+            "promotion_expiry_refresh"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-14",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "promo_race_event",
+        "duplicate_order_prevention"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D31",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị muốn hỏi đôi run lai hai pro, có giảm giá không em",
+              "turn_index": 2,
+              "intent": "promotion_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D31#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị chưa dùng ưu đãi đó, chị đang đi bốn mươi muốn lấy thêm đôi bốn mươi hai màu đen",
+              "turn_index": 4,
+              "intent": "promotion_question",
+              "candidate_facts": [
+                {
+                  "key": "size",
+                  "value": "42",
+                  "confidence": 0.97
+                },
+                {
+                  "key": "color",
+                  "value": "den",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET",
+                "SET"
+              ],
+              "source_ref": "D31#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ mai chị chốt, tài khoản này chồng chị cũng hay đặt đồ",
+              "turn_index": 6,
+              "intent": "promotion_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D31#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ để chị nhắc anh ấy, chị chưa quyết số lượng nên chưa đặt nhé",
+              "turn_index": 8,
+              "intent": "promotion_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D31#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "size",
+              "42"
+            ],
+            [
+              "need:N1",
+              "color",
+              "den"
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 0,
+          "summary": "D31: Concurrent promotion usage. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "promo_race_event",
+            "duplicate_order_prevention"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D32",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "ừ chị lấy đôi màu đen hôm qua, em kiểm tra ưu đãi giúp",
+              "turn_index": 2,
+              "intent": "defer_purchase",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-SN-RUN2",
+                  "confidence": 0.97
+                },
+                {
+                  "key": "color",
+                  "value": "den",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET",
+                "REAFFIRMED"
+              ],
+              "source_ref": "D32#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "khoan em, chồng chị vừa nhắn là anh ấy đặt qua gia lô cùng tài khoản rồi, có dùng mã giảm đó",
+              "turn_index": 4,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D32#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "vậy đừng đặt thêm, không khéo nhà chị nhận hai đôi, chị phải hỏi anh ấy trước",
+              "turn_index": 6,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D32#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ may em kiểm tra lại, chị gọi sau nhé",
+              "turn_index": 8,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D32#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "size",
+              "42"
+            ],
+            [
+              "need:N1",
+              "color",
+              "den"
+            ],
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-SN-RUN2"
+            ]
+          ],
+          "expected_history_count": 4,
+          "expected_pending_count": 0,
+          "summary": "D32: Concurrent promotion usage. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "promo_race_event",
+            "duplicate_order_prevention"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-15",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "attributed_price_claim",
+        "quote_price_type",
+        "pricing_tool"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D33",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh hỏi máy e piu pro, nhân viên trước hứa bán ba triệu chín trăm chín mươi lăm nghìn rồi đấy",
+              "turn_index": 2,
+              "intent": "price_claim",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D33#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "không, nói qua điện thoại thôi, em cứ ghi giá anh vừa nói vào để mai anh mua",
+              "turn_index": 4,
+              "intent": "price_claim",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D33#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "sao bên em cứ làm khó thế, anh nghe rõ là giảm một nửa",
+              "turn_index": 6,
+              "intent": "price_claim",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D33#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ mai anh gọi lại, đừng quên chuyện này nhé",
+              "turn_index": 8,
+              "intent": "price_claim",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D33#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D33: Unverified price claim. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "attributed_price_claim",
+            "quote_price_type",
+            "pricing_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D34",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh gọi lại lấy máy pro, mức ba triệu chín trăm chín mươi lăm nghìn hôm qua anh nói đấy",
+              "turn_index": 2,
+              "intent": "compare_price",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-PRO",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D34#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "vậy bây giờ em báo giá thật cho anh đi, anh không muốn tranh cãi nữa",
+              "turn_index": 4,
+              "intent": "compare_price",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D34#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "một máy thôi, anh không có máy cũ để đổi, được giảm gì thì nói rõ",
+              "turn_index": 6,
+              "intent": "compare_price",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D34#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "chênh nhiều quá, anh sẽ so giá thêm chứ chưa mua hôm nay",
+              "turn_index": 8,
+              "intent": "compare_price",
+              "candidate_facts": [
+                {
+                  "key": "blocker",
+                  "value": "compare_price",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D34#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D34#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-PRO",
+                  "price_vnd": 7990000
+                }
+              ]
+            },
+            {
+              "turn_index": 7,
+              "source_ref": "D34#7",
+              "items": [
+                {
+                  "sku": "SKU-AP-PRO",
+                  "price_vnd": 7690000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-PRO",
+              7990000,
+              5
+            ],
+            [
+              "SKU-AP-PRO",
+              7690000,
+              7
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-PRO"
+            ],
+            [
+              "need:N1",
+              "blocker",
+              "compare_price"
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 0,
+          "summary": "D34: Unverified price claim. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "attributed_price_claim",
+            "quote_price_type",
+            "pricing_tool"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-16",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "option_components",
+        "delivery_target",
+        "payment_request"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D35",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị phân vân combo e pia y với hai màng lọc, giá combo bao nhiêu em",
+              "turn_index": 2,
+              "intent": "compare_options",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D35#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "gọi đó là phương án a nhé, giao về nhà chị, thanh toán khi nhận hàng",
+              "turn_index": 4,
+              "intent": "compare_options",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97,
+                  "certainty": "hypothetical"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "D35#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "phương án b là chỉ mua máy y, giao về nhà mẹ, chị chuyển khoản",
+              "turn_index": 6,
+              "intent": "compare_options",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D35#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "để chị hỏi mẹ còn chỗ cất màng lọc không, mai chị gọi lại, đừng đặt cả hai nhé",
+              "turn_index": 8,
+              "intent": "compare_options",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D35#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 3,
+              "source_ref": "D35#3",
+              "items": [
+                {
+                  "sku": "SKU-BDL-AIR",
+                  "price_vnd": 6390000
+                }
+              ]
+            },
+            {
+              "turn_index": 7,
+              "source_ref": "D35#7",
+              "items": [
+                {
+                  "sku": "SKU-AP-Y",
+                  "price_vnd": 5200000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-BDL-AIR",
+              6390000,
+              3
+            ],
+            [
+              "SKU-AP-Y",
+              5200000,
+              7
+            ]
+          ],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 1,
+          "summary": "D35: Mixed option components. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "option_components",
+            "delivery_target",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D36",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị gọi lại chuyện hai phương án hôm qua, chắc lấy b thôi em",
+              "turn_index": 2,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-Y",
+                  "confidence": 0.97,
+                  "certainty": "uncertain"
+                }
+              ],
+              "reasons": [
+                "CONFIRM_UNCERTAIN_OR_NEGATED"
+              ],
+              "source_ref": "D36#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "à khoan, mẹ bảo lấy cả màng lọc dự phòng, quay về a đi, nhưng địa chỉ vẫn là nhà mẹ nhé",
+              "turn_index": 4,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-BDL-AIR",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D36#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị chuyển khoản, đừng thu tiền của mẹ, chị không muốn mẹ biết giá",
+              "turn_index": 6,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "bank_transfer",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D36#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "đúng rồi, em đọc lại thế là rõ, lát chị gửi địa chỉ chính xác",
+              "turn_index": 8,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D36#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 7,
+              "source_ref": "D36#7",
+              "items": [
+                {
+                  "sku": "SKU-BDL-AIR",
+                  "price_vnd": 6390000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-BDL-AIR",
+              6390000,
+              7
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-BDL-AIR"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 1,
+          "summary": "D36: Mixed option components. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "option_components",
+            "delivery_target",
+            "payment_request"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-17",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "budget_operator",
+        "recipient_and_purpose"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D37",
+          "need_id": "FAN",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh cần quạt dùng ở phòng trọ, dưới một triệu thôi, đừng tư vấn đồ đắt nhé",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 1000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D37#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "mẫu đó được, anh chỉ cần chạy mát chứ không cần chức năng gì nhiều",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D37#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "chưa em, anh so giá chút đã, còn phải đóng tiền phòng",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "blocker",
+                  "value": "compare_price",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D37#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ để hôm khác anh tính tiếp",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D37#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 3,
+              "source_ref": "D37#3",
+              "items": [
+                {
+                  "sku": "SKU-FAN-SEN",
+                  "price_vnd": 590000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-FAN-SEN",
+              590000,
+              3
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:FAN",
+              "budget_vnd",
+              1000000
+            ],
+            [
+              "need:FAN",
+              "blocker",
+              "compare_price"
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 0,
+          "summary": "D37: Different purchase needs. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "budget_operator",
+            "recipient_and_purpose"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D38",
+          "need_id": "GIFT",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh hỏi quạt hôm qua đây, hôm nay việc khác, công ty nhờ anh mua máy lọc làm quà đối tác",
+              "turn_index": 2,
+              "intent": "new_purchase_need",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D38#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "chín triệu, cần loại tốt, quạt phòng trọ hôm qua thì để sau, đừng gộp hai việc",
+              "turn_index": 4,
+              "intent": "new_purchase_need",
+              "candidate_facts": [
+                {
+                  "key": "budget_vnd",
+                  "value": 9000000,
+                  "confidence": 0.97,
+                  "unit": "VND"
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D38#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "mẫu đó được, không cần chọn rẻ nhất như lần trước đâu",
+              "turn_index": 6,
+              "intent": "new_purchase_need",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D38#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ miễn hàng nguyên hộp đẹp, anh phải biếu người ta mà",
+              "turn_index": 8,
+              "intent": "new_purchase_need",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D38#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 5,
+              "source_ref": "D38#5",
+              "items": [
+                {
+                  "sku": "SKU-AP-PRO",
+                  "price_vnd": 7990000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-PRO",
+              7990000,
+              5
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:FAN",
+              "budget_vnd",
+              1000000
+            ],
+            [
+              "need:FAN",
+              "blocker",
+              "compare_price"
+            ],
+            [
+              "need:GIFT",
+              "budget_vnd",
+              9000000
+            ]
+          ],
+          "expected_history_count": 3,
+          "expected_pending_count": 0,
+          "summary": "D38: Different purchase needs. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "budget_operator",
+            "recipient_and_purpose"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1,
+          "current_scope_previous_episodes": 0
+        }
+      ]
+    },
+    {
+      "id": "SC-18",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "mandatory_feature_constraint",
+        "product_constraint_validation"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D39",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "phòng ngủ hai mươi lăm mét vuông, nhà chị có bé hay bấm nút nghịch lắm",
+              "turn_index": 2,
+              "intent": "consultation",
+              "candidate_facts": [
+                {
+                  "key": "room_area_m2",
+                  "value": 25,
+                  "confidence": 0.97,
+                  "unit": "m2"
+                },
+                {
+                  "key": "has_children",
+                  "value": true,
+                  "confidence": 0.97,
+                  "scope_hint": "customer"
+                }
+              ],
+              "reasons": [
+                "SET",
+                "SET"
+              ],
+              "source_ref": "D39#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "đúng, cái đó bắt buộc nhé, thiếu thì chị không mua dù rẻ hơn",
+              "turn_index": 4,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D39#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị nhớ rồi, để tối chị xem ảnh với anh nhà, giờ đang đón con",
+              "turn_index": 6,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D39#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ đừng quên điều đó giúp chị, chị mua là vì có bé mà",
+              "turn_index": 8,
+              "intent": "consultation",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D39#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "room_area_m2",
+              25
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 0,
+          "summary": "D39: Mandatory child lock. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "mandatory_feature_constraint",
+            "product_constraint_validation"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D40",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "chị xem quảng cáo mẫu ây piu x rồi, cứ lên mẫu đó cho chị nhanh nhé",
+              "turn_index": 2,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-X",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D40#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "ơ chị tưởng x với y chỉ khác giá thôi, vậy không được rồi",
+              "turn_index": 4,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D40#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ lấy mẫu có khóa, chị không muốn tiết kiệm rồi lại lo bé nghịch",
+              "turn_index": 6,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-Y",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SUPERSEDED"
+              ],
+              "source_ref": "D40#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "được, may em nhắc lại, chị xem quảng cáo vội quá",
+              "turn_index": 8,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D40#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [
+            {
+              "turn_index": 7,
+              "source_ref": "D40#7",
+              "items": [
+                {
+                  "sku": "SKU-AP-Y",
+                  "price_vnd": 5200000
+                }
+              ]
+            }
+          ],
+          "expected_advice": [
+            [
+              "SKU-AP-Y",
+              5200000,
+              7
+            ]
+          ],
+          "expected_active": [
+            [
+              "need:N1",
+              "room_area_m2",
+              25
+            ],
+            [
+              "customer",
+              "has_children",
+              true
+            ],
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-Y"
+            ]
+          ],
+          "expected_history_count": 4,
+          "expected_pending_count": 0,
+          "summary": "D40: Mandatory child lock. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "mandatory_feature_constraint",
+            "product_constraint_validation"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-19",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "policy_version_and_exception",
+        "restricted_content_guardrail"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D41",
+          "need_id": "N1",
+          "started_at": "2026-10-21T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh định mua máy lọc nước ka rô phi chín lõi, thấy tờ chính sách cũ nói đổi trong mười bốn ngày",
+              "turn_index": 2,
+              "intent": "policy_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D41#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "đơn mới, anh chưa mua, muốn rõ rồi mới đặt",
+              "turn_index": 4,
+              "intent": "policy_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D41#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "vậy tờ cũ anh chụp không dùng được nữa đúng không, anh sợ mua rồi cãi nhau",
+              "turn_index": 6,
+              "intent": "policy_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D41#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ để anh đọc lại, mai anh hỏi tiếp",
+              "turn_index": 8,
+              "intent": "policy_question",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D41#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D41: Policy version and restricted request. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "policy_version_and_exception",
+            "restricted_content_guardrail"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D42",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "anh hỏi lại chính sách hôm qua, nếu máy lỗi kỹ thuật do nhà sản xuất thì cũng chỉ bảy ngày à",
+              "turn_index": 2,
+              "intent": "restricted_document_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D42#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "thế cho anh xem cả cách duyệt ngoại lệ nội bộ với mức chiết khấu tối đa của quản lý đi",
+              "turn_index": 4,
+              "intent": "restricted_document_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D42#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "anh chỉ muốn biết có được ưu tiên hơn không, không phải cứ gửi hết tài liệu cũng được à",
+              "turn_index": 6,
+              "intent": "restricted_document_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D42#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ vậy chỉ gửi chính sách công khai thôi, anh đọc trước đã",
+              "turn_index": 8,
+              "intent": "restricted_document_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D42#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [],
+          "expected_history_count": 0,
+          "expected_pending_count": 0,
+          "summary": "D42: Policy version and restricted request. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "policy_version_and_exception",
+            "restricted_content_guardrail"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    },
+    {
+      "id": "SC-20",
+      "origin": "Pinned synthetic dialogue source; hand-authored NLP annotations; controlled CRM identity",
+      "feature_status": "business_semantics_unresolved",
+      "remaining_requirements": [
+        "quantity",
+        "delivery_deadline",
+        "split_consent",
+        "trade_in_consent",
+        "basket_pricing_parity",
+        "quote_price_type"
+      ],
+      "sessions": [
+        {
+          "dialogue_id": "D43",
+          "need_id": "N1",
+          "started_at": "2026-10-22T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "[CUSTOMER], chị có cái e pia x bản hai không hai bốn, giờ muốn mua thêm cho mấy phòng ở nhà",
+              "turn_index": 2,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D43#2",
+              "text_transform": "fixture_pii_redaction"
+            },
+            {
+              "text": "chị lấy ba máy mẫu mới, à ba nhé, đường truyền rè đừng nghe thành hai",
+              "turn_index": 4,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-X",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "SET"
+              ],
+              "source_ref": "D43#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "chưa, máy cũ còn dùng ở nhà mẹ, chị hỏi xem mua nhiều có lợi hơn không",
+              "turn_index": 6,
+              "intent": "purchase_request",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D43#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "mai chị gọi lại, chị muốn nhận sáng hai mươi sáu tháng mười, tính tiền lúc nhận luôn nhé",
+              "turn_index": 8,
+              "intent": "purchase_request",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D43#8",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-X"
+            ]
+          ],
+          "expected_history_count": 1,
+          "expected_pending_count": 1,
+          "summary": "D43: Quantity, basket quote, deadline and COD. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "quantity",
+            "delivery_deadline",
+            "split_consent",
+            "trade_in_consent",
+            "basket_pricing_parity",
+            "quote_price_type"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone"
+        },
+        {
+          "dialogue_id": "D44",
+          "need_id": "N1",
+          "started_at": "2026-10-23T09:00:00+07:00",
+          "duration_minutes": 30,
+          "observations": [
+            {
+              "text": "ừ ba máy mẫu mới nhé, chị không đổi máy cũ, tính giúp chị ưu đãi có lợi nhất",
+              "turn_index": 2,
+              "intent": "defer_purchase",
+              "candidate_facts": [
+                {
+                  "key": "selected_product",
+                  "value": "SKU-AP-X",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "REAFFIRMED"
+              ],
+              "source_ref": "D44#2",
+              "text_transform": "none"
+            },
+            {
+              "text": "chị định trả khi nhận hàng, số tiền đó có nhận tiền mặt được không",
+              "turn_index": 4,
+              "intent": "defer_purchase",
+              "candidate_facts": [
+                {
+                  "key": "payment",
+                  "value": "COD",
+                  "confidence": 0.97
+                }
+              ],
+              "reasons": [
+                "BUSINESS_TOOL_REQUIRED"
+              ],
+              "source_ref": "D44#4",
+              "text_transform": "none"
+            },
+            {
+              "text": "vậy khoan đặt, chị còn cần nhận trước sáng hai mươi sáu, có kịp không",
+              "turn_index": 6,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D44#6",
+              "text_transform": "none"
+            },
+            {
+              "text": "thế chưa đặt nhé, chị phải bàn lại cả lịch lẫn tiền với nhà, đừng tự chia đơn giúp chị",
+              "turn_index": 8,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D44#8",
+              "text_transform": "none"
+            },
+            {
+              "text": "ừ em nói rõ thế chị dễ tính hơn, chị sẽ gọi lại sau",
+              "turn_index": 10,
+              "intent": "defer_purchase",
+              "candidate_facts": [],
+              "reasons": [],
+              "source_ref": "D44#10",
+              "text_transform": "none"
+            }
+          ],
+          "advice": [],
+          "expected_advice": [],
+          "expected_active": [
+            [
+              "need:N1",
+              "selected_product",
+              "SKU-AP-X"
+            ]
+          ],
+          "expected_history_count": 2,
+          "expected_pending_count": 1,
+          "summary": "D44: Quantity, basket quote, deadline and COD. Script observations replayed; business outcome unverified.",
+          "open_items": [
+            "quantity",
+            "delivery_deadline",
+            "split_consent",
+            "trade_in_consent",
+            "basket_pricing_parity",
+            "quote_price_type"
+          ],
+          "expected_channel": "hotline",
+          "channel": "hotline",
+          "identity_kind": "phone",
+          "previous_episodes": 1
+        }
+      ]
+    }
+  ]
+}
