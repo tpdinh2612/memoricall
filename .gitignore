@@ -10,6 +10,7 @@ reports/*local*.json
 reports/*.json
 pytest-cache-files-*/
 .pytest-tmp*/
+.pytest-mem003-sanity-*/
 
 # Rules from ASR evaluation branch
 models/
