@@ -2,6 +2,10 @@
 
 ## Phạm vi và đầu ra
 
+Schema máy đọc cho kịch bản full và contract Knowledge mới được bàn giao tại
+[Schema kịch bản và phương án tích hợp RAG](scenario_schema_rag_handoff.md).
+Các extension của authoring là annotation offline, chưa mở rộng FactKey runtime v1.
+
 Đầu ra MEM03 gồm rà soát các trường hợp hội thoại, đề xuất cách lưu/truy xuất,
 phản hồi yêu cầu viết kịch bản và JSON mẫu để review. Bộ bàn giao này bao phủ **20 scenario,
 40 cuộc, 322 lượt** của nguồn synthetic tại commit `1e1f89a`.
