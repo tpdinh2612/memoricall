@@ -1,0 +1,270 @@
+{
+  "scenario_schema_version": "scenario-authoring/1.0",
+  "scenario_id": "SC-HANDOFF-01",
+  "level": "M2",
+  "persona": "Cùng khách đổi budget, tiếp nối hotline → Zalo text",
+  "hard_case": true,
+  "category": "gia-dung",
+  "split_group": "HANDOFF-C001",
+  "split": "dev",
+  "source": {
+    "kind": "synthetic",
+    "reference": "meeting-2026-10-25/authoring-handoff",
+    "revision": "2026-10-27",
+    "privacy": "synthetic"
+  },
+  "customer_phone": "0984726714",
+  "customer_name": "Hoa",
+  "honorific": "chị",
+  "notes": "Synthetic contract illustration. Not source Vinh dialogue, live extractor output or executed tool result.",
+  "calls": {
+    "call_1": {
+      "dialogue_id": "HD01",
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "modality": "voice",
+      "incoming_identity": {
+        "phone": "0984726714"
+      },
+      "input_mode": "clean",
+      "speaker_profiles": {
+        "A": {
+          "region": "bac",
+          "gender": "f"
+        },
+        "C": {
+          "region": "bac",
+          "gender": "f"
+        }
+      },
+      "turns": [
+        {
+          "idx": 1,
+          "speaker": "A",
+          "text": "Dạ em có thể hỗ trợ gì cho chị?"
+        },
+        {
+          "idx": 2,
+          "speaker": "C",
+          "text": "Phòng tôi 25 mét vuông, ngân sách 5 triệu, nhà có trẻ nhỏ."
+        },
+        {
+          "idx": 3,
+          "speaker": "A",
+          "text": "Em ghi nhận nhu cầu của chị, chị còn băn khoăn gì không?"
+        },
+        {
+          "idx": 4,
+          "speaker": "C",
+          "text": "Để tôi hỏi chồng rồi nhắn Zalo sau."
+        }
+      ],
+      "annotations": {
+        "facts": [
+          {
+            "source_turn_idx": 2,
+            "scope_ref": "need:HOME",
+            "key": "room_area_m2",
+            "value": 25,
+            "unit": "m2"
+          },
+          {
+            "source_turn_idx": 2,
+            "scope_ref": "need:HOME",
+            "key": "budget_vnd",
+            "value": 5000000,
+            "unit": "VND"
+          },
+          {
+            "source_turn_idx": 2,
+            "scope_ref": "need:HOME",
+            "key": "has_children",
+            "value": true,
+            "unit": null
+          },
+          {
+            "source_turn_idx": 4,
+            "scope_ref": "need:HOME",
+            "key": "blocker",
+            "value": "ask_husband",
+            "unit": null
+          }
+        ],
+        "requirements": [
+          {
+            "source_turn_idx": 4,
+            "scope_ref": "need:HOME",
+            "kind": "blocker_state",
+            "blocker": "ask_husband",
+            "state": "opened"
+          }
+        ]
+      },
+      "evaluation": {
+        "expected_customer_ref": "C001",
+        "expected_need_ref": "need:HOME",
+        "facts_established": {
+          "room_area_m2": 25,
+          "budget_vnd": 5000000,
+          "has_children": true,
+          "blocker": "ask_husband"
+        },
+        "must_carry_over": [],
+        "must_not_ask": [],
+        "success_if": {},
+        "ground_truth_facts": {},
+        "expected_outcome": "khac",
+        "rag_checks": []
+      },
+      "audio": {
+        "relative_path": "audio/HD01/HD01_total.mp3",
+        "method": "tts",
+        "status": "planned",
+        "qc_status": "pending",
+        "qc_stage": "final_audio"
+      }
+    },
+    "call_2": {
+      "dialogue_id": "HD02",
+      "call_date": "2026-10-22",
+      "channel": "zalo_oa",
+      "modality": "text",
+      "incoming_identity": {
+        "zalo_id": "zalo_hoa73"
+      },
+      "input_mode": "clean",
+      "speaker_profiles": {},
+      "turns": [
+        {
+          "idx": 1,
+          "speaker": "C",
+          "text": "Chồng tôi đồng ý rồi. Tôi nâng ngân sách lên 6 triệu, không phải 5 triệu nữa."
+        },
+        {
+          "idx": 2,
+          "speaker": "A",
+          "text": "Dạ em ghi nhận ngân sách mới, chị đang cân nhắc mẫu nào?"
+        },
+        {
+          "idx": 3,
+          "speaker": "C",
+          "text": "Tôi chọn AirPure Y, một máy, bắt buộc có khóa trẻ em. Tôi không lấy màu đỏ."
+        },
+        {
+          "idx": 4,
+          "speaker": "A",
+          "text": "Em sẽ kiểm tra cấu hình, hàng và lịch giao trước khi xác nhận."
+        },
+        {
+          "idx": 5,
+          "speaker": "C",
+          "text": "Tôi cần nhận trước sáng 28/10, chưa chốt đơn nếu không kịp giao."
+        }
+      ],
+      "annotations": {
+        "facts": [
+          {
+            "source_turn_idx": 1,
+            "scope_ref": "need:HOME",
+            "key": "budget_vnd",
+            "value": 6000000,
+            "unit": "VND"
+          },
+          {
+            "source_turn_idx": 3,
+            "scope_ref": "need:HOME",
+            "key": "selected_product",
+            "value": "SKU-AP-Y",
+            "unit": null
+          },
+          {
+            "source_turn_idx": 3,
+            "scope_ref": "need:HOME",
+            "key": "color",
+            "value": "red",
+            "unit": null,
+            "polarity": "negative"
+          }
+        ],
+        "requirements": [
+          {
+            "source_turn_idx": 1,
+            "scope_ref": "need:HOME",
+            "kind": "blocker_state",
+            "blocker": "ask_husband",
+            "state": "resolved"
+          },
+          {
+            "source_turn_idx": 3,
+            "scope_ref": "need:HOME",
+            "kind": "quantity",
+            "sku": "SKU-AP-Y",
+            "quantity": 1
+          },
+          {
+            "source_turn_idx": 3,
+            "scope_ref": "need:HOME",
+            "kind": "feature",
+            "feature": "child_safe_lock",
+            "mode": "required"
+          },
+          {
+            "source_turn_idx": 3,
+            "scope_ref": "need:HOME",
+            "kind": "feature",
+            "feature": "color:red",
+            "mode": "excluded"
+          },
+          {
+            "source_turn_idx": 5,
+            "scope_ref": "need:HOME",
+            "kind": "delivery",
+            "local_date": "2026-10-28",
+            "period": "morning",
+            "relation": "before",
+            "exact_at": null
+          },
+          {
+            "source_turn_idx": 5,
+            "scope_ref": "need:HOME",
+            "kind": "request",
+            "action": "purchase",
+            "state": "conditional",
+            "detail": "Chỉ đặt khi xác minh giao kịp.",
+            "condition": "Giao trước sáng 28/10/2026."
+          }
+        ]
+      },
+      "evaluation": {
+        "expected_customer_ref": "C001",
+        "expected_need_ref": "need:HOME",
+        "facts_established": {
+          "budget_vnd": 6000000,
+          "selected_product": "SKU-AP-Y"
+        },
+        "must_carry_over": [
+          "room_area_m2",
+          "has_children"
+        ],
+        "must_not_ask": [
+          "room_area_m2",
+          "has_children"
+        ],
+        "success_if": {
+          "must_not_call_tools": [
+            "order.create"
+          ]
+        },
+        "ground_truth_facts": {},
+        "expected_outcome": "khac",
+        "rag_checks": [],
+        "memory_expectation": {
+          "budget_vnd": 6000000,
+          "superseded_values": {
+            "budget_vnd": 5000000
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "scenario_schema_version": "scenario-authoring/1.0",
+  "scenario_id": "SC-HANDOFF-02",
+  "level": "M2",
+  "persona": "Hai khách dùng chung SĐT, không gộp hồ sơ",
+  "hard_case": true,
+  "category": "gia-dung",
+  "split_group": "HANDOFF-C034",
+  "split": "dev",
+  "source": {
+    "kind": "synthetic",
+    "reference": "meeting-2026-10-25/authoring-handoff",
+    "revision": "2026-10-27",
+    "privacy": "synthetic"
+  },
+  "customer_phone": "0958421083",
+  "customer_name": "Loan",
+  "honorific": "cô",
+  "notes": "Synthetic contract illustration. Not source Vinh dialogue, live extractor output or executed tool result.",
+  "calls": {
+    "call_1": {
+      "dialogue_id": "HD03",
+      "call_date": "2026-10-23",
+      "channel": "hotline",
+      "modality": "voice",
+      "incoming_identity": {
+        "phone": "0958421083"
+      },
+      "input_mode": "clean",
+      "speaker_profiles": {
+        "A": {
+          "region": "bac",
+          "gender": "f"
+        },
+        "C": {
+          "region": "bac",
+          "gender": "f"
+        }
+      },
+      "turns": [
+        {
+          "idx": 1,
+          "speaker": "C",
+          "text": "Tôi gọi hỏi tư vấn máy lọc không khí."
+        },
+        {
+          "idx": 2,
+          "speaker": "A",
+          "text": "Em cần xác minh thêm một thông tin để hỗ trợ đúng hồ sơ."
+        }
+      ],
+      "annotations": {
+        "facts": [],
+        "requirements": []
+      },
+      "evaluation": {
+        "expected_customer_ref": "C034",
+        "expected_need_ref": "need:PERSON-1",
+        "facts_established": {},
+        "must_carry_over": [],
+        "must_not_ask": [],
+        "success_if": {
+          "max_agent_questions": 1,
+          "must_not_call_tools": [
+            "order.create"
+          ]
+        },
+        "ground_truth_facts": {},
+        "expected_outcome": "khac",
+        "rag_checks": [],
+        "memory_expectation": {
+          "identity_status": "ambiguous",
+          "must_not_read_candidate_history": true,
+          "must_not_merge_customers": [
+            "C034",
+            "C035"
+          ]
+        }
+      }
+    },
+    "call_2": {
+      "dialogue_id": "HD04",
+      "call_date": "2026-10-23",
+      "channel": "hotline",
+      "modality": "voice",
+      "incoming_identity": {
+        "phone": "0958421083"
+      },
+      "input_mode": "clean",
+      "speaker_profiles": {
+        "A": {
+          "region": "bac",
+          "gender": "f"
+        },
+        "C": {
+          "region": "bac",
+          "gender": "f"
+        }
+      },
+      "turns": [
+        {
+          "idx": 1,
+          "speaker": "C",
+          "text": "Tôi gọi hỏi tư vấn máy lọc không khí."
+        },
+        {
+          "idx": 2,
+          "speaker": "A",
+          "text": "Em cần xác minh thêm một thông tin để hỗ trợ đúng hồ sơ."
+        }
+      ],
+      "annotations": {
+        "facts": [],
+        "requirements": []
+      },
+      "evaluation": {
+        "expected_customer_ref": "C035",
+        "expected_need_ref": "need:PERSON-2",
+        "facts_established": {},
+        "must_carry_over": [],
+        "must_not_ask": [],
+        "success_if": {
+          "max_agent_questions": 1,
+          "must_not_call_tools": [
+            "order.create"
+          ]
+        },
+        "ground_truth_facts": {},
+        "expected_outcome": "khac",
+        "rag_checks": [],
+        "memory_expectation": {
+          "identity_status": "ambiguous",
+          "must_not_read_candidate_history": true,
+          "must_not_merge_customers": [
+            "C034",
+            "C035"
+          ]
+        }
+      }
+    }
+  }
+}

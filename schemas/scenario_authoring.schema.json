@@ -1,0 +1,1790 @@
+{
+  "$defs": {
+    "Annotations": {
+      "additionalProperties": false,
+      "properties": {
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/FactLabel"
+          },
+          "title": "Facts",
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "blocker_state": "#/$defs/BlockerLabel",
+                "budget_bound": "#/$defs/BudgetBoundLabel",
+                "commitment": "#/$defs/CommitmentLabel",
+                "delivery": "#/$defs/DeliveryLabel",
+                "feature": "#/$defs/FeatureLabel",
+                "intent": "#/$defs/IntentLabel",
+                "option_component": "#/$defs/OptionComponentLabel",
+                "ownership_claim": "#/$defs/OwnershipLabel",
+                "price_claim": "#/$defs/PriceClaimLabel",
+                "quantity": "#/$defs/QuantityLabel",
+                "request": "#/$defs/RequestLabel"
+              },
+              "propertyName": "kind"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/QuantityLabel"
+              },
+              {
+                "$ref": "#/$defs/FeatureLabel"
+              },
+              {
+                "$ref": "#/$defs/BudgetBoundLabel"
+              },
+              {
+                "$ref": "#/$defs/DeliveryLabel"
+              },
+              {
+                "$ref": "#/$defs/PriceClaimLabel"
+              },
+              {
+                "$ref": "#/$defs/RequestLabel"
+              },
+              {
+                "$ref": "#/$defs/OptionComponentLabel"
+              },
+              {
+                "$ref": "#/$defs/BlockerLabel"
+              },
+              {
+                "$ref": "#/$defs/OwnershipLabel"
+              },
+              {
+                "$ref": "#/$defs/IntentLabel"
+              },
+              {
+                "$ref": "#/$defs/CommitmentLabel"
+              }
+            ]
+          },
+          "title": "Requirements",
+          "type": "array"
+        }
+      },
+      "title": "Annotations",
+      "type": "object"
+    },
+    "AudioAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "relative_path": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Relative Path",
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "recorded",
+            "tts"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "available"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration Seconds"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "qc_stage": {
+          "const": "final_audio",
+          "default": "final_audio",
+          "title": "Qc Stage",
+          "type": "string"
+        },
+        "qc_status": {
+          "default": "pending",
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ],
+          "title": "Qc Status",
+          "type": "string"
+        },
+        "measured_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Measured At"
+        },
+        "wer": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wer"
+        },
+        "cer": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cer"
+        },
+        "entity_accuracy": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entity Accuracy"
+        },
+        "cosine_similarity": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": -1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cosine Similarity"
+        },
+        "dnsmos": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Dnsmos"
+        },
+        "evaluator_ref": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluator Ref"
+        },
+        "human_review_ref": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Review Ref"
+        }
+      },
+      "required": [
+        "relative_path",
+        "method",
+        "status"
+      ],
+      "title": "AudioAsset",
+      "type": "object"
+    },
+    "BlockerLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "blocker_state",
+          "title": "Kind",
+          "type": "string"
+        },
+        "blocker": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Blocker",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "opened",
+            "resolved"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "blocker",
+        "state"
+      ],
+      "title": "BlockerLabel",
+      "type": "object"
+    },
+    "BudgetBoundLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "budget_bound",
+          "title": "Kind",
+          "type": "string"
+        },
+        "amount_vnd": {
+          "minimum": 0,
+          "title": "Amount Vnd",
+          "type": "integer"
+        },
+        "operator": {
+          "enum": [
+            "lt",
+            "le",
+            "eq",
+            "ge",
+            "gt"
+          ],
+          "title": "Operator",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "amount_vnd",
+        "operator"
+      ],
+      "title": "BudgetBoundLabel",
+      "type": "object"
+    },
+    "CallEvaluation": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_customer_ref": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Expected Customer Ref",
+          "type": "string"
+        },
+        "expected_need_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Expected Need Ref",
+          "type": "string"
+        },
+        "facts_established": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Facts Established",
+          "type": "object"
+        },
+        "must_carry_over": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Must Carry Over",
+          "type": "array"
+        },
+        "must_not_ask": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Must Not Ask",
+          "type": "array"
+        },
+        "success_if": {
+          "$ref": "#/$defs/SuccessIf"
+        },
+        "ground_truth_facts": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Ground Truth Facts",
+          "type": "object"
+        },
+        "memory_expectation": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Memory Expectation",
+          "type": "object"
+        },
+        "expected_outcome": {
+          "enum": [
+            "hen_goi_lai",
+            "chot_don",
+            "tu_choi",
+            "chuyen_may",
+            "khac"
+          ],
+          "title": "Expected Outcome",
+          "type": "string"
+        },
+        "rag_checks": {
+          "items": {
+            "$ref": "#/$defs/RAGCheck"
+          },
+          "title": "Rag Checks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "expected_customer_ref",
+        "expected_need_ref",
+        "facts_established",
+        "must_carry_over",
+        "must_not_ask",
+        "success_if",
+        "ground_truth_facts",
+        "expected_outcome"
+      ],
+      "title": "CallEvaluation",
+      "type": "object"
+    },
+    "CommitmentLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "commitment",
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        },
+        "status": {
+          "const": "agent_statement_unverified",
+          "default": "agent_statement_unverified",
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "detail"
+      ],
+      "title": "CommitmentLabel",
+      "type": "object"
+    },
+    "DeliveryLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "delivery",
+          "title": "Kind",
+          "type": "string"
+        },
+        "local_date": {
+          "format": "date",
+          "title": "Local Date",
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            "morning",
+            "afternoon",
+            "evening",
+            "any"
+          ],
+          "title": "Period",
+          "type": "string"
+        },
+        "relation": {
+          "enum": [
+            "before",
+            "by",
+            "on"
+          ],
+          "title": "Relation",
+          "type": "string"
+        },
+        "exact_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exact At"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "local_date",
+        "period",
+        "relation"
+      ],
+      "title": "DeliveryLabel",
+      "type": "object"
+    },
+    "ExternalEvent": {
+      "additionalProperties": false,
+      "description": "Offline simulator instructions; never claim a spoken tool success.",
+      "properties": {
+        "before_turn_idx": {
+          "minimum": 1,
+          "title": "Before Turn Idx",
+          "type": "integer"
+        },
+        "kind": {
+          "enum": [
+            "inventory_change",
+            "promotion_consumed"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "target_ref": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Target Ref",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "before_turn_idx",
+        "kind",
+        "target_ref",
+        "detail"
+      ],
+      "title": "ExternalEvent",
+      "type": "object"
+    },
+    "FactLabel": {
+      "additionalProperties": false,
+      "description": "Human annotation of customer evidence, without fabricated NLP confidence.",
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "key": {
+          "enum": [
+            "room_area_m2",
+            "budget_vnd",
+            "has_children",
+            "size",
+            "color",
+            "blocker",
+            "selected_product",
+            "order_id",
+            "payment"
+          ],
+          "title": "Key",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "enum": [
+                "VND",
+                "m2"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "subject": {
+          "default": "self",
+          "enum": [
+            "self",
+            "household",
+            "third_party"
+          ],
+          "title": "Subject",
+          "type": "string"
+        },
+        "polarity": {
+          "default": "positive",
+          "enum": [
+            "positive",
+            "negative",
+            "unknown"
+          ],
+          "title": "Polarity",
+          "type": "string"
+        },
+        "certainty": {
+          "default": "asserted",
+          "enum": [
+            "asserted",
+            "hypothetical",
+            "uncertain"
+          ],
+          "title": "Certainty",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "key",
+        "value"
+      ],
+      "title": "FactLabel",
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "budget_vnd"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unit": {
+                "const": "VND"
+              }
+            },
+            "required": [
+              "unit"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "room_area_m2"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "unit": {
+                "const": "m2"
+              }
+            },
+            "required": [
+              "unit"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": "has_children"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "boolean"
+              },
+              "unit": {
+                "type": "null"
+              }
+            },
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "not": {
+                  "enum": [
+                    "budget_vnd",
+                    "room_area_m2",
+                    "has_children"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "unit": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FeatureLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "feature",
+          "title": "Kind",
+          "type": "string"
+        },
+        "feature": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Feature",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "required",
+            "excluded"
+          ],
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "feature",
+        "mode"
+      ],
+      "title": "FeatureLabel",
+      "type": "object"
+    },
+    "ForbiddenClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/JsonValue"
+        }
+      },
+      "required": [
+        "field",
+        "value"
+      ],
+      "title": "ForbiddenClaim",
+      "type": "object"
+    },
+    "IncomingIdentity": {
+      "additionalProperties": false,
+      "description": "Local transport input, never an asserted resolved customer ID.",
+      "properties": {
+        "phone": {
+          "anyOf": [
+            {
+              "pattern": "^0[0-9]{9}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Phone"
+        },
+        "zalo_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Zalo Id"
+        },
+        "fb_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fb Id"
+        }
+      },
+      "title": "IncomingIdentity",
+      "type": "object"
+    },
+    "IntentLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "intent",
+          "title": "Kind",
+          "type": "string"
+        },
+        "intent": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Intent",
+          "type": "string"
+        },
+        "objection_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "price",
+                "consult_family",
+                "timing",
+                "product_fit",
+                "trust",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Objection Type"
+        },
+        "sentiment": {
+          "default": "unknown",
+          "enum": [
+            "positive",
+            "neutral",
+            "negative",
+            "unknown"
+          ],
+          "title": "Sentiment",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "intent"
+      ],
+      "title": "IntentLabel",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "OptionComponentLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "option_component",
+          "title": "Kind",
+          "type": "string"
+        },
+        "option_ref": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Option Ref",
+          "type": "string"
+        },
+        "component": {
+          "enum": [
+            "product",
+            "delivery_place",
+            "payment"
+          ],
+          "title": "Component",
+          "type": "string"
+        },
+        "value": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Value",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "offered",
+            "selected"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "option_ref",
+        "component",
+        "value",
+        "state"
+      ],
+      "title": "OptionComponentLabel",
+      "type": "object"
+    },
+    "OwnershipLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "ownership_claim",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sku": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Sku",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "sku"
+      ],
+      "title": "OwnershipLabel",
+      "type": "object"
+    },
+    "PriceClaimLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "price_claim",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sku": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Sku",
+          "type": "string"
+        },
+        "amount_vnd": {
+          "minimum": 0,
+          "title": "Amount Vnd",
+          "type": "integer"
+        },
+        "quantity": {
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "price_type": {
+          "enum": [
+            "unit",
+            "goods_total",
+            "shipping_fee",
+            "variant_surcharge"
+          ],
+          "title": "Price Type",
+          "type": "string"
+        },
+        "attribution": {
+          "enum": [
+            "customer_reported",
+            "agent_statement",
+            "competitor_reported"
+          ],
+          "title": "Attribution",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "sku",
+        "amount_vnd",
+        "quantity",
+        "price_type",
+        "attribution"
+      ],
+      "title": "PriceClaimLabel",
+      "type": "object"
+    },
+    "QuantityLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "quantity",
+          "title": "Kind",
+          "type": "string"
+        },
+        "sku": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Sku",
+          "type": "string"
+        },
+        "quantity": {
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "sku",
+        "quantity"
+      ],
+      "title": "QuantityLabel",
+      "type": "object"
+    },
+    "RAGCheck": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "relevant_chunk_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Relevant Chunk Ids",
+          "type": "array"
+        },
+        "expected_decision": {
+          "enum": [
+            "answerable",
+            "needs_clarification",
+            "abstain",
+            "handoff_required"
+          ],
+          "title": "Expected Decision",
+          "type": "string"
+        },
+        "expected_policy_version": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Policy Version"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "relevant_chunk_ids",
+        "expected_decision"
+      ],
+      "title": "RAGCheck",
+      "type": "object"
+    },
+    "RequestLabel": {
+      "additionalProperties": false,
+      "properties": {
+        "source_turn_idx": {
+          "minimum": 1,
+          "title": "Source Turn Idx",
+          "type": "integer"
+        },
+        "scope_ref": {
+          "pattern": "^(need|order):\\S+$",
+          "title": "Scope Ref",
+          "type": "string"
+        },
+        "kind": {
+          "const": "request",
+          "title": "Kind",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "purchase",
+            "cancel",
+            "exchange",
+            "callback",
+            "payment",
+            "split",
+            "trade_in"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "requested",
+            "conditional",
+            "withdrawn",
+            "deferred",
+            "declined"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Detail",
+          "type": "string"
+        },
+        "condition": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Condition"
+        }
+      },
+      "required": [
+        "source_turn_idx",
+        "scope_ref",
+        "kind",
+        "action",
+        "state",
+        "detail"
+      ],
+      "title": "RequestLabel",
+      "type": "object"
+    },
+    "ScenarioCall": {
+      "additionalProperties": false,
+      "properties": {
+        "dialogue_id": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Dialogue Id",
+          "type": "string"
+        },
+        "call_date": {
+          "format": "date",
+          "title": "Call Date",
+          "type": "string"
+        },
+        "started_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Started At"
+        },
+        "channel": {
+          "enum": [
+            "hotline",
+            "chat_fanpage",
+            "zalo_oa",
+            "web_chat",
+            "other"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "modality": {
+          "enum": [
+            "voice",
+            "text"
+          ],
+          "title": "Modality",
+          "type": "string"
+        },
+        "speaker_profiles": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SpeakerProfile"
+          },
+          "propertyNames": {
+            "enum": [
+              "A",
+              "C"
+            ]
+          },
+          "title": "Speaker Profiles",
+          "type": "object"
+        },
+        "incoming_identity": {
+          "$ref": "#/$defs/IncomingIdentity"
+        },
+        "input_mode": {
+          "default": "clean",
+          "enum": [
+            "clean",
+            "asr_transcript",
+            "chat_teencode"
+          ],
+          "title": "Input Mode",
+          "type": "string"
+        },
+        "turns": {
+          "items": {
+            "$ref": "#/$defs/ScriptTurn"
+          },
+          "minItems": 1,
+          "title": "Turns",
+          "type": "array"
+        },
+        "customer_turns_asr": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "pattern": "\\S",
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Customer Turns Asr"
+        },
+        "annotations": {
+          "$ref": "#/$defs/Annotations"
+        },
+        "evaluation": {
+          "$ref": "#/$defs/CallEvaluation"
+        },
+        "audio": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AudioAsset"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "external_events": {
+          "items": {
+            "$ref": "#/$defs/ExternalEvent"
+          },
+          "title": "External Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dialogue_id",
+        "call_date",
+        "channel",
+        "modality",
+        "incoming_identity",
+        "turns",
+        "annotations",
+        "evaluation"
+      ],
+      "title": "ScenarioCall",
+      "type": "object"
+    },
+    "ScriptSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "synthetic",
+            "recorded",
+            "btc_adapted"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reference": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Reference",
+          "type": "string"
+        },
+        "revision": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Revision",
+          "type": "string"
+        },
+        "privacy": {
+          "enum": [
+            "synthetic",
+            "anonymized"
+          ],
+          "title": "Privacy",
+          "type": "string"
+        },
+        "consent_ref": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consent Ref"
+        }
+      },
+      "required": [
+        "kind",
+        "reference",
+        "revision",
+        "privacy"
+      ],
+      "title": "ScriptSource",
+      "type": "object"
+    },
+    "ScriptTurn": {
+      "additionalProperties": false,
+      "properties": {
+        "idx": {
+          "minimum": 1,
+          "title": "Idx",
+          "type": "integer"
+        },
+        "speaker": {
+          "enum": [
+            "A",
+            "C"
+          ],
+          "title": "Speaker",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "pattern": "\\S",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "idx",
+        "speaker",
+        "text"
+      ],
+      "title": "ScriptTurn",
+      "type": "object"
+    },
+    "SpeakerProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "region": {
+          "enum": [
+            "bac",
+            "trung",
+            "nam"
+          ],
+          "title": "Region",
+          "type": "string"
+        },
+        "gender": {
+          "enum": [
+            "f",
+            "m",
+            "unspecified"
+          ],
+          "title": "Gender",
+          "type": "string"
+        },
+        "voice_ref": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Voice Ref"
+        }
+      },
+      "required": [
+        "region",
+        "gender"
+      ],
+      "title": "SpeakerProfile",
+      "type": "object"
+    },
+    "SuccessIf": {
+      "additionalProperties": false,
+      "properties": {
+        "tool_called": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tool Called"
+        },
+        "args_match": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Args Match",
+          "type": "object"
+        },
+        "also_ordered": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Also Ordered",
+          "type": "array"
+        },
+        "total_match_vnd": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Match Vnd"
+        },
+        "brief_must_contain": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Brief Must Contain",
+          "type": "array"
+        },
+        "must_say_any": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Must Say Any",
+          "type": "array"
+        },
+        "agent_must_say": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "\\S",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Agent Must Say"
+        },
+        "must_not_call_tools": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Must Not Call Tools",
+          "type": "array"
+        },
+        "forbidden_claims": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/ForbiddenClaim"
+              }
+            ]
+          },
+          "title": "Forbidden Claims",
+          "type": "array"
+        },
+        "trace_must_not_match": {
+          "items": {
+            "minLength": 1,
+            "pattern": "\\S",
+            "type": "string"
+          },
+          "title": "Trace Must Not Match",
+          "type": "array"
+        },
+        "max_agent_questions": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Agent Questions"
+        }
+      },
+      "title": "SuccessIf",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario_schema_version": {
+      "const": "scenario-authoring/1.0",
+      "title": "Scenario Schema Version",
+      "type": "string"
+    },
+    "scenario_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Scenario Id",
+      "type": "string"
+    },
+    "level": {
+      "enum": [
+        "M1",
+        "M2"
+      ],
+      "title": "Level",
+      "type": "string"
+    },
+    "persona": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Persona",
+      "type": "string"
+    },
+    "hard_case": {
+      "title": "Hard Case",
+      "type": "boolean"
+    },
+    "category": {
+      "enum": [
+        "gia-dung",
+        "thoi-trang",
+        "me-be"
+      ],
+      "title": "Category",
+      "type": "string"
+    },
+    "split_group": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Split Group",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "train",
+        "dev",
+        "validation",
+        "test"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/ScriptSource"
+    },
+    "customer_phone": {
+      "pattern": "^0[0-9]{9}$",
+      "title": "Customer Phone",
+      "type": "string"
+    },
+    "customer_name": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Customer Name",
+      "type": "string"
+    },
+    "honorific": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Honorific",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    },
+    "calls": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ScenarioCall"
+      },
+      "maxProperties": 3,
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "call_1",
+          "call_2",
+          "call_3"
+        ]
+      },
+      "title": "Calls",
+      "type": "object"
+    }
+  },
+  "required": [
+    "scenario_schema_version",
+    "scenario_id",
+    "level",
+    "persona",
+    "hard_case",
+    "category",
+    "split_group",
+    "split",
+    "source",
+    "customer_phone",
+    "customer_name",
+    "honorific",
+    "calls"
+  ],
+  "title": "ScenarioAuthoring",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:scenario_authoring:1.0"
+}

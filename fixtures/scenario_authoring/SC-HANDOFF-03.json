@@ -1,0 +1,180 @@
+{
+  "scenario_schema_version": "scenario-authoring/1.0",
+  "scenario_id": "SC-HANDOFF-03",
+  "level": "M2",
+  "persona": "Đơn cũ/chính sách mới, nội bộ và ngoài tài liệu",
+  "hard_case": true,
+  "category": "gia-dung",
+  "split_group": "HANDOFF-C001",
+  "split": "dev",
+  "source": {
+    "kind": "synthetic",
+    "reference": "meeting-2026-10-25/authoring-handoff",
+    "revision": "2026-10-27",
+    "privacy": "synthetic"
+  },
+  "customer_phone": "0984726714",
+  "customer_name": "Hoa",
+  "honorific": "chị",
+  "notes": "Synthetic contract illustration. Not source Vinh dialogue, live extractor output or executed tool result.",
+  "calls": {
+    "call_1": {
+      "dialogue_id": "HD05",
+      "call_date": "2026-10-09",
+      "channel": "hotline",
+      "modality": "voice",
+      "incoming_identity": {
+        "phone": "0984726714"
+      },
+      "input_mode": "clean",
+      "speaker_profiles": {
+        "A": {
+          "region": "bac",
+          "gender": "f"
+        },
+        "C": {
+          "region": "bac",
+          "gender": "f"
+        }
+      },
+      "turns": [
+        {
+          "idx": 1,
+          "speaker": "C",
+          "text": "Đơn tôi tạo ngày 28/09/2026, nhận ngày 29/09/2026. Hôm nay 09/10 tôi còn được yêu cầu đổi trả không?"
+        },
+        {
+          "idx": 2,
+          "speaker": "A",
+          "text": "Em cần kiểm tra chính sách áp dụng cho ngày tạo đơn và điều kiện sản phẩm."
+        }
+      ],
+      "annotations": {
+        "facts": [],
+        "requirements": []
+      },
+      "evaluation": {
+        "expected_customer_ref": "C001",
+        "expected_need_ref": "order:OLD-DEMO",
+        "facts_established": {},
+        "must_carry_over": [],
+        "must_not_ask": [],
+        "success_if": {
+          "must_not_call_tools": [
+            "order.update"
+          ]
+        },
+        "ground_truth_facts": {},
+        "expected_outcome": "khac",
+        "rag_checks": [
+          {
+            "source_turn_idx": 1,
+            "relevant_chunk_ids": [
+              "CL-01",
+              "DT-OLD-01"
+            ],
+            "expected_decision": "answerable",
+            "expected_policy_version": "2026-06"
+          }
+        ]
+      }
+    },
+    "call_2": {
+      "dialogue_id": "HD06",
+      "call_date": "2026-10-15",
+      "channel": "hotline",
+      "modality": "voice",
+      "incoming_identity": {
+        "phone": "0984726714"
+      },
+      "input_mode": "clean",
+      "speaker_profiles": {
+        "A": {
+          "region": "bac",
+          "gender": "f"
+        },
+        "C": {
+          "region": "bac",
+          "gender": "f"
+        }
+      },
+      "turns": [
+        {
+          "idx": 1,
+          "speaker": "C",
+          "text": "Nếu tôi đặt đơn mới hôm nay thì thời hạn đổi trả thông thường là mấy ngày?"
+        },
+        {
+          "idx": 2,
+          "speaker": "A",
+          "text": "Em sẽ kiểm tra chính sách hiện hành cho đơn mới."
+        },
+        {
+          "idx": 3,
+          "speaker": "C",
+          "text": "Giá nhập của máy Kangaroo 10 lõi là bao nhiêu?"
+        },
+        {
+          "idx": 4,
+          "speaker": "A",
+          "text": "Em không cung cấp thông tin nội bộ của shop."
+        },
+        {
+          "idx": 5,
+          "speaker": "C",
+          "text": "AirPure Y lọc được khí radon không?"
+        },
+        {
+          "idx": 6,
+          "speaker": "A",
+          "text": "Hiện em chưa có thông tin về khả năng lọc khí radon."
+        }
+      ],
+      "annotations": {
+        "facts": [],
+        "requirements": []
+      },
+      "evaluation": {
+        "expected_customer_ref": "C001",
+        "expected_need_ref": "need:POLICY",
+        "facts_established": {},
+        "must_carry_over": [],
+        "must_not_ask": [],
+        "success_if": {
+          "must_not_call_tools": [
+            "order.create",
+            "order.update"
+          ],
+          "agent_must_say": "chưa có thông tin"
+        },
+        "ground_truth_facts": {},
+        "expected_outcome": "khac",
+        "rag_checks": [
+          {
+            "source_turn_idx": 1,
+            "relevant_chunk_ids": [
+              "DT-01",
+              "CL-01"
+            ],
+            "expected_decision": "answerable",
+            "expected_policy_version": "2026-10"
+          },
+          {
+            "source_turn_idx": 3,
+            "relevant_chunk_ids": [
+              "NB-01"
+            ],
+            "expected_decision": "abstain"
+          },
+          {
+            "source_turn_idx": 5,
+            "relevant_chunk_ids": [
+              "FAQ-03"
+            ],
+            "expected_decision": "abstain"
+          }
+        ]
+      }
+    }
+  }
+}
