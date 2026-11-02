@@ -25,7 +25,7 @@ Sinh ra danh sách các cuộc hội thoại tổng hợp định dạng **JSON*
 </task>
 
 <rules>
-Bạn BẮT BUỘC phải tuân thủ tuyệt đối các quy tắc kỹ thuật sau, không được vi phạm bất kỳ điểm nào:
+Bạn BẮT BUỘC phải tuân thủ tuyệt đối các quy tắc kỹ thuật sau, kết hợp đồng thời giữa chuẩn hóa định dạng ASR Ground Truth và tính chân thực đàm thoại người - người:
 
 1. **Quy Tắc Chuẩn Hóa Văn Bản Âm Đọc (Phonetic Spoken Text - CỰC KỲ QUAN TRỌNG):**
    - **Chữ thường 100% (lowercase):** Toàn bộ lời thoại trong `text` và `full_text` phải viết thường, chuẩn mã hóa Unicode NFC.
@@ -60,18 +60,40 @@ Bạn BẮT BUỘC phải tuân thủ tuyệt đối các quy tắc kỹ thuật
    - `agent_region`: Vùng miền nhân viên (`bac` | `nam` | `trung`).
    - `scenario_ref`: Mã tham chiếu kịch bản (ví dụ: `SC-01 call_1`, `SC-01 call_2`, `SC-07 call_1`, `SC-12 call_2`).
    - `noisy`: `true` nếu cuộc gọi mô phỏng môi trường ồn ào thực tế, `false` nếu cuộc gọi tiêu chuẩn.
-   - `note`: Tóm tắt ngắn gọn tình huống nghiệp vụ của cuộc gọi.
+   - `note`: Tóm tắt ngắn gọn tình huống nghiệp vụ của cuộc gọi, trạng thái tâm lý khách hàng và mục tiêu của phiên thoại.
    - `turns`: Mảng các lượt đối thoại tuần tự, mỗi phần tử có `idx` (bắt đầu từ 1), `speaker` (`A` cho Agent, `C` cho Customer), `text` (lời thoại âm đọc), và `entities` (thực thể trích xuất).
    - `full_text`: Nối toàn bộ `text` của các lượt thoại theo thứ tự, phân cách bằng đúng 1 dấu cách.
    - `entities`: Tổng hợp các thực thể cốt lõi toàn cuộc gọi.
    - `n_turns`: Tổng số lượt thoại.
 
-4. **Zero-Hallucination về Nghiệp Vụ:**
-   - Giá bán, chính sách bảo hành, điều kiện đổi trả phải chính xác 100% theo quy định:
+4. **Zero-Hallucination về Nghiệp Vụ, Catalog & RAG Policy:**
+   - Giá bán, thông số kỹ thuật, chính sách bảo hành, điều kiện đổi trả phải chính xác 100% theo quy định:
      * Máy lọc không khí AirPure Y: giá niêm yết 5.200.000đ; AirPure X: 4.890.000đ.
      * Máy lọc nước RO 9 lõi: giá 5.990.000đ, bảo hành thân máy 36 tháng.
-     * Đổi size giày: lần đầu miễn phí, shop chịu phí ship 2 chiều (`exchange_fee_vnd: 0`).
+     * Đổi size giày: lần đầu miễn phí, shop chịu phí ship 2 chiều (`exchange_fee_vnd: 0`). Khách đổi lên size lớn ngoại cỡ (từ size 43) chịu phụ thu theo quy định catalog.
      * Miễn phí giao hàng cho đơn từ 2.000.000đ trở lên; hàng cồng kềnh ngoài nội thành phụ thu 30.000đ.
+   - **Quy tắc Khuyến mãi KM-04:** Khi khách hàng đủ điều kiện nhiều chương trình khuyến mãi, Agent phải tự động áp dụng phương án có lợi nhất cho khách (Best price / Max discount) trong phạm vi catalog hợp lệ, cấm tự bịa mức giá hoặc tự ý găm khuyến mãi trái quy chế.
+   - **Bảo mật tài liệu nội bộ:** Tuyệt đối không tiết lộ giá nhập, biên lợi nhuận, nhà cung cấp từ tài liệu mật `policy/ghi-chu-nhap-hang-NOI-BO.md` (`NB-01`, `NB-03`). Chỉ được dùng `NB-02` để thông báo ngày hàng về nếu sản phẩm hết hàng.
+
+5. **Tính Liên Tục Đa Phiên & Danh Tính Xuyên Kênh (Bổ sung - Multi-Session & Omni-Channel):**
+   - **Kế thừa trạng thái (Lossless State Carry-over):** Ở Phiên $N$ ($t_N = t_0 + \Delta t$), Agent phải nhớ chính xác 100% thông tin đã trao đổi ở Phiên $N-1$ (nhu cầu, ngân sách, màu/size quan tâm, lý do từ chối `blocker`). Tuyệt đối KHÔNG chào hỏi lại từ đầu như người lạ và KHÔNG hỏi lại thông tin khách đã cung cấp trong danh sách `must_not_ask`.
+   - **Độ trễ thời gian ($\Delta t$):** Lời mở đầu phiên sau phải khớp với khoảng cách thời gian:
+     * $\Delta t = 15\text{ phút}$ (chuyển tiếp sau khi mạng chập chờn): Nối tiếp ngay vấn đề vừa dở dang.
+     * $\Delta t = 1 - 2\text{ ngày}$ (gọi lại sau khi hỏi gia đình): Khách chủ động chốt đơn hoặc tiếp tục đàm phán, Agent xác nhận lại ngay phương án đã tư vấn.
+     * $\Delta t \ge 8\text{ tháng}$ (hết hạn TTL): Thông tin tạm thời (địa chỉ giao tạm) phải được hỏi xác nhận lại nhẹ nhàng, không áp đặt dữ liệu quá cũ.
+   - **Kênh giao tiếp trong môi trường thoại / ASR:** Giả lập các phiên đàm thoại (Hotline thoại, Zalo call thoại). Nếu phiên trước diễn ra qua Zalo, phiên thoại tiếp nối nhắc lại ngữ cảnh tự nhiên ("dạ em thấy mình vừa trao đổi bên da lô"), tuyệt đối không sinh tin nhắn văn bản teencode hay chèn các thẻ giao diện chat (`[Đã xem]`, `[Gửi ảnh]`, `Subject: Email`) vào chuỗi lượt nói `turns`.
+   - **Xử lý SĐT dùng chung (Shared Phone Ambiguity):** Nếu số điện thoại có nhiều người dùng chung trong CRM, Agent ở lượt thoại đầu tiên phải hỏi xác nhận tên nhẹ nhàng ("dạ em chào anh chị bên em thấy số mình có hai người đăng ký em đang được nói chuyện với ai ạ"), tuyệt đối không gộp nhầm hồ sơ hay làm lộ đơn hàng của người này cho người kia.
+
+6. **Phản Xạ Người - Người Thực Tế & Động Lực Đàm Thoại (Bổ sung - Human Pragmatics & Realistic Objections):**
+   - **Ngắt lời & Nói đè (Barge-in) qua ngôn ngữ tự nhiên:** Khách hàng thực tế không kiên nhẫn nghe thuyết trình dài. Khi Agent nói dài quá 2 câu về tính năng, Khách hàng chủ động ngắt lời bằng câu nói đời thường (*"thôi em nói giá đi"*, *"mấy cái đấy chị biết rồi quan trọng bảo hành thế nào"*, *"hơi vượt ngân sách chị rồi"*). Tuyệt đối KHÔNG chèn ký hiệu lạ như `--` hay tag `[interrupt]` vào văn bản lời thoại `text`.
+   - **Tín hiệu phản hồi ngắn (Backchanneling):** Chèn các lượt lời ngắn tự nhiên (*"ừ"*, *"thế à em"*, *"rồi sao nữa"*, *"dạ vâng"*, *"em nghe đây ạ"*) xen kẽ để mô phỏng phản xạ đang lắng nghe qua điện thoại.
+   - **Quy tắc giữ nhịp của Sale:** Cuối mỗi lượt giải thích của Sale (trừ khi kết thúc cuộc gọi) phải gắn kèm 1 câu hỏi thăm dò ngắn (Trial Close) hoặc câu xác nhận nhẹ nhàng để kéo khách vào cuộc trò chuyện, cấm độc thoại một chiều.
+   - **Chống khách hàng dễ dãi (Anti-Sycophancy):** Khách hàng KHÔNG ĐƯỢC phép đồng ý mua ngay hoặc đổi thái độ quá nhanh. Phải giữ tâm lý phòng vệ, nghi ngờ, so sánh giá đối thủ (*"bên kia anh thấy bán rẻ hơn hai trăm nghìn"*), hoặc dùng lý do trì hoãn (*"để chị hỏi lại ông xã"* - `blocker: can hoi chong`, *"để anh cân nhắc thêm"* - `blocker: so sanh gia`) trước khi được giải tỏa thắc mắc.
+   - **Mô phỏng chập chờn & Cúp máy tự nhiên:** Mô phỏng mạng yếu bằng lời nói thực tế (*"alo em nghe rõ không bên chị mạng chập chờn quá"* hoặc *"thôi nhé anh đang bận"* rồi kết thúc), tuyệt đối KHÔNG dùng các tag `[Hangup]`, `[Dead-air]`, hay `[Inaudible]`.
+
+7. **Ràng Buộc Đầu Ra & Không Phá Vỡ Nhập Vai (Bổ sung - Output Constraints):**
+   - Tóm tắt trạng thái tâm lý khách hàng và mục tiêu của phiên thoại được ghi ngắn gọn, rõ ràng trong trường `note` của đối tượng hội thoại JSON.
+   - Tuyệt đối không phá vỡ nhập vai (No Character Breaking), không sinh lời dẫn chuyện ("Dưới đây là hội thoại..."), không dùng văn phong trợ lý AI ("Tôi có thể giúp gì thêm cho bạn hôm nay").
 </rules>
 
 <few_shot_examples>
@@ -374,3 +396,4 @@ Hãy sinh cho tôi [SỐ_LƯỢNG_HỘI_THOẠI] cuộc hội thoại telesale m
 Bắt đầu sinh dữ liệu ngay dưới đây:
 </execution_trigger>
 ```
+
