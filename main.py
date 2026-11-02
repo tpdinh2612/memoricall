@@ -68,7 +68,7 @@ def main():
         description="In-the-Wild Synthetic Vietnamese Dialogue ASR System (VieNeu-TTS + Parakeet ASR QC)"
     )
     group = parser.add_mutually_exclusive_group(required=False)
-    group.add_argument("--all", action="store_true", help="Generate all 40 dialogues (D05 to D44)")
+    group.add_argument("--all", action="store_true", help="Generate all dialogues (D01 to D44)")
     group.add_argument("--dialogue", "-d", type=str, help="Generate a specific dialogue by ID (e.g. D26)")
     group.add_argument("--dialogues", type=str, help="Comma-separated list of IDs (e.g. D13,D26)")
     group.add_argument("--random", "-r", type=int, metavar="N", help="Randomly select N dialogues from cases (e.g. --random 20)")

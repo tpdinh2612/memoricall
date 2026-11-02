@@ -57,8 +57,8 @@ synthetic_asr/
 │   ├── mock_tools.py                       # Bộ mock tools nghiệp vụ chuẩn
 │   └── reference_eval.py                   # Script chấm benchmark
 ├── data/
-│   ├── memory_retrieval_sanity_cases.json  # 40 dialogue kịch bản benchmark
-│   ├── sanity_description.json            # Mô tả chi tiết kịch bản
+│   ├── telesale_cases.json                 # 44 dialogue kịch bản benchmark (D01-D44)
+│   ├── telesale_description.json           # Mô tả chi tiết kịch bản (D01-D44)
 │   ├── background_noise/                   # Nhiễu nền thực tế (coffee_shop, fan, in_bus, outdoor)
 │   └── sample_cloning/                     # File âm thanh mẫu (<gender>_<region>_<province>.mp3)
 ├── models/

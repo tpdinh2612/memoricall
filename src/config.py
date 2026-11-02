@@ -3,7 +3,16 @@ from pathlib import Path
 # Base Paths
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
-CASES_FILE = DATA_DIR / "memory_retrieval_sanity_cases.json"
+CASES_FILE = (
+    DATA_DIR / "telesale_cases.json"
+    if (DATA_DIR / "telesale_cases.json").exists()
+    else DATA_DIR / "memory_retrieval_sanity_cases.json"
+)
+DESCRIPTIONS_FILE = (
+    DATA_DIR / "telesale_description.json"
+    if (DATA_DIR / "telesale_description.json").exists()
+    else DATA_DIR / "sanity_description.json"
+)
 SAMPLE_CLONING_DIR = DATA_DIR / "sample_cloning"
 BACKGROUND_NOISE_DIR = DATA_DIR / "background_noise"
 MODELS_DIR = BASE_DIR / "models"

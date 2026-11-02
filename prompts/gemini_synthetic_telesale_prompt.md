@@ -393,7 +393,7 @@ Hãy sinh cho tôi [SỐ_LƯỢNG_HỘI_THOẠI] cuộc hội thoại telesale m
 3. Khách hàng thời trang gọi yêu cầu đổi size / đổi màu sản phẩm hoặc khiếu nại đơn hàng giao chậm.
 4. Tình huống khách yêu cầu áp dụng chương trình khuyến mãi và kiểm tra tồn kho theo ngày.
 
-Bắt đầu sinh dữ liệu ngay dưới đây:
+Bắt đầu sinh dữ liệu ngay trong synthetic_asr\data\telesale_cases.json và synthetic_asr\data\telesale_description.json
 </execution_trigger>
 ```
 
