@@ -1,28 +1,165 @@
-Để tạo dữ liệu âm thanh tổng hợp (**Synthetic Speech Data**) có độ chân thực cao và tiệm cận nhất với dữ liệu thực tế ngoài đời thực (**in-the-wild speech**), các tài liệu nghiên cứu đề xuất một quy trình kết hợp toàn diện từ cấp độ văn bản, mô hình hóa giọng nói cho đến mô phỏng nhiễu môi trường.
+# HƯỚNG DẪN ĐIỀU HÀNH & ĐÓNG GÓI MODULE (INSTRUCTION.MD)
+## Hệ Thống Sinh Dữ Liệu Luyện & Đánh Giá Telesale Đa Phương Thức (RAG + ASR Speech Pipeline)
+
+> **Dành cho:** External AI Agents (Cursor, Claude Code, Gemini CLI, Autogen) và Kỹ sư Forward Deployed.
+> **Mục tiêu:** Tạo dữ liệu hội thoại tổng hợp (**Synthetic Spoken Dialogue**) và file âm thanh mô phỏng thực địa (**In-the-Wild Speech Data**) có độ chân thực cao, triệt tiêu hoàn toàn ảo giác (Zero Hallucination) nhờ đối chiếu RAG & Catalog, và vượt qua kiểm duyệt chất lượng ASR tự động.
 
 ---
 
-### 1. Mô phỏng Nhiễu Môi trường & Điều kiện Kênh truyền (Acoustic Simulation & Noise Injection)
-Âm thanh ngoài đời thực hiếm khi ở trong trạng thái sạch tuyệt đối (clean audio). Để giả lập điều kiện thực tế:
-* **Tách và trộn lại nhiễu nền thực tế (Speech/Noise Separation & Re-injection):** Thay vì chỉ cộng nhiễu trắng (white noise) nhân tạo, quy trình sử dụng các nhiễu nền thực tế (`data\background_noise`) từ các bản ghi gốc, sau đó trộn lại vào file lời thoại vừa tổng hợp.
-* **Mô phỏng đáp ứng kênh radio/thiết bị (Band-pass Filtering & Resampling):** Thực hiện hạ tần số lấy mẫu (downsampling) xuống 8kHz rồi nâng lên (upsampling) 16kHz, kết hợp với bộ lọc thông cao (High-pass filter với ngưỡng cắt 200 Hz) để tái tạo đặc tính băng thông hẹp của loa điện thoại hoặc kênh đài vô tuyến.
-* **Thêm hiệu ứng vang (Reverb) & suy hao:** Giúp mô phỏng lại phản xạ âm thanh trong các không gian thực tế như phòng họp, xe hơi hay ngoài đường.
+## 🏗 1. Kiến Trúc 5 Giai Đoạn (End-to-End Generation Loop)
+
+```
+[External AI Agent / Generator LLM]
+                  │
+                  ▼
+┌────────────────────────────────────────────────────────┐
+│ Giai đoạn 0: RAG & Catalog Knowledge Alignment         │
+│  - Tra cứu chính sách [XX-nn] qua PolicyRetriever      │
+│  - Check tồn kho theo ngày: inventory_check(sku, on)   │
+│  - Tính báo giá & khuyến mãi: pricing_get_quote(...)   │
+│  - Resolve CRM khách & SĐT chung: crm_get_customer(...)│
+└─────────────────────────┬──────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ Giai đoạn 1: Chuẩn Hóa Văn Bản Hội Thoại (Phonetic)   │
+│  - Hạ toàn bộ chữ thường (lowercase), không dấu câu    │
+│  - Viết số bằng chữ: "năm triệu hai trăm nghìn"        │
+│  - Phiên âm nhãn hiệu & từ viết tắt: "e pia", "cê ô đê"│
+│  - Gán nhãn Entity chuẩn hóa theo từng turn idx       │
+└─────────────────────────┬──────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ Giai đoạn 2: Khẩu Âm & Nhất Quán Giọng Nói (Prosody)  │
+│  - Zero-shot Voice Cloning (data/sample_cloning)       │
+│  - Phân bổ khẩu âm vùng miền: Bắc, Trung, Nam          │
+│  - Đồng bộ tempo người Việt: 200 - 260 WPM             │
+└─────────────────────────┬──────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ Giai đoạn 3: Mô Phỏng Kênh Thoại & Nhiễu Thực Địa      │
+│  - Trộn nhiễu nền thực tế (data/background_noise)      │
+│  - Kênh thoại G.711: Downsample 8kHz -> Upsample 16kHz │
+│  - Lọc thông dải (Butterworth HPF 200Hz, LPF 3400Hz)   │
+│  - Mô phỏng âm vang phòng (Exponential Decay Reverb)   │
+│  - Chèn khoảng lặng linh hoạt giữa các lượt (300-650ms)│
+└─────────────────────────┬──────────────────────────────┘
+                          │
+                          ▼
+┌────────────────────────────────────────────────────────┐
+│ Giai đoạn 4: Hậu Xử Lý & Lọc Ảo Giác Bằng ASR QC       │
+│  - Giải mã audio bằng local Parakeet CTC 0.6B ASR      │
+│  - Lọc bỏ turn có WER > 50% (kích hoạt re-synthesis)  │
+│  - Đo lường SNR thực tế (15 - 25 dB) & UTMOS Score     │
+│  - Xuất bản metadata.json và audio file hoàn chỉnh     │
+└────────────────────────────────────────────────────────┘
+```
 
 ---
 
-### 2. Đa dạng hóa Giọng nói & Khẩu âm Vùng miền (Speaker & Accent Diversity)
-Dữ liệu *in-the-wild* có sự đa dạng rất lớn về người nói và ngữ điệu:
-* **Kết hợp Generative TTS với Zero-Shot Voice Cloning:** Sử dụng mô hình tổng hợp tiếng nói (như VieNeu-TTS và `hynt/ZipVoice-Vietnamese-2500h`) để tạo ra các chất giọng đặc trưng (unique voices), sau đó kết hợp với mô hình Voice Cloning để duy trì chất giọng nhất quán của từng nhân vật xuyên suốt cuộc hội thoại.
-* **Chuyển đổi Khẩu âm L1-to-L2 (Accent Conversion):** Để mô phỏng giọng nói của người nói tiếng mẹ đẻ (L1) hoặc có khẩu âm vùng miền/tiếng nước ngoài (L2), quy trình trích xuất các token discrete `utter-project/mHuBERT-147` từ âm thanh chuẩn, sau đó dùng mô hình chuyển đổi token kết hợp với Accent Encoder để điều khiển khẩu âm mục tiêu. Việc tăng cường đa dạng khẩu âm giúp mô hình ASR chống chịu tốt hơn với tiếng nói thực tế.
-* **Mô phỏng tốc độ nói chuyện:** Mô phỏng tốc độ nói chuyện của người Việt (120 - 150 từ/phút) ngẫu nhiên giữa các hội thoại nhằm giúp tăng tính tự nhiên của bản ghi.
+## 📦 2. Danh Mục Modules & Interfaces
+
+Hệ thống được đóng gói thành các module độc lập trong thư mục `src/`:
+
+| Module | Chức năng cốt lõi | Public Classes / Functions |
+|---|---|---|
+| `src.rag.policy_retriever` | RAG tra cứu 99 policy chunks `[XX-nn]`, chặn tài liệu nội bộ `NB-01/03/04`, cảnh báo hết hiệu lực | `PolicyRetriever`, `search()`, `format_evidence_for_agent()` |
+| `src.tools.adapters` & `eval.mock_tools` | Mock tools tra cứu Catalog, CRM, Inventory timeline, Quoting | `catalog_search()`, `inventory_check()`, `pricing_get_quote()`, `crm_get_customer()` |
+| `src.text_normalizer` | Chuẩn hóa phiên âm âm thanh spoken ASR, số thành chữ, đếm WPM | `clean_spoken_asr_text()`, `number_to_vietnamese_words()`, `phone_to_words()`, `calibrate_speed_for_target_wpm()` |
+| `src.voice_registry` | Quản lý personas, phân bổ giọng đọc cố định theo kịch bản | `VoiceRegistry`, `allocate_dialogue_voices()` |
+| `src.audio_effects` | Hòa trộn nhiễu RMS, mô phỏng kênh thoại 8k/16k, lọc tần số, reverb | `AudioEffectsEngine`, `apply_acoustic_pipeline()`, `measure_snr()` |
+| `src.asr_evaluator` | Kiểm duyệt chất lượng audio bằng Parakeet CTC 0.6B local | `ASREvaluator`, `transcribe_and_evaluate()` |
+| `src.dialogue_generator` | Orchestrator điều phối toàn bộ quy trình tổng hợp | `DialogueGenerator`, `generate_dialogue()` |
+| `src.mcp_server` | Máy chủ MCP / CLI chuẩn cho External AI Agent | `call_tool()`, `run_stdio_mcp_server()`, `TOOLS` |
+
 ---
 
-### 3. Tối ưu độ Tự nhiên của Lời thoại & Ngữ điệu (Prosody & Paralinguistic Naturalness)
-* **Xử lý Trộn ngôn ngữ (Code-Mixing / Loanwords):** Trong thực tế, người nói hay chèn các từ tiếng Anh hoặc từ mượn. Việc tích hợp lớp nhận diện ngôn ngữ (Language Recognizer & Chunking) cùng mô hình G2P (Grapheme-to-Phoneme) đa ngôn ngữ giúp mô hình TTS đọc đúng ngữ âm từng đoạn từ mượn mà không bị gượng hay ngọng.
-* **Mô phỏng nhịp điệu giao tiếp tự nhiên:** Tự động chèn các khoảng lặng ngắt nghỉ (variable silence intervals) với độ dài linh hoạt giữa các lượt nói, điều chỉnh tốc độ nói (speech rate), từ đệm và sự thay đổi cảm xúc (emotional progression) theo diễn biến kịch bản.
+## 🤖 3. Hướng Dẫn External AI Agent Sử Dụng MCP & CLI
+
+External AI Agent có thể sử dụng hệ thống qua 3 phương thức:
+
+### Cách 1: Chạy trực tiếp qua CLI Tool Runner
+```bash
+# 1. Tra cứu chính sách RAG (đổi trả, bảo hành, phí ship, COD limit)
+python src/mcp_server.py --tool rag_search_policy --args '{"query": "thời hạn đổi trả máy lọc không khí"}'
+
+# 2. Tra cứu catalog sản phẩm & kiểm tra tồn kho theo ngày
+python src/mcp_server.py --tool catalog_search --args '{"sku": "SKU-AP-Y"}'
+python src/mcp_server.py --tool inventory_check --args '{"sku": "SKU-AP-Y", "on": "2026-10-21"}'
+
+# 3. Tính báo giá và khuyến mãi tối ưu (quy tắc KM-04)
+python src/mcp_server.py --tool pricing_get_quote --args '{"sku": "SKU-AP-Y", "on": "2026-10-21"}'
+
+# 4. Chuẩn hóa câu thoại sang dạng âm đọc ASR (lowercase, bỏ dấu câu, số thành chữ)
+python src/mcp_server.py --tool format_asr_text --args '{"text": "Dạ mẫu SKU-AP-Y giá 5.200.000đ, tặng màng lọc đến 22/10!"}'
+
+# 5. Xác thực cấu trúc kịch bản hội thoại JSON trước khi sinh audio
+python src/mcp_server.py --tool validate_dialogue --args '{"dialogue": { ... }}'
+
+# 6. Kiểm tra Voice Allocation Matrix (Dry Run)
+python main.py --dialogue D05 --dry-run
+
+# 7. Kích hoạt sinh toàn bộ Audio + ASR QC cho một hội thoại
+python main.py --dialogue D05
+```
+
+### Cách 2: Kết Nối MCP Server Qua Stdio (JSON-RPC)
+External AI Agent (như Claude Code hoặc Cursor) có thể khởi chạy server ở chế độ MCP stdio:
+```bash
+python src/mcp_server.py --stdio
+```
+Cấu hình mẫu trong `claude_desktop_config.json` hoặc Agent tool config:
+```json
+{
+  "mcpServers": {
+    "telesale_synthetic_asr": {
+      "command": "python",
+      "args": [
+        "c:/Users/VINH/OneDrive - VNU-HCMUS/Attachments/Desktop/sudo code/synthetic_asr/src/mcp_server.py",
+        "--stdio"
+      ]
+    }
+  }
+}
+```
+
+### Cách 3: Gọi Trực Tiếp Bằng Python API Trong Code
+```python
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(".").resolve()))
+
+from src.rag import PolicyRetriever
+from eval.mock_tools import pricing_get_quote, inventory_check
+from src.dialogue_generator import DialogueGenerator
+
+# 1. RAG retrieval
+retriever = PolicyRetriever()
+evidence = retriever.format_evidence_for_agent("chính sách đổi size giày")
+print("RAG Chunks:", evidence["retrieved_chunk_ids"])
+
+# 2. Check catalog quote on specific date
+quote = pricing_get_quote(sku="SKU-SN-RUN2", on="2026-10-21")
+print("Final price:", quote["final_price_vnd"])
+
+# 3. Audio generation orchestrator
+generator = DialogueGenerator()
+# Sinh audio với đầy đủ 4 trụ cột
+target_dialogue = generator.get_all_dialogues()[0]
+result = generator.generate_dialogue(target_dialogue, dry_run=False)
+```
 
 ---
 
-### 4. Hậu xử lý & Lọc Chất lượng Dữ liệu Tự động (Quality Control & Filtering)
-* **Lọc bỏ ảo giác (Hallucination Filtering) bằng ASR:** Cho mô hình ASR `models\parakeet-ctc-0.6b-Vietnamese` nhận dạng lại âm thanh vừa sinh ra. Lọc bỏ toàn bộ các mẫu có Tỷ lệ Lỗi Từ (WER) > 50% so với kịch bản gốc để đảm bảo chất lượng âm thanh không bị méo tiếng hoặc mất từ.
-* **Đánh giá chỉ số Acoustic:** Kiểm tra chỉ số Tỷ lệ Tín hiệu trên Nhiễu (SNR) và UTMOS để đảm bảo cân bằng giữa độ rõ lời và mức độ nhiễu thực tế mong muốn.
+## 📋 4. Quy Chuẩn Dữ Liệu Đầu Ra (Output Artifacts)
+
+Mỗi kịch bản cuộc gọi được tạo ra sẽ xuất ra thư mục `results/DXX/`:
+* `DXX_total.mp3`: File âm thanh hội thoại hoàn chỉnh (trộn giọng Agent, Customer, nhiễu nền thực tế, kênh thoại 8k/16k và khoảng lặng tự nhiên).
+* `DXX_Y.mp3`: File âm thanh từng turn riêng biệt đã vượt qua kiểm duyệt QC.
+* `metadata.json`: Báo cáo chỉ số toàn diện:
+  - `measured_snr_db`: Tỷ lệ tín hiệu trên nhiễu thực tế (chuẩn 15 - 25 dB).
+  - `wer`: Word Error Rate giải mã qua Parakeet CTC 0.6B local ($\le 50\%$).
+  - `avg_wpm`: Tốc độ đàm thoại trung bình (chuẩn 200 - 260 WPM).
+  - `passed_qc`: `true` nếu mọi turn đều đạt yêu cầu.

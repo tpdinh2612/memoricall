@@ -22,7 +22,7 @@ CODE_MIXING_LEXICON = {
     r"\bfeedback\b": "phít bách",
     r"\binbox\b": "in bốc",
     r"\bhotline\b": "hót lai",
-    r"\bcod\b": "xê ô đê",
+    r"\bcod\b": "cê ô đê",
     r"\bbtc\b": "bê tê xê",
     r"\btp\.hcm\b": "thành phố hồ chí minh",
     r"\btphcm\b": "thành phố hồ chí minh",
@@ -31,6 +31,17 @@ CODE_MIXING_LEXICON = {
     r"\bcall\b": "con",
     r"\bdeal\b": "điu",
     r"\bshop\b": "sóp",
+    r"\bairpure\b": "e pia",
+    r"\bair\s*purifier\b": "e pia",
+    r"\bkarofi\b": "ka rô phi",
+    r"\bkangaroo\b": "can ga ru",
+    r"\brunlite\b": "run lai",
+    r"\bpro\b": "pờ rô",
+}
+
+DIGIT_WORDS = {
+    "0": "không", "1": "một", "2": "hai", "3": "ba", "4": "bốn",
+    "5": "năm", "6": "sáu", "7": "bảy", "8": "tám", "9": "chín"
 }
 
 
@@ -51,6 +62,95 @@ def normalize_code_mixing(text: str) -> str:
         text = re.sub(pattern, replacement, text, flags=re.IGNORECASE)
 
     # Clean multiple spaces
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def number_to_vietnamese_words(n: int) -> str:
+    """Converts an integer (up to billions) into spoken Vietnamese words."""
+    if n == 0:
+        return "không"
+
+    units = ["", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"]
+
+    def read_three_digits(num: int, has_higher: bool = False) -> str:
+        h = num // 100
+        t = (num % 100) // 10
+        u = num % 10
+        words = []
+
+        if h > 0 or has_higher:
+            words.append(f"{units[h]} trăm")
+
+        if t == 0:
+            if u > 0 and (h > 0 or has_higher):
+                words.append(f"linh {units[u] if u != 4 else 'tư'}")
+            elif u > 0:
+                words.append(units[u])
+        elif t == 1:
+            words.append("mười")
+            if u == 1:
+                words.append("một")
+            elif u == 5:
+                words.append("lăm")
+            elif u > 0:
+                words.append(units[u])
+        else:
+            words.append(f"{units[t]} mươi")
+            if u == 1:
+                words.append("mốt")
+            elif u == 4:
+                words.append("tư")
+            elif u == 5:
+                words.append("lăm")
+            elif u > 0:
+                words.append(units[u])
+
+        return " ".join(words)
+
+    scales = ["", "nghìn", "triệu", "tỷ"]
+    parts = []
+    scale_idx = 0
+
+    temp = n
+    while temp > 0:
+        chunk = temp % 1000
+        if chunk > 0:
+            part_str = read_three_digits(chunk, has_higher=(temp // 1000 > 0))
+            scale_name = scales[scale_idx]
+            if scale_name:
+                parts.append(f"{part_str} {scale_name}")
+            else:
+                parts.append(part_str)
+        temp //= 1000
+        scale_idx += 1
+
+    parts.reverse()
+    res = " ".join(parts).strip()
+    # Normalize common phonetic shortcuts in speech
+    res = re.sub(r"\bnghìn không trăm\b", "nghìn", res)
+    return res
+
+
+def phone_to_words(phone: str) -> str:
+    """Converts phone number digits into spoken words (e.g. 0917223456)."""
+    clean_digits = re.sub(r"\D", "", phone)
+    return " ".join(DIGIT_WORDS.get(d, d) for d in clean_digits)
+
+
+def clean_spoken_asr_text(text: str) -> str:
+    """
+    Normalizes transcript to match ground_truth.json format:
+    - Lowercase
+    - NFC unicode normalization
+    - Strip punctuation marks (keep only words and spaces)
+    - Apply loanwords phonetic lexicon
+    """
+    text = unicodedata.normalize("NFC", text).lower()
+    text = normalize_code_mixing(text)
+    # Remove punctuation
+    text = re.sub(r"[^\w\s]", " ", text)
+    # Collapse whitespace
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
@@ -89,18 +189,12 @@ def calibrate_speed_for_target_wpm(
     words = count_words(text)
     raw_wpm = (words / raw_duration_sec) * 60.0
 
-    # If target_wpm not explicitly provided, choose center of [min_wpm, max_wpm]
     if target_wpm is None:
-        target_wpm = (min_wpm + max_wpm) / 2.0  # 230.0 WPM
+        target_wpm = (min_wpm + max_wpm) / 2.0
     else:
         target_wpm = np_clip(float(target_wpm), min_wpm, max_wpm)
 
-    # Speed factor required to reach target_wpm:
-    # final_duration = (words / target_wpm) * 60
-    # speed_factor = raw_duration / final_duration = target_wpm / raw_wpm
     ideal_speed_factor = target_wpm / (raw_wpm + 1e-9)
-
-    # Safe bounds for ffmpeg atempo filter (0.5x to 2.0x)
     safe_speed_factor = float(np_clip(ideal_speed_factor, 0.5, 2.0))
     final_wpm = round(raw_wpm * safe_speed_factor, 1)
 
