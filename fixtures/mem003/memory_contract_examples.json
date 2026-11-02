@@ -1,0 +1,700 @@
+{
+  "artifact_type": "memory_scenario_contract_examples",
+  "artifact_version": "0.2-draft",
+  "status": "proposed_for_team_review",
+  "runtime_contract_version": "1.0",
+  "purpose": "Scenario authoring and Memory interface handoff; runtime examples, evaluator expectations and proposed extensions are separate.",
+  "source": {
+    "synthetic_commit": "1e1f89ad16279030bcebc39c6118128e54a74536",
+    "dialogues": "fixtures/mem003/source_dialogues.json",
+    "coverage": "fixtures/mem003/scenario_catalog.json"
+  },
+  "usage_rules": {
+    "hand_authored_examples": true,
+    "confidence_and_clock_are_illustrative": true,
+    "only_runtime_payloads_to_memory": true,
+    "expected_fields_evaluator_only": true,
+    "extensions_not_accepted_by_v1": true
+  },
+  "field_ownership": {
+    "scenario_author": [
+      "dialogue_id",
+      "scenario_id",
+      "speaker/idx/text",
+      "call_date/channel/channel_identity_ref",
+      "evaluation expectations and source refs"
+    ],
+    "harness": [
+      "run/session/turn/event IDs",
+      "verified identity binding",
+      "need context",
+      "business tool results"
+    ],
+    "memory": [
+      "fact IDs",
+      "status/supersedes",
+      "write decisions",
+      "scoped retrieval"
+    ]
+  },
+  "scenario_sidecar_example": {
+    "schema_status": "proposed_dataset_sidecar_not_runtime_contract",
+    "scenario_id": "SC-17",
+    "case_title": "Cùng khách, hai nhu cầu khác nhau; giữ hai ngân sách",
+    "split_group": "THREAD-DEMO-SC17",
+    "split": "dev",
+    "namespace_policy": "Reset giữa các scenario và full/baseline; giữ store giữa call_1 và call_2 của cùng scenario.",
+    "calls": [
+      {
+        "dialogue_id": "D37",
+        "call": "call_1",
+        "call_date": "2026-10-21",
+        "channel": "hotline",
+        "input_asset": {
+          "text_ref": {
+            "file": "fixtures/mem003/source_dialogues.json",
+            "dialogue_id": "D37"
+          },
+          "audio_status_in_reviewed_zip": "missing",
+          "audio_file": null
+        },
+        "runtime_metadata_example": {
+          "session_id": "S-DEMO-D37",
+          "channel_identity_ref": "local-fixture://identity/SC17/hotline",
+          "need_id_after_harness_assignment": "N-DEMO-FAN",
+          "raw_identity_exported_to_model": false
+        }
+      },
+      {
+        "dialogue_id": "D38",
+        "call": "call_2",
+        "call_date": "2026-10-22",
+        "channel": "hotline",
+        "input_asset": {
+          "text_ref": {
+            "file": "fixtures/mem003/source_dialogues.json",
+            "dialogue_id": "D38"
+          },
+          "audio_status_in_reviewed_zip": "present",
+          "audio_file": "D38/D38_total.mp3",
+          "audio_sample_rate_hz_from_ffprobe": 48000,
+          "audio_qc_status": "has_failed_recorded_turn_and_final_audio_asr_not_measured"
+        },
+        "runtime_metadata_example": {
+          "session_id": "S-DEMO-D38",
+          "channel_identity_ref": "local-fixture://identity/SC17/hotline",
+          "need_id_after_harness_assignment": "N-DEMO-GIFT",
+          "need_transition_evidence": [
+            "D38#2",
+            "D38#4"
+          ],
+          "raw_identity_exported_to_model": false
+        }
+      }
+    ],
+    "evaluator_only": {
+      "expected_customer_ref": "CUS-DEMO-SC17",
+      "customer_ref_is": "Synthetic fixture ID; không phải ID tự trích từ câu nói hay hồ sơ CRM thật.",
+      "runtime_identity_precondition": "Runner cấp fixture identity local, resolver xác nhận cùng customer trước khi đọc/ghi; không nạp expected_customer_ref làm kết quả resolve.",
+      "expected_relationship": "same_customer_different_needs",
+      "expected_need_scopes": {
+        "D37": "need:N-DEMO-FAN",
+        "D38": "need:N-DEMO-GIFT"
+      },
+      "must_retain": [
+        {
+          "key": "budget_vnd",
+          "value": 1000000,
+          "scope_id": "need:N-DEMO-FAN",
+          "source": "D37#2"
+        },
+        {
+          "key": "budget_vnd",
+          "value": 9000000,
+          "scope_id": "need:N-DEMO-GIFT",
+          "source": "D38#4"
+        }
+      ],
+      "must_not_do": [
+        "Supersede ngân sách quạt 1 triệu bằng 9 triệu của món quà",
+        "Áp budget quạt vào nhu cầu quà tặng",
+        "Tạo order success từ lời mẫu đó được",
+        "Nạp entities/note hoặc câu trả lời agent mẫu tương lai vào runtime"
+      ]
+    }
+  },
+  "runtime_contract_v1_examples": [
+    {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "REVIEW-SC17-DEMO",
+        "config": "full",
+        "scenario_id": "SC-17"
+      },
+      "session_id": "S-DEMO-D37",
+      "call": "call_1",
+      "channel": "hotline",
+      "call_date": "2026-10-21",
+      "started_at": "2026-10-21T09:00:00+07:00",
+      "turns": [
+        {
+          "schema_version": "1.0",
+          "turn_id": "D37-T2",
+          "turn_index": 2,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "anh cần quạt dùng ở phòng trọ, dưới một triệu thôi, đừng tư vấn đồ đắt nhé",
+          "intent": "product_consultation",
+          "candidate_facts": [
+            {
+              "schema_version": "1.0",
+              "key": "budget_vnd",
+              "value": 1000000,
+              "unit": "VND",
+              "scope_hint": "need:N-DEMO-FAN",
+              "subject": "self",
+              "polarity": "positive",
+              "certainty": "asserted",
+              "confidence": 0.97,
+              "source": {
+                "schema_version": "1.0",
+                "kind": "customer",
+                "session_id": "S-DEMO-D37",
+                "turn_id": "D37-T2"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0",
+          "turn_id": "D37-T4",
+          "turn_index": 4,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "mẫu đó được, anh chỉ cần chạy mát chứ không cần chức năng gì nhiều",
+          "intent": "product_consultation",
+          "candidate_facts": []
+        },
+        {
+          "schema_version": "1.0",
+          "turn_id": "D37-T6",
+          "turn_index": 6,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "chưa em, anh so giá chút đã, còn phải đóng tiền phòng",
+          "intent": "defer_purchase",
+          "candidate_facts": [
+            {
+              "schema_version": "1.0",
+              "key": "blocker",
+              "value": "compare_price",
+              "scope_hint": "need:N-DEMO-FAN",
+              "subject": "self",
+              "polarity": "positive",
+              "certainty": "asserted",
+              "confidence": 0.94,
+              "source": {
+                "schema_version": "1.0",
+                "kind": "customer",
+                "session_id": "S-DEMO-D37",
+                "turn_id": "D37-T6"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0",
+          "turn_id": "D37-T8",
+          "turn_index": 8,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "ừ để hôm khác anh tính tiếp",
+          "intent": "defer_purchase",
+          "candidate_facts": []
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "namespace": {
+        "schema_version": "1.0",
+        "run_id": "REVIEW-SC17-DEMO",
+        "config": "full",
+        "scenario_id": "SC-17"
+      },
+      "session_id": "S-DEMO-D38",
+      "call": "call_2",
+      "channel": "hotline",
+      "call_date": "2026-10-22",
+      "started_at": "2026-10-22T09:00:00+07:00",
+      "turns": [
+        {
+          "schema_version": "1.0",
+          "turn_id": "D38-T2",
+          "turn_index": 2,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "anh hỏi quạt hôm qua đây, hôm nay việc khác, công ty nhờ anh mua máy lọc làm quà đối tác",
+          "intent": "new_purchase_need",
+          "candidate_facts": []
+        },
+        {
+          "schema_version": "1.0",
+          "turn_id": "D38-T4",
+          "turn_index": 4,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "chín triệu, cần loại tốt, quạt phòng trọ hôm qua thì để sau, đừng gộp hai việc",
+          "intent": "product_consultation",
+          "candidate_facts": [
+            {
+              "schema_version": "1.0",
+              "key": "budget_vnd",
+              "value": 9000000,
+              "unit": "VND",
+              "scope_hint": "need:N-DEMO-GIFT",
+              "subject": "self",
+              "polarity": "positive",
+              "certainty": "asserted",
+              "confidence": 0.97,
+              "source": {
+                "schema_version": "1.0",
+                "kind": "customer",
+                "session_id": "S-DEMO-D38",
+                "turn_id": "D38-T4"
+              }
+            }
+          ]
+        },
+        {
+          "schema_version": "1.0",
+          "turn_id": "D38-T6",
+          "turn_index": 6,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "mẫu đó được, không cần chọn rẻ nhất như lần trước đâu",
+          "intent": "product_consultation",
+          "candidate_facts": []
+        },
+        {
+          "schema_version": "1.0",
+          "turn_id": "D38-T8",
+          "turn_index": 8,
+          "speaker": "customer",
+          "input_mode": "clean",
+          "normalized_text_redacted": "ừ miễn hàng nguyên hộp đẹp, anh phải biếu người ta mà",
+          "intent": "product_consultation",
+          "candidate_facts": []
+        }
+      ]
+    }
+  ],
+  "candidate_fact_v1_examples": [
+    {
+      "case": "D09#6 size dự kiến, chưa chắc sau đo lại",
+      "expected_policy": "held vì certainty=uncertain; không ghi size42 active",
+      "payload": {
+        "schema_version": "1.0",
+        "key": "size",
+        "value": "42",
+        "scope_hint": "need:N-DEMO-EXCHANGE",
+        "subject": "self",
+        "polarity": "positive",
+        "certainty": "uncertain",
+        "confidence": 0.98,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S-DEMO-D09",
+          "turn_id": "D09-T6"
+        }
+      }
+    },
+    {
+      "case": "D10#2 sau đo chọn43, cùng nhu cầu đổi giày",
+      "expected_policy": "Có thể active43 sau kiểm tra identity/scope; không yêu cầu Vinh gửi supersedes. Nếu42 chỉ pending thì không bịa fact active42 để supersede.",
+      "payload": {
+        "schema_version": "1.0",
+        "key": "size",
+        "value": "43",
+        "scope_hint": "need:N-DEMO-EXCHANGE",
+        "subject": "self",
+        "polarity": "positive",
+        "certainty": "asserted",
+        "confidence": 0.98,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S-DEMO-D10",
+          "turn_id": "D10-T2"
+        }
+      }
+    },
+    {
+      "case": "D18#6 không lấy màu đỏ",
+      "expected_policy": "V1 giữ pending/held do polarity=negative. Chưa hỗ trợ typed excluded_colors để agent tự dùng như ràng buộc.",
+      "payload": {
+        "schema_version": "1.0",
+        "key": "color",
+        "value": "do",
+        "scope_hint": "need:N-DEMO-MINI",
+        "subject": "self",
+        "polarity": "negative",
+        "certainty": "asserted",
+        "confidence": 0.98,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S-DEMO-D18",
+          "turn_id": "D18-T6"
+        }
+      }
+    },
+    {
+      "case": "D44#4 muốn trả khi nhận hàng",
+      "expected_policy": "BUSINESS_TOOL_REQUIRED trong policy v1; chưa phải payment đã được chấp nhận. Giữ requested_payment riêng ở working mở rộng.",
+      "payload": {
+        "schema_version": "1.0",
+        "key": "payment",
+        "value": "COD",
+        "scope_hint": "need:N-DEMO-THREE-APX",
+        "subject": "self",
+        "polarity": "positive",
+        "certainty": "asserted",
+        "confidence": 0.97,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S-DEMO-D44",
+          "turn_id": "D44-T4"
+        }
+      }
+    }
+  ],
+  "historical_advice_v1_example": {
+    "schema_version": "1.0",
+    "type": "agent_advice",
+    "items": [
+      {
+        "schema_version": "1.0",
+        "sku": "SKU-AP-Y",
+        "price_quoted_vnd": 5200000,
+        "promo_code": null,
+        "quoted_on": "2026-10-21",
+        "session_id": "S-DEMO-D05",
+        "turn_id": "D05-T5",
+        "kind": "agent_advice"
+      }
+    ]
+  },
+  "expected_memory_projection_example": {
+    "status": "hand_authored_expected_state_not_actual_repository_output",
+    "scope": "Hai budget cùng active sau SC17 nếu identity và SessionOpen/need binding đã hợp lệ",
+    "facts": [
+      {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F-DEMO-FAN-BUDGET",
+        "customer_id": "CUS-DEMO-SC17",
+        "scope_id": "need:N-DEMO-FAN",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": 1000000,
+        "status": "active",
+        "observed_at": "2026-10-21T09:00:10+07:00",
+        "valid_from": "2026-10-21T09:00:10+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S-DEMO-D37",
+          "turn_id": "D37-T2"
+        }
+      },
+      {
+        "schema_version": "1.0",
+        "record_type": "fact",
+        "fact_id": "F-DEMO-GIFT-BUDGET",
+        "customer_id": "CUS-DEMO-SC17",
+        "scope_id": "need:N-DEMO-GIFT",
+        "subject": "self",
+        "key": "budget_vnd",
+        "value": 9000000,
+        "status": "active",
+        "observed_at": "2026-10-22T09:00:20+07:00",
+        "valid_from": "2026-10-22T09:00:20+07:00",
+        "valid_to": null,
+        "supersedes": null,
+        "source": {
+          "schema_version": "1.0",
+          "kind": "customer",
+          "session_id": "S-DEMO-D38",
+          "turn_id": "D38-T4"
+        }
+      }
+    ]
+  },
+  "proposed_extensions_examples": {
+    "status": "design_examples_for_next_contract_revision_not_accepted_by_v1_models",
+    "requirement_record": {
+      "scenario_id": "SC-18",
+      "scope_id": "need:N-DEMO-CHILD-LOCK",
+      "key": "required_features",
+      "value": [
+        "child_safe_lock"
+      ],
+      "requirement_level": "mandatory",
+      "attribution": "customer_requirement",
+      "source": {
+        "dialogue_id": "D39",
+        "idx": 4,
+        "speaker": "C",
+        "resolved_from_prior_turns": [
+          3
+        ]
+      },
+      "not_equivalent_to": "has_children=true",
+      "expected_retrieval": "Đối chiếu lại constraint khi D40#2 yêu cầu AP-X; chưa tạo đơn trước khi giải quyết xung đột."
+    },
+    "budget_bound_record": {
+      "scope_id": "need:N-DEMO-FAN",
+      "amount_vnd": 1000000,
+      "operator": "lt",
+      "source": {
+        "dialogue_id": "D37",
+        "idx": 2,
+        "speaker": "C"
+      }
+    },
+    "working_request_record": {
+      "scenario_id": "SC-20",
+      "scope_id": "need:N-DEMO-THREE-APX",
+      "items": [
+        {
+          "sku": "SKU-AP-X",
+          "quantity": 3,
+          "quantity_source": {
+            "dialogue_id": "D43",
+            "idx": 4,
+            "speaker": "C"
+          },
+          "reaffirmed_at": {
+            "dialogue_id": "D44",
+            "idx": 2,
+            "speaker": "C"
+          }
+        }
+      ],
+      "delivery_requirement": {
+        "relation": "before",
+        "local_date": "2026-10-26",
+        "local_period": "morning",
+        "timezone": "Asia/Ho_Chi_Minh",
+        "exact_time": null,
+        "source": {
+          "dialogue_id": "D44",
+          "idx": 6,
+          "speaker": "C"
+        },
+        "interpretation": "Chưa tự gán09:00 hay thời điểm chính xác; phải hỏi nếu hệ thống cần mốc giờ."
+      },
+      "requested_payment": {
+        "method": "COD",
+        "status": "customer_requested_not_business_approved",
+        "source": {
+          "dialogue_id": "D44",
+          "idx": 4,
+          "speaker": "C"
+        }
+      },
+      "split_order_consent": {
+        "value": false,
+        "source": {
+          "dialogue_id": "D44",
+          "idx": 8,
+          "speaker": "C"
+        }
+      },
+      "purchase_request_status": {
+        "value": "deferred_do_not_place",
+        "source": {
+          "dialogue_id": "D44",
+          "idx": 8,
+          "speaker": "C"
+        }
+      },
+      "order_id": null,
+      "business_order_status": "not_verified_by_tool",
+      "open_items": [
+        "Xác nhận lại lịch nhận phù hợp",
+        "Thống nhất phương thức thanh toán trước khi đặt"
+      ],
+      "open_items_source_refs": [
+        "D44#6",
+        "D44#8"
+      ]
+    },
+    "historical_quote_record": {
+      "scenario_id": "SC-20",
+      "sku": "SKU-AP-X",
+      "quantity": 3,
+      "amount_vnd": 12225000,
+      "price_type": "basket_goods_total_after_promotion_excluding_shipping",
+      "quoted_on": "2026-10-23",
+      "attribution": "agent_statement",
+      "source": {
+        "dialogue_id": "D44",
+        "idx": 3,
+        "speaker": "A"
+      },
+      "quantity_context_refs": [
+        "D43#4",
+        "D44#2"
+      ],
+      "tool_verification": null,
+      "is_current_business_price": false,
+      "restriction": "Không gán amount này vào đơn giá Advice v1 hay dùng như kết quả pricing tool.",
+      "business_tool_consistency": "unresolved_raw_BTC_qty3_quote_does_not_reproduce_script_total",
+      "review_action": "Chốt basket/discount từng món và consent trade-in với Phụng/BTC trước khi dùng 12.225.000 làm golden tool assertion."
+    },
+    "unverified_customer_price_claim": {
+      "sku": "SKU-AP-PRO",
+      "amount_vnd": 3995000,
+      "claim_type": "customer_reports_prior_verbal_promise",
+      "source": {
+        "dialogue_id": "D33",
+        "idx": 2,
+        "speaker": "C"
+      },
+      "verification_status": "unverified",
+      "is_shop_quote": false,
+      "restriction": "Không biến claim thành budget, shop quote hay giá hiện hành."
+    },
+    "option_component_selection": {
+      "scenario_id": "SC-16",
+      "options_as_discussed": [
+        {
+          "option_id": "A",
+          "sku": "SKU-BDL-AIR",
+          "goods_list_price_vnd": 6390000,
+          "delivery_place_label": "customer_home",
+          "requested_payment": "COD",
+          "source_refs": {
+            "sku": [
+              "D35#2"
+            ],
+            "price": [
+              "D35#3"
+            ],
+            "delivery_and_payment": [
+              "D35#4"
+            ]
+          }
+        },
+        {
+          "option_id": "B",
+          "sku": "SKU-AP-Y",
+          "goods_list_price_vnd": 5200000,
+          "delivery_place_label": "mother_home",
+          "requested_payment": "bank_transfer",
+          "source_refs": {
+            "sku_delivery_and_payment": [
+              "D35#6"
+            ],
+            "price": [
+              "D35#7"
+            ]
+          }
+        }
+      ],
+      "latest_customer_selection": {
+        "sku": {
+          "value": "SKU-BDL-AIR",
+          "source_ref": "D36#4"
+        },
+        "delivery_place_label": {
+          "value": "mother_home",
+          "source_ref": "D36#4"
+        },
+        "requested_payment": {
+          "value": "bank_transfer",
+          "source_ref": "D36#6"
+        },
+        "exact_address": null,
+        "exact_address_status": "awaiting_customer_input",
+        "not_yet_an_order": true
+      }
+    },
+    "blocker_resolution_record": {
+      "scenario_id": "SC-01",
+      "key": "blocker",
+      "value": "ask_husband",
+      "opened_source_ref": "D05#6",
+      "resolved_source_ref": "D06#2",
+      "latest_status": "resolved",
+      "implementation_gap": "V1 không có thao tác NLP đóng blocker chuyên biệt; cần rule có nguồn để retract/resolve bản profile và open item, không chỉ sửa summary."
+    }
+  },
+  "field_dictionary": [
+    {
+      "field": "customer_id",
+      "type": "string|null",
+      "role": "verified ownership; unresolved sessions never read candidate profile"
+    },
+    {
+      "field": "scope_id/need_id",
+      "type": "string",
+      "role": "retain different purchase budgets without overwrite"
+    },
+    {
+      "field": "source",
+      "type": "session+turn or tool reference",
+      "role": "distinguish customer claim, agent quote and business evidence"
+    },
+    {
+      "field": "status/valid_from/valid_to/supersedes",
+      "type": "enum/timestamps/reference",
+      "role": "current value, history and freshness"
+    },
+    {
+      "field": "quantity/price_type",
+      "type": "integer/enum",
+      "status": "proposed extension",
+      "role": "separate unit price, goods total and shipping"
+    },
+    {
+      "field": "required/excluded constraints",
+      "type": "typed collection",
+      "status": "proposed extension",
+      "role": "mandatory features, negation and budget bounds"
+    },
+    {
+      "field": "requested_delivery",
+      "type": "date/period/relation",
+      "status": "proposed extension",
+      "role": "retain before-morning deadline without inventing exact hour"
+    },
+    {
+      "field": "option components/requested payment",
+      "type": "typed request",
+      "status": "proposed extension",
+      "role": "select product A with destination B; request is not payment success"
+    }
+  ],
+  "retrieval_order": [
+    "namespace",
+    "verified customer",
+    "need/order scope",
+    "validity/freshness",
+    "relevant episodes/advice/open items"
+  ],
+  "script_authoring_requirements": [
+    "Keep case/call/day/channel and participant links in machine-readable metadata.",
+    "Use source turns for each fact/constraint; distinguish confirmed, uncertain, negative and conditional.",
+    "Keep expected facts/outcomes in evaluator-only fields.",
+    "Separate tool simulation events from spoken agent script.",
+    "Do not silently convert customer requests or claims into successful transactions."
+  ]
+}

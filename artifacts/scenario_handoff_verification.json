@@ -1,0 +1,57 @@
+{
+  "recorded_on": "2026-10-27",
+  "scope": "scenario_authoring_knowledge_contracts_and_related_regression",
+  "status": "passed",
+  "python": "3.12.7",
+  "schema_status": "internal_v1_ready_for_team_review_not_team_signoff",
+  "counts": {
+    "scenarios": 3,
+    "calls": 6,
+    "manual_knowledge_examples": 3,
+    "new_tests": 44,
+    "regression_tests": 73
+  },
+  "pytest": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "junit_sha256": "44ee7cb6a525ae922aec2a7443abdd148d6f95783b63a310ecd7e3bbe716662c",
+  "checks": {
+    "authoring_validator": "passed",
+    "handoff_schema_drift": "passed",
+    "existing_schema_drift": "passed",
+    "scoped_ruff": "passed",
+    "scoped_format": "passed",
+    "scoped_pyright": "passed"
+  },
+  "commands": [
+    ".venv/Scripts/python.exe -m scripts.validate_scenario_handoff --check-schemas",
+    ".venv/Scripts/python.exe -m scripts.generate_schemas --check",
+    ".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_scenario_handoff.py tests/test_pm003_contracts.py tests/test_contracts.py --basetemp .pytest-tmp-handoff-final --junitxml reports/scenario_handoff_regression.xml"
+  ],
+  "not_verified": [
+    "live_NLP_extractor",
+    "full_Vinh_dataset_conversion",
+    "final_audio_QC",
+    "PostgreSQL_vector_retrieval",
+    "RAG_answer_quality_or_latency",
+    "live_agent_API_or_MCP",
+    "team_signoff"
+  ],
+  "sha256": {
+    "src/contracts/scenario_authoring.py": "89ebefda62e3a114a2fba0d7223c703caedf98b488997058daf165858172b82b",
+    "src/contracts/knowledge.py": "1128728c97d97dd9e2295f6c00418523ec12ac29c0035862b279f3e8f06199e4",
+    "scripts/validate_scenario_handoff.py": "7e00a338d188ef9982b2e5c2da13e582a69ab674f097f85c82df59a6831f2447",
+    "tests/test_scenario_handoff.py": "3a7278e8e6ed670b4214330e7eb4d4ef5ddaac62902d0e20907aa5bca96d1602",
+    "schemas/scenario_authoring.schema.json": "9aaa5a2212f994445cbb0fc850fb83239dd6fa5696864d147a1922781fba12de",
+    "schemas/knowledge_request.schema.json": "6fd09273ca7b50b4308c56796d5f6f5e0b7397c7278b9cd2c52c5790fbbd09c1",
+    "schemas/knowledge_result.schema.json": "c6d724d628a043124464cdfd3da261ead3ba4df5fc90545369b7b9eabfd7b6a1",
+    "fixtures/knowledge/contract_examples.json": "3f041e6ab5381aa65c58e692dd5adaf2f4e56ede3fae90f870c0d5a749ddfa99",
+    "docs/scenario_schema_rag_handoff.md": "7a3cd67b340669191400bbff37a3d5887f02169de1a513021a474f152e760def",
+    "fixtures/scenario_authoring/SC-HANDOFF-01.json": "a8d99bb7946b347ee65f96c33f5c791c51770529b956e581f603ba9f9751db31",
+    "fixtures/scenario_authoring/SC-HANDOFF-02.json": "0655bd660d9d0e22c33ea9f8ed08284ff58d81f9418b58547b0c2765e48054cd",
+    "fixtures/scenario_authoring/SC-HANDOFF-03.json": "7d0ea690aa11ad8ed230b11813cfdf011dd748262b41fedcc833831dfe82d070"
+  }
+}

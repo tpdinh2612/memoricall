@@ -1,0 +1,19 @@
+{
+  "origin": "BTC-Data-Vong1-TEAMS local source, copied byte-for-byte on 2026-10-16",
+  "scope": "MEM-001 subset; not the complete BTC distribution",
+  "sha256": {
+    "catalog/crm_seed.json": "468c0401ad406c2d1186314eac4afaaf17afe34f1fa654676bc13f818faf18e3",
+    "catalog/inventory_timeline.json": "aabaf8dc955ab93782a49d6a70526df0db77bd27fd8fbf8f37dbf6181474cf80",
+    "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd",
+    "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+    "DIEU-CHINH-DE.md": "00841d77cc03b2f30bb2f09bdbb73ced2da76e107b84454013fe5ef27b91bea8",
+    "eval/mock_tools.py": "e1264037edeec98fb090b851061cc6e653ca8279752f899278e7ab057286f926",
+    "GIAI-DAP-MENTOR.md": "d4337b44320d03ea6560f86c0300fc153a19f7b3a9a81dcc30cc8b46145e916a",
+    "README.md": "6e158d4d40632b28967d6b3664ca63d783124a432848e167f2ca10f867f994d8",
+    "schemas/call_brief.schema.json": "cccd3f0399bd2b8ad643d8fb7a32bf8db5fc002671cf2acefc7593a99dfde660",
+    "schemas/handoff_brief.schema.json": "d57546f15e5d18feece2d270794c99dea9dd74fdab02354cd49b3faabe7f6b8b",
+    "schemas/scenario_format.md": "91acb65f8164cd234e3d2dfc00865d92a9af15830e6841e0e77eb76db7ec4927",
+    "schemas/tools.schema.json": "4cc8935e3e7f1a37b43eab0d68d85e8383037e52423e9f7cc022da916c97d4e0",
+    "schemas/trace_log.schema.json": "312c5d1dad7ac79b51af637ca746a6de94f218d317202cf1448706b384688db3"
+  }
+}

@@ -1,9 +1,28 @@
-logs/
-# data/
-results/
-models/
-.cache/
+# Virtual environment & caches
+.venv/
+.uv-cache/
 __pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.cache/
+
+# Environment files
 .env
 .env.*
 !.env.example
+
+# Runtime logs and reports
+logs/
+results/
+reports/*.xml
+reports/*local*.json
+reports/*.json
+pytest-cache-files-*/
+.pytest-tmp*/
+.pytest-mem003-sanity-*/
+
+# Heavy models and artifacts
+models/
+**/*.parquet
+**/*.tar.gz

@@ -1,0 +1,12 @@
+[
+  {"name":"unsupported_version", "path":["schema_version"], "value":"2.0", "schema_rejects":true},
+  {"name":"evaluator_labels", "path":["ground_truth_facts"], "value":{"budget_vnd":6000000}, "schema_rejects":true},
+  {"name":"wrong_money_type", "path":["turns",0,"candidate_facts",0,"value"], "value":"5tr", "schema_rejects":true},
+  {"name":"wrong_money_unit", "path":["turns",0,"candidate_facts",0,"unit"], "value":"m2", "schema_rejects":true},
+  {"name":"missing_turn_provenance", "path":["turns",0,"candidate_facts",0,"source","turn_id"], "delete":true, "schema_rejects":true},
+  {"name":"fake_approval", "path":["turns",0,"candidate_facts",0,"approved"], "value":true, "schema_rejects":true},
+  {"name":"naive_timestamp", "path":["started_at"], "value":"2026-10-15T09:00:00", "schema_rejects":true},
+  {"name":"source_session_mismatch", "path":["turns",0,"candidate_facts",0,"source","session_id"], "value":"OTHER", "schema_rejects":false},
+  {"name":"unmasked_phone", "path":["turns",0,"normalized_text_redacted"], "value":"SĐT 0901234567", "schema_rejects":false},
+  {"name":"unmasked_account", "path":["turns",0,"normalized_text_redacted"], "value":"STK 1234 5678 9012", "schema_rejects":false}
+]

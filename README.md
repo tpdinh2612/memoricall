@@ -1,6 +1,8 @@
-# In-the-Wild Synthetic Vietnamese Dialogue ASR System
+# In-the-Wild Synthetic Vietnamese Dialogue ASR & Telesale Agentic System
 
-Hệ thống sinh âm thanh hội thoại tự động (Agent & Customer) chuẩn **In-the-Wild Speech Data** cho 40 kịch bản cuộc gọi đa vùng miền, kết hợp mô hình sinh tiếng nói **VieNeu-TTS**, kỹ thuật **Zero-Shot Voice Cloning**, bộ mô phỏng suy hao âm học kênh truyền thực tế, và bộ lọc ảo giác chất lượng cao bằng mô hình ASR **Parakeet CTC 0.6B (Vietnamese)** lưu trữ hoàn toàn cục bộ (offline/local).
+Hệ thống tích hợp toàn diện gồm:
+1. **Synthetic Speech Data Generation Pipeline**: Sinh âm thanh hội thoại tự động (Agent & Customer) chuẩn **In-the-Wild Speech Data** cho các kịch bản cuộc gọi đa vùng miền, kết hợp mô hình sinh tiếng nói **VieNeu-TTS**, kỹ thuật **Zero-Shot Voice Cloning**, bộ mô phỏng suy hao âm học kênh truyền thực tế, và bộ lọc ảo giác chất lượng cao bằng mô hình ASR **Parakeet CTC 0.6B (Vietnamese)** lưu trữ offline/local.
+2. **Scenario Schema, RAG & Handoff Knowledge Base**: Toàn bộ hệ thống schemas (CallBrief, HandoffBrief, KnowledgeRequest/Result), kho dữ liệu catalog (`products.json`, `inventory_timeline.json`, `promotions.json`, `crm_seed.json`), chính sách nghiệp vụ (`policy/*.md`), mock tools và harness evaluation từ đề thi AI Challenge Vòng 1.
 
 ---
 
@@ -40,143 +42,61 @@ Hệ thống được thiết kế theo 4 trụ cột cốt lõi để đưa ch�
 
 ---
 
-## 📁 Cấu Trúc Dự Án
+## 📁 Cấu Trúc Dự Án Tích Hợp
 
 ```
 synthetic_asr/
+├── catalog/                                # Danh mục dữ liệu thật (Sản phẩm, KM, Tồn kho, CRM)
+│   ├── products.json / products.csv        # 40 SKU + 96 variants
+│   ├── inventory_timeline.json             # Biến động tồn kho theo ngày
+│   ├── promotions.json                     # 14 chương trình KM
+│   └── crm_seed.json                       # 50 hồ sơ khách hàng CRM
+├── policy/                                 # 14 văn bản chính sách nghiệp vụ RAG (99 chunks)
+├── schemas/                                # JSON Schemas chuẩn (Handoff, CallBrief, RAG, Trace)
+├── eval/                                   # Harness evaluation & mock tools
+│   ├── mock_tools.py                       # Bộ mock tools nghiệp vụ chuẩn
+│   └── reference_eval.py                   # Script chấm benchmark
 ├── data/
 │   ├── memory_retrieval_sanity_cases.json  # 40 dialogue kịch bản benchmark
 │   ├── sanity_description.json            # Mô tả chi tiết kịch bản
 │   ├── background_noise/                   # Nhiễu nền thực tế (coffee_shop, fan, in_bus, outdoor)
 │   └── sample_cloning/                     # File âm thanh mẫu (<gender>_<region>_<province>.mp3)
 ├── models/
-│   ├── parakeet-ctc-0.6b-Vietnamese/       # Model ASR Parakeet CTC 0.6B tiếng Việt (local .nemo)
-│   ├── mHuBERT-147/                        # Model utter-project/mHuBERT-147 & Faiss discrete index (local)
-│   └── UTMOS/                              # Model UTMOS Naturalness MOS predictor (local .pt)
-│       └── parakeet-ctc-0.6b-vi.nemo       # 2.4 GB checkpoint offline
+│   ├── parakeet-ctc-0.6b-Vietnamese/       # Model ASR Parakeet CTC 0.6B tiếng Việt (.nemo)
+│   ├── mHuBERT-147/                        # Model utter-project/mHuBERT-147 (discrete tokens)
+│   └── UTMOS/                              # Model UTMOS Naturalness predictor (.pt)
 ├── src/
-│   ├── __init__.py
-│   ├── config.py             # Cấu hình đường dẫn, sample rate, thresholds
-│   ├── audio_effects.py      # AudioEffectsEngine: Trộn nhiễu, Telephony filter, Reverb, đo SNR
-│   ├── asr_evaluator.py      # ASREvaluator: Parakeet CTC loader, tính WER, lọc ảo giác
-│   ├── text_normalizer.py    # Xử lý code-mixing từ mượn, đếm từ, cân chỉnh 120-150 WPM
-│   ├── audio_utils.py        # Xuất MP3 (atempo), ghép nối variable silence (300-650ms)
-│   ├── voice_registry.py     # Quét động giọng mẫu clone & phân bổ ma trận giọng theo vùng miền
-│   ├── tts_engine.py         # Wrapper VieNeu-TTS v3 và đăng ký giọng clone
-│   └── dialogue_generator.py # Pipeline điều phối trọn gói End-to-End
-├── results/                  # Thư mục chứa kết quả audio và metadata
-│   ├── D26/                  # Audio từng lượt (D26_1..8.mp3), D26_total.mp3, metadata.json
-│   └── generation_manifest.json
-├── main.py                   # Giao diện dòng lệnh CLI linh hoạt
-├── requirements.txt          # Danh sách thư viện phụ thuộc
-└── README.md
+│   ├── config.py                           # Cấu hình đường dẫn, sample rate, thresholds
+│   ├── audio_effects.py                    # Trộn nhiễu, Telephony filter, Reverb, đo SNR
+│   ├── tts_engine.py                       # VieNeu-TTS wrapper & Zero-shot voice cloning
+│   ├── voice_registry.py                   # Quản lý giọng nói và phân bổ theo Persona
+│   ├── text_normalizer.py                  # Chuẩn hóa văn bản, đếm từ, tốc độ WPM
+│   ├── asr_evaluator.py                    # Parakeet CTC ASR QC & WER evaluation
+│   ├── accent_converter.py                 # Discrete token mHuBERT extractor
+│   ├── dialogue_generator.py               # Orchestrator sinh hội thoại
+│   ├── contracts/                          # Data contracts (Pydantic / Dataclasses)
+│   ├── memory/                             # Memory storage & retrieval logic
+│   └── agent/                              # Agent Harness logic
+├── main.py                                 # CLI chính sinh audio tổng hợp
+├── INSTRUCTION.md                          # Hướng dẫn chi tiết quy trình 4 trụ cột
+└── requirements.txt                        # Thư viện phụ thuộc
 ```
 
 ---
 
-## 🛠️ Cài Đặt Môi Trường (Virtual Environment)
+## 🛠 Hướng Dẫn Sử Dụng CLI
 
-> [!NOTE]
-> Hướng dẫn dưới đây giả định môi trường ảo `.venv` được khởi tạo và chạy trực tiếp bên trong thư mục `synthetic_asr/`.
-
-### 1. Khởi tạo môi trường ảo Python 3.12:
+### 1. Kiểm tra cấu hình (Dry run)
 ```bash
-cd synthetic_asr
-python -m venv .venv
+python main.py --dialogue D05 --dry-run
 ```
 
-### 2. Kích hoạt môi trường:
-- **Trên Windows (PowerShell):**
-  ```powershell
-  .venv\Scripts\Activate.ps1
-  ```
-- **Trên Windows (Command Prompt):**
-  ```cmd
-  .venv\Scripts\activate.bat
-  ```
-- **Trên Linux/macOS:**
-  ```bash
-  source .venv/bin/activate
-  ```
-
-### 3. Cài đặt các thư viện cần thiết:
+### 2. Sinh âm thanh cho 1 kịch bản
 ```bash
-pip install -r requirements.txt
+python main.py --dialogue D05
 ```
 
-### 4. Đảm bảo mô hình ASR Parakeet CTC đã có trong `models/`:
-Kiểm tra file `synthetic_asr/models/parakeet-ctc-0.6b-Vietnamese/parakeet-ctc-0.6b-vi.nemo` đã sẵn sàng (dung lượng ~2.4 GB).
-
----
-
-## 🚀 Hướng Dẫn Sử Dụng CLI
-
-### 1. Xem danh sách giọng mẫu và file nhiễu nền
-```bash
-python main.py --list-voices
-```
-
-### 2. Chạy thử nghiệm kiểm tra phân bổ (Dry Run)
-Xem trước phân bổ giọng, tốc độ nói (1.0x – 1.5x) và cấu hình âm học mà không tốn thời gian sinh audio:
-```bash
-python main.py --dry-run -d D26
-```
-
-### 3. Chạy Pipeline mới cho Dialogue D26 (Hà Nội & Miền Tây)
-Sinh hoàn chỉnh 8 lượt thoại cho cuộc gọi **D26** (Khách hàng: Nữ Miền Tây `f_nam_mien_tay`, Tổng đài: Nữ Hà Nội `f_bac_ha_noi`) với đầy đủ tính năng in-the-wild và kiểm duyệt chất lượng ASR Parakeet:
-```bash
-python main.py -d D26
-```
-
-Kết quả sinh tại `results/D26/`:
-- `D26_1.mp3` đến `D26_8.mp3`: Từng lượt thoại với nhiễu môi trường, lọc băng thông điện thoại 8k-16k, và hiệu ứng vang phản xạ.
-- `D26_total.mp3`: File ghép toàn bộ cuộc gọi với khoảng nghỉ tự nhiên biến thiên (300 – 650ms).
-- `metadata.json`: Báo cáo chi tiết từng lượt thoại (WER, WPM, SNR, ASR hypothesis, tốc độ, khoảng nghỉ).
-
-### 4. Chạy Dialogue D13 (Nghệ An & Phú Yên)
-```bash
-python main.py -d D13
-```
-
-### 5. Chọn Ngẫu Nhiên N Dialogue (Ví dụ: 20 Dialogue với Seed 42)
-Lấy mẫu ngẫu nhiên $N$ cuộc gọi từ danh sách 40 dialogue (mặc định sử dụng seed 42 từ `config.py` để đảm bảo tính nhất quán và tái lập):
-```bash
-python main.py --random 20
-```
-* **Xem trước danh sách 20 dialogue được chọn (Dry Run, không tốn thời gian sinh):**
-  ```bash
-  python main.py --random 20 --dry-run
-  ```
-* **Thay đổi seed ngẫu nhiên nếu muốn tập mẫu khác:**
-  ```bash
-  python main.py --random 20 --seed 99
-  ```
-
-### 6. Tùy biến Tham Số Âm Học Thực Tế (In-the-wild Knobs)
-Hệ thống cho phép can thiệp sâu vào từng hiệu ứng âm học:
-
-* **Chọn loại nhiễu cụ thể và mức SNR:**
-  ```bash
-  python main.py -d D26 --noise coffee_shop --snr 18.0
-  ```
-  *(Các lựa chọn noise: `coffee_shop`, `fan`, `in_bus`, `outdoor`, `random`, `none`)*
-
-* **Chỉ sinh âm thanh sạch (Clean audio, tắt nhiễu, tắt lọc điện thoại và reverb):**
-  ```bash
-  python main.py -d D26 --noise none --no-telephony --no-reverb
-  ```
-
-* **Điều chỉnh ngưỡng lọc ảo giác ASR (mặc định WER $\le 0.5$):**
-  ```bash
-  python main.py -d D26 --wer-threshold 0.40
-  ```
-
-* **Gán giọng hoặc tốc độ chỉ định cho Agent / Customer:**
-  ```bash
-  python main.py -d D26 --agent-voice f_bac_ha_noi --agent-speed 1.2 --customer-voice f_nam_mien_tay --customer-speed 1.1
-  ```
-
-### 7. Chạy Hàng Loạt Toàn Bộ 40 Kịch Bản
+### 3. Sinh toàn bộ 40 hội thoại
 ```bash
 python main.py --all
 ```
@@ -217,7 +137,7 @@ Mỗi dialogue sinh ra đều đi kèm file manifest định dạng chuẩn:
       "speech_wpm": 201.9,
       "noise_injected": "coffee_shop",
       "measured_snr_db": 20.0,
-      "asr_hypothesis": "Dạ số đang gọi có nhiều người sử dụng.ị cho em biết tên để em không nhầm hồ sơ ạ.",
+      "asr_hypothesis": "Dạ số đang gọi có nhiều người sử dụng chị cho em biết tên để em không nhầm hồ sơ ạ.",
       "wer": 0.0476,
       "passed_qc": true
     }
@@ -230,3 +150,23 @@ Mỗi dialogue sinh ra đều đi kèm file manifest định dạng chuẩn:
   "avg_snr_db": 20.0
 }
 ```
+
+---
+
+## 📚 Thông Tin Gói Dữ Liệu BTC & Harness Evaluation
+
+Ngày quy ước "hôm nay" của toàn bộ dữ liệu: **2026-10-15** (`reference_date`). Mọi kiểm tra "khuyến mãi còn hiệu lực" tính theo ngày này, hoặc theo `call_date` / `days_later` trong kịch bản.
+
+| Đường dẫn | Nội dung | Dùng cho |
+|---|---|---|
+| `catalog/products.json`, `products.csv` | 40 sản phẩm (3 ngành) + 96 biến thể size/màu (có phụ thu size lớn), 2 SKU ngừng bán có successor, 2 combo | tool `catalog.search`, `inventory.check` |
+| `catalog/inventory_timeline.json` | Tồn kho thay đổi theo ngày (hết hàng giữa 2 cuộc gọi, ngày về hàng) | `inventory.check(on=...)` |
+| `catalog/promotions.json` | 14 chương trình KM: có điều kiện (min_qty, loại size, 1 lần/khách, theo vùng, thu cũ đổi mới), 3 **đã hết hạn**, 1 chưa bắt đầu | `pricing.get_quote`, HR, KM-04 chọn KM có lợi nhất |
+| `catalog/crm_seed.json` | 50 khách seed (SĐT, Zalo ID, FB ID); có khách lịch sử 8 tháng, đơn đang giao, **2 người chung SĐT** | `crm.get_customer`, identity resolution, TTL |
+| `policy/*.md` | 14 tài liệu, 99 chunk `[XX-nn]`: chính sách hiện hành + **bản cũ hết hiệu lực** + changelog + **tài liệu nội bộ không được lộ** + lịch nghỉ + spec bảng + playbook + tài liệu nhiễu | RAG, guardrail, version conflict |
+| `rag/qa_labeled.json` | 60 câu, 6 loại (single/multi_hop/version_conflict/unanswerable/restricted/numeric) | Recall@k, abstain, version accuracy (M2) |
+| `schemas/` | Schema tool mock, HandoffBrief, CallBrief, trace log, `scenario_format.md` | thống nhất để chấm chéo |
+| `eval/mock_tools.py` | **Mock tool tham chiếu** (giá sau KM theo điều kiện, tồn kho theo ngày, COD limit, dời lịch ngày nghỉ, SĐT chung, mask PII) | bọc thành MCP hoặc đối chiếu |
+| `simulator/` | Spec customer simulator + 12 persona prompt chuẩn | M2, so sánh chéo |
+| `asr/ground_truth.json` | 12 hội thoại đa lượt (86 lượt, 2 người nói, ~12 phút), 4 có nhiễu; entity theo lượt | WER/CER/Entity Accuracy + diarization (M2) |
+| `eval/reference_eval.py` | Script chấm tham chiếu: 5 chỉ số, TSR ca khó, guardrail violations, memory checks, latency, WER/CER/diarization, RAG (`--rag`) | tái lập bằng script này |

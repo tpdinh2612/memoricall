@@ -1,17 +1,42 @@
+# ==============================================================================
+# Unified Requirements: Synthetic Dialogue Generation & Agentic Harness RAG
+# Python >= 3.10 (Tested on Python 3.12, Windows 11)
+# ==============================================================================
+
+# --- PyTorch & Deep Learning Core ---
+torch>=2.4.0
+torchaudio>=2.4.0
+pytorch-lightning>=2.0.0
+
+# --- Hugging Face & Transformers Ecosystem ---
+transformers>=4.45.0
+huggingface-hub>=0.22.0
+tokenizers>=0.19.0
+accelerate>=0.30.0
+
+# --- Speech & Voice Generation (VieNeu-TTS & ASR) ---
 vieneu>=3.8.3
 sea-g2p>=0.9.1
 onnxruntime>=1.20.0
-soundfile>=0.14.0
-soxr>=1.1.0
 kaldi-native-fbank>=1.20
+soxr>=1.1.0
 librosa>=0.11.0
-scipy>=1.15.0
 pydub>=0.25.1
-tqdm>=4.66.0
+soundfile>=0.14.0
+scipy>=1.15.0
+
+# --- NeMo Toolkit (FastConformer Parakeet-CTC) ---
 nemo-toolkit>=2.0.0
+
+# --- Metrics, Evaluation & Formatting ---
 jiwer>=3.0.0
 tabulate>=0.9.0
-torch>=2.4.0
-torchaudio>=2.4.0
-transformers>=4.40.0
+tqdm>=4.66.0
+
+# --- Data Processing, Vector Store & Persistence ---
+pandas>=2.0.0
+pyarrow>=15.0.0
+numpy>=1.26.0
 faiss-cpu>=1.9.0
+psycopg2-binary>=2.9.9
+pydantic>=2.7.0

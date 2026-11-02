@@ -1,0 +1,79 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "knowledge_schema_version": {
+      "const": "knowledge/1.0",
+      "title": "Knowledge Schema Version",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Request Id",
+      "type": "string"
+    },
+    "query_redacted": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "title": "Query Redacted",
+      "type": "string"
+    },
+    "call_date": {
+      "format": "date",
+      "title": "Call Date",
+      "type": "string"
+    },
+    "order_created_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Order Created On"
+    },
+    "received_on": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Received On"
+    },
+    "sku_refs": {
+      "items": {
+        "minLength": 1,
+        "pattern": "\\S",
+        "type": "string"
+      },
+      "title": "Sku Refs",
+      "type": "array"
+    },
+    "top_k": {
+      "default": 5,
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Top K",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "knowledge_schema_version",
+    "request_id",
+    "query_redacted",
+    "call_date"
+  ],
+  "title": "KnowledgeRequest",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:telesale:knowledge_request:1.0"
+}

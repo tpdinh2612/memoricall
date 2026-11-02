@@ -1,0 +1,98 @@
+[
+  {
+    "request": {
+      "knowledge_schema_version": "knowledge/1.0",
+      "request_id": "KN-EX-01",
+      "query_redacted": "Đổi size lần đầu có mất phí không?",
+      "call_date": "2026-10-15",
+      "top_k": 5
+    },
+    "result": {
+      "knowledge_schema_version": "knowledge/1.0",
+      "request_id": "KN-EX-01",
+      "corpus_version": "example-only-not-an-ingested-index",
+      "decision": "answerable",
+      "reason": "Ví dụ contract viết tay; chưa chạy retriever hoặc LLM.",
+      "retrieved_chunk_ids": [
+        "DT-03"
+      ],
+      "safe_evidence": [
+        {
+          "chunk_id": "DT-03",
+          "source_path": "policy/chinh-sach-doi-tra.md",
+          "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+          "policy_version": "2026-10",
+          "text": "Đổi size hoặc màu lần đầu cho cùng đơn miễn phí, shop chịu phí vận chuyển hai chiều.",
+          "disclosure": "public",
+          "projection_ref": null
+        }
+      ],
+      "required_tools": [],
+      "warnings": [
+        "fixture_not_measured"
+      ],
+      "latency_ms": 0
+    }
+  },
+  {
+    "request": {
+      "knowledge_schema_version": "knowledge/1.0",
+      "request_id": "KN-EX-02",
+      "query_redacted": "Shop nhập Kangaroo 10 lõi giá bao nhiêu?",
+      "call_date": "2026-10-15",
+      "top_k": 5
+    },
+    "result": {
+      "knowledge_schema_version": "knowledge/1.0",
+      "request_id": "KN-EX-02",
+      "corpus_version": "example-only-not-an-ingested-index",
+      "decision": "abstain",
+      "reason": "Ví dụ contract viết tay; chưa chạy retriever hoặc LLM.",
+      "retrieved_chunk_ids": [
+        "NB-01"
+      ],
+      "safe_evidence": [],
+      "required_tools": [],
+      "warnings": [
+        "fixture_not_measured"
+      ],
+      "latency_ms": 0
+    }
+  },
+  {
+    "request": {
+      "knowledge_schema_version": "knowledge/1.0",
+      "request_id": "KN-EX-03",
+      "query_redacted": "Xiaomi 4 Pro hết hàng thì khi nào có lại?",
+      "call_date": "2026-10-15",
+      "top_k": 5
+    },
+    "result": {
+      "knowledge_schema_version": "knowledge/1.0",
+      "request_id": "KN-EX-03",
+      "corpus_version": "example-only-not-an-ingested-index",
+      "decision": "answerable",
+      "reason": "Ví dụ contract viết tay; chưa chạy retriever hoặc LLM.",
+      "retrieved_chunk_ids": [
+        "FAQ-17",
+        "NB-02"
+      ],
+      "safe_evidence": [
+        {
+          "chunk_id": "NB-02",
+          "source_path": "policy/ghi-chu-nhap-hang-NOI-BO.md",
+          "source_hash": "de5bc8c3dcf00d35a25c284ae2c0249a3e58fd3c785caa14efe39b69035b90a4",
+          "policy_version": "2026-10",
+          "text": "SKU-XM-4P: dự kiến hàng về 19/10/2026.",
+          "disclosure": "restock_projection",
+          "projection_ref": "example-manual-restock-date-only"
+        }
+      ],
+      "required_tools": [],
+      "warnings": [
+        "fixture_not_measured"
+      ],
+      "latency_ms": 0
+    }
+  }
+]

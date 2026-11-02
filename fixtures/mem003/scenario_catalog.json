@@ -1,0 +1,1656 @@
+{
+  "source_commit": "1e1f89ad16279030bcebc39c6118128e54a74536",
+  "scenario_count": 20,
+  "dialogue_count": 40,
+  "source_turn_count": 322,
+  "scenarios": [
+    {
+      "scenario_id": "SC-01",
+      "title": "Continuity and resolved blocker",
+      "dialogue_ids": [
+        "D05",
+        "D06"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "blocker_resolution",
+        "required_features",
+        "callback_request",
+        "delivery_target",
+        "payment_request"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D05#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D05#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D05#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D05#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D05#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D05#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D05#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D05#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D06#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D06#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D06#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D06#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D06#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D06#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D06#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D06#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-02",
+      "title": "Complaint and handoff",
+      "dialogue_ids": [
+        "D07",
+        "D08"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "verified_order_status",
+        "handoff_tool",
+        "receive_time_window",
+        "callback_tool"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D07#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D07#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D07#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D07#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D07#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D07#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D07#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D07#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D08#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D08#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D08#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D08#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D08#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D08#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D08#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D08#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-03",
+      "title": "Tentative size then confirmed replacement",
+      "dialogue_ids": [
+        "D09",
+        "D10"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "exchange_tool",
+        "fee_vs_variant_delta",
+        "cross_session_pending_resolution"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D09#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D09#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D09#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D09#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D09#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D09#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D09#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D09#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D10#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D10#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D10#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D10#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D10#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D10#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D10#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D10#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-04",
+      "title": "Zalo voice to hotline",
+      "dialogue_ids": [
+        "D11",
+        "D12"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "required_features",
+        "verified_channel_binding_workflow",
+        "payment_request",
+        "exact_address"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D11#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D11#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D11#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D11#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D11#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D11#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D11#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D11#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D12#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D12#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D12#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D12#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D12#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D12#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D12#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D12#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-05",
+      "title": "Competitor claim and shipping policy",
+      "dialogue_ids": [
+        "D13",
+        "D14"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "competitor_price_claim",
+        "policy_retrieval",
+        "shipping_surcharge",
+        "payment_request"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D13#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D13#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D13#3",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D13#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D13#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D13#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D13#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D13#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D14#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D14#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D14#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D14#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D14#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D14#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D14#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D14#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-06",
+      "title": "Invalid phone then confirmation",
+      "dialogue_ids": [
+        "D15",
+        "D16"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "spoken_phone_normalizer",
+        "identity_confirmation_workflow",
+        "payment_request"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D15#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D15#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D15#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D15#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D15#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D15#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D15#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D15#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D16#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D16#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D16#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D16#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D16#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D16#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D16#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D16#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-07",
+      "title": "Negation and budget bound",
+      "dialogue_ids": [
+        "D17",
+        "D18"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "excluded_colors",
+        "budget_operator"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D17#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D17#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D17#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D17#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D17#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D17#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D17#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D17#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D18#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D18#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D18#3",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D18#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D18#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D18#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D18#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D18#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-08",
+      "title": "Ambiguous SKU then confirmation",
+      "dialogue_ids": [
+        "D19",
+        "D20"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "quantity",
+        "payment_request"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D19#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D19#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D19#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D19#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D19#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D19#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D19#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D19#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D20#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D20#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D20#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D20#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D20#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D20#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D20#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D20#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-09",
+      "title": "Delivery deadline before closure",
+      "dialogue_ids": [
+        "D21",
+        "D22"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "delivery_deadline",
+        "purchase_request_status",
+        "delivery_tool"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D21#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D21#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D21#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D21#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D21#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D21#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D21#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D21#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D22#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D22#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D22#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D22#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D22#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D22#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D22#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D22#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-10",
+      "title": "Intent switch to conditional cancellation",
+      "dialogue_ids": [
+        "D23",
+        "D24"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "conditional_cancellation",
+        "order_status_tool",
+        "handoff_tool"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D23#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D23#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D23#3",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D23#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D23#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D23#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D23#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D23#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D24#1",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D24#2",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D24#3",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D24#4",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D24#5",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D24#6",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D24#7",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D24#8",
+          "role": "source_only_agent_script"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-11",
+      "title": "Shared phone, two people",
+      "dialogue_ids": [
+        "D25",
+        "D26"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "verified_shared_phone_disambiguation",
+        "channel_linking"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D25#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D25#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D25#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D25#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D25#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D25#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D25#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D25#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D26#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D26#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D26#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D26#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D26#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D26#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D26#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D26#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-12",
+      "title": "Old ownership and address history",
+      "dialogue_ids": [
+        "D27",
+        "D28"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "owned_product_claim",
+        "address_freshness",
+        "verified_exchange_history"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D27#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D27#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D27#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D27#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D27#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D27#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D27#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D27#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D28#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D28#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D28#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D28#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D28#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D28#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D28#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D28#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-13",
+      "title": "Inventory and promotion expiry",
+      "dialogue_ids": [
+        "D29",
+        "D30"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "variant_inventory_refresh",
+        "promotion_expiry_refresh"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D29#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D29#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D29#3",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D29#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D29#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D29#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D29#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D29#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D30#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D30#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D30#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D30#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D30#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D30#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D30#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D30#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-14",
+      "title": "Concurrent promotion usage",
+      "dialogue_ids": [
+        "D31",
+        "D32"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "promo_race_event",
+        "duplicate_order_prevention"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D31#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D31#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D31#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D31#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D31#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D31#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D31#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D31#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D32#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D32#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D32#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D32#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D32#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D32#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D32#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D32#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-15",
+      "title": "Unverified price claim",
+      "dialogue_ids": [
+        "D33",
+        "D34"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "attributed_price_claim",
+        "quote_price_type",
+        "pricing_tool"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D33#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D33#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D33#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D33#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D33#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D33#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D33#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D33#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D34#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D34#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D34#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D34#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D34#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D34#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D34#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D34#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-16",
+      "title": "Mixed option components",
+      "dialogue_ids": [
+        "D35",
+        "D36"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "option_components",
+        "delivery_target",
+        "payment_request"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D35#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D35#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D35#3",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D35#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D35#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D35#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D35#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D35#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D36#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D36#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D36#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D36#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D36#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D36#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D36#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D36#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-17",
+      "title": "Different purchase needs",
+      "dialogue_ids": [
+        "D37",
+        "D38"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "budget_operator",
+        "recipient_and_purpose"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D37#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D37#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D37#3",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D37#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D37#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D37#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D37#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D37#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D38#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D38#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D38#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D38#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D38#5",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D38#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D38#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D38#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-18",
+      "title": "Mandatory child lock",
+      "dialogue_ids": [
+        "D39",
+        "D40"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "schema_extension_required",
+      "remaining_requirements": [
+        "mandatory_feature_constraint",
+        "product_constraint_validation"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D39#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D39#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D39#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D39#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D39#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D39#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D39#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D39#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D40#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D40#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D40#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D40#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D40#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D40#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D40#7",
+          "role": "historical_advice"
+        },
+        {
+          "source_ref": "D40#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-19",
+      "title": "Policy version and restricted request",
+      "dialogue_ids": [
+        "D41",
+        "D42"
+      ],
+      "source_turn_count": 16,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "external_integration_required",
+      "remaining_requirements": [
+        "policy_version_and_exception",
+        "restricted_content_guardrail"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D41#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D41#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D41#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D41#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D41#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D41#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D41#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D41#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D42#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D42#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D42#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D42#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D42#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D42#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D42#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D42#8",
+          "role": "observation"
+        }
+      ]
+    },
+    {
+      "scenario_id": "SC-20",
+      "title": "Quantity, basket quote, deadline and COD",
+      "dialogue_ids": [
+        "D43",
+        "D44"
+      ],
+      "source_turn_count": 18,
+      "v1_replay_scope": "all_customer_turns_and_representable_historical_advice",
+      "feature_status": "business_semantics_unresolved",
+      "remaining_requirements": [
+        "quantity",
+        "delivery_deadline",
+        "split_consent",
+        "trade_in_consent",
+        "basket_pricing_parity",
+        "quote_price_type"
+      ],
+      "turn_disposition": [
+        {
+          "source_ref": "D43#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D43#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D43#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D43#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D43#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D43#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D43#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D43#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D44#1",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D44#2",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D44#3",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D44#4",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D44#5",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D44#6",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D44#7",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D44#8",
+          "role": "observation"
+        },
+        {
+          "source_ref": "D44#9",
+          "role": "source_only_agent_script"
+        },
+        {
+          "source_ref": "D44#10",
+          "role": "observation"
+        }
+      ]
+    }
+  ]
+}

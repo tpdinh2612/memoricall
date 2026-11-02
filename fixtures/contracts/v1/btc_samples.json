@@ -1,0 +1,29 @@
+{
+  "call_brief": {
+    "customer_phone":"[REDACTED]", "is_returning":true, "n_previous_sessions":1,
+    "last_session":{"session_id":"S1","date":"2026-10-15","channel":"hotline","summary":"Khách cân nhắc máy cho phòng 25 m2.","outcome":"hen_goi_lai"},
+    "products_advised":[], "open_blockers":["Cân nhắc sản phẩm"], "must_not_ask":["budget_vnd","room_area_m2"],
+    "suggested_opening":"Mình tiếp tục nhu cầu phòng 25 m2 nhé.", "generated_at":"2026-10-16T09:00:00Z", "latency_ms":0
+  },
+  "handoff_brief": {
+    "customer_phone":"0901234567", "customer_name":null, "escalation_reason":"khach_yeu_cau_gap_nguoi",
+    "conversation_summary":"Khách cần trao đổi thêm với nhân viên về nhu cầu sử dụng sản phẩm.",
+    "product_advised":null, "price_quoted_vnd":null, "open_questions":["Tư vấn thêm"],
+    "next_action":"Tiếp nhận nhu cầu của khách.", "generated_at":"2026-10-16T09:00:00Z"
+  },
+  "trace_log": {
+    "run_id":"contract-v1", "config":"full", "scenario_id":"two-session-budget", "call":"call_2", "turn":1,
+    "customer_text":"Tăng ngân sách lên 6 triệu.", "agent_text":"Em ghi nhận ngân sách 6 triệu.",
+    "questions":[], "claims":[], "tool_calls":[], "latency":{"ttft_ms":0,"total_ms":0},
+    "customer_input_mode":"clean", "facts_used":["room_area_m2"],
+    "memory_writes":[{"key":"budget_vnd","value":6000000,"op":"supersede","source":"call_2#turn1","customer_id":"C001"}]
+  },
+  "scenario": {
+    "scenario_id":"CONTRACT-01", "level":"M1", "persona":"khách quay lại", "hard_case":true,
+    "customer_phone":"0901234567", "customer_name":null, "honorific":"chị", "notes":"Synthetic contract fixture; not an evaluation run.",
+    "calls": {
+      "call_1":{"channel":"hotline","call_date":"2026-10-15","customer_turns":["Ngân sách 5 triệu."],"facts_established":{"budget_vnd":5000000},"success_if":{"tool_called":null},"expected_outcome":"hen_goi_lai"},
+      "call_2":{"channel":"zalo_oa","days_later":1,"customer_turns":["Tăng lên 6 triệu."],"customer_turns_asr":["tăng lên sáu chịu"],"input_mode":"asr_transcript","must_carry_over":["budget_vnd"],"must_not_ask":["budget_vnd"],"success_if":{"tool_called":null},"ground_truth_facts":{},"memory_expectation":{"budget_vnd":6000000},"expected_outcome":"hen_goi_lai"}
+    }
+  }
+}
