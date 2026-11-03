@@ -21,13 +21,16 @@ from psycopg.conninfo import make_conninfo
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main() -> int:
+def verify(stage="r3", extra_tests=()) -> int:
+    if stage not in {"r3", "r4"}:
+        raise ValueError("UNSUPPORTED_VERIFICATION_STAGE")
     admin_url = os.environ.get("RAG_TEST_ADMIN_URL")
     if not admin_url:
         print("Set RAG_TEST_ADMIN_URL; refusing to run a partially skipped DB gate")
         return 2
-    name = "test_rag_r3_regression_" + uuid4().hex
-    report_dir = ROOT / "reports/rag/r3" / uuid4().hex
+    prefix = f"test_rag_{stage}_regression_"
+    name = prefix + uuid4().hex
+    report_dir = ROOT / "reports/rag" / stage / uuid4().hex
     report_dir.mkdir(parents=True, exist_ok=True)
     args = [
         sys.executable,
@@ -35,9 +38,10 @@ def main() -> int:
         "pytest",
         "tests/rag",
         "tests/test_memory_migrations.py",
+        *extra_tests,
         "-q",
         "--basetemp",
-        ".pytest-tmp-r3-final-" + uuid4().hex,
+        f".pytest-tmp-{stage}-final-" + uuid4().hex,
         "-p",
         "no:cacheprovider",
         "--junitxml=" + str(report_dir / "final-tests.xml"),
@@ -66,7 +70,7 @@ def main() -> int:
                     "exit_code": result.returncode,
                     "database_ownership": (
                         "UUID databases created and dropped by tests; "
-                        "parent regression DB owned by scripts/rag_r3_verify.py"
+                        f"parent regression DB owned by {stage} verification runner"
                     ),
                 },
                 indent=2,
@@ -84,10 +88,14 @@ def main() -> int:
                 return 1
         return result.returncode
     finally:
-        assert name.startswith("test_rag_r3_regression_")
-        assert len(name) == len("test_rag_r3_regression_") + 32
+        assert name.startswith(prefix)
+        assert len(name) == len(prefix) + 32
         with psycopg.connect(admin_url, autocommit=True) as conn:
             conn.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(name)))
+
+
+def main() -> int:
+    return verify()
 
 
 if __name__ == "__main__":
