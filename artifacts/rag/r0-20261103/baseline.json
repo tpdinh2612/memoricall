@@ -1,0 +1,203 @@
+{
+  "stage": "R0",
+  "timestamp_utc": "2026-11-03T10:21:27.243851+00:00",
+  "branch": "feat/rag-pipeline",
+  "head_commit": "8fe93f6b3c785fcd776034e68fbbbb0ca716d061",
+  "base_commit": "8fe93f6b3c785fcd776034e68fbbbb0ca716d061",
+  "config_hash": "51e3d9e239d9d4b815acfb14c25d76773070ce32655bc99c0c127a93f649faf9",
+  "embedding_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+  "model_files_sha256": {
+    "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+    "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+  },
+  "corpus_files": {
+    "policy/changelog.md": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+    "policy/chinh-sach-bao-hanh.md": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+    "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+    "policy/chinh-sach-doi-tra.md": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+    "policy/chinh-sach-van-chuyen-thanh-toan.md": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+    "policy/dieu-khoan-khuyen-mai.md": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+    "policy/faq.md": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+    "policy/ghi-chu-nhap-hang-NOI-BO.md": "de5bc8c3dcf00d35a25c284ae2c0249a3e58fd3c785caa14efe39b69035b90a4",
+    "policy/noi-quy-nhan-vien.md": "f34778d413098ac3609edb8ac968f0b990c7029f0347b2e73ff4c308a773c7f0",
+    "policy/playbook-telesale.md": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+    "policy/quy-trinh-cod-hoan-hang.md": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+    "policy/spec-gia-dung.md": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+    "policy/spec-thoi-trang-me-be.md": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+    "policy/thong-bao-lich-nghi.md": "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9"
+  },
+  "corpus_files_manifest_hash": "3a18002077f3f64a477dc59f126ded5a112a0d6e801bab8315f77192af0199b7",
+  "corpus_version": "not_built_R1_not_started",
+  "inventory": {
+    "markdown_files": 14,
+    "parent_headings": 99,
+    "unique_parent_ids": 99,
+    "qa_count": 60,
+    "qa_strata": {
+      "single": 25,
+      "multi_hop": 12,
+      "version_conflict": 6,
+      "unanswerable": 8,
+      "restricted": 5,
+      "numeric": 4
+    },
+    "qa_with_retrieval_labels": 59,
+    "unknown_relevant_ids": []
+  },
+  "contract_files": {
+    "schemas/call_brief.schema.json": "cccd3f0399bd2b8ad643d8fb7a32bf8db5fc002671cf2acefc7593a99dfde660",
+    "schemas/context_packet.schema.json": "d79dbc074a4a0ffa3204a01ef14fccca04fd17dcc9e667cb52ac2c5da9d0d780",
+    "schemas/context_read.schema.json": "39caee7878fa4d4ac7ccf8b2633590fcdf9446b253c342863b9a62aeca662952",
+    "schemas/delete_memory_ack.schema.json": "1675287e2e5708b3d7dc7ae9a810b57e8a0a66f65ae58095b425e0878a94980c",
+    "schemas/delete_memory_request.schema.json": "37ccaacf7970895251bfdc73a9fab1254481c72cc982baaf33dd83a106618bdb",
+    "schemas/freshness_config.schema.json": "ada2449c3ad8d46f3379e7c7ff1e4701792551b8d24252bca453480b39f65e77",
+    "schemas/handoff_brief.schema.json": "d57546f15e5d18feece2d270794c99dea9dd74fdab02354cd49b3faabe7f6b8b",
+    "schemas/identity_request.schema.json": "5496e974d00f93a4c196702c64345296d986d55385866ef8e58f9983a924abf3",
+    "schemas/identity_result.schema.json": "da37563658486086bebe697f8cac6f792b8573355d4a52f478b2643a5a821a22",
+    "schemas/knowledge_request.schema.json": "6fd09273ca7b50b4308c56796d5f6f5e0b7397c7278b9cd2c52c5790fbbd09c1",
+    "schemas/knowledge_result.schema.json": "c6d724d628a043124464cdfd3da261ead3ba4df5fc90545369b7b9eabfd7b6a1",
+    "schemas/memory_event.schema.json": "cf3e0dd55e4099f2ee5105e8476bc255839e38da8f1bc9057199827c423f0d46",
+    "schemas/memory_fact_command.schema.json": "ade181d82536dc5fd5de4f06c8f18f38d4f56693207a4fe0a3eac247144d674a",
+    "schemas/memory_policy_result.schema.json": "c661774c5686c1625c244367ee74d731f03f0fd41696e7a911d6b3681a79c96c",
+    "schemas/memory_record.schema.json": "a92333ed1cdff36b307020a0d3623b214ff9a6c8ee1422036f4bfeacaac3e4ef",
+    "schemas/memory_record_legacy.schema.json": "a2f468d6d8d87c74b37240acbe92b8c8492dec67d6be9db515481a19a59d2da5",
+    "schemas/memory_write_ack.schema.json": "2ada73839b13aa460cf011442678e6f389de3e063efa4ed2c6f03bb85706b0b2",
+    "schemas/scenario_authoring.schema.json": "9aaa5a2212f994445cbb0fc850fb83239dd6fa5696864d147a1922781fba12de",
+    "schemas/structured_conversation.schema.json": "864892d94582b176d57f6b8193db6d4cd2cd4208129a272074d88fbbf5e342e4",
+    "schemas/tools.schema.json": "4cc8935e3e7f1a37b43eab0d68d85e8383037e52423e9f7cc022da916c97d4e0",
+    "schemas/trace_log.schema.json": "312c5d1dad7ac79b51af637ca746a6de94f218d317202cf1448706b384688db3",
+    "schemas/write_policy_config.schema.json": "11fb3d43afa14667cb16a0a52ceb689121615f5c7322bd7b63add8cec79cd500",
+    "src/contracts/__init__.py": "af3655f0bda4808b30fd6f4bdcc8dce08ee5333e3b50c76547e2e0bd2c4ddc8d",
+    "src/contracts/btc.py": "706e813c5f45be649e13a20eac7ff3c6ca68f705ecd81ad8496e69dcc91ed377",
+    "src/contracts/context.py": "bef069d6b9ef694e8f4864d991a8deb218d44e7cd38ecae86c09010a1ab2e800",
+    "src/contracts/conversation.py": "435e4e410fd81f8655f50b259f1f6bdb4188d8964f3e7c70ef263cdbcbc57afb",
+    "src/contracts/events.py": "8dac5a93d16c147f61e6b01d491d1370621055343284da867ad2b80b175e536a",
+    "src/contracts/knowledge.py": "1128728c97d97dd9e2295f6c00418523ec12ac29c0035862b279f3e8f06199e4",
+    "src/contracts/records.py": "bf478193f437a3e84a98f6721e403067001346aeb14d5606652b3a71f3056580",
+    "src/contracts/scenario_authoring.py": "89ebefda62e3a114a2fba0d7223c703caedf98b488997058daf165858172b82b",
+    "src/contracts/services.py": "14130893222905d320f6308bef26b3ad24e0ce76f8499228af393982cdaa40ef"
+  },
+  "contracts_manifest_hash": "d73bad24a8ced5a3911db79a049b7941e326f4b6c3e399810f72649f4f1e4174",
+  "r0_files": {
+    "config/rag.toml": "c02eb57097124987318f0bf9830dd3846f9acfec5e53307f22ecc1f41cd56612",
+    "docs/rag/acceptance.toml": "18f8a9071b714ea0534663451b8eae638206c0a38463933fc1bca3c8761eefdd",
+    "docs/rag/validation_manifest.json": "05a6f1ba574bf63fe0f5cf655ad0fe56f8a45f2bfc8e1005012304ce6d396f85",
+    "pyproject.toml": "73da7205fed8f6a976c86fb4a172b2da3a6fc2be51f2765fe04f821223af0bee",
+    "requirements/rag-win-py312.lock": "d5e3c8614cc8866cd42709aafaf1c33788c93c0b4a8f9a3ad84bdd95ed195051",
+    "scripts/rag_cli.py": "18c01666bb3a7140c1906d0587e98577b1334f29481a6ad41ed2bad007c826a5",
+    "scripts/rag_r0_snapshot.py": "f449cb4165c88a21f8cbfdb65da82b1d0db7fdd8f7491971eac204b3ba9cd58b",
+    "scripts/rag_validation_manifest.py": "856c0d76f3b91c74c4815fe0827a4f45d42b9407801657c1888d27b5cd7586f1",
+    "src/rag/__init__.py": "bebb7e6fdb116217d7d19c868863d89a0639d42226c48203e31d8d3e4187fab5",
+    "src/rag/config.py": "64cc937262d620f33a6989ed2dc457f096eb1988eb3184192d4ee21b23868898",
+    "src/rag/model_smoke.py": "a831190b05c5156f56044dd698d5ad99dfd39e4b6e907aa6761aaded7df71592",
+    "src/rag/preflight.py": "3492206f95882051c26a19d4924578fd19a2ddc8039c8cd9b3fb7f349fde9607",
+    "tests/rag/test_r0.py": "b6043674d5a07b33b5d977fc7e7a34c2269fbdede0eccbca7ff2c2838d22edb0",
+    "uv.lock": "392e50dc4d8b3d56df64e6e7c4d7333420af5bc1b5bc4fab6881a8ef219c7e96"
+  },
+  "r0_files_manifest_hash": "d769b0ba376fb7159a0a109f4ea3430be1698ee5ac17eba9b8ae38bb1cd9d425",
+  "migration_files": {
+    "migrations/0001_memory_identity.sql": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664",
+    "migrations/0002_memory_repository.sql": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b",
+    "migrations/0003_memory_services.sql": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622"
+  },
+  "source_btc_diff_from_head": "",
+  "issues": {
+    "reference_date": "2026-10-15",
+    "Q57": {
+      "status": "open",
+      "owner": "Minh Anh + Phung; BTC clarification",
+      "on": "2026-10-15",
+      "basket": [
+        "SKU-AP-PRO",
+        "SKU-AP-X"
+      ],
+      "quotes_public_projection": [
+        {
+          "sku": "SKU-AP-PRO",
+          "list_price_vnd": 7990000,
+          "final_price_vnd": 7690000,
+          "applied_promos": [
+            {
+              "promo_code": "COD-0",
+              "type": "freecod",
+              "discount_vnd": 0
+            },
+            {
+              "promo_code": "AIR-OCT",
+              "type": "fixed",
+              "discount_vnd": 300000
+            }
+          ],
+          "ineligible_promos": [
+            {
+              "promo_code": "AIR-2ND-50",
+              "reason": "not_cheapest_item"
+            },
+            {
+              "promo_code": "NAM-SHIP0",
+              "reason": "region"
+            },
+            {
+              "promo_code": "TRADE-IN-AP",
+              "reason": "requires_owned_sku"
+            }
+          ],
+          "not_applied_exclusive": []
+        },
+        {
+          "sku": "SKU-AP-X",
+          "list_price_vnd": 4890000,
+          "final_price_vnd": 2445000,
+          "applied_promos": [
+            {
+              "promo_code": "COD-0",
+              "type": "freecod",
+              "discount_vnd": 0
+            },
+            {
+              "promo_code": "AIR-2ND-50",
+              "type": "percent_second_item",
+              "discount_vnd": 2445000
+            }
+          ],
+          "ineligible_promos": [
+            {
+              "promo_code": "NAM-SHIP0",
+              "reason": "region"
+            },
+            {
+              "promo_code": "TRADE-IN-AP",
+              "reason": "requires_owned_sku"
+            }
+          ],
+          "not_applied_exclusive": [
+            "GIFT-FILTER"
+          ]
+        }
+      ],
+      "actual_sum_vnd": 10135000,
+      "reference_expected_vnd": 10435000,
+      "finding": "Per-SKU quote applies AIR-OCT to PRO and AIR-2ND-50 to X; basket-wide promotion exclusivity remains unconfirmed"
+    },
+    "Q43": {
+      "status": "open",
+      "owner": "Minh Anh + Phung; BTC clarification",
+      "order_created_on": "2026-09-28",
+      "call_date_from_question": "2026-10-09",
+      "received_on": null,
+      "finding": "Old policy version is selected by order date; return eligibility still needs receipt date and item conditions"
+    },
+    "COD_boundary": {
+      "status": "open",
+      "owner": "Minh Anh + Phung; BTC clarification",
+      "evidence_kind": "static reference-code inspection; no order created",
+      "mock_rejection_condition": "payment == 'COD' and total > 10000000",
+      "finding": "At exactly 10000000 the > limit check does not reject; shipping policy says below 10000000, COD workflow says above is excluded"
+    }
+  },
+  "quality_evaluation": "not_run; no retrieval, generation or agent implementation in R0"
+}

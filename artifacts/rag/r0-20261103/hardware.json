@@ -1,0 +1,33 @@
+{
+    "timestamp":  "2026-11-03T10:18:51.3347932Z",
+    "CPU":  "13th Gen Intel(R) Core(TM) i5-13500H",
+    "Cores":  12,
+    "Threads":  16,
+    "RAMBytes":  16786550784,
+    "FreeRAMBytes":  1851441152,
+    "GPU":  [
+                {
+                    "Name":  "Intel(R) Iris(R) Xe Graphics",
+                    "AdapterRAM":  2147479552
+                }
+            ],
+    "Drives":  [
+                   {
+                       "Name":  "C",
+                       "Used":  256840790016,
+                       "Free":  38017015808
+                   },
+                   {
+                       "Name":  "D",
+                       "Used":  148900528128,
+                       "Free":  66056499200
+                   }
+               ],
+    "containerImageId":  "sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d",
+    "imageRepoDigests":  {
+                             "value":  [
+                                           "pgvector/pgvector@sha256:ac08538c6f8b9904c33c8224c5e5706dbe760aca29db1d096972b4052c22a75d"
+                                       ],
+                             "Count":  1
+                         }
+}

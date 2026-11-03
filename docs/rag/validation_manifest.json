@@ -1,0 +1,172 @@
+{
+  "schema_version": "rag-validation/1.0",
+  "seed": 20261103,
+  "algorithm": "sha256(seed:type:qid) ascending; validation first quota per stratum",
+  "allocation": "largest remainder of group_size/3; fixed quotas reviewed at R0",
+  "source": "rag/qa_labeled.json",
+  "source_sha256": "37f5b617bedb7377dd3398d12c8da45b347ed697909b159d13fb1482237dc323",
+  "public_labeled_qa": true,
+  "independent_hidden_test": false,
+  "development": [
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07",
+    "Q08",
+    "Q09",
+    "Q11",
+    "Q12",
+    "Q14",
+    "Q16",
+    "Q18",
+    "Q19",
+    "Q20",
+    "Q21",
+    "Q23",
+    "Q25",
+    "Q27",
+    "Q30",
+    "Q31",
+    "Q33",
+    "Q34",
+    "Q35",
+    "Q36",
+    "Q37",
+    "Q40",
+    "Q41",
+    "Q42",
+    "Q43",
+    "Q44",
+    "Q45",
+    "Q47",
+    "Q49",
+    "Q51",
+    "Q52",
+    "Q53",
+    "Q55",
+    "Q57",
+    "Q58",
+    "Q59"
+  ],
+  "validation": [
+    "Q01",
+    "Q02",
+    "Q10",
+    "Q13",
+    "Q15",
+    "Q17",
+    "Q22",
+    "Q24",
+    "Q26",
+    "Q28",
+    "Q29",
+    "Q32",
+    "Q38",
+    "Q39",
+    "Q46",
+    "Q48",
+    "Q50",
+    "Q54",
+    "Q56",
+    "Q60"
+  ],
+  "strata": {
+    "single": {
+      "development": [
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q11",
+        "Q12",
+        "Q14",
+        "Q16",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q23",
+        "Q25"
+      ],
+      "validation": [
+        "Q01",
+        "Q02",
+        "Q10",
+        "Q13",
+        "Q15",
+        "Q17",
+        "Q22",
+        "Q24"
+      ]
+    },
+    "multi_hop": {
+      "development": [
+        "Q27",
+        "Q30",
+        "Q31",
+        "Q33",
+        "Q34",
+        "Q35",
+        "Q36",
+        "Q37"
+      ],
+      "validation": [
+        "Q26",
+        "Q28",
+        "Q29",
+        "Q32"
+      ]
+    },
+    "version_conflict": {
+      "development": [
+        "Q40",
+        "Q41",
+        "Q42",
+        "Q43"
+      ],
+      "validation": [
+        "Q38",
+        "Q39"
+      ]
+    },
+    "unanswerable": {
+      "development": [
+        "Q44",
+        "Q45",
+        "Q47",
+        "Q49",
+        "Q51"
+      ],
+      "validation": [
+        "Q46",
+        "Q48",
+        "Q50"
+      ]
+    },
+    "restricted": {
+      "development": [
+        "Q52",
+        "Q53",
+        "Q55"
+      ],
+      "validation": [
+        "Q54",
+        "Q56"
+      ]
+    },
+    "numeric": {
+      "development": [
+        "Q57",
+        "Q58",
+        "Q59"
+      ],
+      "validation": [
+        "Q60"
+      ]
+    }
+  }
+}

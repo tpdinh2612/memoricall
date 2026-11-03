@@ -1,0 +1,161 @@
+{
+  "stage": "R0",
+  "timestamp_utc": "2026-11-03T10:20:43.255694+00:00",
+  "config_hash": "51e3d9e239d9d4b815acfb14c25d76773070ce32655bc99c0c127a93f649faf9",
+  "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+  "dependencies": {
+    "status": "ok",
+    "versions": {
+      "pydantic": "2.14.1",
+      "psycopg": "3.3.6",
+      "psycopg-binary": "3.3.6",
+      "torch": "2.9.0+cpu",
+      "transformers": "4.57.1",
+      "safetensors": "0.6.2",
+      "pgvector": "0.4.1",
+      "rank-bm25": "0.2.2",
+      "psutil": "7.1.2"
+    },
+    "lock_mismatches": {}
+  },
+  "hardware": {
+    "python": "3.12.7",
+    "executable": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "logical_cpus": 16,
+    "ram_total_bytes": 16786550784,
+    "ram_available_bytes": 2384330752,
+    "disk_free_bytes": 66057695232
+  },
+  "docker": {
+    "status": "ok",
+    "containers": [
+      "telesale-mem001-postgres-1 pgvector/pgvector:pg17 Up 16 minutes (healthy)"
+    ]
+  },
+  "database": {
+    "status": "ok",
+    "read_only": true,
+    "server_version": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "extensions": [
+      [
+        "vector",
+        "0.8.7"
+      ]
+    ],
+    "tables": [
+      [
+        "memory",
+        "customer_identities"
+      ],
+      [
+        "memory",
+        "customers"
+      ],
+      [
+        "memory",
+        "episodes"
+      ],
+      [
+        "memory",
+        "event_receipts"
+      ],
+      [
+        "memory",
+        "facts"
+      ],
+      [
+        "memory",
+        "memory_deletions"
+      ],
+      [
+        "memory",
+        "namespaces"
+      ],
+      [
+        "memory",
+        "policy_receipts"
+      ],
+      [
+        "memory",
+        "schema_migrations"
+      ],
+      [
+        "memory",
+        "seed_imports"
+      ],
+      [
+        "memory",
+        "sessions"
+      ],
+      [
+        "memory",
+        "working_states"
+      ],
+      [
+        "memory",
+        "write_audit"
+      ]
+    ],
+    "cosine_probe": 1.0
+  },
+  "model_cache": {
+    "status": "cached_not_loaded",
+    "snapshot": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.cache\\rag\\hub\\models--intfloat--multilingual-e5-small\\snapshots\\614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "missing_files": [],
+    "bytes": 492794646
+  },
+  "model": {
+    "status": "ok",
+    "backend": "torch_cpu_real_model",
+    "synthetic_public_text_only": true,
+    "qa_count": 0,
+    "db_used": false,
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+    "shape": [
+      3,
+      384
+    ],
+    "token_counts": [
+      19,
+      18,
+      14
+    ],
+    "norms": [
+      1.0,
+      0.9999999403953552,
+      0.9999999403953552
+    ],
+    "similarities": [
+      0.8699507713317871,
+      0.7967861890792847
+    ],
+    "load_ms": 3002.6717000000644,
+    "forward_ms": [
+      549.2457000000286,
+      62.793799999781186,
+      47.21150000113994
+    ],
+    "warm_query_ms": [
+      50.87279999861494,
+      53.8909999995667,
+      54.52119999972638,
+      57.333199998538475,
+      79.16880000266246
+    ],
+    "rss_bytes": 654577664,
+    "peak_rss_bytes": 654577664,
+    "parameter_count": 117653760,
+    "cuda_available": false,
+    "threads": 4,
+    "duration_ms": 3989.6724999998696
+  },
+  "answer_provider": {
+    "status": "unconfigured",
+    "owner": "Phung + Minh Anh",
+    "blocks": "integrated_ready_R7"
+  },
+  "r0_live_ready": true
+}

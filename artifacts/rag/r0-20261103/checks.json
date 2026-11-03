@@ -1,0 +1,71 @@
+{
+  "stage": "R0",
+  "timestamp_utc": "2026-11-03T10:24:35.074596+00:00",
+  "checks": [
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe -m ruff check src/rag scripts/rag_cli.py scripts/rag_r0_snapshot.py scripts/rag_validation_manifest.py tests/rag",
+      "exit_code": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe -m ruff format --check src/rag scripts/rag_cli.py scripts/rag_r0_snapshot.py scripts/rag_validation_manifest.py tests/rag",
+      "exit_code": 0,
+      "stdout": "8 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe -m pyright src/rag scripts/rag_cli.py scripts/rag_r0_snapshot.py scripts/rag_validation_manifest.py",
+      "exit_code": 0,
+      "stdout": "0 errors, 0 warnings, 0 informations",
+      "stderr": ""
+    },
+    {
+      "command": "uv --cache-dir .uv-cache lock --check --offline",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Resolved 59 packages in 4ms"
+    },
+    {
+      "command": "uv --cache-dir .uv-cache pip check --python .venv/Scripts/python.exe",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checked 58 packages in 14ms\nAll installed packages are compatible"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --quiet HEAD -- policy rag catalog data/btc eval/mock_tools.py migrations src/agent src/tools src/contracts",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe scripts/rag_validation_manifest.py",
+      "exit_code": 0,
+      "stdout": "manifest verified: development=40 validation=20, six strata, public labeled QA",
+      "stderr": ""
+    }
+  ],
+  "junit": {
+    "unit": {
+      "tests": 134,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "cb9d2eb53499fa3404a4046ee51829b286b21b71d9dba96e485e8390a73dd4bf"
+    },
+    "core-only-unit": {
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "36c96249b85d17f2646804c5a8903ae08b6af919470d00a8f5d169e4586ac120"
+    }
+  },
+  "scope": "Preparation/config/contracts only; real DB/model evidence is separate; retrieval/answer quality not evaluated"
+}
