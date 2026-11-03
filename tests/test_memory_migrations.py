@@ -47,7 +47,11 @@ def test_clean_and_upgrade_database(dsn, namespace, bundle, monkeypatch, upgrade
             rows = conn.execute(
                 "SELECT version,sha256 FROM memory.schema_migrations ORDER BY version"
             ).fetchall()
-            assert [r[0] for r in rows] == ["0001", "0002", "0003"]
+            expected = {
+                p.name.split("_", 1)[0]: hashlib.sha256(p.read_text("utf-8").encode()).hexdigest()
+                for p in sorted((ROOT / "migrations").glob("[0-9][0-9][0-9][0-9]_*.sql"))
+            }
+            assert dict(rows) == expected
             if old_digest:
                 assert rows[0][1] == old_digest
             assert conn.execute("SELECT count(*) FROM memory.episodes").fetchone()[0] == 3
