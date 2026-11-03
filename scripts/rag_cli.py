@@ -49,14 +49,27 @@ def main(argv=None) -> int:
         "--download", action="store_true", help="explicitly allow model cache download"
     )
     commands.add_parser("migrate", help="apply existing checksummed additive migration runner")
-    query = commands.add_parser("query", help="BM25 on PostgreSQL snapshot; no answer generation")
+    verify = commands.add_parser(
+        "verify-dense", help="read DB and recompute all vectors with real cached E5"
+    )
+    verify.add_argument("--corpus-version")
+    verify.add_argument("--warm-query", help="also time three searches with the same loaded model")
+    query = commands.add_parser("query", help="BM25 or exact cosine on PostgreSQL; no answers")
     query.add_argument("text")
     query.add_argument("--top-k", type=int, default=5)
     query.add_argument("--corpus-version", help="explicit immutable historical snapshot")
+    query.add_argument("--mode", choices=("bm25", "dense"), default="bm25")
+    query.add_argument("--space-id", help="dense space assertion; mismatch is an error")
+    query.add_argument(
+        "--show-text", action="store_true", help="local safe candidate text, before R4 policy"
+    )
     ingest = commands.add_parser(
         "ingest", help="compile policy and activate PostgreSQL lexical corpus"
     )
     ingest.add_argument("--dry-run", action="store_true")
+    ingest.add_argument(
+        "--dense", action="store_true", help="real cached local E5 vectors, atomic activation"
+    )
     ingest.add_argument(
         "--output", type=Path, help="safe manifest under artifacts/rag or reports/rag"
     )
@@ -67,7 +80,7 @@ def main(argv=None) -> int:
     except Exception as exc:
         print(json.dumps({"status": "config_error", "error_type": type(exc).__name__}))
         return 2
-    if args.command in ("migrate", "query"):
+    if args.command in ("migrate", "query", "verify-dense"):
         try:
             from src.rag.repository import RagRepository, database_url
 
@@ -77,11 +90,62 @@ def main(argv=None) -> int:
 
                 migrate(dsn)
                 report = {"status": "ok", "migration_runner": "src.memory.database.migrate"}
+            elif args.command == "verify-dense":
+                from src.rag.embeddings import LocalEmbedder
+                from src.rag.retrieval import verify_model_roundtrip
+
+                embedder = LocalEmbedder(config)
+                repository = RagRepository(dsn, config)
+                report = verify_model_roundtrip(repository, embedder, args.corpus_version)
+                snapshot = repository.snapshot(args.corpus_version, dense=True)
+                forwards = embedder.forward_inputs
+                embedder.embed_inputs([snapshot["chunks"][0]["retrieval_text"]])
+                report |= {
+                    "backend": "real_local_e5_cpu",
+                    "forward_inputs": embedder.forward_inputs,
+                    "cache_hits": embedder.cache_hits,
+                    "cache_reused_without_forward": forwards == embedder.forward_inputs,
+                }
+                if args.warm_query:
+                    from src.rag.retrieval import DenseRetriever
+
+                    retriever = DenseRetriever(repository, embedder)
+                    report["warm_searches"] = [
+                        retriever.search(args.warm_query, version=args.corpus_version)
+                        for _ in range(3)
+                    ]
+                    report["query_cache_hits"] = embedder.cache_hits
+                    report["total_forward_inputs"] = embedder.forward_inputs
             else:
                 from src.rag.lexical import BM25Snapshot
 
-                snapshot = RagRepository(dsn, config).snapshot(args.corpus_version)
-                report = BM25Snapshot(snapshot).search(args.text, args.top_k)
+                repository = RagRepository(dsn, config)
+                if args.mode == "dense":
+                    from src.rag.embeddings import LocalEmbedder
+                    from src.rag.retrieval import DenseRetriever
+
+                    report = DenseRetriever(repository, LocalEmbedder(config)).search(
+                        args.text,
+                        args.top_k,
+                        version=args.corpus_version,
+                        space_id=args.space_id,
+                        show_text=args.show_text,
+                    )
+                else:
+                    if args.space_id or args.show_text:
+                        from src.rag.models import CorpusError
+
+                        raise CorpusError("DENSE_OPTIONS_REQUIRE_DENSE_MODE")
+                    snapshot = repository.snapshot(args.corpus_version)
+                    report = BM25Snapshot(snapshot).search(args.text, args.top_k)
+                    from src.rag.models import CorpusError
+
+                    try:
+                        repository.snapshot(snapshot["corpus_version"], dense=True)
+                        report["dense_ready"] = True
+                    except CorpusError as exc:
+                        if str(exc) not in ("DENSE_NOT_READY", "DENSE_SCHEMA_NOT_MIGRATED"):
+                            raise
             print(json.dumps(report, ensure_ascii=True, indent=2))
             return 0
         except Exception as exc:
@@ -90,7 +154,7 @@ def main(argv=None) -> int:
             print(
                 json.dumps(
                     {
-                        "stage": "R2",
+                        "stage": "R3",
                         "status": "error",
                         "code": str(exc) if isinstance(exc, CorpusError) else None,
                         "error_type": type(exc).__name__,
@@ -117,7 +181,11 @@ def main(argv=None) -> int:
 
                 if args.demo:
                     raise CorpusError("DEMO_REQUIRES_DRY_RUN")
-                report = RagRepository(database_url(config), config).ingest(run)
+                from src.rag.embeddings import LocalEmbedder
+
+                report = RagRepository(database_url(config), config).ingest(
+                    run, embedder=LocalEmbedder(config) if args.dense else None
+                )
             encoded = json.dumps(report, ensure_ascii=True, sort_keys=True, indent=2) + "\n"
             if args.output:
                 args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -128,7 +196,7 @@ def main(argv=None) -> int:
             print(
                 json.dumps(
                     {
-                        "stage": "R1" if args.dry_run else "R2",
+                        "stage": "R1" if args.dry_run else "R3" if args.dense else "R2",
                         "status": "error",
                         "code": str(exc) if isinstance(exc, CorpusError) else None,
                         "error_type": type(exc).__name__,

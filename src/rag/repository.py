@@ -114,9 +114,9 @@ class RagRepository:
         validate_snapshot(row)
         return row
 
-    def snapshot(self, version: str | None = None, *, dense: bool = False) -> dict:
-        if dense:
-            raise CorpusError("DENSE_NOT_READY_R2")
+    def snapshot(
+        self, version: str | None = None, *, dense: bool = False, space_id: str | None = None
+    ) -> dict:
         with self.connect() as conn:
             conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
             if version is None:
@@ -130,9 +130,111 @@ class RagRepository:
             result = self._read(conn, version)
             if result["status"] != "lexical_ready":
                 raise CorpusError("CORPUS_NOT_LEXICAL_READY")
+            if dense:
+                result |= self._read_dense(conn, result, space_id)
             return result
 
-    def ingest(self, run) -> dict:
+    def _read_dense(self, conn, snapshot: dict, space_id: str | None = None) -> dict:
+        from pgvector.psycopg import register_vector
+
+        from src.rag.embeddings import space_description, validate_vector
+
+        space_id = space_id or self.config.embedding.space_id
+        if (
+            space_id != self.config.embedding.space_id
+            or snapshot["manifest"]["space_id"] != space_id
+        ):
+            raise CorpusError("EMBEDDING_SPACE_MISMATCH")
+        if conn.execute("SELECT to_regclass('rag.dense_corpora') AS t").fetchone()["t"] is None:
+            raise CorpusError("DENSE_SCHEMA_NOT_MIGRATED")
+        marker = conn.execute(
+            "SELECT input_set_hash FROM rag.dense_corpora WHERE corpus_version=%s AND space_id=%s",
+            (snapshot["corpus_version"], space_id),
+        ).fetchone()
+        if marker is None:
+            raise CorpusError("DENSE_NOT_READY")
+        space = conn.execute(
+            "SELECT dimension,encoding_config,encoding_config_hash FROM rag.embedding_spaces "
+            "WHERE space_id=%s",
+            (space_id,),
+        ).fetchone()
+        expected = space_description(self.config)
+        if space is None or space != {
+            "dimension": self.config.embedding.dimension,
+            "encoding_config": expected,
+            "encoding_config_hash": digest(expected),
+        }:
+            raise CorpusError("EMBEDDING_SPACE_CONFIG_MISMATCH")
+        register_vector(conn)
+        rows = conn.execute(
+            "SELECT chunk_id,embedding_input_hash,dimension,embedding FROM rag.embeddings "
+            "WHERE corpus_version=%s AND space_id=%s",
+            (snapshot["corpus_version"], space_id),
+        ).fetchall()
+        rows.sort(key=lambda r: r["chunk_id"])
+        inputs = {c["chunk_id"]: c["content_hash"] for c in snapshot["chunks"]}
+        if len(rows) != len(inputs) or {r["chunk_id"] for r in rows} != set(inputs):
+            raise CorpusError("INCOMPLETE_EMBEDDINGS")
+        for row in rows:
+            if row["embedding_input_hash"] != inputs[row["chunk_id"]]:
+                raise CorpusError("EMBEDDING_INPUT_MISMATCH")
+            if row["dimension"] != self.config.embedding.dimension:
+                raise CorpusError("EMBEDDING_DIMENSION_MISMATCH")
+            row["embedding"] = validate_vector(row["embedding"], row["dimension"])
+        if marker["input_set_hash"] != digest(inputs):
+            raise CorpusError("EMBEDDING_INPUT_SET_MISMATCH")
+        return {"dense_ready": True, "space_id": space_id, "embeddings": rows}
+
+    def _store_dense(self, conn, snapshot: dict, embedder) -> None:
+        from pgvector import Vector
+        from pgvector.psycopg import register_vector
+
+        from src.rag.embeddings import space_description
+
+        cfg = self.config.embedding
+        description = space_description(self.config)
+        if embedder.space_id != cfg.space_id or embedder.description != description:
+            raise CorpusError("EMBEDDING_SPACE_MISMATCH")
+        if snapshot["manifest"]["space_id"] != cfg.space_id:
+            raise CorpusError("EMBEDDING_SPACE_MISMATCH")
+        exists = conn.execute(
+            "SELECT 1 FROM rag.dense_corpora WHERE corpus_version=%s AND space_id=%s",
+            (snapshot["corpus_version"], cfg.space_id),
+        ).fetchone()
+        if exists:
+            self._read_dense(conn, snapshot)
+            return  # Persisted, fully verified vectors: no model load on duplicate ingest.
+        texts = [c["retrieval_text"] for c in snapshot["chunks"]]
+        batch = embedder.embed_inputs(texts)
+        batch.validate(texts, self.config)
+        register_vector(conn)
+        conn.execute(
+            "INSERT INTO rag.embedding_spaces VALUES (%s,%s,%s,%s) ON CONFLICT DO NOTHING",
+            (cfg.space_id, cfg.dimension, Jsonb(description), digest(description)),
+        )
+        for chunk, input_hash, vector in zip(
+            snapshot["chunks"], batch.input_hashes, batch.vectors, strict=True
+        ):
+            conn.execute(
+                "INSERT INTO rag.embeddings VALUES (%s,%s,%s,%s,%s,%s)",
+                (
+                    snapshot["corpus_version"],
+                    chunk["chunk_id"],
+                    cfg.space_id,
+                    cfg.dimension,
+                    input_hash,
+                    Vector(vector),
+                ),
+            )
+        inputs = {c["chunk_id"]: c["content_hash"] for c in snapshot["chunks"]}
+        conn.execute(
+            "INSERT INTO rag.dense_corpora(corpus_version,space_id,input_set_hash) "
+            "VALUES (%s,%s,%s)",
+            (snapshot["corpus_version"], cfg.space_id, digest(inputs)),
+        )
+        self._read_dense(conn, snapshot)  # Validate all persisted float32 values before activation.
+
+    def ingest(self, run, *, embedder=None) -> dict:
         from src.rag.ingest import DryRun
 
         if not isinstance(run, DryRun):
@@ -192,6 +294,9 @@ class RagRepository:
                     raise CorpusError("STAGING_READBACK_MISMATCH")
             # Final source/config/permission/budget check, inside transaction; any error rolls back.
             run.verify_sources()
+            if embedder is not None:
+                self._store_dense(conn, snapshot, embedder)
+                run.verify_sources()
             conn.execute(
                 "UPDATE rag.corpora SET status='lexical_ready' WHERE corpus_version=%s", (version,)
             )
@@ -200,12 +305,25 @@ class RagRepository:
                 "ON CONFLICT (singleton) DO UPDATE SET corpus_version=EXCLUDED.corpus_version",
                 (version,),
             )
+            schema_row = conn.execute("SELECT to_regclass('rag.dense_corpora') AS t").fetchone()
+            assert schema_row is not None  # Scalar SELECT always returns one row.
+            dense_schema = schema_row["t"] is not None
+            dense_ready = dense_schema and (
+                conn.execute(
+                    "SELECT 1 FROM rag.dense_corpora WHERE corpus_version=%s AND space_id=%s",
+                    (version, self.config.embedding.space_id),
+                ).fetchone()
+                is not None
+            )
+            if dense_ready and embedder is None:
+                self._read_dense(conn, snapshot)
         return {
             "status": "duplicate" if exists else "imported",
             "corpus_version": version,
             "documents": len(snapshot["documents"]),
             "chunks": len(snapshot["chunks"]),
             "lexical_ready": True,
-            "dense_ready": False,
+            "dense_ready": dense_ready,
+            "space_id": self.config.embedding.space_id if dense_ready else None,
             "lexical_config_hash": snapshot["lexical_config_hash"],
         }
