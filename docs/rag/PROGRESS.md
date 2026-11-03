@@ -19,9 +19,9 @@ Trạng thái dùng: `not_started`, `in_progress`, `passed`, `blocked`. `blocked
 | Giai đoạn | Trạng thái | Bằng chứng mới nhất | Việc tiếp theo |
 |---|---|---|---|
 | R0 môi trường/baseline | passed | 03/11: DB thật chỉ đọc + E5 CPU thật; đầu vào/hashes/cache được kiểm lại trước R1 | Giữ config/lock/split và acceptance targets |
-| R1 corpus/metadata | passed | 03/11: 99 parent; 90 nguyên mục + 7 child; tokenizer thật; manifest tái lập; xem bản ghi R1 bên dưới | Dừng tại R1; R2 chỉ bắt đầu khi được yêu cầu |
-| R2 DB/BM25 | not_started | Không có migration/store RAG | Migration additive, ingest thật và lexical baseline |
-| R3 dense | not_started | Không có vector ingest/query | Model thật + pgvector exact search |
+| R1 corpus/metadata | passed | 03/11: 99 parent; 90 nguyên mục + 7 child; tokenizer thật; manifest tái lập; xem bản ghi R1 bên dưới | Giữ source/projection/metadata đã tích hợp R2/R3 |
+| R2 DB/BM25 | passed | Gate lexical R2 và corpus lịch sử được giữ; xem bản ghi R2 | Giữ BM25 và checksum 0001..0004 |
+| R3 dense | passed (live kỹ thuật) | 97 vector thật; fresh-process recompute/query đạt; semantic smoke hỗn hợp, có lỗi ranking | Chất lượng chưa đạt nghiệm thu; dừng trước R4 |
 | R4 service/guardrail | not_started | Chỉ Knowledge contract | Service, version/disclosure/decision/errors |
 | R5 lựa chọn cải thiện | not_started | Chưa chạy thí nghiệm | So baseline/dense, cân nhắc hybrid/fuzzy/rerank |
 | R6 đánh giá | not_started | 60 QA nguồn, chưa có predictions thật | Coverage wrapper, answers/review/metrics/latency |
@@ -463,3 +463,141 @@ Dừng trước R3. Khi được yêu cầu mới thực hiện embedding local 
 giữ acceptance/split và chứng minh trên DB/model thật. Commit đề xuất riêng R2,
 để người dùng thực hiện: `feat(rag): add transactional PostgreSQL ingest and BM25 baseline`.
 Không stage `debug.log`, model/cache hay reports thô.
+
+## R3 — Kết quả thực hiện ngày 03/11/2026
+
+**Live gate model + DB: đạt. Semantic smoke: hỗn hợp, có lỗi xếp hạng; chưa
+nghiệm thu chất lượng retrieval/answer.** R4 chưa bắt đầu. Chưa có service,
+answer LLM hay agent thật. Số test pass chỉ chứng minh phạm vi cơ chế được kiểm.
+
+### Đầu vào, thay đổi và identity
+
+- Giữ nhánh `feat/rag-pipeline`, HEAD lúc chạy
+  `357f52fd4e4ae70243ae6cf23a10f6d22609c6fc`; working tree đầu chỉ có
+  `?? debug.log`. Không commit/push/đổi nhánh/reset DB/volume/Memory.
+- [precheck.json](../../artifacts/rag/r3-20261103/precheck.json) là kiểm **mới,
+  chỉ đọc trước khi sửa**: PostgreSQL 17.11, pgvector 0.8.7 hoạt động, đủ checksum
+  0001..0004, corpus R2 active và fingerprint 12 bảng dữ liệu Memory. Không suy
+  trạng thái DB từ kết quả lịch sử.
+- Thêm migration additive `0005_rag_dense.sql`, `embeddings.py`, `retrieval.py`;
+  mở rộng repository/ingest method và CLI, dùng nguyên compiler R1. Không sửa
+  0001..0004. Thêm `test_r3.py`, `rag_r3_demo.py`, `rag_r3_verify.py`,
+  [R3_DENSE.md](R3_DENSE.md), [R3_DEMO.sql](R3_DEMO.sql). Dry-run không kết nối/
+  ghi DB hoặc chạy model forward; BM25 vẫn là mode được chọn tường minh.
+- Model/tokenizer: `intfloat/multilingual-e5-small`, revision
+  `614241f622f53c4eeff9890bdc4f31cfecc418b3`, CPU float32, 384 chiều,
+  attention-mask mean pooling, L2, query/passage prefix đúng model card, không
+  truncate. Hash sáu file cache khớp R0/R2, không tải lại. Lazy load, batch size 1
+  theo config cũ; LRU tối đa 256 input, khóa space/input hash.
+- Config hash `51e3d9e239d9d4b815acfb14c25d76773070ce32655bc99c0c127a93f649faf9`;
+  space `0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e`.
+- Corpus active cuối:
+  `eade60e38068e555eeb77d6e97a27efab8ae26010ea1034f61bf2d582243080a`.
+  Manifest tiếp tục hash toàn bộ `src/rag/*.py`; thêm/sửa R3 tạo version mới có
+  chủ đích dù nguồn không đổi. Lượt đầu có corpus `d3d83fea…`; sau sửa guard type
+  cho scalar SELECT, chạy lại tạo `eade60e3…`. Giữ cả hai version/artifact, không
+  sửa manifest cũ hoặc tắt hash để ép khớp. Commit chỉ đổi HEAD không đổi bytes
+  code nên không tự đổi corpus version; giữ HEAD lịch sử trong artifact.
+- Config/lock/split 40/20/acceptance targets, nguồn BTC/QA và artifact R0/R1/R2
+  không đổi. Xem đối chiếu hashes trong checks. Không sửa phần Vinh/Phụng.
+
+### Bằng chứng DB/model thật
+
+Run cuối:
+[live-464746674ec74703bdbecbf92c5d61b7.json](../../artifacts/rag/r3-20261103/live-464746674ec74703bdbecbf92c5d61b7.json).
+Lượt `live-bd6a08d186fa4d95b5639cf720ae5f89.json` giữ như lịch sử trước chỉnh
+guard. Artifact ghi từng command/exit/timing, DB identity/checksums, full config,
+code/model hashes, source/input hashes, IDs/scores/source text an toàn và Memory
+fingerprints. `semantic_review=pending` trong raw live được bổ sung bằng review
+riêng bên dưới, không sửa raw report lịch sử.
+
+- Active: **14 documents / 97 chunks / 91 projected parent / 97 vectors × 384**.
+  Norm đọc từ DB: **0,9999998836–1,0000001075**. DB lưu full embedding space/
+  encoding config hash, FK input hash tới content hash chunk. Python lẫn DB chặn
+  sai dimension/space, NaN/Inf/zero; thiếu vector không được dense-ready.
+- `verify-dense` ở **tiến trình mới**, đọc DB và tính lại đủ **97 passage bằng
+  model thật**, max absolute difference **0.0**. Persisted vector hash
+  `588ff3e02257a84d95caf86a4553c653b0bfcfd83451328e24f04e531deb7cda`
+  khớp tiến trình đọc khác. Cache passage lặp không forward; query đầu làm tổng
+  forward input tăng 97 → 98, hai lượt query sau dùng cache.
+- Query thật lặp từ tiến trình mới cho cùng IDs/scores. SQL `<=>` bind vector,
+  corpus, space, limit; tie-break child ID collation C; unique-parent top-k và đủ
+  97 child hits trong audit. Không ANN/reranker/hybrid/fallback từ khóa.
+- Wrong space: **exit 1 / EMBEDDING_SPACE_MISMATCH**. Query dense corpus lexical
+  R2: **exit 1 / DENSE_NOT_READY**. Python từ chối dimension 2 thay 384; DB
+  **SELECT-only** cast sai vector(384) bị `DataException`, SQLSTATE `22000`.
+  Negative writes chỉ chạy trong DB UUID của test, không ghi vector lỗi lên DB live.
+- Fingerprint **12 bảng dữ liệu Memory không đổi** từ precheck đầu tới kiểm cuối;
+  sổ migration thêm 0005. Không xuất dữ liệu khách. Lexical-ready và readiness
+  theo `(corpus, space)` độc lập; R2 và hai version R3 được giữ riêng.
+- [sql-demo.json](../../artifacts/rag/r3-20261103/sql-demo.json): chạy nguyên file
+  R3_DEMO.sql qua Psycopg ở chế độ read-only, bốn result groups có 1 / 97 / 2 / 5
+  rows (active / vectors active / hai version dense / migrations). Chưa demo UI
+  VS Code ở R3.
+
+### Semantic smoke và latency
+
+[semantic-review.json](../../artifacts/rag/r3-20261103/semantic-review.json) là
+review bởi Codex từ source text sau ranking, **chưa có independent human sign-off**.
+Giữ đủ bốn câu tự viết và cả lỗi, không lấy QA expected, không sinh answer.
+
+| Input đổi cách diễn đạt | Quan sát | Giới hạn |
+|---|---|---|
+| Áo chật muốn đổi cỡ khác có tốn tiền không? | DT-OLD-03 0,852764; DT-03 0,842296 | Đúng chủ đề nhưng bản cũ đứng đầu; chưa chọn version theo ngày |
+| Vừa nhận áo bị bó, lần đầu gửi lại lấy cỡ rộng hơn, ai chịu cước? | DT-OLD-03 rank 1, CL-01 rank 4, DT-03 rank 9 | Current chunk ngoài top-5; QT-05 về lỗi sản phẩm là distractor |
+| Không có tiền mặt lúc nhận hàng, trả bằng cách nào? | DT-OLD-01 rank 1, VC-03 rank 3, VC-04 rank 9 | Lệch sang hạn đổi trả, thiếu đoạn phương thức thanh toán trong top-5 |
+| Nhiều bụi mịn, thiết bị làm sạch không khí phù hợp phòng nhỏ? | SP-AIR-02 0,871396; FAQ-01, FAQ-03, FAQ-02, SP-AIR-01#c006 | Đúng chủ đề; không thay xác minh diện tích/giá/tồn kho |
+
+- Process ingest **32,18 s**, duplicate **11,07 s**, dry-run **9,47 s**;
+  verify/recompute + warm samples **26,95 s**. Cold CLI query dense khoảng
+  **10,70–11,33 s/process**, search gồm cold model load **8,65–9,34 s**,
+  riêng SQL **2,22–4,62 ms**.
+- Model đã load, query chưa cache: search **218,26 ms**, encode **59,85 ms**.
+  Hai lượt cùng query cache: search **167,72 / 144,61 ms**, encode **0,30 / 0,47 ms**;
+  SQL **2,12–3,05 ms**. Chỉ ba mẫu lặp cùng câu, **không phải p95 đại diện** hay
+  bằng chứng acceptance latency/60 QA đạt. Hardware/RAM trong artifact, CPU 4 threads.
+- BM25 vẫn trả DT-03 **9,265008**, CL-01 **8,835319**, DT-OLD-03 **4,804214**.
+  Đây là baseline được chọn tường minh, không fallback từ dense.
+
+### Kiểm tra và tái lập
+
+- `scripts/rag_r3_verify.py`: **exit 0, 96 passed, 0 failures/errors/skipped**,
+  **88,55 s**. JUnit/log:
+  `reports/rag/r3/604ef3f9091e42df82bd49e2886a732d/`.
+- **FakeEmbedder** chỉ dùng kiểm cơ chế vector/cosine/ranking. PostgreSQL thật
+  ở DB UUID kiểm roundtrip, partial readiness, rollback, active lexical,
+  dimension/space/hash/nonfinite/zero, empty DB, config tampering, upgrade từ
+  0004 với lexical + Memory sentinel. Regression R0/R1/R2 và migration Memory
+  clean/upgrade/checksum vẫn chạy. Số pass không chứng minh tìm/trả lời đúng.
+- Lượt sandbox đầu lỗi WinError 5 trên basetemp UUID, không tính đạt; giữ log
+  `reports/rag/r3/final-tests.log`. Chạy lại với quyền thực thi được cấp, UUID mới:
+  lượt phát triển 93 passed; suite cuối thêm ca upgrade/empty/corrupt cache đạt 96.
+  Lint E501 và pyright scalar fetchone optional đã được sửa/kiểm lại; live cuối
+  chạy trên version code mới. Sau chỉnh help/nhãn lỗi CLI, bốn ca CLI/dry-run
+  chạy lại đạt **4 passed / 0 skipped**, 15,04 s (`reports/rag/r3/final-cli.xml`).
+- [checks.json](../../artifacts/rag/r3-20261103/checks.json): lệnh/exit lint,
+  format, typecheck, lock/pip, split, source/history drift; hash JUnit và code;
+  DB/model evidence và các gate còn thiếu. Các kiểm này exit 0.
+- Demo: `.venv/Scripts/python.exe scripts/rag_r3_demo.py` (có migrate/ingest sau
+  precheck chỉ đọc). Query:
+  `.venv/Scripts/python.exe scripts/rag_cli.py query 'Áo chật muốn đổi cỡ khác có tốn tiền không?' --mode dense --top-k 5 --show-text`.
+  Env/cache, verify model, negative demo và ownership DB test ở
+  [R3_DENSE.md](R3_DENSE.md). Không cần chạy lại demo chỉ vì commit tài liệu.
+
+### Gate và bàn giao R4
+
+**R3 live kỹ thuật đạt; semantic còn lỗi, acceptance targets chưa được đo.**
+Có thể bắt đầu R4 để xây service/version/guardrail trên retriever thật. R4 cần
+kiểm đủ candidate/related evidence sau lọc, không giả định dense top-1 là policy
+đúng, không biến lỗi vận hành thành abstain đúng. Lỗi ranking phải giữ trong
+báo cáo; so cấu hình/tối ưu thuộc R5, benchmark 60 QA và review thuộc R6.
+Chưa có service timeout/cancellation: local inference hiện synchronous, subprocess
+demo có timeout 180 s; deadline/error handling của service là việc R4.
+
+Provider/responder/agent và provenance ngày/SKU với Phụng/Vinh, Q57/Q43/COD vẫn
+mở; không bịa ngày nhận hay sửa BTC/nhãn để đóng. Chúng không chặn phần service
+độc lập, nhưng chặn kết luận tích hợp hoàn chỉnh. R4 chưa triển khai trong R3.
+
+Cập nhật tài liệu sau R3: sửa lỗi mất dấu của phần PROGRESS này bằng UTF-8,
+không đổi code/model/DB hoặc artifact nghiệm thu. Bộ prompt và kế hoạch commit
+cá nhân nằm ngoài repo trong `w3/`.

@@ -1,0 +1,194 @@
+{
+  "timestamp_utc": "2026-11-03T12:30:17.168107+00:00",
+  "database": {
+    "status": "ok",
+    "read_only": true,
+    "server_version": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "extensions": [
+      [
+        "vector",
+        "0.8.7"
+      ]
+    ],
+    "tables": [
+      [
+        "memory",
+        "customer_identities"
+      ],
+      [
+        "memory",
+        "customers"
+      ],
+      [
+        "memory",
+        "episodes"
+      ],
+      [
+        "memory",
+        "event_receipts"
+      ],
+      [
+        "memory",
+        "facts"
+      ],
+      [
+        "memory",
+        "memory_deletions"
+      ],
+      [
+        "memory",
+        "namespaces"
+      ],
+      [
+        "memory",
+        "policy_receipts"
+      ],
+      [
+        "memory",
+        "schema_migrations"
+      ],
+      [
+        "memory",
+        "seed_imports"
+      ],
+      [
+        "memory",
+        "sessions"
+      ],
+      [
+        "memory",
+        "working_states"
+      ],
+      [
+        "memory",
+        "write_audit"
+      ],
+      [
+        "rag",
+        "active_corpus"
+      ],
+      [
+        "rag",
+        "chunks"
+      ],
+      [
+        "rag",
+        "corpora"
+      ],
+      [
+        "rag",
+        "documents"
+      ]
+    ],
+    "cosine_probe": 1.0
+  },
+  "cache": {
+    "status": "cached_not_loaded",
+    "snapshot": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.cache\\rag\\hub\\models--intfloat--multilingual-e5-small\\snapshots\\614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "missing_files": [],
+    "bytes": 492794646
+  },
+  "dependencies": {
+    "status": "ok",
+    "versions": {
+      "pydantic": "2.14.1",
+      "psycopg": "3.3.6",
+      "psycopg-binary": "3.3.6",
+      "torch": "2.9.0+cpu",
+      "transformers": "4.57.1",
+      "safetensors": "0.6.2",
+      "pgvector": "0.4.1",
+      "rank-bm25": "0.2.2",
+      "psutil": "7.1.2"
+    },
+    "lock_mismatches": {}
+  },
+  "hardware": {
+    "python": "3.12.7",
+    "executable": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "logical_cpus": 16,
+    "ram_total_bytes": 16786550784,
+    "ram_available_bytes": 1848881152,
+    "disk_free_bytes": 66041401344
+  },
+  "memory_before": {
+    "customer_identities": [
+      21712,
+      "bee83fad3d44d361281648ec301d2dac"
+    ],
+    "customers": [
+      11800,
+      "bfdcf85ccd9d9d663498af145169fd01"
+    ],
+    "episodes": [
+      1108,
+      "117b9099f2df4fd70a01ba4302316717"
+    ],
+    "event_receipts": [
+      2581,
+      "4093fe29c669fa2b56f234b538166625"
+    ],
+    "facts": [
+      340,
+      "3dc6280c14b6b071832793da76530e80"
+    ],
+    "memory_deletions": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "namespaces": [
+      236,
+      "0a9b672ca138df7fe5a80ec89eb6a98e"
+    ],
+    "policy_receipts": [
+      1266,
+      "c589c8d836d4145e595c944a843651e2"
+    ],
+    "seed_imports": [
+      236,
+      "9daf666ce52cdef206bbd6bdafb05d0c"
+    ],
+    "sessions": [
+      1111,
+      "bd15bbdf3c87fa2770f3fc3be848c81d"
+    ],
+    "working_states": [
+      403,
+      "211b55a420360f50171a2f1f932e002e"
+    ],
+    "write_audit": [
+      2581,
+      "69fe4140f06c7fd9ad06f6522eafdbee"
+    ]
+  },
+  "migrations": [
+    {
+      "version": "0001",
+      "sha256": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664"
+    },
+    {
+      "version": "0002",
+      "sha256": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b"
+    },
+    {
+      "version": "0003",
+      "sha256": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622"
+    },
+    {
+      "version": "0004",
+      "sha256": "bfe9abf4e4fac0888322c6734e3e87631035417bd5aeb56533f2a5fa0a794ee3"
+    }
+  ],
+  "corpora": [
+    {
+      "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "status": "lexical_ready"
+    }
+  ],
+  "active": [
+    {
+      "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535"
+    }
+  ]
+}

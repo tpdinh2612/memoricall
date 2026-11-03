@@ -1,0 +1,226 @@
+{
+  "timestamp_utc": "2026-11-03T12:48:50.051925+00:00",
+  "live_artifact": "artifacts/rag/r3-20261103/live-464746674ec74703bdbecbf92c5d61b7.json",
+  "corpus_version": "eade60e38068e555eeb77d6e97a27efab8ae26010ea1034f61bf2d582243080a",
+  "reviewer": "Codex, source-text inspection; not independent human sign-off",
+  "review_method": "Read stored safe source text and original policy sections after ranking; no QA labels or expected answers read for this smoke. All four authored cases retained.",
+  "semantic_smoke_status": "mixed_with_ranking_failures",
+  "technical_live_gate": true,
+  "r3_model_db_gate": "passed",
+  "quality_acceptance_gate": "not_established",
+  "r4_started": false,
+  "benchmark_60_run": false,
+  "qa_count": 0,
+  "cases": [
+    {
+      "query": "\u00c1o ch\u1eadt mu\u1ed1n \u0111\u1ed5i c\u1ee1 kh\u00e1c c\u00f3 t\u1ed1n ti\u1ec1n kh\u00f4ng?",
+      "verdict": "topic_hit_version_unresolved",
+      "reason": "DT-03 is rank 2, DT-OLD-03 rank 1. Both texts concern size exchange fees. Query has no verified order date; ranking is not a policy verdict. Current text says first exchange free, old text says 20,000 VND. R4 date selection remains unimplemented.",
+      "top5": [
+        {
+          "parent": "DT-OLD-03",
+          "child": "DT-OLD-03",
+          "score": 0.852764368057251,
+          "source": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+          "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85"
+        },
+        {
+          "parent": "DT-03",
+          "child": "DT-03",
+          "score": 0.8422964811325073,
+          "source": "policy/chinh-sach-doi-tra.md",
+          "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493"
+        },
+        {
+          "parent": "KM-05",
+          "child": "KM-05",
+          "score": 0.8343117039575283,
+          "source": "policy/dieu-khoan-khuyen-mai.md",
+          "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009"
+        },
+        {
+          "parent": "FAQ-10",
+          "child": "FAQ-10",
+          "score": 0.8330249289855418,
+          "source": "policy/faq.md",
+          "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60"
+        },
+        {
+          "parent": "QT-03",
+          "child": "QT-03",
+          "score": 0.8316713223359387,
+          "source": "policy/quy-trinh-cod-hoan-hang.md",
+          "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0"
+        }
+      ],
+      "latency_ms": {
+        "process": 11094.298199997866,
+        "search": 9090.32920000027,
+        "embedding_includes_cold_load": 9005.976800006465,
+        "sql": 2.2230999966268428
+      }
+    },
+    {
+      "query": "T\u00f4i v\u1eeba nh\u1eadn \u00e1o nh\u01b0ng m\u1eb7c b\u1ecb b\u00f3, l\u1ea7n \u0111\u1ea7u g\u1eedi l\u1ea1i \u0111\u1ec3 l\u1ea5y c\u1ee1 r\u1ed9ng h\u01a1n th\u00ec ai ch\u1ecbu c\u01b0\u1edbc?",
+      "verdict": "partial_evidence_current_chunk_outside_top5",
+      "reason": "DT-OLD-03 rank 1; CL-01 rank 4 contains the policy change, but DT-03 rank 9 falls outside top 5. QT-05 (defective goods) at rank 2 is a distractor. No answer correctness claim.",
+      "top5": [
+        {
+          "parent": "DT-OLD-03",
+          "child": "DT-OLD-03",
+          "score": 0.848053056233763,
+          "source": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+          "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85"
+        },
+        {
+          "parent": "QT-05",
+          "child": "QT-05",
+          "score": 0.8460751267626941,
+          "source": "policy/quy-trinh-cod-hoan-hang.md",
+          "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0"
+        },
+        {
+          "parent": "DT-OLD-04",
+          "child": "DT-OLD-04",
+          "score": 0.83384136851061,
+          "source": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+          "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85"
+        },
+        {
+          "parent": "CL-01",
+          "child": "CL-01",
+          "score": 0.8325905651518289,
+          "source": "policy/changelog.md",
+          "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa"
+        },
+        {
+          "parent": "CL-03",
+          "child": "CL-03",
+          "score": 0.8323506564780575,
+          "source": "policy/changelog.md",
+          "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa"
+        }
+      ],
+      "latency_ms": {
+        "process": 11330.808800004888,
+        "search": 9343.314799996733,
+        "embedding_includes_cold_load": 9256.043900000805,
+        "sql": 4.617099999450147
+      }
+    },
+    {
+      "query": "Kh\u00f4ng c\u00f3 ti\u1ec1n m\u1eb7t l\u00fac nh\u1eadn h\u00e0ng, t\u00f4i c\u00f3 th\u1ec3 tr\u1ea3 b\u1eb1ng c\u00e1ch n\u00e0o?",
+      "verdict": "payment_ranking_failure",
+      "reason": "DT-OLD-01 (return deadline) ranks first and is off topic. VC-03 ranks 3 but VC-04 (online payment alternatives) ranks 9, outside top 5. The text does not justify promising a specific payment method to a courier. COD boundary dispute remains open.",
+      "top5": [
+        {
+          "parent": "DT-OLD-01",
+          "child": "DT-OLD-01",
+          "score": 0.8670734325559877,
+          "source": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+          "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85"
+        },
+        {
+          "parent": "DT-OLD-02",
+          "child": "DT-OLD-02",
+          "score": 0.8654310027021783,
+          "source": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+          "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85"
+        },
+        {
+          "parent": "VC-03",
+          "child": "VC-03",
+          "score": 0.8608722686767578,
+          "source": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+          "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6"
+        },
+        {
+          "parent": "DT-01",
+          "child": "DT-01",
+          "score": 0.86051017877399,
+          "source": "policy/chinh-sach-doi-tra.md",
+          "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493"
+        },
+        {
+          "parent": "DT-OLD-04",
+          "child": "DT-OLD-04",
+          "score": 0.8598459023191307,
+          "source": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+          "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85"
+        }
+      ],
+      "latency_ms": {
+        "process": 10761.005000000296,
+        "search": 8645.54340000177,
+        "embedding_includes_cold_load": 8563.390099996468,
+        "sql": 3.297000002930872
+      }
+    },
+    {
+      "query": "Nh\u00e0 c\u00f3 nhi\u1ec1u b\u1ee5i m\u1ecbn, thi\u1ebft b\u1ecb l\u00e0m s\u1ea1ch kh\u00f4ng kh\u00ed n\u00e0o ph\u00f9 h\u1ee3p ph\u00f2ng nh\u1ecf?",
+      "verdict": "topic_hit",
+      "reason": "SP-AIR-02, FAQ-01, FAQ-03 and child SP-AIR-01#c006 are relevant to room size, CADR and filtration. Genuinely different wording retrieves source topic. No product recommendation or price/stock answer generated.",
+      "top5": [
+        {
+          "parent": "SP-AIR-02",
+          "child": "SP-AIR-02",
+          "score": 0.8713964896561823,
+          "source": "policy/spec-gia-dung.md",
+          "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b"
+        },
+        {
+          "parent": "FAQ-01",
+          "child": "FAQ-01",
+          "score": 0.8555579185485901,
+          "source": "policy/faq.md",
+          "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60"
+        },
+        {
+          "parent": "FAQ-03",
+          "child": "FAQ-03",
+          "score": 0.8474739284828959,
+          "source": "policy/faq.md",
+          "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60"
+        },
+        {
+          "parent": "FAQ-02",
+          "child": "FAQ-02",
+          "score": 0.846686636010214,
+          "source": "policy/faq.md",
+          "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60"
+        },
+        {
+          "parent": "SP-AIR-01",
+          "child": "SP-AIR-01#c006",
+          "score": 0.8447615093277085,
+          "source": "policy/spec-gia-dung.md",
+          "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b"
+        }
+      ],
+      "latency_ms": {
+        "process": 10695.429599996714,
+        "search": 8656.748399997014,
+        "embedding_includes_cold_load": 8558.249699999578,
+        "sql": 2.522599999792874
+      }
+    }
+  ],
+  "warm_search_samples": [
+    {
+      "search_ms": 218.25689999968745,
+      "embedding_ms": 59.847099997568876,
+      "sql_ms": 3.0452999999397434
+    },
+    {
+      "search_ms": 167.723799997475,
+      "embedding_ms": 0.3010000000358559,
+      "sql_ms": 2.122500001860317
+    },
+    {
+      "search_ms": 144.60719999624416,
+      "embedding_ms": 0.473000000056345,
+      "sql_ms": 2.4732000019866973
+    }
+  ],
+  "latency_limit": "3 repeated same-query samples on current machine, first with loaded model and uncached query, next two query-cache hits; not representative p95 or a benchmark."
+}

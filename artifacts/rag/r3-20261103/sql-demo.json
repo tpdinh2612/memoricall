@@ -1,0 +1,56 @@
+{
+  "timestamp_utc": "2026-11-03T12:51:52.199078+00:00",
+  "file": "docs/rag/R3_DEMO.sql",
+  "read_only": true,
+  "application": "Psycopg3, not UI",
+  "groups": [
+    {
+      "columns": [
+        "corpus_version",
+        "lexical_status",
+        "space_id",
+        "input_set_hash",
+        "ready_at",
+        "dimension",
+        "encoding_config_hash",
+        "encoding_config"
+      ],
+      "row_count": 1
+    },
+    {
+      "columns": [
+        "chunk_id",
+        "parent_chunk_id",
+        "source_path",
+        "source_hash",
+        "space_id",
+        "dimension",
+        "norm",
+        "embedding_input_hash",
+        "input_hash_matches",
+        "token_count",
+        "source_spans"
+      ],
+      "row_count": 97
+    },
+    {
+      "columns": [
+        "corpus_version",
+        "space_id",
+        "dimension",
+        "vectors",
+        "parents",
+        "min_norm",
+        "max_norm"
+      ],
+      "row_count": 2
+    },
+    {
+      "columns": [
+        "version",
+        "sha256"
+      ],
+      "row_count": 5
+    }
+  ]
+}
