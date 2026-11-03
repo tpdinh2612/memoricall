@@ -1,0 +1,7 @@
+{
+  "knowledge_schema_version": "knowledge/1.0",
+  "request_id": "team-r4-policy",
+  "query_redacted": "Chính sách đổi size lần đầu có phí không?",
+  "call_date": "2026-11-03",
+  "top_k": 5
+}

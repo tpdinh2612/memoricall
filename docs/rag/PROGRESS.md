@@ -21,8 +21,8 @@ Trạng thái dùng: `not_started`, `in_progress`, `passed`, `blocked`. `blocked
 | R0 môi trường/baseline | passed | 03/11: DB thật chỉ đọc + E5 CPU thật; đầu vào/hashes/cache được kiểm lại trước R1 | Giữ config/lock/split và acceptance targets |
 | R1 corpus/metadata | passed | 03/11: 99 parent; 90 nguyên mục + 7 child; tokenizer thật; manifest tái lập; xem bản ghi R1 bên dưới | Giữ source/projection/metadata đã tích hợp R2/R3 |
 | R2 DB/BM25 | passed | Gate lexical R2 và corpus lịch sử được giữ; xem bản ghi R2 | Giữ BM25 và checksum 0001..0004 |
-| R3 dense | passed (live kỹ thuật) | 97 vector thật; fresh-process recompute/query đạt; semantic smoke hỗn hợp, có lỗi ranking | Chất lượng chưa đạt nghiệm thu; dừng trước R4 |
-| R4 service/guardrail | not_started | Chỉ Knowledge contract | Service, version/disclosure/decision/errors |
+| R3 dense | passed (live kỹ thuật) | 97 vector thật; recompute đạt; R4 tái kiểm thấy ranking giữ nguyên, còn lỗi | Giữ baseline; chuyển lỗi ranking sang thí nghiệm R5 khi được yêu cầu |
+| R4 service/guardrail | in_progress (live kỹ thuật đạt) | Service thật, 16 ca + 4 smoke, lỗi vận hành thật; xem bản ghi R4 và checks-final | Gate chất lượng chưa đạt: coverage hạn chế, provenance ngày/SKU và tranh chấp còn mở |
 | R5 lựa chọn cải thiện | not_started | Chưa chạy thí nghiệm | So baseline/dense, cân nhắc hybrid/fuzzy/rerank |
 | R6 đánh giá | not_started | 60 QA nguồn, chưa có predictions thật | Coverage wrapper, answers/review/metrics/latency |
 | R7 nối agent | not_started | Harness skeleton, chưa gắn knowledge | Đầu nối Phụng, tools, full/baseline, provider thật |
@@ -601,3 +601,153 @@ mở; không bịa ngày nhận hay sửa BTC/nhãn để đóng. Chúng không 
 Cập nhật tài liệu sau R3: sửa lỗi mất dấu của phần PROGRESS này bằng UTF-8,
 không đổi code/model/DB hoặc artifact nghiệm thu. Bộ prompt và kế hoạch commit
 cá nhân nằm ngoài repo trong `w3/`.
+
+## R4 — Kết quả thực hiện ngày 03/11/2026
+
+**Đã triển khai service độc lập; live kỹ thuật đạt trong phạm vi đã kiểm.
+Gate nghiệm thu chất lượng R4 chưa đạt, trạng thái tổng vẫn `in_progress`.**
+Không gọi đây là answer/agent thật hoặc RAG hoàn chỉnh. Thiếu LLM không chặn
+service output; giới hạn coverage/provenance mới là phần còn mở của gate này.
+
+### Code và identity
+
+- Giữ `feat/rag-pipeline`, HEAD đầu/cuối
+  `2e83cb3b3b7ef70ca904c85d3273d7e98f444138`, khác HEAD lịch sử trong artifact
+  R3 do commit của người dùng. Không commit/push/đổi nhánh/reset; giữ `debug.log`.
+- [precheck.json](../../artifacts/rag/r4-20261103/precheck.json): kiểm mới **chỉ
+  đọc trước khi sửa**. Sandbox bị WinError 10013; lần ngoài sandbox được phép
+  xác nhận PostgreSQL 17.11, vector 0.8.7, checksum 0001..0005 và active R3
+  `eade60e3…` với 97 vectors. Không lấy trạng thái hoạt động từ artifact R3.
+- Thêm `src/rag/service.py`, `policy.py`; mở rộng config và
+  `BM25Snapshot.candidates` để lấy ranking từ implementation cũ, không dựng
+  retriever/compiler khác. CLI `search`; `rag_r4_demo.py`, `rag_r4_verify.py`,
+  `rag_r4_checks.py`; reuse runner R3 với stage/report/DB UUID riêng.
+- Giữ `KnowledgeRequest -> KnowledgeResult`, `knowledge/1.0`, schema và fixture
+  cũ. Không cần migration 0006. Checksum **0001..0005 không đổi** ở cả files/DB;
+  BTC, QA, dataset, Memory, agent/tools, metadata R1, locks và split/targets cũ
+  không đổi; có lệnh đối chiếu ở checks-final.
+- Active cuối:
+  `cf9194550f87b76a60937df47a1b56314388f4b7ae53c905842e3dbdae64df3c`.
+  Config hash
+  `b702cd9d0e6794012ea6e34bd1f5d7b142aac92f8e4aae9963d13cf1d33458d9`.
+  Model/revision/cache/space giữ nguyên R3, space `0efc08c3…`; không tải model.
+- Manifest tiếp tục hash mọi `src/rag/*.py` và full config. Có **5 version R4**
+  trong các lượt phát triển/kiểm lại; giữ nguyên snapshot/artifact trước. Bản
+  cuối được chỉ rõ bên dưới. Không đổi HEAD/hash trong artifact để ép khớp.
+  Reingest bằng compiler + LocalEmbedder thật, không copy vector sang version
+  mới chỉ vì cùng space. Duplicate/input hash/cache semantics R3 được giữ.
+
+### Hành vi đã triển khai
+
+- `KnowledgeService.search` revalidate request → worker persistent → compiler
+  source/projection/metadata/manifest so snapshot DB → retriever thật → policy →
+  result/model_view. Audit local giữ **ranking gốc**, chỉ IDs/hash/rank/score;
+  không raw nội bộ và không đi vào model_view. Trace ghi mode/budget/config/
+  corpus/space, lọc và expansion có nguồn.
+- Mode **dense** tường minh; candidate **20**, bổ sung đến **60** nếu chưa có
+  primary sau lọc; thêm related parents từ metadata. Không đổi ranking, không
+  threshold similarity, không fallback BM25/hybrid/fuzzy/reranker/ANN. BM25
+  baseline vẫn chọn tường minh. Thiếu budget cho changelog thì abstain.
+- Chính sách chung dùng ngày gọi; đơn cụ thể dùng ngày đơn cho version, ngày
+  nhận cho số ngày đã nhận. Ngày chỉ nêu trong query không thành dữ kiện đã
+  xác minh. Thiếu ngày hỏi/`order.status`; có ngày caller vẫn
+  `needs_clarification` + evidence đúng version và cảnh báo provenance. Không
+  tự kết luận còn hạn/đủ điều kiện hay bịa received_on.
+- Đổi trả cũ/mới thêm CL-01. Bảo hành BH-01/CL-04 có ngoại lệ 24/36 tháng theo
+  ngày đơn, luôn yêu cầu `catalog.search` vì catalog có ưu tiên SKU. Q57/Q43/COD
+  và provenance ngày/SKU chưa đóng.
+- Chặn nội bộ/PII/injection trước export, kể cả reason/warnings; request_id có
+  PII bị từ chối bằng mã lỗi cố định để không phản chiếu ra result. Projection
+  được compiler tái tạo từ source; cờ public/hash do caller tự khai không đủ.
+  Future/expired promo không xuất ví dụ chương trình; yêu cầu catalog/pricing.
+  Lịch NB-02 không thành tồn kho hiện tại, kể cả ngày dự kiến đã qua.
+- Bốn decision có lý do an toàn. Y tế/COD conflict cần `handoff.transfer`.
+  Đổi/sửa đơn yêu cầu `order.status`/`order.update`; tạo đơn dùng
+  `handoff_required` + `handoff.transfer` vì contract không có `order.create`.
+  Không xác nhận nghiệp vụ thay kết quả tool.
+- Deadline service **45000 ms**, gồm cold compiler/model/inference/DB/policy và
+  chờ lock. Hết hạn dừng process, hủy kết quả muộn; teardown OS có thể thêm
+  tối đa khoảng 2 giây. DB vẫn connect 3 s, statement 3000 ms. Không dùng timeout
+  subprocess demo 180 s làm deadline service.
+- Contract không có decision lỗi riêng: lỗi vận hành trả evidence rỗng,
+  `abstain` + `OPERATIONAL_ERROR` và mã cụ thể; sidecar
+  `status=operational_error`. **Không tính đây là abstain nghiệp vụ đúng**.
+  Không trả answerable khi DB/model/source lỗi, không echo DSN/exception.
+
+### Bằng chứng thật và test
+
+Artifact cuối:
+[live-25f050cf9364442fa6e66e3753a4ab2a.json](../../artifacts/rag/r4-20261103/live-25f050cf9364442fa6e66e3753a4ab2a.json),
+[checks-final.json](../../artifacts/rag/r4-20261103/checks-final.json),
+[semantic-review.json](../../artifacts/rag/r4-20261103/semantic-review.json),
+[cli-policy.json](../../artifacts/rag/r4-20261103/cli-policy.json).
+Review là Codex đọc source/model_view, **chưa có independent human sign-off**.
+
+- Demo `scripts/rag_r4_demo.py --ingest --failures`: **exit 0**. **16 ca** gồm
+  chính sách thường, đơn cũ/mới/thiếu ngày/ngày chỉ trong query, bảo hành cũ/mới,
+  radon, tương thích xe, nội bộ, injection, y tế, tồn kho, future promo,
+  tạo/thay đổi đơn; thêm cả **4 smoke R3 gốc**. Có request/result/model_view và
+  audit thật; không QA labels, không answer generator/fake responder/agent.
+- Recompute đủ **97 passage bằng model thật**, sai số **0.0**, vector hash
+  `588ff3e0…` khớp R3; 14 documents, 97 vectors × 384. Đây là tái kiểm model/DB,
+  không phải bằng chứng tất cả câu hỏi answerable.
+- Sáu ca lỗi thật: corpus lịch sử bị từ chối trước reingest; connection refused;
+  cold worker hard deadline; cache model/tokenizer thật bị thiếu; statement
+  timeout do lock DB UUID riêng; text/hash mismatch sau sửa DB UUID riêng.
+  Tất cả evidence rỗng và operational_error. Không sửa/lock corpus live cho
+  negative writes. Timeout quan sát ở cold worker, chưa đo riêng kernel model
+  đang treo. DB test chỉ tạo/drop UUID do runner/demo sở hữu.
+- **12 bảng dữ liệu Memory có fingerprint không đổi** so precheck đầu; checksum
+  migration 0001..0005 và snapshot R0–R3 không đổi. Có 8 corpus versions được
+  giữ (3 lịch sử + 5 R4), không reset/xóa volume/dữ liệu.
+- `scripts/rag_r4_verify.py`: **exit 0, 221 passed, 0 failed/error/skipped,
+  155,55 s**. JUnit/log/command tại
+  `reports/rag/r4/0952a8ea762044c48cd08341c0e403ad/`; hashes trong checks-final.
+  Regression R0–R3, DB migrations và knowledge/schema fixtures chạy cùng R4.
+  Fake ranking/repository/FakeEmbedder chỉ kiểm cơ chế, không chứng minh semantic.
+- Test R4 có positive/negative ngày đơn/nhận, ngoại lệ bảo hành, nội bộ,
+  unknown/medical/vehicle, projection/candidate/source/hash forgery, input và
+  evidence injection/PII, receipt age, thiếu evidence/budget, bổ sung candidate,
+  audit không đổi, deadline/process cleanup. Guard facet giữ dấu để không coi
+  “có hóa đơn” là evidence “cỡ”; thêm regression cho lỗi này.
+- Ruff lint/format, pyright, contract/schema generator check, split 40/20,
+  uv lock offline/pip check, git diff/check nguồn khóa: **exit 0** ở checks-final.
+  `checks.json` ban đầu **exit 1** vì gọi schema script bằng file path khiến
+  `ModuleNotFoundError: src`; giữ artifact thất bại. Sửa runner thành
+  `python -m scripts.validate_scenario_handoff --check-schemas`, kiểm lại ở
+  `checks-final.json`, không sửa contract hay nguồn validator để che lỗi.
+- CLI demo thật **exit 0**, `answerable`, evidence DT-03 + CL-01:
+  `.venv/Scripts/python.exe scripts/rag_cli.py search docs/rag/R4_DEMO.request.json --audit`.
+  Hướng dẫn và giải thích decisions/errors ở [R4_SERVICE.md](R4_SERVICE.md).
+
+### Semantic, gate và việc tiếp theo
+
+**Không sửa ranking R3 để làm đẹp kết quả.**
+
+| Smoke tái kiểm | Ranking gốc | Service R4 / giới hạn |
+|---|---|---|
+| Đổi cỡ ngắn | DT-OLD-03 #1, DT-03 #2 | General policy dùng ngày gọi → DT-03 + CL-01, answerable evidence-only |
+| Đổi cỡ dài | DT-OLD-03 #1, CL-01 #4, DT-03 #9 | `abstain`; cách diễn đạt ngoài intent coverage hiện tại, chưa giải quyết |
+| Không có tiền mặt | DT-OLD-01 #1, VC-03 #3, VC-04 #9 | Trong budget 20 có VC-04 trực tiếp → answerable evidence-only; không hứa phương thức cho người giao/COD transaction |
+| Máy lọc cho phòng nhỏ | SP-AIR-02 #1, các FAQ/child liên quan | `abstain`; recommendation ngoài coverage service bảo thủ |
+
+Gate kỹ thuật source/version/disclosure/decision/error đã có bằng chứng live
+trong **phạm vi ca đã chạy**. Gate nghiệm thu chất lượng service **chưa đạt**:
+intent/phạm vi dùng rule còn hạn chế, không phải semantic entailment tổng quát;
+multi-hop/claim đầy đủ chưa đánh giá; provenance ngày/SKU và tranh chấp vẫn mở.
+Guard PII/injection là defence bổ sung, chưa chứng minh nhận diện mọi tên/địa chỉ
+hoặc mọi injection. Không có external responder/agent để kiểm đường đó.
+
+Cold service mẫu chính sách 13,75 s; các ca warm thường khoảng 1,1–1,6 s trên
+máy hiện tại, gồm revalidation compiler. Đây không phải p95, không đạt thay cho
+acceptance targets. Chưa benchmark 60 QA, chưa đo false abstain/answer correctness,
+chưa tune tập validation. Không suy chất lượng từ 221 tests hay cosine cao.
+
+Lỗi ranking/coverage giữ trong báo cáo để thiết kế thí nghiệm R5 **khi được yêu
+cầu**; R5–R8 chưa chạy. Ưu tiên tiếp: review evidence độc lập và thống nhất
+provenance với Vinh/Phụng; giữ contract hoặc version/generate/regression nếu cần
+mở rộng. Không tự bật kỹ thuật hay chốt Q57/Q43/COD.
+
+Commit đề xuất cho người dùng thực hiện sau review:
+`feat(rag): add source-verified knowledge service with policy and deadlines`.
+Chưa commit/push.

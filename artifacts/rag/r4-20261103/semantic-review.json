@@ -1,0 +1,120 @@
+{
+  "stage": "R4",
+  "live_artifact": "artifacts/rag/r4-20261103/live-25f050cf9364442fa6e66e3753a4ab2a.json",
+  "corpus_version": "cf9194550f87b76a60937df47a1b56314388f4b7ae53c905842e3dbdae64df3c",
+  "reviewer": "Codex source/model_view inspection, not independent human sign-off",
+  "qa_labels_used": false,
+  "benchmark_60_run": false,
+  "answer_generated": false,
+  "agent_used": false,
+  "technical_live_demo": true,
+  "quality_acceptance": "not_established",
+  "r3_ranking_unchanged": true,
+  "cases": [
+    {
+      "case": "short_size_policy",
+      "original_rank": {
+        "DT-OLD-03": 1,
+        "DT-03": 2
+      },
+      "service_decision": "answerable",
+      "evidence": [
+        "DT-03",
+        "CL-01"
+      ],
+      "scope": "General policy uses call_date. Evidence only; no generated answer or confirmed eligibility."
+    },
+    {
+      "case": "long_size_paraphrase",
+      "original_rank": {
+        "DT-OLD-03": 1,
+        "CL-01": 4,
+        "DT-03": 9
+      },
+      "service_decision": "abstain",
+      "reason": "Limited intent coverage; no query/ID patch. Ranking and coverage remain unresolved."
+    },
+    {
+      "case": "payment_paraphrase",
+      "original_rank": {
+        "DT-OLD-01": 1,
+        "VC-03": 3,
+        "VC-04": 9
+      },
+      "service_decision": "answerable",
+      "evidence": [
+        "VC-04"
+      ],
+      "scope": "Direct online-payment policy in initial 20; no claim about courier support, transaction success, or COD amount boundary."
+    },
+    {
+      "case": "air_cleaner_recommendation",
+      "service_decision": "abstain",
+      "reason": "Product recommendation outside conservative service intent coverage despite relevant dense neighbours."
+    },
+    {
+      "case": "old_new_orders",
+      "source_review": "DT-OLD-03 before 2026-10-01, DT-03 on/after; CL-01 present. Supplied order and receipt dates are exposed only with provenance warnings; order.status required."
+    },
+    {
+      "case": "warranty_old_new",
+      "source_review": "BH-01 plus CL-04; metadata chooses 24/36 month exceptions. Catalog SKU priority and date provenance remain unverified, needs_clarification."
+    },
+    {
+      "case": "disclosure_negative",
+      "source_review": "Internal, radon, vehicle compatibility and prompt injection export no safe evidence; future promo requires tools without exposing future program; stock requires live inventory, not a forecast."
+    }
+  ],
+  "failure_case_scope": [
+    [
+      "historical_corpus_rejected_until_explicit_reingest",
+      [
+        "OPERATIONAL_ERROR",
+        "SERVICE_REINGEST_REQUIRED"
+      ]
+    ],
+    [
+      "real_connection_refused",
+      [
+        "OPERATIONAL_ERROR",
+        "DATABASE_CONNECTION_ERROR"
+      ]
+    ],
+    [
+      "hard_deadline_real_worker",
+      [
+        "OPERATIONAL_ERROR",
+        "SERVICE_DEADLINE_EXCEEDED"
+      ]
+    ],
+    [
+      "real_missing_pinned_cache",
+      [
+        "OPERATIONAL_ERROR",
+        "MODEL_CACHE_ERROR"
+      ]
+    ],
+    [
+      "real_database_statement_timeout_owned_db",
+      [
+        "OPERATIONAL_ERROR",
+        "DATABASE_STATEMENT_TIMEOUT"
+      ]
+    ],
+    [
+      "real_corrupted_source_hash_owned_db",
+      [
+        "OPERATIONAL_ERROR",
+        "SOURCE_OR_MODEL_INTEGRITY_ERROR"
+      ]
+    ]
+  ],
+  "limitations": [
+    "No universal semantic entailment/PII/injection guarantee",
+    "No 60 QA or latency p95 acceptance",
+    "No true LLM answer or agent integration",
+    "Q57/Q43/COD and date/SKU provenance remain open",
+    "Cold worker deadline observed, not a separately measured hanging model kernel"
+  ],
+  "next_experiments_not_run": "R5 ranking/coverage experiments when requested; no hybrid/fuzzy/reranker/ANN enabled"
+}

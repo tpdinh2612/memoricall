@@ -1,0 +1,303 @@
+{
+  "stage": "R4",
+  "timestamp_utc": "2026-11-03T13:49:50.867570+00:00",
+  "head": "2e83cb3b3b7ef70ca904c85d3273d7e98f444138",
+  "branch": "feat/rag-pipeline",
+  "config_hash": "b702cd9d0e6794012ea6e34bd1f5d7b142aac92f8e4aae9963d13cf1d33458d9",
+  "commands": [
+    {
+      "command": [
+        "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src/rag",
+        "scripts/rag_cli.py",
+        "scripts/rag_r3_verify.py",
+        "scripts/rag_r4_demo.py",
+        "scripts/rag_r4_verify.py",
+        "scripts/rag_r4_checks.py",
+        "tests/rag"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src/rag",
+        "scripts/rag_cli.py",
+        "scripts/rag_r3_verify.py",
+        "scripts/rag_r4_demo.py",
+        "scripts/rag_r4_verify.py",
+        "scripts/rag_r4_checks.py",
+        "tests/rag"
+      ],
+      "exit_code": 0,
+      "stdout": "26 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pyright",
+        "src/rag",
+        "scripts/rag_cli.py",
+        "scripts/rag_r3_verify.py",
+        "scripts/rag_r4_demo.py",
+        "scripts/rag_r4_verify.py",
+        "scripts/rag_r4_checks.py"
+      ],
+      "exit_code": 0,
+      "stdout": "0 errors, 0 warnings, 0 informations\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+        "scripts/validate_scenario_handoff.py",
+        "--check-schemas"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\scripts\\validate_scenario_handoff.py\", line 12, in <module>\n    from src.contracts.knowledge import KnowledgeRequest, KnowledgeResult\nModuleNotFoundError: No module named 'src'\n"
+    },
+    {
+      "command": [
+        "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+        "scripts/rag_validation_manifest.py"
+      ],
+      "exit_code": 0,
+      "stdout": "manifest verified: development=40 validation=20, six strata, public labeled QA\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "--cache-dir",
+        ".uv-cache",
+        "lock",
+        "--check",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Resolved 59 packages in 1ms\n"
+    },
+    {
+      "command": [
+        "uv",
+        "--cache-dir",
+        ".uv-cache",
+        "pip",
+        "check",
+        "--python",
+        ".venv/Scripts/python.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checked 58 packages in 12ms\nAll installed packages are compatible\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--quiet",
+        "HEAD",
+        "--",
+        "policy",
+        "rag",
+        "catalog",
+        "data/btc",
+        "src/agent",
+        "src/tools",
+        "src/memory",
+        "src/contracts",
+        "schemas",
+        "fixtures/knowledge/contract_examples.json",
+        "migrations",
+        "config/rag_metadata.json",
+        "uv.lock",
+        "requirements/rag-win-py312.lock",
+        "docs/rag/validation_manifest.json",
+        "docs/rag/acceptance.toml",
+        "artifacts/rag/r0-20261103",
+        "artifacts/rag/r1-20261103",
+        "artifacts/rag/r2-20261103",
+        "artifacts/rag/r3-20261103"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "live_report": "artifacts/rag/r4-20261103/live-25f050cf9364442fa6e66e3753a4ab2a.json",
+  "live_sha256": "b2186a813310f52f9537a67c3b7d07d746e1a4aa20deb60c660d00074af289ec",
+  "benchmark_60_run": false,
+  "agent_used": false,
+  "answer_generated": false,
+  "tests": {
+    "tests": "221",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "155.527"
+  },
+  "test_artifacts": {
+    "reports/rag/r4/0952a8ea762044c48cd08341c0e403ad/final-tests.xml": "8be321d84c5005c794949c82388735de99d679da347b840b1178de37ff7c4dbe",
+    "reports/rag/r4/0952a8ea762044c48cd08341c0e403ad/final-tests.log": "1072e7242d49322e6aa4940b88ceee1905c52df70f53c57baa0bf5b563b8b7f4",
+    "reports/rag/r4/0952a8ea762044c48cd08341c0e403ad/test-command.json": "97dec918e3d7de30a8be44d04abd09581de968d540113bc6c4c62fce365d9fbf"
+  },
+  "active_corpus_version": "cf9194550f87b76a60937df47a1b56314388f4b7ae53c905842e3dbdae64df3c",
+  "vectors": 97,
+  "code_hashes": {
+    "src/rag/__init__.py": "bebb7e6fdb116217d7d19c868863d89a0639d42226c48203e31d8d3e4187fab5",
+    "src/rag/chunking.py": "a6ee42f5944a9c83148aa012097e5552c86caf56277c7370b9863cd1e46bc121",
+    "src/rag/config.py": "4d75309c5b47dc66b27b648d03d3455069c7c0234b620bdfa4b87f5580f284a6",
+    "src/rag/corpus.py": "22b2d9286d78a7f5b3cb78ca5bbe9e013b068e472619f8555d457a2487319627",
+    "src/rag/embeddings.py": "e95aafec0adfbd52c647bc0f99c2fe92020bb4c2066ff7dd8393b7f3ad7d80cd",
+    "src/rag/ingest.py": "9619ba9ff77cf88b8a97f3ee8d1dca8a262c6279f0b06a3b5a28817cc16319db",
+    "src/rag/lexical.py": "fb610a2a2c8d1eda94cf09cd5b5986bd9ccbe846e00bb48ed630e56606c20361",
+    "src/rag/metadata.py": "c98d6d3d46fe2788fce8549e6ffdadb268f9e665b707e39dbb6b4a359b5974ab",
+    "src/rag/model_smoke.py": "a831190b05c5156f56044dd698d5ad99dfd39e4b6e907aa6761aaded7df71592",
+    "src/rag/models.py": "e04498ce34eea8d782e87932121ec79aed95635f418036fae54900f6f6dc2631",
+    "src/rag/policy.py": "3ce33a1f0080ce83098fe4a7b57c8d6e6da8d275cb26273fae1ed6c64600c8c4",
+    "src/rag/preflight.py": "3492206f95882051c26a19d4924578fd19a2ddc8039c8cd9b3fb7f349fde9607",
+    "src/rag/projection.py": "c3f8341d20a3f89022f8681208935bbb53cc661b8c6a402c7d6f842a05b376f4",
+    "src/rag/repository.py": "e818953bc6a91feee5f46765007594eae267505591f32993295e1eb43122c3b1",
+    "src/rag/retrieval.py": "204e190b277d0fe1f5cc40d38333a5d821f211498d7f2b8bfac9a79eefaa23ad",
+    "src/rag/service.py": "fe5882aea9fe5587db9aa4fef3dd597dbe1854c0e13113448ac4d060a39e41a1"
+  },
+  "migrations": [
+    {
+      "version": "0001",
+      "sha256": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664"
+    },
+    {
+      "version": "0002",
+      "sha256": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b"
+    },
+    {
+      "version": "0003",
+      "sha256": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622"
+    },
+    {
+      "version": "0004",
+      "sha256": "bfe9abf4e4fac0888322c6734e3e87631035417bd5aeb56533f2a5fa0a794ee3"
+    },
+    {
+      "version": "0005",
+      "sha256": "71e33c7463dcb62acbc13d114fe0e879a766aeb100935c14e0a390916e5f6f34"
+    }
+  ],
+  "retained_corpora": [
+    {
+      "corpus_version": "0175d37a07b7f396e47469bf003aa1300040921444b21848a26111ebc1bff892",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "3b033b3fcf8dbc55d898c4a08e7b2b3313070fe0516825219a5f2b834d4ecb51",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "c91349bc39d80b10861a5065f5808e459dbbda41ee9289b3be50e6aebd37caf3",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "cf9194550f87b76a60937df47a1b56314388f4b7ae53c905842e3dbdae64df3c",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "d3d83fea1c00231b8373448dfb637189b7c5aa44a99347c2531d0de239f83119",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "e0363f4434e3840814977ceda84046d779aaf39c4d5c0fbe3abdb3f555e3efd9",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "eade60e38068e555eeb77d6e97a27efab8ae26010ea1034f61bf2d582243080a",
+      "status": "lexical_ready"
+    }
+  ],
+  "migration_checksums_0001_0005_unchanged": true,
+  "memory_fingerprint": {
+    "customer_identities": [
+      21712,
+      "bee83fad3d44d361281648ec301d2dac"
+    ],
+    "customers": [
+      11800,
+      "bfdcf85ccd9d9d663498af145169fd01"
+    ],
+    "episodes": [
+      1108,
+      "117b9099f2df4fd70a01ba4302316717"
+    ],
+    "event_receipts": [
+      2581,
+      "4093fe29c669fa2b56f234b538166625"
+    ],
+    "facts": [
+      340,
+      "3dc6280c14b6b071832793da76530e80"
+    ],
+    "memory_deletions": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "namespaces": [
+      236,
+      "0a9b672ca138df7fe5a80ec89eb6a98e"
+    ],
+    "policy_receipts": [
+      1266,
+      "c589c8d836d4145e595c944a843651e2"
+    ],
+    "seed_imports": [
+      236,
+      "9daf666ce52cdef206bbd6bdafb05d0c"
+    ],
+    "sessions": [
+      1111,
+      "bd15bbdf3c87fa2770f3fc3be848c81d"
+    ],
+    "working_states": [
+      403,
+      "211b55a420360f50171a2f1f932e002e"
+    ],
+    "write_audit": [
+      2581,
+      "69fe4140f06c7fd9ad06f6522eafdbee"
+    ]
+  },
+  "memory_unchanged_from_precheck": true,
+  "live_code_and_config_match": true,
+  "technical_checks_passed": false,
+  "gates": {
+    "technical_service_demo": false,
+    "r4_full_service_quality_acceptance": "not_established",
+    "reason": "limited intent coverage; date/SKU provenance and COD dispute open; no full answer/quality review",
+    "r5_r8": "not_run"
+  }
+}
