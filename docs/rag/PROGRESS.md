@@ -346,3 +346,120 @@ Dừng tại R1 theo yêu cầu. Việc tiếp theo khi được yêu cầu là 
 additive/store/ingest transaction/BM25; chưa tạo migration hay code DB RAG.
 Commit đề xuất riêng sau phần R0, chưa tự commit/push:
 `feat(rag): compile source-bound corpus, metadata and safe projections in R1`.
+
+## R2 — Kết quả thực hiện ngày 03/11/2026
+
+**Trạng thái: đạt gate R2 lexical trên PostgreSQL thật.** Không phải vector RAG,
+chưa chạy R3, policy engine/service R4, benchmark 60 QA, responder hoặc agent.
+Thiết kế, giới hạn và lệnh tái lập ở [R2_LEXICAL.md](R2_LEXICAL.md).
+
+### Đầu vào và phạm vi
+
+- Kiểm Git trước sửa: nhánh `feat/rag-pipeline`, HEAD
+  `93d8c4537328a2a1f2b7ceb772969f303aed7c2d`; chỉ `debug.log` untracked.
+  Đây là HEAD có R0/R1 của người dùng; không reset về base lịch sử, không đổi
+  nhánh/commit/push/merge, không sinh sub-agent.
+- Đọc meeting, AGENTS, PLAN/CONVENTIONS/PROGRESS, R0_BASELINE/R1_CORPUS, artifacts
+  hai giai đoạn và code R1. Trước sửa, source/code hashes R1 khớp manifest.
+  Cuối giai đoạn source/contract/checksum migration R0 vẫn khớp; cả 6 file
+  model/tokenizer cache khớp R0. Không download lại hoặc chạy model forward.
+- Config hash `51e3d9e239d9d4b815acfb14c25d76773070ce32655bc99c0c127a93f649faf9`,
+  lock, revision `614241f622f53c4eeff9890bdc4f31cfecc418b3`, split 40/20 và targets
+  giữ nguyên. Không sửa nguồn BTC, dataset Vinh, Memory/agent/tool/contract.
+  Artifacts R0/R1 được giữ nguyên, kể cả HEAD lịch sử ghi trong đó.
+- DB hiện tại được kiểm lại bằng read-only trước mọi ghi: PostgreSQL 17.11,
+  pgvector 0.8.7, 13 bảng Memory, chưa có bảng RAG. Docker pipe trong sandbox bị
+  permission denied nhưng DB socket hoạt động; không khởi động/reset container
+  hoặc volume. Không dùng bằng chứng DB R0 thay cho kiểm live này.
+
+### Thay đổi và dữ liệu live
+
+- Thêm `migrations/0004_rag_lexical.sql`, `src/rag/repository.py`, `lexical.py`;
+  mở rộng **cùng compiler** `ingest.py` và CLI hiện có. Dry-run vẫn không kết nối
+  hay ghi DB. Bổ sung `migrate`, ingest thật và `query` DB/BM25.
+  `scripts/rag_r2_demo.py` tái chạy demo live; `scripts/rag_r2_verify.py` tái chạy
+  toàn bộ kiểm thử RAG/migration bằng DB UUID riêng, không cần wrapper ngoài repo.
+- Dùng runner/checksum hiện có. Cập nhật test Memory đang cố định số migration
+  để đối chiếu đủ checksum danh sách hiện tại; kiểm độc lập checksum 0001..0003
+  với artifact R0. Không sửa migration cũ.
+- Ghi staging → kiểm đủ tập ID/hash/text an toàn/metadata/spans bằng đọc lại
+  → kiểm nguồn lần cuối → activate trong một transaction có lock writer.
+  Snapshot read-only/repeatable-read ghim corpus version; SQL parameters được bind.
+  Text trong DB qua `model_evidence()` R1, không lấy hash-only manifest thay nội dung.
+  Không lưu raw nội bộ; documents chỉ có path/hash, audit-only chỉ có metadata/vị trí.
+- Live ingest: **14 documents / 97 retrieval chunks / 91 projected parent**,
+  giữ phân loại R1 99 parent gồm 8 audit-only; 90 nguyên mục + 7 child SP-AIR-01.
+  Đây là số quan sát, không hard-code làm điều kiện nhập corpus cập nhật hợp lệ.
+  Nhập lại trả `duplicate`, không thêm version/rows.
+- Corpus R2:
+  `043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535`.
+  Khác R1 vì identity R1 bao gồm toàn bộ code `src/rag/*.py`, nay mở rộng R2;
+  không thay nguồn/review để ép version khớp lịch sử.
+- BM25Okapi local từ snapshot DB, `rank-bm25==0.2.2`, NFC/lowercase, giữ SKU/số/ngày;
+  tokenizer/config/code có hash
+  `e06eaf5540ccfbce944a03217df3b3dff45398848f5147b180f43513d95aa414`.
+  Index thuộc snapshot `(corpus_version, lexical_config_hash)`, không đọc QA,
+  không reuse index giữa version. Gộp child theo parent, tie-break bằng ID.
+- Hai CLI query mới đọc DB, “đổi size lần đầu”: `DT-03` **9.265008**, `CL-01`
+  **8.835319**, `DT-OLD-03` **4.804214**; có nguồn/hash thực. Top-k 5 còn KM-05,
+  FAQ-09; top-k 3 giữ ba kết quả đầu. Query process khoảng 573/507 ms, riêng search
+  khoảng 1,64/0,30 ms; đây là demo hai lượt, không phải benchmark p95/QA.
+- `lexical_ready=true`, **`dense_ready=false`**. Dense báo `DENSE_NOT_READY_R2`,
+  không fallback; chưa có vector/embedding space trong DB. Baseline chưa lọc
+  policy theo ngày ở query (R4), nên thấy cả bản cũ; chỉ xuất ID/hash/score/nguồn,
+  không trả verdict hoặc answer và không cấp candidate text cho LLM.
+- Fingerprint count/hash **12 bảng dữ liệu Memory không đổi trước/sau** trên DB
+  live không rỗng; chỉ sổ `memory.schema_migrations` thêm checksum `0004` theo runner.
+  Không xuất dữ liệu khách vào report; xem fingerprint và SELECT trong live-demo.
+
+### Kiểm tra và bằng chứng
+
+| Phạm vi/lệnh | Kết quả thực |
+|---|---|
+| `pytest tests/rag tests/test_memory_migrations.py -q --basetemp <UUID mới> -p no:cacheprovider --junitxml=reports/rag/r2/final-tests.xml` | exit 0, **71 passed / 0 failures / 0 errors / 0 skipped**, 22,223 s |
+| Migration PostgreSQL thật | clean install, upgrade từ 0001 và 0003, migrate lặp, checksum cũ nguyên, checksum sửa bị từ chối |
+| Repository PostgreSQL thật | reingest, source đổi/xóa qua compiler R1 + metadata review fixture, version isolation, lỗi sau staging/thiếu chunk rollback, active cũ giữ nguyên, restart CLI, SQL injection value không thành SQL, Memory sentinel không đổi |
+| Unit/SQL construction | fake cursor chỉ kiểm bind params, snapshot bị sửa text/metadata/hash/thiếu document/chunk bị từ chối; dry-run không connect; tokenizer Unicode/SKU/số; BM25 config mismatch lỗi |
+| `ruff check`, `ruff format --check`, `pyright` trên RAG/CLI/demo/tests liên quan | từng lệnh exit 0, pyright 0 errors/warnings |
+| `uv --cache-dir .uv-cache lock --check --offline`, `uv ... pip check --python .venv/Scripts/python.exe` | exit 0, lock hiện có, 58 packages compatible |
+| `rag_validation_manifest.py`, `git diff --check`, shared-code/source/history diff | exit 0, 40/20 giữ nguyên, không drift phần được bảo toàn |
+| `scripts/rag_r2_demo.py` | exit 0, read-only precheck → migrate → ingest/reingest → 2 query tiến trình mới → SELECT → Memory fingerprint, lexical live gate true |
+
+Tests DB chỉ tạo/drop database UUID do chính test sở hữu; regression Memory cũng
+được cấp DB UUID riêng bởi `rag_r2_verify.py`, không đặt TEST_DATABASE_URL vào DB live.
+Test upgrade và ingest có sentinel Memory không rỗng. Test corpus thật dùng
+tokenizer cache thật; synthetic sources chỉ thuộc tmp_path để kiểm đổi/xóa/lỗi.
+Không dùng fake model/embedding/LLM; không có kiểm chất lượng retrieval/answer
+trên 60 QA. **71 test pass không chứng minh RAG tìm/trả lời đúng.**
+
+Lần pytest sandbox đầu lỗi `WinError 5` trên thư mục tạm mới, không tính đạt;
+chạy ngoài sandbox với quyền thực thi được cấp, vẫn dùng basetemp mới. Lượt phát
+triển có 3 failed/64 passed do fixture sentinel chưa là UUID và collation DB khác
+Python; đã sửa rồi chạy suite cuối ở trên. Pyright demo helper từng phát hiện
+fetchone có thể None, đã sửa và kiểm lại. Không che lỗi/skip thành pass.
+
+- [checks.json](../../artifacts/rag/r2-20261103/checks.json): từng lệnh/exit,
+  JUnit hash/count, config/lock/split/cache hashes, drift và giới hạn gate.
+- [live-demo.json](../../artifacts/rag/r2-20261103/live-demo.json): thời điểm,
+  HEAD, DB precheck chỉ đọc, ingest/reingest/query từng tiến trình với timing,
+  SELECT documents/chunks ID/hash, migration checksums và Memory fingerprints.
+- JUnit/log chi tiết local ignored: `reports/rag/r2/final-tests.xml`,
+  `final-tests.log`; [R2_DEMO.sql](R2_DEMO.sql) là SELECT an toàn để demo VS Code.
+- Demo VS Code đã chạy F5 qua kết nối PostgreSQL local đã lưu: 4 result groups
+  có 1 corpus lexical_ready, 14 documents, 97 chunks, thống kê 97/91;
+  thông báo `Query completed in 0.031 sec.`. Bằng chứng quan sát ở
+  [vscode-demo.json](../../artifacts/rag/r2-20261103/vscode-demo.json).
+  Đã mở `test_r2.py` tại ca reingest/rollback để giải thích bước staging lỗi
+  không thay active corpus; không dùng terminal UI để chạy lệnh.
+
+### Gate và bước tiếp theo
+
+R2 lexical gate đạt trong môi trường hiện tại. Không gọi là vector RAG/retrieval
+live ready theo định nghĩa đầy đủ R3; service/integrated/toàn bộ RAG chưa đạt.
+Provider/responder/tool/provenance với Phụng, nguồn received_on từ Vinh và
+Q57/Q43/COD vẫn mở như R0_BASELINE. Không sửa BTC/nhãn để đóng các việc này.
+
+Dừng trước R3. Khi được yêu cầu mới thực hiện embedding local + dense exact search;
+giữ acceptance/split và chứng minh trên DB/model thật. Commit đề xuất riêng R2,
+để người dùng thực hiện: `feat(rag): add transactional PostgreSQL ingest and BM25 baseline`.
+Không stage `debug.log`, model/cache hay reports thô.

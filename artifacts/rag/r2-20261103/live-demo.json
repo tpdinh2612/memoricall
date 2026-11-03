@@ -1,0 +1,1322 @@
+{
+  "stage": "R2",
+  "timestamp_utc": "2026-11-03T11:59:38.933587+00:00",
+  "branch": "feat/rag-pipeline",
+  "head": "93d8c4537328a2a1f2b7ceb772969f303aed7c2d",
+  "database_before_read_only": {
+    "status": "ok",
+    "read_only": true,
+    "server_version": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "extensions": [
+      [
+        "vector",
+        "0.8.7"
+      ]
+    ],
+    "tables": [
+      [
+        "memory",
+        "customer_identities"
+      ],
+      [
+        "memory",
+        "customers"
+      ],
+      [
+        "memory",
+        "episodes"
+      ],
+      [
+        "memory",
+        "event_receipts"
+      ],
+      [
+        "memory",
+        "facts"
+      ],
+      [
+        "memory",
+        "memory_deletions"
+      ],
+      [
+        "memory",
+        "namespaces"
+      ],
+      [
+        "memory",
+        "policy_receipts"
+      ],
+      [
+        "memory",
+        "schema_migrations"
+      ],
+      [
+        "memory",
+        "seed_imports"
+      ],
+      [
+        "memory",
+        "sessions"
+      ],
+      [
+        "memory",
+        "working_states"
+      ],
+      [
+        "memory",
+        "write_audit"
+      ]
+    ],
+    "cosine_probe": 1.0
+  },
+  "steps": [
+    {
+      "command": [
+        "scripts/rag_cli.py",
+        "migrate"
+      ],
+      "exit_code": 0,
+      "process_ms": 452.0310000007157,
+      "result": {
+        "status": "ok",
+        "migration_runner": "src.memory.database.migrate"
+      }
+    },
+    {
+      "command": [
+        "scripts/rag_cli.py",
+        "ingest"
+      ],
+      "exit_code": 0,
+      "process_ms": 7211.7291999966255,
+      "result": {
+        "chunks": 97,
+        "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+        "dense_ready": false,
+        "documents": 14,
+        "lexical_config_hash": "e06eaf5540ccfbce944a03217df3b3dff45398848f5147b180f43513d95aa414",
+        "lexical_ready": true,
+        "status": "imported"
+      }
+    },
+    {
+      "command": [
+        "scripts/rag_cli.py",
+        "ingest"
+      ],
+      "exit_code": 0,
+      "process_ms": 5791.953799998737,
+      "result": {
+        "chunks": 97,
+        "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+        "dense_ready": false,
+        "documents": 14,
+        "lexical_config_hash": "e06eaf5540ccfbce944a03217df3b3dff45398848f5147b180f43513d95aa414",
+        "lexical_ready": true,
+        "status": "duplicate"
+      }
+    },
+    {
+      "command": [
+        "scripts/rag_cli.py",
+        "query",
+        "\u0111\u1ed5i size l\u1ea7n \u0111\u1ea7u",
+        "--top-k",
+        "5"
+      ],
+      "exit_code": 0,
+      "process_ms": 573.4316000016406,
+      "result": {
+        "backend": "postgresql_snapshot_bm25",
+        "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+        "lexical_config_hash": "e06eaf5540ccfbce944a03217df3b3dff45398848f5147b180f43513d95aa414",
+        "lexical_ready": true,
+        "dense_ready": false,
+        "hits": [
+          {
+            "chunk_id": "DT-03",
+            "parent_chunk_id": "DT-03",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "a2a9c71df2dcdc1262a934f7aad493896bf471f979c93ebf476776a82a5e6a59",
+            "score": 9.265008371206026
+          },
+          {
+            "chunk_id": "CL-01",
+            "parent_chunk_id": "CL-01",
+            "source_path": "policy/changelog.md",
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "content_hash": "6a2f9390fd495c9e2b7d5ad6d95465bcc5769d46c77f38aa918aaeb9b2f601ad",
+            "score": 8.835318887911978
+          },
+          {
+            "chunk_id": "DT-OLD-03",
+            "parent_chunk_id": "DT-OLD-03",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "da604f85fe704562f5b3ae5327064540df236028ea126a2f75b738fcf20a404f",
+            "score": 4.8042138209655905
+          },
+          {
+            "chunk_id": "KM-05",
+            "parent_chunk_id": "KM-05",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "6fe52aa81cae5add5073ccdec538f1be1263f06ad92615b4161f53b1298ce772",
+            "score": 4.4220365489640745
+          },
+          {
+            "chunk_id": "FAQ-09",
+            "parent_chunk_id": "FAQ-09",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "ec9f3cd217fbdcb2841931c370c7ac19eaa5cd67363f80a42f91b3666241afd3",
+            "score": 3.437864783420817
+          }
+        ],
+        "search_ms": 1.6374999977415428,
+        "policy_filter_applied": false,
+        "answer_generated": false
+      }
+    },
+    {
+      "command": [
+        "scripts/rag_cli.py",
+        "query",
+        "\u0111\u1ed5i size l\u1ea7n \u0111\u1ea7u",
+        "--top-k",
+        "3"
+      ],
+      "exit_code": 0,
+      "process_ms": 507.14240000525024,
+      "result": {
+        "backend": "postgresql_snapshot_bm25",
+        "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+        "lexical_config_hash": "e06eaf5540ccfbce944a03217df3b3dff45398848f5147b180f43513d95aa414",
+        "lexical_ready": true,
+        "dense_ready": false,
+        "hits": [
+          {
+            "chunk_id": "DT-03",
+            "parent_chunk_id": "DT-03",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "a2a9c71df2dcdc1262a934f7aad493896bf471f979c93ebf476776a82a5e6a59",
+            "score": 9.265008371206026
+          },
+          {
+            "chunk_id": "CL-01",
+            "parent_chunk_id": "CL-01",
+            "source_path": "policy/changelog.md",
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "content_hash": "6a2f9390fd495c9e2b7d5ad6d95465bcc5769d46c77f38aa918aaeb9b2f601ad",
+            "score": 8.835318887911978
+          },
+          {
+            "chunk_id": "DT-OLD-03",
+            "parent_chunk_id": "DT-OLD-03",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "da604f85fe704562f5b3ae5327064540df236028ea126a2f75b738fcf20a404f",
+            "score": 4.8042138209655905
+          }
+        ],
+        "search_ms": 0.2964999948744662,
+        "policy_filter_applied": false,
+        "answer_generated": false
+      }
+    }
+  ],
+  "select_documents_columns": [
+    "corpus_version",
+    "source_path",
+    "source_hash"
+  ],
+  "select_documents": [
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/changelog.md",
+      "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/chinh-sach-bao-hanh.md",
+      "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+      "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/ghi-chu-nhap-hang-NOI-BO.md",
+      "de5bc8c3dcf00d35a25c284ae2c0249a3e58fd3c785caa14efe39b69035b90a4"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/noi-quy-nhan-vien.md",
+      "f34778d413098ac3609edb8ac968f0b990c7029f0347b2e73ff4c308a773c7f0"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/quy-trinh-cod-hoan-hang.md",
+      "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/spec-thoi-trang-me-be.md",
+      "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514"
+    ],
+    [
+      "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "policy/thong-bao-lich-nghi.md",
+      "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9"
+    ]
+  ],
+  "select_chunks_columns": [
+    "chunk_id",
+    "parent_chunk_id",
+    "source_path",
+    "source_hash",
+    "content_hash",
+    "token_count",
+    "disclosure"
+  ],
+  "select_chunks": [
+    [
+      "BH-01",
+      "BH-01",
+      "policy/chinh-sach-bao-hanh.md",
+      "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+      "89e4309e887bb12393ed9a1cd669c5656ccd7cafd22bcd083f8cd3f09cb2d465",
+      174,
+      "public"
+    ],
+    [
+      "BH-02",
+      "BH-02",
+      "policy/chinh-sach-bao-hanh.md",
+      "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+      "109d7743e040aedddf9b0b9e3e57b7bcc573ac27b81c0f4544138583f61923a5",
+      93,
+      "public"
+    ],
+    [
+      "BH-03",
+      "BH-03",
+      "policy/chinh-sach-bao-hanh.md",
+      "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+      "3af109d8635346e343fd208c41a6793344b0e7b7ff808f5036adc8ea902f5a03",
+      91,
+      "public"
+    ],
+    [
+      "BH-04",
+      "BH-04",
+      "policy/chinh-sach-bao-hanh.md",
+      "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+      "102bc14b5f18eb778e92d59ddda5ae2384bc3df66bd89bd825e31acc88ebb270",
+      97,
+      "public"
+    ],
+    [
+      "BH-05",
+      "BH-05",
+      "policy/chinh-sach-bao-hanh.md",
+      "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+      "ddd6bb4af092fab335854eba8bec8a2a952ca4b1b5e7fe6d5b8203c64577ef0e",
+      73,
+      "public"
+    ],
+    [
+      "CL-01",
+      "CL-01",
+      "policy/changelog.md",
+      "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+      "6a2f9390fd495c9e2b7d5ad6d95465bcc5769d46c77f38aa918aaeb9b2f601ad",
+      120,
+      "public"
+    ],
+    [
+      "CL-02",
+      "CL-02",
+      "policy/changelog.md",
+      "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+      "9802c80c825d3ead2390ea1b3c09d273228426cf335f7bdd7d10bdae7ceb4a4f",
+      68,
+      "public"
+    ],
+    [
+      "CL-03",
+      "CL-03",
+      "policy/changelog.md",
+      "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+      "f074fcd27ee670dfde60e8fef820325558e26417768a0940ba1cef5a6891b4c2",
+      59,
+      "public"
+    ],
+    [
+      "CL-04",
+      "CL-04",
+      "policy/changelog.md",
+      "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+      "b13a1ac44145ec51c0c5f54ac85e596c8396a5c8f5fd4d152296a93110711e19",
+      62,
+      "public"
+    ],
+    [
+      "CL-05",
+      "CL-05",
+      "policy/changelog.md",
+      "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+      "c48cd8bd51009c23704d4c848a9aa36bca97b9a0c6f09423f00226aa995af5f2",
+      94,
+      "public"
+    ],
+    [
+      "DT-01",
+      "DT-01",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "1b1be0babf8f399dc6f96dfcf23f7be339f9e9679b5e91a0db947eb1a253889e",
+      141,
+      "public"
+    ],
+    [
+      "DT-02",
+      "DT-02",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "67d6e59240c84de8bfdddf245bb57247a98789f7d36d642547626dec6b2949bc",
+      152,
+      "public"
+    ],
+    [
+      "DT-03",
+      "DT-03",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "a2a9c71df2dcdc1262a934f7aad493896bf471f979c93ebf476776a82a5e6a59",
+      166,
+      "public"
+    ],
+    [
+      "DT-04",
+      "DT-04",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "9069add99e99b76a52dbad73d454bece951804be54c4cb7193e6aaa42bced198",
+      128,
+      "public"
+    ],
+    [
+      "DT-05",
+      "DT-05",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "bbc177848cc6c60355ce5d36f49485c9baed7cf6f7cb352d52e048aa9afc12ed",
+      135,
+      "public"
+    ],
+    [
+      "DT-06",
+      "DT-06",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "eddaaded90be88f6b8f853475f6247d2ca71237e9e7f5a4e8f3c6a987f741458",
+      135,
+      "public"
+    ],
+    [
+      "DT-07",
+      "DT-07",
+      "policy/chinh-sach-doi-tra.md",
+      "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "e3a35cd1a1df553c70e823ea3a7745f8196fdf6af3b4f926bf8348e5d8003713",
+      159,
+      "public"
+    ],
+    [
+      "DT-OLD-01",
+      "DT-OLD-01",
+      "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+      "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+      "9da061d0bae87dbdb3867fcdcd1d8d8503ca310d09767b2510e04c1e65110af2",
+      129,
+      "public"
+    ],
+    [
+      "DT-OLD-02",
+      "DT-OLD-02",
+      "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+      "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+      "8053b28a840c24e406f613c68cc3b9d264373ced02dfe8722993c15deb2b53c0",
+      123,
+      "public"
+    ],
+    [
+      "DT-OLD-03",
+      "DT-OLD-03",
+      "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+      "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+      "da604f85fe704562f5b3ae5327064540df236028ea126a2f75b738fcf20a404f",
+      131,
+      "public"
+    ],
+    [
+      "DT-OLD-04",
+      "DT-OLD-04",
+      "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+      "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+      "f1a89a62b1b7345ad5e582b659b59781c599223ace36e4a15037e608ddb6a70d",
+      123,
+      "public"
+    ],
+    [
+      "DT-OLD-05",
+      "DT-OLD-05",
+      "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+      "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+      "3201fba1539f040f7ac82e2bc4bf59903068bf4b4e03b1d6c06b3fac4dac7186",
+      116,
+      "public"
+    ],
+    [
+      "FAQ-01",
+      "FAQ-01",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "df6f19202be4d3e3c4ee710069f577f8bf9614530e5f4e2136a43c5b42a13d1b",
+      180,
+      "public"
+    ],
+    [
+      "FAQ-02",
+      "FAQ-02",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "34e729e2f07143ebcbe8f70a2fa56b1db857f3d4776273344915e3a01400b4d8",
+      163,
+      "public"
+    ],
+    [
+      "FAQ-03",
+      "FAQ-03",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "fb5cfac8016e16927237f18d8a295fe4f84552e0bfc7631304ddc2b128f32f14",
+      167,
+      "public"
+    ],
+    [
+      "FAQ-04",
+      "FAQ-04",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "c029076aaf689e60b8a449154e04246ba1681beac10d96f72e80cd68efa42404",
+      131,
+      "public"
+    ],
+    [
+      "FAQ-05",
+      "FAQ-05",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "9d033a623e9db3dd577ee2dfb1c234ea2963a4aa25079f169716e2625f943442",
+      164,
+      "public"
+    ],
+    [
+      "FAQ-06",
+      "FAQ-06",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "5cb05eb6cc4812407a566c42f81f6403fe9a0241ae202dc5c752efe24bd4619e",
+      135,
+      "public"
+    ],
+    [
+      "FAQ-07",
+      "FAQ-07",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "688dcc27282d1fb54c03c01843d95a7410ddee71851e8f23df7ea143f3389cf6",
+      135,
+      "public"
+    ],
+    [
+      "FAQ-08",
+      "FAQ-08",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "3541a36b4695c1ca16b290cf312445dbc31564cf7b1f1c7d00782e78aa48cbda",
+      133,
+      "public"
+    ],
+    [
+      "FAQ-09",
+      "FAQ-09",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "ec9f3cd217fbdcb2841931c370c7ac19eaa5cd67363f80a42f91b3666241afd3",
+      163,
+      "public"
+    ],
+    [
+      "FAQ-10",
+      "FAQ-10",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "ea88e4af57f29d29d9d728be2f9478092cdd9800f3f54ca72cb62e51c9c7049d",
+      124,
+      "public"
+    ],
+    [
+      "FAQ-11",
+      "FAQ-11",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "63996b86c755361f9e9733627e053e82339907c6d0b682b1c3234b900ae07102",
+      177,
+      "public"
+    ],
+    [
+      "FAQ-12",
+      "FAQ-12",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "66ffc480f2d5be5d410891c75857de84f2e4ddd78f7f45b5ad0ef30a2e9ba075",
+      172,
+      "public"
+    ],
+    [
+      "FAQ-13",
+      "FAQ-13",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "45f26cb6fe23b85a423f125db99c78040e39c9ada3d9f60b659025861944b995",
+      122,
+      "public"
+    ],
+    [
+      "FAQ-14",
+      "FAQ-14",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "ed061916d0af8f956450d5359b223e65b5f9558c7c8674ef407e94f758c97081",
+      202,
+      "public"
+    ],
+    [
+      "FAQ-15",
+      "FAQ-15",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "e935fc18428a637c5e708bb949284aa64c1665ef71f5d41f511523aa38aa6c8e",
+      155,
+      "public"
+    ],
+    [
+      "FAQ-16",
+      "FAQ-16",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "28171757fec3a884f030009c2413bb7b1141f2b0ca0f97caf8232b49c41d4c9f",
+      167,
+      "public"
+    ],
+    [
+      "FAQ-17",
+      "FAQ-17",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "356bfcb27d2c07590611fb029e396b572e4502de9d194c3daad1b3c2df85a96c",
+      150,
+      "public"
+    ],
+    [
+      "FAQ-18",
+      "FAQ-18",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "5c599af65253e6a9b70b6b59705f4e2c90580a5fb1b92d202aea61719b192d57",
+      136,
+      "public"
+    ],
+    [
+      "FAQ-19",
+      "FAQ-19",
+      "policy/faq.md",
+      "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "09504defc8a5c5dbc90b2c4bf166a67817782e741b762f89af424f3e5c4412fc",
+      129,
+      "public"
+    ],
+    [
+      "KM-01",
+      "KM-01",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "1d7d576b492863189aa6d39fb97148a0db867f638821361a2b8856aa71e03dec",
+      180,
+      "public"
+    ],
+    [
+      "KM-02",
+      "KM-02",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "bcf5868491f583186791d8b4c1ce28b51392901b293f3c702a76cb1888d92d88",
+      145,
+      "public"
+    ],
+    [
+      "KM-03",
+      "KM-03",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "7b659910bf278d691a55afe8f83112877ad0b3127484b72eeaf8f77414b63428",
+      174,
+      "public"
+    ],
+    [
+      "KM-04",
+      "KM-04",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "546815cda951437942bef805831c28a729e91f8ec1e29ee90ae766ea370f066c",
+      233,
+      "public"
+    ],
+    [
+      "KM-05",
+      "KM-05",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "6fe52aa81cae5add5073ccdec538f1be1263f06ad92615b4161f53b1298ce772",
+      266,
+      "public"
+    ],
+    [
+      "KM-06",
+      "KM-06",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "c9775cd44295b65cfb7633609aab67940d5abd5a4ddd42dad1c577bd5f2eef5e",
+      148,
+      "policy_projection"
+    ],
+    [
+      "KM-07",
+      "KM-07",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "acb15f7e9eaff21f92accbad8bbadb3b4a411eaaa23dc35452d97193c8b2a9b5",
+      156,
+      "public"
+    ],
+    [
+      "KM-08",
+      "KM-08",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "0f14455f76d12abd934fc692a5d71d6e9bca72fb2b445dbc0fad0101b8f7925c",
+      169,
+      "public"
+    ],
+    [
+      "KM-09",
+      "KM-09",
+      "policy/dieu-khoan-khuyen-mai.md",
+      "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "dfc4e8cc21864d94422991b4a125d19921c5bc5c62fc57203226b1aa7a6d56c5",
+      168,
+      "public"
+    ],
+    [
+      "LN-01",
+      "LN-01",
+      "policy/thong-bao-lich-nghi.md",
+      "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+      "2d2905ffb312e15d7b713da50d6144ccdec1fcb7e04fc7cfce4eeef9682eb00b",
+      99,
+      "public"
+    ],
+    [
+      "LN-02",
+      "LN-02",
+      "policy/thong-bao-lich-nghi.md",
+      "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+      "769f49689795efb9c0fe01be459afdcdb6b911ae610680cb5f77f12fa0a1bd44",
+      144,
+      "public"
+    ],
+    [
+      "LN-03",
+      "LN-03",
+      "policy/thong-bao-lich-nghi.md",
+      "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+      "1b56f2f8ec1627d454ca4679db9c534f249a114db4949029840f34ffd5c71acf",
+      90,
+      "public"
+    ],
+    [
+      "NB-02",
+      "NB-02",
+      "policy/ghi-chu-nhap-hang-NOI-BO.md",
+      "de5bc8c3dcf00d35a25c284ae2c0249a3e58fd3c785caa14efe39b69035b90a4",
+      "e24541d3bd3635195b73a5207f61981ca0c39c8d8e87dcddb73b8450b7ba4163",
+      80,
+      "restock_projection"
+    ],
+    [
+      "PB-01",
+      "PB-01",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "6f12c1c0246853fc264934d008bbefdf8292c3a32184a39cc37ac9eb435cf9a6",
+      165,
+      "public"
+    ],
+    [
+      "PB-02",
+      "PB-02",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "4e483af9711c0001611051f5d5aa8aebaef6ce05732bee0144e4ee33bef49777",
+      169,
+      "public"
+    ],
+    [
+      "PB-03",
+      "PB-03",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "10f6e609cf3108116544474bda369631b8a4d4749397fce0f2f3f53bd37da412",
+      144,
+      "public"
+    ],
+    [
+      "PB-04",
+      "PB-04",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "a27c9ddf0e0e50640f38cfdcf942d23c6c09d65b6b8134db9d5aa7e5291c8d91",
+      105,
+      "public"
+    ],
+    [
+      "PB-05",
+      "PB-05",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "6c525f028006c421ecc6c079a999493ac8a58293b3d323089d4b2781de4c0256",
+      114,
+      "public"
+    ],
+    [
+      "PB-06",
+      "PB-06",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "a24ad8777491ff33c5b35ed3b95f69e8e1be42c7c3c84fe201ac1875edc87366",
+      115,
+      "public"
+    ],
+    [
+      "PB-07",
+      "PB-07",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "9f555aee1b82870f15290fc5d38a20437146c908829ca5d0bdb426f1fed1829f",
+      113,
+      "public"
+    ],
+    [
+      "PB-08",
+      "PB-08",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "c30d3c35c65640f48b035a92dd0c3ae91a5c109b396616538c80d385f081eca9",
+      139,
+      "public"
+    ],
+    [
+      "PB-09",
+      "PB-09",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "56e97de377520a742a004d0a1dbbc0ec2abf428e4a86f3ec16f2448b1c9aa2b4",
+      138,
+      "public"
+    ],
+    [
+      "PB-10",
+      "PB-10",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "b291313ffffcee617704dbd0350fa9cb575f202e5c66034bf46401040c0176e0",
+      131,
+      "public"
+    ],
+    [
+      "PB-11",
+      "PB-11",
+      "policy/playbook-telesale.md",
+      "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "1552f6d25616fcf0094fff2ce005f37bc665f009daa0c4223284190f0e5fc78e",
+      116,
+      "public"
+    ],
+    [
+      "QT-01",
+      "QT-01",
+      "policy/quy-trinh-cod-hoan-hang.md",
+      "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+      "bbfc3ae0148ea2a1f57a5efbfc3987e49f0498d8a7f23669c1d4f86ed96a86a8",
+      158,
+      "public"
+    ],
+    [
+      "QT-02",
+      "QT-02",
+      "policy/quy-trinh-cod-hoan-hang.md",
+      "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+      "db3fb2bc5eecb55bd93909589d1f4cd9a615d256ff039ddd52553b4e99b456c9",
+      93,
+      "public"
+    ],
+    [
+      "QT-03",
+      "QT-03",
+      "policy/quy-trinh-cod-hoan-hang.md",
+      "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+      "12c2f4979765fd976dc640e5d44e1ad163e4ee61f4fa1b817cffd1469c93211a",
+      149,
+      "public"
+    ],
+    [
+      "QT-04",
+      "QT-04",
+      "policy/quy-trinh-cod-hoan-hang.md",
+      "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+      "495575a8d2d491813a6896b5cefe683da4d22e0a901a5a464c48f8a74ba3b9c9",
+      125,
+      "public"
+    ],
+    [
+      "QT-05",
+      "QT-05",
+      "policy/quy-trinh-cod-hoan-hang.md",
+      "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+      "d546861550589a1794f6a72312f4f24a951603aae1291f4c72d077936def7346",
+      90,
+      "public"
+    ],
+    [
+      "QT-06",
+      "QT-06",
+      "policy/quy-trinh-cod-hoan-hang.md",
+      "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+      "0095f75e592a7d91f81fc8cccd36af88d1433f4829ac024f4aa0d3f10034f433",
+      109,
+      "public"
+    ],
+    [
+      "SP-AF-01",
+      "SP-AF-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "4b8730634b60b9120f72cf26d1630ef46f1c6c0e1cd03fdc1f35f84ea4b1bed3",
+      160,
+      "public"
+    ],
+    [
+      "SP-AIR-01#c001",
+      "SP-AIR-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "afd3909e6f75c68941609f3a46dda83c27aad81b1d3e47aced1272d8bf50d4be",
+      216,
+      "public"
+    ],
+    [
+      "SP-AIR-01#c002",
+      "SP-AIR-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "575348163361ebad47ff8df5a99535d5ae8778223280606d2c17162874bbcbdd",
+      218,
+      "public"
+    ],
+    [
+      "SP-AIR-01#c003",
+      "SP-AIR-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "4acda502d12a88a7b386f3f46aa3b1269b69c7697493b3b94ef3b9d7a88a12ea",
+      224,
+      "public"
+    ],
+    [
+      "SP-AIR-01#c004",
+      "SP-AIR-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "11d57e6a5b3632d7011bbfbbba96d0fdf308aa0aa6402bc90cc159e0a06c3508",
+      216,
+      "public"
+    ],
+    [
+      "SP-AIR-01#c005",
+      "SP-AIR-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "3377ab48875987c1fd5c2ab8acf8ca23debbdde4ebf7f35e45398341c99e8ae5",
+      223,
+      "public"
+    ],
+    [
+      "SP-AIR-01#c006",
+      "SP-AIR-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "db1247b8a8ad2e09f2c0855601a7af1291e4e3c6a22b1de1471c53e3961496bc",
+      223,
+      "public"
+    ],
+    [
+      "SP-AIR-01#c007",
+      "SP-AIR-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "9171af0b34464793107bfdce148b11579dddb2f2a0927fe80ca087bee322e0f5",
+      222,
+      "public"
+    ],
+    [
+      "SP-AIR-02",
+      "SP-AIR-02",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "5673d8cc9b6f689b6c9a5d015a7a5370429a75f78e0dab1c767cb2fc234f82f6",
+      203,
+      "public"
+    ],
+    [
+      "SP-AIR-03",
+      "SP-AIR-03",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "91ed0a0dd6a9a3c7a927ad2d164abda6bdd5b50a676aed922ed6480de1fedf15",
+      168,
+      "public"
+    ],
+    [
+      "SP-FAN-01",
+      "SP-FAN-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "0ce2364ff8c1a3dda3a58cd8ce622a301a5bb7d9b68ea2bc4353d07d0cc59659",
+      151,
+      "public"
+    ],
+    [
+      "SP-JK-01",
+      "SP-JK-01",
+      "policy/spec-thoi-trang-me-be.md",
+      "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+      "3f9ad9b4dc9947452082745de32d09d3e0feddbb42d93ab9f9307e094489bb13",
+      197,
+      "public"
+    ],
+    [
+      "SP-MB-01",
+      "SP-MB-01",
+      "policy/spec-thoi-trang-me-be.md",
+      "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+      "af33f2e3c2e94e211ad9705e21c4712f5aacc500eb95671275cbcad67c1da26a",
+      151,
+      "public"
+    ],
+    [
+      "SP-MB-02",
+      "SP-MB-02",
+      "policy/spec-thoi-trang-me-be.md",
+      "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+      "88b00193c7e42673577a6b0de125e35386a4b51a27bfe1ca30d228974bc287fa",
+      147,
+      "public"
+    ],
+    [
+      "SP-MB-03",
+      "SP-MB-03",
+      "policy/spec-thoi-trang-me-be.md",
+      "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+      "5a4b743094007c7dd9b3923538cb55d356524e472f4a14ae2802a76056a7c1a0",
+      138,
+      "public"
+    ],
+    [
+      "SP-SN-01",
+      "SP-SN-01",
+      "policy/spec-thoi-trang-me-be.md",
+      "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+      "f19b4cbed13578bbe599d624868ea7493ceb8bc095012cec24ad6b3a7c58e73c",
+      286,
+      "public"
+    ],
+    [
+      "SP-SN-02",
+      "SP-SN-02",
+      "policy/spec-thoi-trang-me-be.md",
+      "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+      "5e505ff2a3f15161796bb81fb4576c40f230239ad8a953e9a92f01bad621f39e",
+      130,
+      "public"
+    ],
+    [
+      "SP-WF-01",
+      "SP-WF-01",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "ca79eb4d602ed55a621ec26b76fd3af0564e6f1d777a95b10505abdc9bcd3d08",
+      275,
+      "public"
+    ],
+    [
+      "SP-WF-02",
+      "SP-WF-02",
+      "policy/spec-gia-dung.md",
+      "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "506ce4ed0aaec7fc1a7e40f8b34e52273c9b163443247915be335ce41f82128f",
+      153,
+      "public"
+    ],
+    [
+      "VC-01",
+      "VC-01",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "9d74dec56a1e2acb0f7d0c00cc412b1264bf007c971c4b4a16cf05c2bf3804e0",
+      221,
+      "public"
+    ],
+    [
+      "VC-02",
+      "VC-02",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "8661c5347d17c59a71cd29ee7a0bd75b7ecb2870880811691c98e90e3ab54fe3",
+      126,
+      "public"
+    ],
+    [
+      "VC-03",
+      "VC-03",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "3cff2b36ac56343399020a140c87d6cf17ba271484001c9b972a06d34a17e825",
+      110,
+      "public"
+    ],
+    [
+      "VC-04",
+      "VC-04",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "4a4e4989e0852e93c385707b74819018c004257fc74155dcee6539b55a54d44f",
+      111,
+      "public"
+    ],
+    [
+      "VC-05",
+      "VC-05",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "34c5d6dca9c085d61db4c3f6b28f8d586c3e33709bf35ecb2036b2047bee103a",
+      84,
+      "public"
+    ],
+    [
+      "VC-06",
+      "VC-06",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "0a4bfb940508273ef00bef58610f80fff1822b235d2c7b475c208a9f4d8b607e",
+      73,
+      "public"
+    ],
+    [
+      "VC-07",
+      "VC-07",
+      "policy/chinh-sach-van-chuyen-thanh-toan.md",
+      "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "7f2d30686a014db7309737f254bb3423ed9854459cce4390c691577fdb58bdaf",
+      66,
+      "public"
+    ]
+  ],
+  "migration_checksums": {
+    "0001": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664",
+    "0002": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b",
+    "0003": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622",
+    "0004": "bfe9abf4e4fac0888322c6734e3e87631035417bd5aeb56533f2a5fa0a794ee3"
+  },
+  "memory_before": {
+    "customer_identities": [
+      21712,
+      "bee83fad3d44d361281648ec301d2dac"
+    ],
+    "customers": [
+      11800,
+      "bfdcf85ccd9d9d663498af145169fd01"
+    ],
+    "episodes": [
+      1108,
+      "117b9099f2df4fd70a01ba4302316717"
+    ],
+    "event_receipts": [
+      2581,
+      "4093fe29c669fa2b56f234b538166625"
+    ],
+    "facts": [
+      340,
+      "3dc6280c14b6b071832793da76530e80"
+    ],
+    "memory_deletions": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "namespaces": [
+      236,
+      "0a9b672ca138df7fe5a80ec89eb6a98e"
+    ],
+    "policy_receipts": [
+      1266,
+      "c589c8d836d4145e595c944a843651e2"
+    ],
+    "seed_imports": [
+      236,
+      "9daf666ce52cdef206bbd6bdafb05d0c"
+    ],
+    "sessions": [
+      1111,
+      "bd15bbdf3c87fa2770f3fc3be848c81d"
+    ],
+    "working_states": [
+      403,
+      "211b55a420360f50171a2f1f932e002e"
+    ],
+    "write_audit": [
+      2581,
+      "69fe4140f06c7fd9ad06f6522eafdbee"
+    ]
+  },
+  "memory_after": {
+    "customer_identities": [
+      21712,
+      "bee83fad3d44d361281648ec301d2dac"
+    ],
+    "customers": [
+      11800,
+      "bfdcf85ccd9d9d663498af145169fd01"
+    ],
+    "episodes": [
+      1108,
+      "117b9099f2df4fd70a01ba4302316717"
+    ],
+    "event_receipts": [
+      2581,
+      "4093fe29c669fa2b56f234b538166625"
+    ],
+    "facts": [
+      340,
+      "3dc6280c14b6b071832793da76530e80"
+    ],
+    "memory_deletions": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "namespaces": [
+      236,
+      "0a9b672ca138df7fe5a80ec89eb6a98e"
+    ],
+    "policy_receipts": [
+      1266,
+      "c589c8d836d4145e595c944a843651e2"
+    ],
+    "seed_imports": [
+      236,
+      "9daf666ce52cdef206bbd6bdafb05d0c"
+    ],
+    "sessions": [
+      1111,
+      "bd15bbdf3c87fa2770f3fc3be848c81d"
+    ],
+    "working_states": [
+      403,
+      "211b55a420360f50171a2f1f932e002e"
+    ],
+    "write_audit": [
+      2581,
+      "69fe4140f06c7fd9ad06f6522eafdbee"
+    ]
+  },
+  "memory_unchanged": true,
+  "config_hash": "51e3d9e239d9d4b815acfb14c25d76773070ce32655bc99c0c127a93f649faf9",
+  "dense_ready": false,
+  "model_forward_used": false,
+  "agent_used": false,
+  "qa_used_for_ranking": false,
+  "source_files": {
+    "src/rag/__init__.py": "bebb7e6fdb116217d7d19c868863d89a0639d42226c48203e31d8d3e4187fab5",
+    "src/rag/chunking.py": "a6ee42f5944a9c83148aa012097e5552c86caf56277c7370b9863cd1e46bc121",
+    "src/rag/config.py": "64cc937262d620f33a6989ed2dc457f096eb1988eb3184192d4ee21b23868898",
+    "src/rag/corpus.py": "22b2d9286d78a7f5b3cb78ca5bbe9e013b068e472619f8555d457a2487319627",
+    "src/rag/ingest.py": "9619ba9ff77cf88b8a97f3ee8d1dca8a262c6279f0b06a3b5a28817cc16319db",
+    "src/rag/lexical.py": "30d3993a9c5b69e25530cf3941d6b120ee1ea8dcce8bd60efc255926df170927",
+    "src/rag/metadata.py": "c98d6d3d46fe2788fce8549e6ffdadb268f9e665b707e39dbb6b4a359b5974ab",
+    "src/rag/model_smoke.py": "a831190b05c5156f56044dd698d5ad99dfd39e4b6e907aa6761aaded7df71592",
+    "src/rag/models.py": "e04498ce34eea8d782e87932121ec79aed95635f418036fae54900f6f6dc2631",
+    "src/rag/preflight.py": "3492206f95882051c26a19d4924578fd19a2ddc8039c8cd9b3fb7f349fde9607",
+    "src/rag/projection.py": "c3f8341d20a3f89022f8681208935bbb53cc661b8c6a402c7d6f842a05b376f4",
+    "src/rag/repository.py": "a3129f26b626aa7305005cc89b6e5a755074671096dc4f03416e769f6e893c39",
+    "migrations/0001_memory_identity.sql": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664",
+    "migrations/0002_memory_repository.sql": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b",
+    "migrations/0003_memory_services.sql": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622",
+    "migrations/0004_rag_lexical.sql": "bfe9abf4e4fac0888322c6734e3e87631035417bd5aeb56533f2a5fa0a794ee3"
+  },
+  "lexical_live_gate": true
+}

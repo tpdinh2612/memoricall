@@ -1,0 +1,30 @@
+{
+  "timestamp_utc": "2026-11-03T12:08:33.192186+00:00",
+  "application": "Visual Studio Code",
+  "extension": "ckolkman.vscode-postgres",
+  "file": "docs/rag/R2_DEMO.sql",
+  "database": "telesale_memory",
+  "operation": "F5 Run Query; SELECT only",
+  "observed_result_groups": [
+    {
+      "rows": 1,
+      "table": "rag.corpora",
+      "status": "lexical_ready"
+    },
+    {
+      "rows": 14,
+      "table": "rag.documents"
+    },
+    {
+      "rows": 97,
+      "table": "rag.chunks"
+    },
+    {
+      "rows": 1,
+      "retrieval_chunks": 97,
+      "projected_parents": 91
+    }
+  ],
+  "observed_notification": "Query completed in 0.031 sec.",
+  "columns_exported": "ID/hash/source path/token_count/disclosure/source spans; no raw internal or customer text"
+}

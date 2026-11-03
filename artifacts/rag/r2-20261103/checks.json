@@ -1,0 +1,223 @@
+{
+  "stage": "R2",
+  "timestamp_utc": "2026-11-03T12:11:22.717894+00:00",
+  "checks": [
+    {
+      "command": [
+        "-m",
+        "ruff",
+        "check",
+        "src/rag",
+        "scripts/rag_cli.py",
+        "scripts/rag_r2_demo.py",
+        "tests/rag",
+        "tests/test_memory_migrations.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "src/rag",
+        "scripts/rag_cli.py",
+        "scripts/rag_r2_demo.py",
+        "tests/rag",
+        "tests/test_memory_migrations.py"
+      ],
+      "exit_code": 0,
+      "stdout": "18 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "pyright",
+        "src/rag",
+        "scripts/rag_cli.py",
+        "scripts/rag_r2_demo.py"
+      ],
+      "exit_code": 0,
+      "stdout": "0 errors, 0 warnings, 0 informations",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "scripts/rag_validation_manifest.py"
+      ],
+      "exit_code": 0,
+      "stdout": "manifest verified: development=40 validation=20, six strata, public labeled QA",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "--cache-dir",
+        ".uv-cache",
+        "lock",
+        "--check",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Resolved 59 packages in 25ms"
+    },
+    {
+      "command": [
+        "uv",
+        "--cache-dir",
+        ".uv-cache",
+        "pip",
+        "check",
+        "--python",
+        ".venv/Scripts/python.exe"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checked 58 packages in 5ms\nAll installed packages are compatible"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--quiet",
+        "HEAD",
+        "--",
+        "policy",
+        "rag",
+        "catalog",
+        "data/btc",
+        "eval/mock_tools.py",
+        "src/agent",
+        "src/tools",
+        "src/contracts",
+        "src/memory",
+        "artifacts/rag/r0-20261103",
+        "artifacts/rag/r1-20261103",
+        "migrations/0001_memory_identity.sql",
+        "migrations/0002_memory_repository.sql",
+        "migrations/0003_memory_services.sql"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/rag_r2_verify.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/rag_r2_verify.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "pyright",
+        "scripts/rag_r2_verify.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "71",
+    "time": "22.223",
+    "timestamp": "2026-11-03T19:10:18.458107+07:00",
+    "hostname": "LAPTOP-KK8MFA6C"
+  },
+  "junit_sha256": "f96a488b21c9eec96a5d7ded638e9d72f95c1f41601c445399872040c3f8698c",
+  "test_command": {
+    "args": [
+      "-m",
+      "pytest",
+      "tests/rag",
+      "tests/test_memory_migrations.py",
+      "-q",
+      "--basetemp",
+      ".pytest-tmp-r2-final-852a7306ba8f4baa86c6997e389c517d",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=reports/rag/r2/final-tests.xml"
+    ],
+    "exit_code": 0,
+    "database_ownership": "UUID databases created and dropped by tests; parent regression DB owned by scripts/rag_r2_verify.py"
+  },
+  "model_cache_hashes": {
+    "config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+    "model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+    "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+  },
+  "model_downloaded": false,
+  "model_forward_used": false,
+  "r0_source_contract_migration_drift": {
+    "corpus_files": [],
+    "contract_files": [],
+    "migration_files": []
+  },
+  "r1_historical_manifest_sha256": "16fa1324147e605a26a030125fb01327a9d95e88319b0b1b1b08a3963edaff23",
+  "r1_corpus_version": "3519837da23cd58e2a0a468659f05b9fb877054d97b1819e2d54ea70546cc5e3",
+  "r2_corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+  "config_lock_split_targets_sha256": {
+    "config/rag.toml": "c02eb57097124987318f0bf9830dd3846f9acfec5e53307f22ecc1f41cd56612",
+    "uv.lock": "392e50dc4d8b3d56df64e6e7c4d7333420af5bc1b5bc4fab6881a8ef219c7e96",
+    "requirements/rag-win-py312.lock": "d5e3c8614cc8866cd42709aafaf1c33788c93c0b4a8f9a3ad84bdd95ed195051",
+    "docs/rag/validation_manifest.json": "05a6f1ba574bf63fe0f5cf655ad0fe56f8a45f2bfc8e1005012304ce6d396f85",
+    "docs/rag/acceptance.toml": "18f8a9071b714ea0534663451b8eae638206c0a38463933fc1bca3c8761eefdd"
+  },
+  "lexical_live_gate": true,
+  "dense_ready": false,
+  "agent_used": false,
+  "quality_benchmark_run": false,
+  "known_failed_attempts": [
+    "Sandbox pytest WinError 5 on fresh basetemp; not counted as pass",
+    "Development run: 3 failed/64 passed (UUID sentinel fixture and DB/Python path collation); corrected then final suite passed",
+    "Initial pyright on demo helper found optional fetchone type; fixed and rerun",
+    "First lint on verify runner found E501 long report string; split string and rerun passed"
+  ],
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.7",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 16,
+    "ram_total_bytes": 16786550784,
+    "embedding_device": "not_used",
+    "tokenizer_backend": "transformers_real_cached_tokenizer"
+  },
+  "final_source_matches_live_snapshot": true,
+  "reproducible_runner": "scripts/rag_r2_verify.py"
+}
