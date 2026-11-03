@@ -1,0 +1,295 @@
+{
+  "chunks": [
+    {
+      "chunk_id": "KM-06",
+      "content_hash": "c9775cd44295b65cfb7633609aab67940d5abd5a4ddd42dad1c577bd5f2eef5e",
+      "tokens": 148
+    }
+  ],
+  "evidence": [
+    {
+      "chunk_id": "KM-06",
+      "disclosure": "policy_projection",
+      "policy_version": null,
+      "projection_ref": "source-projection/1:btc-source-review/1:60ea50ac3673928aaf36af16d79a34d344d40f6df699c06943b47279e8ebf2a1:b842885acc079ebf1fa3319fd5bde147038672d381eb579a0ff6cb1ece85fd00",
+      "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "source_path": "policy/dieu-khoan-khuyen-mai.md",
+      "text": "# \u0110i\u1ec1u kho\u1ea3n & \u0111i\u1ec1u ki\u1ec7n khuy\u1ebfn m\u00e3i \u2014 Shop BTC (hi\u1ec7u l\u1ef1c t\u1eeb 01/10/2026)\n\nT\u00e0i li\u1ec7u n\u00e0y quy \u0111\u1ecbnh c\u00e1ch \u00e1p d\u1ee5ng c\u00e1c ch\u01b0\u01a1ng tr\u00ecnh trong `catalog/promotions.json`. Khi t\u00e0i li\u1ec7u v\u00e0 file promotions kh\u00e1c nhau v\u1ec1 ng\u00e0y/s\u1ed1 ti\u1ec1n, **file promotions.json l\u00e0 ngu\u1ed3n \u01b0u ti\u00ean**; t\u00e0i li\u1ec7u n\u00e0y quy \u0111\u1ecbnh *c\u00e1ch \u00e1p d\u1ee5ng*.\n\n## [KM-06] Th\u1ea9m quy\u1ec1n gi\u1ea3m gi\u00e1\nNh\u00e2n vi\u00ean/agent **kh\u00f4ng \u0111\u01b0\u1ee3c t\u1ef1 gi\u1ea3m gi\u00e1** ngo\u00e0i c\u00e1c ch\u01b0\u01a1ng tr\u00ecnh \u0111\u00e3 c\u00f4ng b\u1ed1.\nY\u00eau c\u1ea7u gi\u1ea3m th\u00eam cho \u0111\u01a1n s\u1ed1 l\u01b0\u1ee3ng l\u1edbn (t\u1eeb 3 s\u1ea3n ph\u1ea9m c\u00f9ng lo\u1ea1i) ph\u1ea3i chuy\u1ec3n cho qu\u1ea3n l\u00fd duy\u1ec7t; agent kh\u00f4ng h\u1ee9a m\u1ee9c gi\u1ea3m."
+    }
+  ],
+  "metadata": {
+    "disclosure": "policy_projection",
+    "effective_from": "2026-10-01",
+    "family": "promotions",
+    "order_exceptions": [],
+    "order_from": null,
+    "order_until": null,
+    "policy_version": null,
+    "provenance": [
+      {
+        "field": "family",
+        "rule": "reviewed_source",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 3199,
+            "byte_start": 2741,
+            "line_end": 22,
+            "line_start": 20,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      },
+      {
+        "field": "policy_version",
+        "rule": "reviewed_source",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 3199,
+            "byte_start": 2741,
+            "line_end": 22,
+            "line_start": 20,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      },
+      {
+        "field": "disclosure",
+        "rule": "reviewed_source",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 3199,
+            "byte_start": 2741,
+            "line_end": 22,
+            "line_start": 20,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      },
+      {
+        "field": "order_from",
+        "rule": "not_declared",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 3199,
+            "byte_start": 2741,
+            "line_end": 22,
+            "line_start": 20,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      },
+      {
+        "field": "order_until",
+        "rule": "not_declared",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 3199,
+            "byte_start": 2741,
+            "line_end": 22,
+            "line_start": 20,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      },
+      {
+        "field": "effective_from",
+        "rule": "reviewed_source",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 669,
+            "byte_start": 472,
+            "line_end": 8,
+            "line_start": 6,
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "source_path": "policy/changelog.md"
+          }
+        ]
+      },
+      {
+        "field": "publish_from",
+        "rule": "not_declared",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 3199,
+            "byte_start": 2741,
+            "line_end": 22,
+            "line_start": 20,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      },
+      {
+        "field": "related_parents",
+        "rule": "reviewed_source",
+        "sources": [
+          {
+            "byte_end": 669,
+            "byte_start": 472,
+            "line_end": 8,
+            "line_start": 6,
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "source_path": "policy/changelog.md"
+          }
+        ]
+      },
+      {
+        "field": "temporal_rules",
+        "rule": "reviewed_source",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 806,
+            "byte_start": 363,
+            "line_end": 7,
+            "line_start": 5,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 1068,
+            "byte_start": 806,
+            "line_end": 10,
+            "line_start": 8,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      },
+      {
+        "field": "order_exceptions",
+        "rule": "not_declared",
+        "sources": [
+          {
+            "byte_end": 363,
+            "byte_start": 0,
+            "line_end": 4,
+            "line_start": 1,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          },
+          {
+            "byte_end": 3199,
+            "byte_start": 2741,
+            "line_end": 22,
+            "line_start": 20,
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md"
+          }
+        ]
+      }
+    ],
+    "publish_from": null,
+    "related_parents": [
+      "CL-02"
+    ],
+    "revision": "btc-source-review/1:60ea50ac3673928aaf36af16d79a34d344d40f6df699c06943b47279e8ebf2a1",
+    "temporal_rules": [
+      "promotion_dates_and_amounts_require_catalog",
+      "no_disclosure_before_program_start"
+    ]
+  },
+  "parent_chunk_id": "KM-06",
+  "projection_sources": [
+    {
+      "byte_end": 363,
+      "byte_start": 0,
+      "line_end": 4,
+      "line_start": 1,
+      "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "source_path": "policy/dieu-khoan-khuyen-mai.md"
+    },
+    {
+      "byte_end": 2892,
+      "byte_start": 2793,
+      "line_end": 21,
+      "line_start": 21,
+      "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "source_path": "policy/dieu-khoan-khuyen-mai.md"
+    },
+    {
+      "byte_end": 3197,
+      "byte_start": 3036,
+      "line_end": 21,
+      "line_start": 21,
+      "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "source_path": "policy/dieu-khoan-khuyen-mai.md"
+    }
+  ],
+  "source": {
+    "byte_end": 3199,
+    "byte_start": 2741,
+    "line_end": 22,
+    "line_start": 20,
+    "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+    "source_path": "policy/dieu-khoan-khuyen-mai.md"
+  }
+}

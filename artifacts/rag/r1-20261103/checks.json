@@ -1,0 +1,189 @@
+{
+  "stage": "R1",
+  "timestamp_utc": "2026-11-03T11:35:51.152539+00:00",
+  "branch": "feat/rag-pipeline",
+  "head": "8fe93f6b3c785fcd776034e68fbbbb0ca716d061",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "checks": [
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe -m ruff check src/rag scripts/rag_cli.py tests/rag",
+      "exit_code": 0,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe -m ruff format --check src/rag scripts/rag_cli.py tests/rag",
+      "exit_code": 0,
+      "stdout": "13 files already formatted",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe -m pyright src/rag scripts/rag_cli.py",
+      "exit_code": 0,
+      "stdout": "0 errors, 0 warnings, 0 informations",
+      "stderr": ""
+    },
+    {
+      "command": "uv --cache-dir .uv-cache lock --check --offline",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Resolved 59 packages in 1ms"
+    },
+    {
+      "command": "uv --cache-dir .uv-cache pip check --python D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Checked 58 packages in 2ms\nAll installed packages are compatible"
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --quiet HEAD -- policy rag catalog data/btc eval/mock_tools.py migrations src/agent src/tools src/contracts",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe scripts/rag_validation_manifest.py",
+      "exit_code": 0,
+      "stdout": "manifest verified: development=40 validation=20, six strata, public labeled QA",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe scripts/rag_cli.py ingest --dry-run --output D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\artifacts\\rag\\r1-20261103\\manifest.json",
+      "exit_code": 0,
+      "elapsed_ms": 5476.53210000135,
+      "output_file": "artifacts/rag/r1-20261103/manifest.json",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe scripts/rag_cli.py ingest --dry-run --output D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\reports\\rag\\r1-final\\manifest-repeat.json",
+      "exit_code": 0,
+      "elapsed_ms": 5469.881600001827,
+      "output_file": "reports/rag/r1-final/manifest-repeat.json",
+      "stderr": ""
+    },
+    {
+      "command": "D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\.venv\\Scripts\\python.exe scripts/rag_cli.py ingest --dry-run --output D:\\Sudo\\FinalProject\\Call-Center-E-commerce-Telesale\\reports\\rag\\r1-final\\demo-full.json --demo KM-06",
+      "exit_code": 0,
+      "elapsed_ms": 5505.435499999294,
+      "output_file": "reports/rag/r1-final/demo-full.json",
+      "stderr": ""
+    }
+  ],
+  "unit_and_real_tokenizer_tests": {
+    "tests": 54,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "sha256": "3c3bfb568c430ac1a6f4065ed2cc9f7063c7081977893d8d15b58b160406bbfe",
+    "seconds": 7.611
+  },
+  "test_command": ".venv/Scripts/python.exe -m pytest tests/rag -q --basetemp <fresh-repo-directory> -p no:cacheprovider --junitxml=reports/rag/r1-final/tests-passed.xml",
+  "test_backend": "real cached tokenizer; synthetic negative fixtures + actual policy snapshot; no fake tokenizer",
+  "initial_r0_verification": {
+    "all_baseline_file_hashes_matched_before_R1": true,
+    "all_six_cached_model_file_hashes_matched_before_R1": true,
+    "model_downloaded": false,
+    "model_forward_run": false
+  },
+  "current_r0_drift": {
+    "corpus_files": [],
+    "contract_files": [],
+    "migration_files": [],
+    "r0_files": [
+      "scripts/rag_cli.py"
+    ]
+  },
+  "reproducibility": {
+    "independent_process_manifests_byte_equal": true,
+    "manifest_file_sha256": "16fa1324147e605a26a030125fb01327a9d95e88319b0b1b1b08a3963edaff23"
+  },
+  "corpus_version": "3519837da23cd58e2a0a468659f05b9fb877054d97b1819e2d54ea70546cc5e3",
+  "config_hash": "51e3d9e239d9d4b815acfb14c25d76773070ce32655bc99c0c127a93f649faf9",
+  "counts": {
+    "audit_only_parents": 8,
+    "child_chunks": 7,
+    "files": 14,
+    "parents": 99,
+    "projected_parents": 91,
+    "retrieval_chunks": 97,
+    "split_parents": 1,
+    "unsplit_parents": 90,
+    "whole_parent_chunks": 90
+  },
+  "tokens": {
+    "body_overlap_target": 32,
+    "child_inputs": {
+      "count": 7,
+      "max": 224,
+      "min": 216,
+      "p50": 222,
+      "p95": 223,
+      "total": 1542
+    },
+    "child_target": 256,
+    "hard_limit": 512,
+    "includes": "passage prefix + header + heading + body + special tokens",
+    "retrieval_inputs": {
+      "count": 97,
+      "max": 286,
+      "min": 59,
+      "p50": 141,
+      "p95": 223,
+      "total": 14191
+    },
+    "safe_parent_inputs": {
+      "count": 91,
+      "max": 516,
+      "min": 59,
+      "p50": 138,
+      "p95": 221,
+      "total": 13165
+    },
+    "truncation": false,
+    "whole_parent_inputs": {
+      "count": 90,
+      "max": 286,
+      "min": 59,
+      "p50": 136,
+      "p95": 203,
+      "total": 12649
+    }
+  },
+  "tokenizer": {
+    "backend": "transformers_real_cached_tokenizer",
+    "files": {
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "special_tokens_map.json": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7",
+      "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "tokenizer_config.json": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+    },
+    "id": "intfloat/multilingual-e5-small",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+  },
+  "diagnostics": {
+    "database_used": false,
+    "evaluation_questions_used": 0,
+    "model_forward_used": false,
+    "raw_text_exported": false,
+    "target_exceptions": [],
+    "unclassified": []
+  },
+  "scope": {
+    "database": "not_run_R1",
+    "model_forward": "not_run_R1",
+    "retrieval": "not_implemented",
+    "generation": "not_run",
+    "agent": "not_run",
+    "evaluation_questions": 0,
+    "R2": "not_started"
+  },
+  "known_execution_issue": "First sandbox pytest run failed with WinError 5 on new basetemp; authorized rerun outside sandbox used fresh temp directories. Intermediate assertion failures fixed; final JUnit is separate.",
+  "gate_r1": true
+}

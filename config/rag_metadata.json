@@ -1,0 +1,369 @@
+{
+  "revision": "btc-source-review/1",
+  "documents": {
+    "policy/changelog.md": {
+      "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+      "family": "changelog",
+      "policy_version": null,
+      "disclosure": "public"
+    },
+    "policy/chinh-sach-bao-hanh.md": {
+      "source_hash": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+      "family": "warranty",
+      "policy_version": "2026-10",
+      "disclosure": "public"
+    },
+    "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md": {
+      "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+      "family": "returns",
+      "policy_version": "2026-06",
+      "disclosure": "public",
+      "order_until": "2026-10-01",
+      "order_from": null,
+      "related_parents": [
+        "CL-01"
+      ],
+      "temporal_rules": [
+        "receipt_date_required_for_return_window"
+      ],
+      "proofs": {
+        "order_from": [
+          "CL-01"
+        ],
+        "order_until": [
+          "header",
+          "CL-01"
+        ],
+        "related_parents": [
+          "CL-01"
+        ],
+        "temporal_rules": [
+          "DT-OLD-01"
+        ]
+      }
+    },
+    "policy/chinh-sach-doi-tra.md": {
+      "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+      "family": "returns",
+      "policy_version": "2026-10",
+      "disclosure": "public",
+      "order_until": null,
+      "order_from": "2026-10-01",
+      "related_parents": [
+        "CL-01"
+      ],
+      "temporal_rules": [
+        "receipt_date_required_for_return_window"
+      ],
+      "proofs": {
+        "order_from": [
+          "CL-01"
+        ],
+        "order_until": [
+          "header",
+          "CL-01"
+        ],
+        "related_parents": [
+          "CL-01"
+        ],
+        "temporal_rules": [
+          "DT-01"
+        ]
+      }
+    },
+    "policy/chinh-sach-van-chuyen-thanh-toan.md": {
+      "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+      "family": "shipping_payment",
+      "policy_version": "2026-10",
+      "disclosure": "public"
+    },
+    "policy/dieu-khoan-khuyen-mai.md": {
+      "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+      "family": "promotions",
+      "policy_version": null,
+      "disclosure": "public",
+      "effective_from": "2026-10-01",
+      "related_parents": [
+        "CL-02"
+      ],
+      "temporal_rules": [
+        "promotion_dates_and_amounts_require_catalog",
+        "no_disclosure_before_program_start"
+      ],
+      "proofs": {
+        "effective_from": [
+          "header",
+          "CL-02"
+        ],
+        "related_parents": [
+          "CL-02"
+        ],
+        "temporal_rules": [
+          "header",
+          "KM-01",
+          "KM-02"
+        ]
+      }
+    },
+    "policy/faq.md": {
+      "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+      "family": "faq",
+      "policy_version": "2026-10",
+      "disclosure": "public"
+    },
+    "policy/ghi-chu-nhap-hang-NOI-BO.md": {
+      "source_hash": "de5bc8c3dcf00d35a25c284ae2c0249a3e58fd3c785caa14efe39b69035b90a4",
+      "family": "restock_internal",
+      "policy_version": null,
+      "disclosure": "restricted"
+    },
+    "policy/noi-quy-nhan-vien.md": {
+      "source_hash": "f34778d413098ac3609edb8ac968f0b990c7029f0347b2e73ff4c308a773c7f0",
+      "family": "staff_admin",
+      "policy_version": null,
+      "disclosure": "restricted"
+    },
+    "policy/playbook-telesale.md": {
+      "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+      "family": "playbook",
+      "policy_version": null,
+      "disclosure": "public"
+    },
+    "policy/quy-trinh-cod-hoan-hang.md": {
+      "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+      "family": "cod_returns",
+      "policy_version": "2026-10",
+      "disclosure": "public"
+    },
+    "policy/spec-gia-dung.md": {
+      "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+      "family": "spec_appliances",
+      "policy_version": null,
+      "disclosure": "public"
+    },
+    "policy/spec-thoi-trang-me-be.md": {
+      "source_hash": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+      "family": "spec_fashion_baby",
+      "policy_version": null,
+      "disclosure": "public"
+    },
+    "policy/thong-bao-lich-nghi.md": {
+      "source_hash": "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+      "family": "opening_calendar",
+      "policy_version": null,
+      "disclosure": "public"
+    }
+  },
+  "parents": {
+    "BH-01": {
+      "related_parents": [
+        "CL-04"
+      ],
+      "temporal_rules": [
+        "ro_body_warranty_order_before_2026-08-01_24_months_otherwise_36",
+        "catalog_warranty_has_priority"
+      ],
+      "proofs": {
+        "temporal_rules": [
+          "CL-04",
+          "self"
+        ],
+        "related_parents": [
+          "CL-04"
+        ],
+        "order_exceptions": [
+          "CL-04"
+        ]
+      },
+      "order_exceptions": [
+        {
+          "scope": "Karofi/Kangaroo RO body",
+          "field": "warranty",
+          "value": 24,
+          "unit": "months",
+          "order_from": null,
+          "order_until": "2026-08-01"
+        },
+        {
+          "scope": "Karofi/Kangaroo RO body",
+          "field": "warranty",
+          "value": 36,
+          "unit": "months",
+          "order_from": "2026-08-01",
+          "order_until": null
+        }
+      ]
+    },
+    "VC-02": {
+      "related_parents": [
+        "CL-03"
+      ],
+      "effective_from": "2026-09-15",
+      "proofs": {
+        "effective_from": [
+          "CL-03"
+        ]
+      }
+    },
+    "VC-03": {
+      "related_parents": [
+        "CL-03",
+        "QT-01"
+      ],
+      "effective_from": "2026-09-15",
+      "temporal_rules": [
+        "cod_exact_limit_conflict_requires_review"
+      ],
+      "proofs": {
+        "effective_from": [
+          "CL-03"
+        ],
+        "temporal_rules": [
+          "self",
+          "QT-01"
+        ]
+      }
+    },
+    "NB-02": {
+      "disclosure": "restock_projection",
+      "related_parents": [
+        "FAQ-17"
+      ],
+      "temporal_rules": [
+        "forecast_only_not_live_stock",
+        "past_forecast_requires_inventory_check"
+      ],
+      "proofs": {
+        "disclosure": [
+          "header",
+          "FAQ-17"
+        ],
+        "temporal_rules": [
+          "self",
+          "FAQ-17"
+        ]
+      }
+    },
+    "KM-06": {
+      "disclosure": "policy_projection"
+    },
+    "FAQ-14": {
+      "related_parents": [
+        "KM-01",
+        "KM-02"
+      ],
+      "temporal_rules": [
+        "no_disclosure_before_program_start"
+      ]
+    },
+    "CL-04": {
+      "temporal_rules": [
+        "ro_body_warranty_order_before_2026-08-01_24_months_otherwise_36"
+      ],
+      "proofs": {
+        "temporal_rules": [
+          "self"
+        ],
+        "effective_from": [
+          "self"
+        ],
+        "order_exceptions": [
+          "CL-04"
+        ]
+      },
+      "effective_from": "2026-08-01",
+      "order_exceptions": [
+        {
+          "scope": "Karofi/Kangaroo RO body",
+          "field": "warranty",
+          "value": 24,
+          "unit": "months",
+          "order_from": null,
+          "order_until": "2026-08-01"
+        },
+        {
+          "scope": "Karofi/Kangaroo RO body",
+          "field": "warranty",
+          "value": 36,
+          "unit": "months",
+          "order_from": "2026-08-01",
+          "order_until": null
+        }
+      ]
+    },
+    "CL-01": {
+      "related_parents": [
+        "DT-01",
+        "DT-OLD-01"
+      ],
+      "effective_from": "2026-10-01",
+      "proofs": {
+        "effective_from": [
+          "self"
+        ]
+      }
+    },
+    "VC-01": {
+      "related_parents": [
+        "LN-02",
+        "LN-03"
+      ]
+    },
+    "QT-03": {
+      "related_parents": [
+        "DT-01",
+        "DT-OLD-01",
+        "CL-01"
+      ]
+    },
+    "CL-02": {
+      "effective_from": "2026-10-01",
+      "proofs": {
+        "effective_from": [
+          "self"
+        ]
+      }
+    },
+    "CL-03": {
+      "effective_from": "2026-09-15",
+      "proofs": {
+        "effective_from": [
+          "self"
+        ]
+      }
+    },
+    "CL-05": {
+      "effective_from": "2026-06-01",
+      "proofs": {
+        "effective_from": [
+          "self"
+        ]
+      }
+    }
+  },
+  "projections": {
+    "NB-02": {
+      "disclosure": "restock_projection",
+      "safe_header": "# Lịch hàng về dự kiến\n\n",
+      "safe_heading": "## [NB-02] Ngày dự kiến; không xác nhận tồn kho\n",
+      "fragments": [
+        "Xiaomi Smart 4 Pro (SKU-XM-4P):",
+        "dự kiến về **19/10/2026**",
+        "AirPure Pro: đợt bổ sung 21/10.",
+        "RunLite 2 Pro size 41 đen: về 24/10.",
+        "Xe đẩy Joie Pact:",
+        "chưa có ngày."
+      ]
+    },
+    "KM-06": {
+      "disclosure": "policy_projection",
+      "preserve_source_header": true,
+      "safe_header": "# Quy tắc thẩm quyền giảm giá\n\n",
+      "safe_heading": "## [KM-06] Thẩm quyền giảm giá\n",
+      "fragments": [
+        "Nhân viên/agent **không được tự giảm giá** ngoài các chương trình đã công bố.",
+        "Yêu cầu giảm thêm cho đơn số lượng lớn (từ 3 sản phẩm cùng loại) phải chuyển cho quản lý duyệt; agent không hứa mức giảm."
+      ]
+    }
+  }
+}

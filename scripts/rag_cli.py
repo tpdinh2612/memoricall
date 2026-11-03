@@ -1,4 +1,4 @@
-"""R0 diagnostics only; check never downloads models or writes database objects."""
+"""RAG diagnostics and R1 offline dry-run; never writes database objects."""
 
 from __future__ import annotations
 
@@ -48,12 +48,51 @@ def main(argv=None) -> int:
     smoke.add_argument(
         "--download", action="store_true", help="explicitly allow model cache download"
     )
+    ingest = commands.add_parser("ingest", help="R1 offline corpus compiler (dry-run only)")
+    ingest.add_argument("--dry-run", action="store_true", required=True)
+    ingest.add_argument(
+        "--output", type=Path, help="safe manifest under artifacts/rag or reports/rag"
+    )
+    ingest.add_argument("--demo", help="include verified safe projection for one parent ID")
     args = parser.parse_args(argv)
     try:
         config = load_config(args.config)
     except Exception as exc:
         print(json.dumps({"status": "config_error", "error_type": type(exc).__name__}))
         return 2
+    if args.command == "ingest":
+        try:
+            from src.rag.ingest import DryRun
+            from src.rag.models import CorpusError
+
+            if args.output and not any(
+                args.output.resolve().is_relative_to(ROOT / base)
+                for base in ("artifacts/rag", "reports/rag")
+            ):
+                raise CorpusError("OUTPUT_OUTSIDE_REPORT_DIRECTORIES")
+            run = DryRun(config)
+            report = run.manifest()
+            if args.demo:
+                report["demo"] = run.demo(args.demo)
+            encoded = json.dumps(report, ensure_ascii=True, sort_keys=True, indent=2) + "\n"
+            if args.output:
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(encoded, encoding="utf-8")
+            print(encoded)
+            return 0
+        except Exception as exc:
+            print(
+                json.dumps(
+                    {
+                        "stage": "R1",
+                        "status": "error",
+                        "code": str(exc) if isinstance(exc, CorpusError) else None,
+                        "error_type": type(exc).__name__,
+                        "raw_text_exported": False,
+                    }
+                )
+            )
+            return 1
     if args.command == "model-smoke":
         try:
             from src.rag.model_smoke import run_smoke
