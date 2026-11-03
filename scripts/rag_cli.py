@@ -49,6 +49,9 @@ def main(argv=None) -> int:
         "--download", action="store_true", help="explicitly allow model cache download"
     )
     commands.add_parser("migrate", help="apply existing checksummed additive migration runner")
+    search = commands.add_parser("search", help="R4 request JSON -> result and filtered model_view")
+    search.add_argument("request", type=Path)
+    search.add_argument("--audit", action="store_true", help="include local ID/hash/rank audit")
     verify = commands.add_parser(
         "verify-dense", help="read DB and recompute all vectors with real cached E5"
     )
@@ -80,6 +83,28 @@ def main(argv=None) -> int:
     except Exception as exc:
         print(json.dumps({"status": "config_error", "error_type": type(exc).__name__}))
         return 2
+    if args.command == "search":
+        try:
+            from src.contracts.knowledge import KnowledgeRequest
+            from src.rag.service import KnowledgeService
+
+            request = KnowledgeRequest.model_validate_json(args.request.read_text("utf-8"))
+            with KnowledgeService(config) as service:
+                result = service.search(request)
+                report = {
+                    "result": result.model_dump(mode="json"),
+                    "model_view": result.model_view(),
+                    "answer_generated": False,
+                    "status": service.last_trace.get("status"),
+                }
+                if args.audit:
+                    report["local_audit"] = service.last_trace
+                print(json.dumps(report, ensure_ascii=True, indent=2))
+                return 1 if "OPERATIONAL_ERROR" in result.warnings else 0
+        except Exception:
+            # Validation errors may contain input: never export raw exception details.
+            print(json.dumps({"status": "error", "code": "INVALID_REQUEST_OR_SERVICE_CONFIG"}))
+            return 2
     if args.command in ("migrate", "query", "verify-dense"):
         try:
             from src.rag.repository import RagRepository, database_url

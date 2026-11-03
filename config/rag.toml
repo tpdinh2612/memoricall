@@ -41,3 +41,10 @@ reranker = false
 [answer]
 provider = "unconfigured"
 
+[service]
+# R4 evidence selection, not R5 ranking optimization. No automatic fallback.
+mode = "dense"
+deadline_ms = 45000
+expanded_candidate_count = 60
+policy_revision = "conservative-evidence/1"
+

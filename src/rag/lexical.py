@@ -56,12 +56,18 @@ class BM25Snapshot:
         )
 
     def search(self, query: str, top_k: int = 5) -> dict:
+        if not 1 <= top_k <= 10:
+            raise CorpusError("INVALID_TOP_K")
+        result = self.candidates(query)
+        result["hits"] = result["hits"][:top_k]
+        return result
+
+    def candidates(self, query: str) -> dict:
+        """Full original ranking for R4 candidate replenishment; no second retriever."""
         from time import perf_counter
 
         from src.memory.privacy import require_safe
 
-        if not 1 <= top_k <= 10:
-            raise CorpusError("INVALID_TOP_K")
         require_safe([query])
         started = perf_counter()
         scores = self.index.get_scores(tokenize(query))
@@ -86,8 +92,6 @@ class BM25Snapshot:
                 }
                 | {"score": float(score)}
             )
-            if len(hits) == top_k:
-                break
         return {
             "backend": "postgresql_snapshot_bm25",
             "corpus_version": self.cache_key[0],

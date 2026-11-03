@@ -94,6 +94,13 @@ class AnswerConfig(Settings):
     provider: Literal["unconfigured"]
 
 
+class ServiceConfig(Settings):
+    mode: Literal["dense", "bm25"] = "dense"
+    deadline_ms: int = Field(default=45000, ge=1, le=120000)
+    expanded_candidate_count: int = Field(default=60, ge=10, le=1000)
+    policy_revision: Literal["conservative-evidence/1"] = "conservative-evidence/1"
+
+
 class RagConfig(Settings):
     schema_version: Literal["rag-config/1.0"]
     corpus_dir: Literal["policy"]
@@ -101,6 +108,13 @@ class RagConfig(Settings):
     embedding: EmbeddingConfig
     retrieval: RetrievalConfig
     answer: AnswerConfig
+    service: ServiceConfig = Field(default_factory=ServiceConfig)
+
+    @model_validator(mode="after")
+    def service_budgets(self):
+        if self.service.expanded_candidate_count < self.retrieval.candidate_count:
+            raise ValueError("EXPANDED_CANDIDATE_BUDGET_TOO_SMALL")
+        return self
 
     @property
     def config_hash(self) -> str:
