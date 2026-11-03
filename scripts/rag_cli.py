@@ -1,4 +1,4 @@
-"""RAG diagnostics and R1 offline dry-run; never writes database objects."""
+"""RAG diagnostics, shared corpus compiler, transactional ingest and lexical search."""
 
 from __future__ import annotations
 
@@ -48,8 +48,15 @@ def main(argv=None) -> int:
     smoke.add_argument(
         "--download", action="store_true", help="explicitly allow model cache download"
     )
-    ingest = commands.add_parser("ingest", help="R1 offline corpus compiler (dry-run only)")
-    ingest.add_argument("--dry-run", action="store_true", required=True)
+    commands.add_parser("migrate", help="apply existing checksummed additive migration runner")
+    query = commands.add_parser("query", help="BM25 on PostgreSQL snapshot; no answer generation")
+    query.add_argument("text")
+    query.add_argument("--top-k", type=int, default=5)
+    query.add_argument("--corpus-version", help="explicit immutable historical snapshot")
+    ingest = commands.add_parser(
+        "ingest", help="compile policy and activate PostgreSQL lexical corpus"
+    )
+    ingest.add_argument("--dry-run", action="store_true")
     ingest.add_argument(
         "--output", type=Path, help="safe manifest under artifacts/rag or reports/rag"
     )
@@ -60,6 +67,37 @@ def main(argv=None) -> int:
     except Exception as exc:
         print(json.dumps({"status": "config_error", "error_type": type(exc).__name__}))
         return 2
+    if args.command in ("migrate", "query"):
+        try:
+            from src.rag.repository import RagRepository, database_url
+
+            dsn = database_url(config)
+            if args.command == "migrate":
+                from src.memory.database import migrate
+
+                migrate(dsn)
+                report = {"status": "ok", "migration_runner": "src.memory.database.migrate"}
+            else:
+                from src.rag.lexical import BM25Snapshot
+
+                snapshot = RagRepository(dsn, config).snapshot(args.corpus_version)
+                report = BM25Snapshot(snapshot).search(args.text, args.top_k)
+            print(json.dumps(report, ensure_ascii=True, indent=2))
+            return 0
+        except Exception as exc:
+            from src.rag.models import CorpusError
+
+            print(
+                json.dumps(
+                    {
+                        "stage": "R2",
+                        "status": "error",
+                        "code": str(exc) if isinstance(exc, CorpusError) else None,
+                        "error_type": type(exc).__name__,
+                    }
+                )
+            )
+            return 1
     if args.command == "ingest":
         try:
             from src.rag.ingest import DryRun
@@ -74,6 +112,12 @@ def main(argv=None) -> int:
             report = run.manifest()
             if args.demo:
                 report["demo"] = run.demo(args.demo)
+            if not args.dry_run:
+                from src.rag.repository import RagRepository, database_url
+
+                if args.demo:
+                    raise CorpusError("DEMO_REQUIRES_DRY_RUN")
+                report = RagRepository(database_url(config), config).ingest(run)
             encoded = json.dumps(report, ensure_ascii=True, sort_keys=True, indent=2) + "\n"
             if args.output:
                 args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -84,7 +128,7 @@ def main(argv=None) -> int:
             print(
                 json.dumps(
                     {
-                        "stage": "R1",
+                        "stage": "R1" if args.dry_run else "R2",
                         "status": "error",
                         "code": str(exc) if isinstance(exc, CorpusError) else None,
                         "error_type": type(exc).__name__,

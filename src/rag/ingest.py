@@ -1,8 +1,9 @@
-"""R1 dry-run compiler only. No database, embeddings, retrieval or QA input."""
+"""Shared R1 compiler and verified safe payload for transactional R2 ingest."""
 
 from __future__ import annotations
 
 import hashlib
+import json
 from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
@@ -46,6 +47,7 @@ class DryRun:
     ):
         self.config = config
         self.root = root
+        self.metadata_path = metadata_path
         self.parents = read_corpus(root)
         self.registry = MetadataRegistry(self.parents, metadata_path)
         # Validate all metadata before loading optional dependencies.
@@ -67,6 +69,67 @@ class DryRun:
         # Revalidate every source at the end: don't publish a partially changed snapshot.
         if read_corpus(root) != self.parents:
             raise CorpusError("SOURCE_CHANGED_DURING_DRY_RUN")
+
+    def verify_sources(self) -> None:
+        if read_corpus(self.root) != self.parents:
+            raise CorpusError("SOURCE_CHANGED_DURING_INGEST")
+        fresh = MetadataRegistry(self.parents, self.metadata_path)
+        if fresh.rules_hash != self.registry.rules_hash:
+            raise CorpusError("METADATA_CHANGED_DURING_INGEST")
+
+    def database_snapshot(self) -> dict:
+        from src.rag.lexical import lexical_config
+
+        self.verify_sources()
+        rows = []
+        parents = {p.parent_chunk_id: p for p in self.parents}
+        for chunk in self.chunks:
+            parent = parents[chunk.parent_chunk_id]
+            evidence = model_evidence(
+                self.root,
+                parent,
+                self.registry,
+                self.projections[chunk.parent_chunk_id],
+                chunk=chunk,
+                config=self.config,
+                tokenizer=self.tokenizer,
+            )
+            text = self.config.embedding.passage_prefix + evidence.text
+            if digest(text) != chunk.content_hash:
+                raise CorpusError("VERIFIED_CONTENT_HASH_MISMATCH")
+            rows.append(
+                {
+                    "chunk_id": chunk.chunk_id,
+                    "parent_chunk_id": chunk.parent_chunk_id,
+                    "ordinal": chunk.ordinal,
+                    "source_path": evidence.source_path,
+                    "source_hash": evidence.source_hash,
+                    "retrieval_text": text,
+                    "content_hash": chunk.content_hash,
+                    "projection_hash": chunk.projection_hash,
+                    "token_count": chunk.token_count,
+                    "metadata": asdict(chunk.metadata),
+                    "source_spans": [asdict(s) for s in chunk.sources],
+                }
+            )
+        manifest = self.manifest()
+        lexical = lexical_config()
+        # Match JSONB round trips (tuple -> list), preserving actual safe text.
+        return json.loads(
+            json.dumps(
+                {
+                    "corpus_version": manifest["corpus_version"],
+                    "manifest": manifest,
+                    "lexical_config": lexical,
+                    "lexical_config_hash": digest(lexical),
+                    "documents": [
+                        {"source_path": k, "source_hash": v}
+                        for k, v in sorted(manifest["source_files"].items())
+                    ],
+                    "chunks": sorted(rows, key=lambda r: r["chunk_id"]),
+                }
+            )
+        )
 
     def manifest(self) -> dict:
         sources = {p.span.source_path: p.span.source_hash for p in self.parents}
