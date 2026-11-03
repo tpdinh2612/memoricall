@@ -10,10 +10,13 @@ reports/*local*.json
 reports/*.json
 pytest-cache-files-*/
 .pytest-tmp*/
+.pytest-r0-*/
 .pytest-mem003-sanity-*/
 
 # Rules from ASR evaluation branch
 models/
+reports/rag/
+.cache/rag/
 **/*.parquet
 **/*.tar.gz
 __pycache__/

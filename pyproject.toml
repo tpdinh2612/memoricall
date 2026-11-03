@@ -9,6 +9,26 @@ dependencies = [
   "jsonschema[format]>=4.23,<5",
 ]
 
+[project.optional-dependencies]
+# CPU-only torch wheels are selected by requirements/rag-win-py312.lock.
+# No ASR/NeMo, generation provider, reranker or fuzzy dependency is required.
+rag = [
+  "torch==2.9.0+cpu",
+  "transformers==4.57.1",
+  "safetensors==0.6.2",
+  "pgvector==0.4.1",
+  "rank-bm25==0.2.2",
+  "psutil==7.1.2",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
 [dependency-groups]
 dev = [
     "pyright>=1.1.414",

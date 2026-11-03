@@ -1,0 +1,43 @@
+schema_version = "rag-config/1.0"
+corpus_dir = "policy"
+
+[database]
+dsn_env = "RAG_DATABASE_URL"
+fallback_env = "DATABASE_URL"
+connect_timeout_seconds = 3
+statement_timeout_ms = 3000
+
+[embedding]
+model_id = "intfloat/multilingual-e5-small"
+revision = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+tokenizer_id = "intfloat/multilingual-e5-small"
+tokenizer_revision = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+dimension = 384
+max_input_tokens = 512
+query_prefix = "query: "
+passage_prefix = "passage: "
+pooling = "attention_mask_mean"
+normalization = "l2"
+dtype = "float32"
+device = "cpu"
+batch_size = 1
+threads = 4
+smoke_timeout_seconds = 180
+cache_dir = ".cache/rag/hub"
+
+[retrieval]
+# Preparation only: no retriever/chunker is implemented in R0.
+baseline = "bm25"
+dense = "exact_cosine"
+candidate_count = 20
+top_k = 5
+child_target_tokens = 256
+child_overlap_tokens = 32
+hybrid = false
+fuzzy = false
+reranker = false
+# Abstain threshold deliberately unset until measured on development QA.
+
+[answer]
+provider = "unconfigured"
+
