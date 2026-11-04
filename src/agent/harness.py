@@ -2,16 +2,17 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 from .trace_schema import (
     Claim,
     Latency,
     MemoryWrite,
     Question,
-    TraceConfig,
     ToolCallTrace,
+    TraceConfig,
     TraceLog,
 )
 
@@ -66,15 +67,20 @@ class AgentHarness:
         planner: Callable[[str, dict[str, Any], dict[str, Any]], list[ToolRequest]] | None = None,
         responder: Callable[[str, dict[str, Any], list[dict[str, Any]]], str] | None = None,
         latency_factory: Callable[[], Latency] | None = None,
+        knowledge=None,
+        grounded_responder=None,
     ) -> None:
         self.config = config
+        self.knowledge = knowledge
+        self.grounded_responder = grounded_responder
+        self.last_knowledge_output = None
         self.memory = memory
         self.tools = tools
         self.planner = planner or (lambda _text, _context, _memory: [])
         self.responder = responder or (
-            lambda _text, _context, observations: observations[-1].get("message", "")
-            if observations
-            else ""
+            lambda _text, _context, observations: (
+                observations[-1].get("message", "") if observations else ""
+            )
         )
         self.latency_factory = latency_factory or (lambda: Latency(ttft_ms=0, total_ms=0))
 
@@ -94,7 +100,9 @@ class AgentHarness:
             return {}
         return self.memory.retrieve(perception)
 
-    def plan(self, customer_text: str, context: dict[str, Any], memory: dict[str, Any]) -> list[ToolRequest]:
+    def plan(
+        self, customer_text: str, context: dict[str, Any], memory: dict[str, Any]
+    ) -> list[ToolRequest]:
         """Create validated tool requests for the current turn."""
 
         return self.planner(customer_text, context, memory)
@@ -124,9 +132,7 @@ class AgentHarness:
 
         return self.responder(customer_text, context, observations)
 
-    def remember(
-        self, perception: dict[str, Any], response: str
-    ) -> list[MemoryWrite]:
+    def remember(self, perception: dict[str, Any], response: str) -> list[MemoryWrite]:
         """Persist the turn only in full mode."""
 
         if self.config.mode == TraceConfig.BASELINE_NO_MEMORY or self.memory is None:
@@ -142,6 +148,11 @@ class AgentHarness:
         claims: list[Claim] | None = None,
     ) -> TraceLog:
         """Run one complete turn and return a schema-valid trace record."""
+
+        if self.knowledge is not None:
+            return self._knowledge_turn(
+                turn=turn, customer_text=customer_text, questions=questions, claims=claims
+            )
 
         perception = self.perceive(customer_text)
         memory = self.retrieve(perception)
@@ -162,6 +173,81 @@ class AgentHarness:
             tool_calls=calls,
             latency=self.latency_factory(),
             facts_used=sorted(memory.keys()),
+            memory_writes=writes,
+            customer_input_mode=self.config.customer_input_mode,
+        )
+
+    def run_evidence_turn(self, *, turn: int, customer_text: str, order_id=None, catalog_sku=None):
+        """Explicit evidence-only integration output; never a fabricated agent answer."""
+        from time import monotonic
+
+        if self.knowledge is None:
+            raise RuntimeError("KNOWLEDGE_NOT_CONFIGURED")
+        started = monotonic()
+        perception = self.perceive(customer_text)
+        prepared = self.knowledge.prepare(customer_text, order_id=order_id, catalog_sku=catalog_sku)
+        memory = self.knowledge.safe_memory(self.retrieve(perception))
+        context = {"customer_text": customer_text, "knowledge": prepared["result"].model_view()}
+        requests = self.plan(customer_text, context, memory)
+        observations = [self.knowledge.execute(prepared, r.name, r.args) for r in requests]
+        from .knowledge_responder import GroundedResponder
+
+        responder = self.grounded_responder or GroundedResponder()
+        generation_offset_ms = round((monotonic() - started) * 1000)
+        answer = responder.generate(prepared, observations, memory)
+        sidecar = prepared["sidecar"]
+        sidecar.update(
+            run_id=self.config.run_id,
+            scenario_id=self.config.scenario_id,
+            call=self.config.call,
+            turn=turn,
+            config=self.config.mode.value,
+            answer_mode=answer["mode"],
+            response_status=answer["status"],
+            provider_ttft_ms=answer.get("ttft_ms"),
+            ttft_ms=(
+                generation_offset_ms + answer["ttft_ms"]
+                if answer.get("ttft_ms") is not None
+                else None
+            ),
+            total_ms=round((monotonic() - started) * 1000),
+        )
+        output = {
+            "prepared": prepared,
+            "observations": observations,
+            "answer": answer,
+            "memory": memory,
+            "perception": perception,
+        }
+        self.last_knowledge_output = output
+        return output
+
+    def _knowledge_turn(self, *, turn, customer_text, questions, claims):
+        from .knowledge_responder import KnowledgeTurnIncomplete
+
+        output = self.run_evidence_turn(turn=turn, customer_text=customer_text)
+        answer = output["answer"]
+        if answer["mode"] != "llm_generated":
+            raise KnowledgeTurnIncomplete(answer["status"])
+        writes = self.remember(output["perception"], answer["text"])
+        # Local canonical tool receipts stay in the existing registry/harness
+        # seam. Public knowledge sidecar never contains raw tool args/results.
+        return TraceLog(
+            run_id=self.config.run_id,
+            config=self.config.mode,
+            scenario_id=self.config.scenario_id,
+            call=self.config.call,
+            turn=turn,
+            customer_text=customer_text,
+            agent_text=answer["text"],
+            questions=questions or [],
+            claims=claims or [],
+            tool_calls=[ToolCallTrace(**x) for x in output["prepared"].get("_local_calls", [])],
+            latency=Latency(
+                ttft_ms=output["prepared"]["sidecar"]["ttft_ms"],
+                total_ms=output["prepared"]["sidecar"]["total_ms"],
+            ),
+            facts_used=sorted(output["memory"]),
             memory_writes=writes,
             customer_input_mode=self.config.customer_input_mode,
         )
