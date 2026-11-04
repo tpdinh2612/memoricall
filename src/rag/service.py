@@ -27,6 +27,7 @@ from src.rag.policy import (
     initial_decision,
     scope_supported,
     subject_body,
+    table_claims,
 )
 from src.rag.repository import RagRepository, database_url
 
@@ -126,6 +127,7 @@ class SearchEngine:
             "filtered": [],
             "expansions": [],
             "claim_witnesses": [],
+            "table_witnesses": [],
             "answer_generated": False,
             "external_provider_used": False,
             "qa_labels_used": False,
@@ -163,6 +165,11 @@ class SearchEngine:
             body = subject_body(request.query_redacted, chunks[row["chunk_id"]].body, intent)
             scoped_body = run.projections[parent].heading + body
             claims = covered_facets(body, intent)
+            table = None
+            if intent.topic == "specifications" and "|" in body:
+                table = table_claims(request.query_redacted, body, intent.facets)
+                if table is not None:
+                    claims = set(table["cells"])
             if not claims - covered or len(accepted) >= request.top_k:
                 return
             if set(intent.facets) <= claims and not scope_supported(
@@ -179,6 +186,8 @@ class SearchEngine:
                 trace["filtered"].append({"chunk_id": row["chunk_id"], "code": "unsafe_content"})
                 return
             accepted.append(SafeEvidence.model_validate(item))
+            if table is not None:
+                trace["table_witnesses"].append({"chunk_id": row["chunk_id"], **table})
             seen.add(parent)
             covered.update(claims)
             bodies.append(scoped_body)
@@ -298,6 +307,16 @@ class SearchEngine:
             tools = ["catalog.search"]
             reason = "Cần đối chiếu tên sản phẩm với SKU trong bảng trước khi kết luận thông số."
             warnings.append("TABLE_ENTITY_REQUIRES_CATALOG_BINDING")
+            if (
+                "sku_refs" in verified_fields
+                and len(request.sku_refs) == 1
+                and trace["table_witnesses"]
+                and all(w["sku"] == request.sku_refs[0] for w in trace["table_witnesses"])
+                and set(intent.facets) <= {f for w in trace["table_witnesses"] for f in w["cells"]}
+            ):
+                decision, tools = "answerable", []
+                warnings.remove("TABLE_ENTITY_REQUIRES_CATALOG_BINDING")
+                warnings.append("TABLE_ROW_AND_COLUMN_BOUND")
         if intent.specific_order:
             decision = "needs_clarification"
             tools = ["order.status"]

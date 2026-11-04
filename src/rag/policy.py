@@ -84,6 +84,7 @@ FACETS = {
     "material": r"chất liệu|vải|upper|da tổng hợp",
     "size_chart": r"chiều dài.*\(cm\).*runlite|size.*ngực.*\(cm\)",
     "cod_confirmation": r"(?:gọi xác nhận|gọi trong).*?(?:giữ|hủy)",
+    "cod_contact_window": r"không liên lạc được[^.\n]*\d+\s+lần gọi trong\s+\d+\s*h",
     "callback_hours": r"lịch gọi lại.*giờ làm việc",
     "calendar_exception": r"nghỉ.*tổng đài không hoạt động.*hẹn gọi lại",
     "room_choice": r"phòng.*(?:airpure|xiaomi).*m²|room_area_m2",
@@ -118,7 +119,9 @@ def classify(request: KnowledgeRequest) -> Intent:
         return Intent("action", specific_order=True, action=True)
     if contains(q, r"thu cu doi moi|trade.in|gift.filter|tang kem|tang them|combo.*tang"):
         return Intent("promotion")
-    if contains(q, r"ton kho|con hang|hang ve|nhap hang|du kien ve|con ban|dang het hang"):
+    if "stock" in commerce_claims(q) and not contains(
+        q, r"doi (?:size|co|mau)|(?:doi|tra) (?:lai )?(?:hang|san pham)|hoan tien"
+    ):
         return Intent("stock")
     if contains(q, r"\bgia\b|tong bao nhieu|re nhat|khuyen mai|giam gia|chuong trinh|11/11"):
         return Intent("promotion" if contains(q, r"khuyen mai|chuong trinh|11/11") else "price")
@@ -147,7 +150,10 @@ def classify(request: KnowledgeRequest) -> Intent:
             return Intent("payment", ("shipping_payment",), ("installments",), specific)
         if contains(q, r"\bcod\b"):
             if contains(q, r"xac nhan|khong nghe may|bi huy|tam giu"):
-                return Intent("payment", ("shipping_payment", "cod_returns"), ("cod_confirmation",))
+                facets = ("cod_confirmation",)
+                if contains(q, r"bao lau|huy|khong nghe may|khong lien lac|may lan"):
+                    facets += ("cod_contact_window",)
+                return Intent("payment", ("shipping_payment", "cod_returns"), facets)
             facets = ["cod"]
             if contains(q, r"toi da|gioi han|trieu|bao nhieu"):
                 facets.append("cod_limit")
@@ -396,7 +402,8 @@ def initial_decision(request: KnowledgeRequest, intent: Intent):
         return (
             "needs_clarification",
             "Cần xác minh SKU và tồn kho hiện tại; lịch dự kiến không xác nhận còn hàng.",
-            ["catalog.search", "inventory.check"],
+            ["catalog.search", "inventory.check"]
+            + (["pricing.get_quote"] if "price" in commerce_claims(request.query_redacted) else []),
             ["FORECAST_NOT_LIVE_STOCK"],
         )
     if intent.topic == "callback":
@@ -439,3 +446,51 @@ def initial_decision(request: KnowledgeRequest, intent: Intent):
         # verified tool facts or conclude eligibility in this standalone service.
         return None
     return None
+
+
+def commerce_claims(query):
+    """Independent commerce predicates; no query/product/QA lookup table."""
+    claims = []
+    if contains(query, r"ton kho|(?:con|co|het) hang|hang ve|nhap hang|du kien ve|con ban"):
+        claims.append("stock")
+    if contains(query, r"\bgia\b|tong bao nhieu|re nhat|khuyen mai|giam gia|chuong trinh|11/11"):
+        claims.append("price")
+    return tuple(claims)
+
+
+def table_claims(query, body, facets):
+    """Bind each predicate to one explicit SKU row and its actual column.
+
+    No friendly-name alias inference, comparisons, value arithmetic or ownership.
+    The evidence text remains the compiler's verified original projection.
+    """
+    skus = set(re.findall(r"(?<![\w-])SKU-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\w-])", query.upper()))
+    if len(skus) != 1:
+        return None
+    sku = next(iter(skus))
+    rows = [
+        list(map(str.strip, line.strip().strip("|").split("|")))
+        for line in body.splitlines()
+        if line.strip().startswith("|")
+    ]
+    if len(rows) < 3:
+        return None
+    header = rows[0]
+    matches = [row for row in rows[2:] if row and row[0].upper() == sku]
+    if len(matches) != 1 or len(matches[0]) != len(header):
+        return None
+    cells = {}
+    for facet in facets:
+        indexes = [
+            i
+            for i, name in enumerate(header)
+            if facet in covered_facets(name, Intent("specifications", facets=(facet,)))
+        ]
+        if len(indexes) != 1:
+            return None
+        i = indexes[0]
+        value = matches[0][i]
+        if not value or value in {"-", "—", "?"}:
+            return None
+        cells[facet] = {"header": header[i], "value": value}
+    return {"sku": sku, "cells": cells}
