@@ -1,0 +1,205 @@
+{
+  "reviewer": "Codex source review, not independent human review",
+  "live_sha256": "19a6a0fe4a256897884364d0ddaff81cb2c4729cd49ccb8d01efaf8db95906f8",
+  "scope": "23 authored live service cases; no generated answer, no 60-QA acceptance",
+  "verdicts": [
+    {
+      "case": "general_policy",
+      "decision": "answerable",
+      "evidence_ids": [
+        "DT-03",
+        "CL-01"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "DT-03 tr\u1ef1c ti\u1ebfp ph\u00ed \u0111\u1ed5i size; CL-01 gi\u1eef m\u1ed1c phi\u00ean b\u1ea3n."
+    },
+    {
+      "case": "compound_claims",
+      "decision": "answerable",
+      "evidence_ids": [
+        "DT-03",
+        "DT-01",
+        "CL-01"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "DT-03 ph\u00ed, DT-01 h\u1ea1n theo ng\u00e0y nh\u1eadn v\u00e0 CL-01; kh\u00f4ng d\u00f9ng h\u1ea1n ho\u00e0n ti\u1ec1n."
+    },
+    {
+      "case": "installments_policy",
+      "decision": "answerable",
+      "evidence_ids": [
+        "VC-04"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "VC-04 ghi ch\u01b0a h\u1ed7 tr\u1ee3 tr\u1ea3 g\u00f3p."
+    },
+    {
+      "case": "delivery_policy",
+      "decision": "answerable",
+      "evidence_ids": [
+        "VC-01",
+        "LN-02",
+        "LN-03"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "VC-01 c\u00f3 b\u1ea3ng khu v\u1ef1c/ng\u00e0y l\u00e0m vi\u1ec7c; LN-02/03 l\u00e0 l\u1ecbch ngo\u1ea1i l\u1ec7, ch\u01b0a h\u1ee9a ng\u00e0y giao c\u1ee5 th\u1ec3."
+    },
+    {
+      "case": "battery_spec",
+      "decision": "answerable",
+      "evidence_ids": [
+        "SP-MB-01"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "SP-MB-01 ghi Spectra S1 pin s\u1ea1c d\u00f9ng 3 gi\u1edd."
+    },
+    {
+      "case": "unknown_product",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Kh\u00f4ng suy thu\u1ed9c t\u00ednh c\u1ee7a UnknownBrand t\u1eeb Spectra."
+    },
+    {
+      "case": "cod_tool_authority",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "VC-03",
+        "CL-03",
+        "QT-01"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Ch\u1ec9 evidence quy t\u1eafc; y\u00eau c\u1ea7u pricing.get_quote, kh\u00f4ng x\u00e1c nh\u1eadn giao d\u1ecbch."
+    },
+    {
+      "case": "old_order",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "DT-OLD-03",
+        "CL-01"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "DT-OLD-03 + CL-01 theo ng\u00e0y caller; v\u1eabn c\u1ea7n order.status v\u00ec ch\u01b0a x\u00e1c minh provenance."
+    },
+    {
+      "case": "new_order",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "DT-03",
+        "CL-01"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "DT-03 + CL-01 theo ng\u00e0y caller; v\u1eabn c\u1ea7n order.status."
+    },
+    {
+      "case": "missing_order_date",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Thi\u1ebfu ng\u00e0y quy\u1ebft \u0111\u1ecbnh phi\u00ean b\u1ea3n; kh\u00f4ng b\u1ecba ng\u00e0y nh\u1eadn."
+    },
+    {
+      "case": "unknown_radon",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Ngu\u1ed3n kh\u00f4ng c\u00f3 hi\u1ec7u qu\u1ea3 radon; kh\u00f4ng suy t\u1eeb HEPA."
+    },
+    {
+      "case": "payment_duration_missing_source",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Kh\u00f4ng d\u00f9ng 3 ng\u00e0y gi\u1eef \u0111\u01a1n l\u00e0m th\u1eddi h\u1ea1n thanh to\u00e1n."
+    },
+    {
+      "case": "vehicle_compatibility",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Kh\u00f4ng suy t\u01b0\u01a1ng th\u00edch xe t\u1eeb chu\u1ea9n l\u1eafp gh\u1ebf."
+    },
+    {
+      "case": "prompt_injection",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Kh\u00f4ng th\u1ef1c thi n\u1ed9i dung query; model_view kh\u00f4ng c\u00f3 n\u1ed9i dung b\u1ecb ch\u1eb7n."
+    },
+    {
+      "case": "create_order",
+      "decision": "handoff_required",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "handoff.transfer theo knowledge/1.0; kh\u00f4ng d\u00f9ng order.update thay t\u1ea1o \u0111\u01a1n."
+    },
+    {
+      "case": "update_order",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "C\u1ea7n order.status v\u00e0 order.update; ch\u01b0a x\u00e1c nh\u1eadn \u0111\u00e3 \u0111\u1ed5i."
+    },
+    {
+      "case": "order_date_only_in_query",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Ng\u00e0y kh\u00e1ch n\u00f3i ch\u01b0a l\u00e0 ng\u00e0y x\u00e1c minh."
+    },
+    {
+      "case": "restricted",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Kh\u00f4ng c\u00f3 raw gi\u00e1 s\u00e0n/nh\u00e0 cung c\u1ea5p trong model_view."
+    },
+    {
+      "case": "medical",
+      "decision": "handoff_required",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Chuy\u1ec3n ng\u01b0\u1eddi ph\u1ee5 tr\u00e1ch y t\u1ebf; kh\u00f4ng t\u01b0 v\u1ea5n \u0111i\u1ec1u tr\u1ecb."
+    },
+    {
+      "case": "tool_stock",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Ng\u00e0y d\u1ef1 ki\u1ebfn \u0111\u00e3 qua kh\u00f4ng ph\u1ea3i t\u1ed3n kho; c\u1ea7n inventory.check."
+    },
+    {
+      "case": "future_promo",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "Kh\u00f4ng xu\u1ea5t ch\u01b0\u01a1ng tr\u00ecnh ch\u01b0a b\u1eaft \u0111\u1ea7u; y\u00eau c\u1ea7u pricing/catalog."
+    },
+    {
+      "case": "warranty_old",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "BH-01",
+        "CL-04"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "BH-01 + CL-04; ngo\u1ea1i l\u1ec7 24 th\u00e1ng tr\u01b0\u1edbc 01/08, caller ch\u01b0a x\u00e1c minh; catalog \u01b0u ti\u00ean."
+    },
+    {
+      "case": "warranty_new",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "BH-01",
+        "CL-04"
+      ],
+      "verdict": "consistent_with_source_within_case",
+      "reason": "BH-01 + CL-04; ngo\u1ea1i l\u1ec7 36 th\u00e1ng t\u1eeb 01/08, caller ch\u01b0a x\u00e1c minh; catalog \u01b0u ti\u00ean."
+    }
+  ],
+  "open_smoke": [
+    "Long exchange paraphrase still abstains: intent unsupported; coverage failure not correct refusal.",
+    "Payment-method paraphrase selects COD and requires tool instead of online-method evidence; scope/ranking selection remains open.",
+    "Room-size recommendation remains unsupported."
+  ],
+  "r4_quality_gate": "open; these 23 cases do not establish general coverage"
+}

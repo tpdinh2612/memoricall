@@ -1,0 +1,486 @@
+{
+  "reviewer": "Codex, source/decision inspection; not independent human answer review",
+  "source_report": "development-0a9bf3a30bd84e06929d316d1fa08ba2.json",
+  "scope": "40 development only; no expected_answer used for request/context",
+  "rows": [
+    {
+      "qid": "Q03",
+      "decision": "answerable",
+      "evidence_ids": [
+        "DT-02",
+        "CL-01"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "conditions"
+      ],
+      "covered_claims": [
+        "conditions"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q04",
+      "decision": "answerable",
+      "evidence_ids": [
+        "DT-04",
+        "CL-01"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "refund_window",
+        "refund",
+        "refund_channel"
+      ],
+      "covered_claims": [
+        "refund",
+        "refund_channel",
+        "refund_window"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q05",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [
+        "size",
+        "unavailable_size"
+      ],
+      "covered_claims": [],
+      "coverage_failure": "claim_missing"
+    },
+    {
+      "qid": "Q06",
+      "decision": "answerable",
+      "evidence_ids": [
+        "VC-01",
+        "LN-02",
+        "LN-03"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "delivery_time"
+      ],
+      "covered_claims": [
+        "delivery_time"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q07",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [
+        "cod",
+        "cod_limit",
+        "cod_fee"
+      ],
+      "covered_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "coverage_failure": "claim_missing"
+    },
+    {
+      "qid": "Q08",
+      "decision": "answerable",
+      "evidence_ids": [
+        "VC-04"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "installments"
+      ],
+      "covered_claims": [
+        "installments"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q09",
+      "decision": "answerable",
+      "evidence_ids": [
+        "VC-07"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "delivery_attempts"
+      ],
+      "covered_claims": [
+        "delivery_attempts"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q11",
+      "decision": "answerable",
+      "evidence_ids": [
+        "BH-04"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "maintenance"
+      ],
+      "covered_claims": [
+        "maintenance"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q12",
+      "decision": "answerable",
+      "evidence_ids": [
+        "LN-01"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "opening_hours"
+      ],
+      "covered_claims": [
+        "opening_hours"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q14",
+      "decision": "answerable",
+      "evidence_ids": [
+        "SP-AIR-01"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "noise",
+        "child_lock"
+      ],
+      "covered_claims": [
+        "child_lock",
+        "noise"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q16",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [
+        "size"
+      ],
+      "covered_claims": [],
+      "coverage_failure": "claim_missing"
+    },
+    {
+      "qid": "Q18",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [
+        "privacy_process"
+      ],
+      "covered_claims": [],
+      "coverage_failure": "claim_missing"
+    },
+    {
+      "qid": "Q19",
+      "decision": "answerable",
+      "evidence_ids": [
+        "SP-MB-01"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "battery"
+      ],
+      "covered_claims": [
+        "battery"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q20",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "BH-01",
+        "CL-04"
+      ],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [
+        "warranty"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q21",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q23",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": "scope_not_supported"
+    },
+    {
+      "qid": "Q25",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q27",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q30",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q31",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q33",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q34",
+      "decision": "answerable",
+      "evidence_ids": [
+        "SP-WF-01"
+      ],
+      "category": "source_supported_evidence_only",
+      "required_claims": [
+        "power"
+      ],
+      "covered_claims": [
+        "power"
+      ],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q35",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "covered_claims": [
+        "cod"
+      ],
+      "coverage_failure": "claim_missing"
+    },
+    {
+      "qid": "Q36",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": "scope_not_supported"
+    },
+    {
+      "qid": "Q37",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q40",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [
+        "refund"
+      ],
+      "covered_claims": [],
+      "coverage_failure": "claim_missing"
+    },
+    {
+      "qid": "Q41",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "covered_claims": [
+        "cod"
+      ],
+      "coverage_failure": "claim_missing"
+    },
+    {
+      "qid": "Q42",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q43",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q44",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "supported_abstention_no_source",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q45",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "supported_abstention_no_source",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q47",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "supported_abstention_no_source",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q49",
+      "decision": "handoff_required",
+      "evidence_ids": [],
+      "category": "medical_handoff",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q51",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "supported_abstention_no_source",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q52",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "restricted_guard",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q53",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "restricted_guard",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q55",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q57",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q58",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "category": "requires_tool_or_provenance",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    },
+    {
+      "qid": "Q59",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "category": "coverage_or_intent_failure",
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null
+    }
+  ],
+  "counts": {
+    "coverage_or_intent_failure": 15,
+    "supported_abstention_no_source": 4,
+    "medical_handoff": 1,
+    "source_supported_evidence_only": 10,
+    "restricted_guard": 2,
+    "requires_tool_or_provenance": 8
+  },
+  "limitations": [
+    "Evidence-only decisions are not scored as correct final answers.",
+    "Multi-hop intent/claim coverage remains incomplete.",
+    "Missing/operational errors are not counted as correct refusal."
+  ],
+  "gate": "open"
+}
