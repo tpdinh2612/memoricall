@@ -22,8 +22,8 @@ Trạng thái dùng: `not_started`, `in_progress`, `passed`, `blocked`. `blocked
 | R1 corpus/metadata | passed | 03/11: 99 parent; 90 nguyên mục + 7 child; tokenizer thật; manifest tái lập; xem bản ghi R1 bên dưới | Giữ source/projection/metadata đã tích hợp R2/R3 |
 | R2 DB/BM25 | passed | Gate lexical R2 và corpus lịch sử được giữ; xem bản ghi R2 | Giữ BM25 và checksum 0001..0004 |
 | R3 dense | passed (live kỹ thuật) | 97 vector thật; recompute đạt; R4 tái kiểm thấy ranking giữ nguyên, còn lỗi | Giữ baseline; chuyển lỗi ranking sang thí nghiệm R5 khi được yêu cầu |
-| R4 service/guardrail | in_progress (live kỹ thuật đạt) | Service thật, 16 ca + 4 smoke, lỗi vận hành thật; xem bản ghi R4 và checks-final | Gate chất lượng chưa đạt: coverage hạn chế, provenance ngày/SKU và tranh chấp còn mở |
-| R5 lựa chọn cải thiện | not_started | Chưa chạy thí nghiệm | So baseline/dense, cân nhắc hybrid/fuzzy/rerank |
+| R4 service/guardrail | in_progress (live kỹ thuật đạt) | Chặng A: bound-claims/3; 265 regression, 34 live + 4 smoke + 5 failures; xem STAGE_A | Table/entity, multi-claim, tool/provenance và Q57/Q43 còn mở; chưa có answer/agent |
+| R5 lựa chọn cải thiện | in_progress (chất lượng chưa đạt) | A: cùng 40 dev/request/input set, ranking giữ nguyên; dense evidence R@5 44,87% | Evidence full multi-hop 0%, raw targets chưa đạt; giữ dense baseline, chưa sẵn freeze validation |
 | R6 đánh giá | not_started | 60 QA nguồn, chưa có predictions thật | Coverage wrapper, answers/review/metrics/latency |
 | R7 nối agent | not_started | Harness skeleton, chưa gắn knowledge | Đầu nối Phụng, tools, full/baseline, provider thật |
 | R8 nghiệm thu | not_started | Chưa có live end-to-end | Runbook/demo/verify và bàn giao |
@@ -35,7 +35,7 @@ Trạng thái dùng: `not_started`, `in_progress`, `passed`, `blocked`. `blocked
 | Chất lượng embedding ứng viên E5 | Minh Anh | R0 CPU smoke đã đạt; chất lượng corpus/60 QA và latency pipeline còn phải đo R3/R6 |
 | Provider LLM và điểm inject agent thực | Phụng + Minh Anh | Có adapter chạy thật, không cần gửi secret |
 | Output NLP và nguồn ngày/SKU | Vinh + Phụng + Minh Anh | Ví dụ contract chạy qua adapter, không nhận nhãn gold |
-| Q57 basket, Q43 ngày nhận, COD tại biên | Minh Anh + Phụng; BTC nếu cần | Tái hiện, kết luận có nguồn hoặc xác nhận ngoại lệ rõ |
+| Q57 basket, Q43 ngày nhận | Minh Anh + Phụng; BTC nếu cần | Tái hiện, kết luận có nguồn hoặc xác nhận ngoại lệ rõ; COD scoring đã được Q&A câu 9 giải đáp, xem BTC_CLARIFICATIONS |
 | Provenance ngày/SKU qua boundary | Phụng + Vinh + Minh Anh | Chọn trusted adapter + sidecar hoặc version contract trước R7; không nhận nhãn gold |
 
 ## Mẫu cập nhật sau mỗi giai đoạn
@@ -751,3 +751,319 @@ mở rộng. Không tự bật kỹ thuật hay chốt Q57/Q43/COD.
 Commit đề xuất cho người dùng thực hiện sau review:
 `feat(rag): add source-verified knowledge service with policy and deadlines`.
 Chưa commit/push.
+
+## R0–R4 rà soát tiếp và R5 development — 03/11/2026
+
+**Không kết luận R0–R4 đã hoàn chỉnh toàn bộ.** Người dùng cho phép giữ gate
+provenance mở khi chưa có nguồn xác minh thực. Phần R5 chạy là đo phát triển độc
+lập theo giới hạn prompt, không phải bỏ qua gate chất lượng hoặc nghiệm thu R6.
+Xem [R4_REVIEW.md](R4_REVIEW.md) và [R5_DECISION.md](R5_DECISION.md).
+
+- Git đầu/cuối `feat/rag-pipeline`, HEAD `a6f2f0c69e25c4942d398bee4956bfbd6c452287`;
+  đầu chỉ debug.log untracked. Không commit/push/đổi nhánh. Precheck mới chỉ đọc:
+  [precheck.json](../../artifacts/rag/r4-review-20261103/precheck.json). DB hoạt
+  động với 97 vectors R4; không suy trạng thái từ artifact cũ.
+- Sửa service ghim code/config/snapshot compiler; kiểm code hash và source/
+  metadata mỗi request, so snapshot DB đầy đủ. Tái sử dụng snapshot compiler sau
+  kiểm nguồn để tránh recompute toàn bộ projection từng request; không cache
+  result bỏ qua ngày/quyền/version. Hot code change trả lỗi cần restart process.
+- Sửa seen set sau chọn primary để không mất related evidence đã bị bỏ khỏi
+  tập cuối. Kiểm mọi related parent được phép, không chỉ changelog. Related
+  parent chia nhiều child mà chưa đủ context thì abstain, không xuất một phần
+  rồi báo đủ. Câu thanh toán hỏi thời gian phải có evidence thời gian.
+- Bản sửa R4: **227 passed, 0 skipped/error/failure, 171,95 s**, exit 0, report
+  `reports/rag/r4/5870cdf225a8456c947cd578616e3f88/`. Unit metadata tổng hợp/fake
+  ranking chỉ kiểm cơ chế. Không suy semantic correctness từ số pass.
+- Live R4 **exit 0**, **17 ca + 4 smoke + 6 lỗi thật**, recompute 97 passage;
+  [live-d24120cc2359491194359cc4799a6836.json](../../artifacts/rag/r4-review-20261103/live-d24120cc2359491194359cc4799a6836.json).
+  [checks.json](../../artifacts/rag/r4-review-20261103/checks.json) đạt checks
+  kỹ thuật; gate chất lượng vẫn mở. Checksum migrations 0001..0005 giữ nguyên.
+- Nguồn provenance: kiểm adapter mặc định và order_status mock, không có ngày
+  ký nhận được xác minh. Không đổi contract để nhận cờ verified tự khai, không
+  bịa received_on từ created_on/delivered. Đã chốt hướng trusted adapter +
+  sidecar khi có nguồn thật; giữ order.status/catalog clarification hiện tại.
+- Q57 tái hiện bằng **mock BTC tham chiếu**, tổng public hai quote 10.135.000,
+  không tạo đơn/ghi Memory; COD vẫn khác biệt cách diễn đạt ở đúng 10 triệu,
+  Q43 vẫn thiếu ngày nhận. [source-disputes.json](../../artifacts/rag/r4-review-20261103/source-disputes.json)
+  ghi phân biệt mock với tool thật. Không sửa BTC/expected labels để đóng.
+
+### R5 đã đo và quyết định
+
+Lệnh `.venv/Scripts/python.exe scripts/rag_r5_development.py`, **exit 0**.
+Report [development-36689f75614f4bbdbcf032b519fc115c.json](../../artifacts/rag/r5-20261103/development-36689f75614f4bbdbcf032b519fc115c.json).
+Mỗi trial chạy đúng **40 development**, cùng source/chunk/input hashes, context
+REF 15/10 có nguồn; không suy ngày đơn/nhận từ đáp án, không dùng SKU gold.
+QID/labels chỉ ở evaluator, runtime nhận query/date/request UUID. Validation
+20 câu và benchmark đủ 60/answer/agent **không chạy**.
+
+| Trial | Ranking R@3 | Ranking R@5 | Multi-hop full@5 | Evidence R@5 | Warm service p95 |
+|---|---:|---:|---:|---:|---:|
+| BM25 DB thật | 71,79% | 78,21% | 62,50% | 2,56% | 109 ms |
+| Dense E5/DB thật | 73,08% | 80,77% | 75,00% | 2,56% | 297 ms |
+| RRF k=60 offline từ ranking thật | 75,64% | 84,62% | 62,50% | chưa đo | chưa đo |
+
+Mẫu số retrieval 39 có labels, multi-hop 8; mỗi trial 40/40 request, 0 lỗi vận
+hành. Ba warm-up ngoài mẫu p95; cold request đầu BM25 5922 ms, dense 7782 ms.
+RRF chỉ exploratory evaluator, chưa đo service/safety/latency, không bật hybrid.
+Không so score cosine trực tiếp với BM25. Không gọi thiếu phép đo là pass.
+
+Mỗi backend **30 abstain, 10 needs_clarification, 0 answerable**. Không được
+tính 30 abstain là đúng; evidence coverage 2,56% cho thấy rule intent/scope hiện
+tại chưa đáp ứng corpus. Lỗi policy/claim coverage khác lỗi ranking. Không vá
+rule theo QID/câu development; không nới disclosure/provenance để tăng điểm.
+
+Giữ dense baseline vì tốt hơn BM25 ở ranking R@5/multi-hop trong lượt đo này;
+**chưa chọn được cấu hình đạt chất lượng**. RRF tăng Recall tổng nhưng giảm
+multi-hop, vẫn dưới mục tiêu; chưa có cơ sở đưa vào service mặc định. Fuzzy/
+reranker not_run với lý do ở decision record, ANN off. Cấu hình baseline giữ
+nguyên bytes/hash để tái lập, chưa phải cấu hình được duyệt để nghiệm thu R6.
+
+Hai corpus riêng: BM25 `b2e5bae6…`, dense `4fe775cd…`, đều đủ vector đúng space;
+active cuối là dense. Không dùng nhầm version dù cùng model/input set. Memory
+fingerprint không đổi; corpus/artifact lịch sử được giữ, không tải lại model.
+Demo [demo.json](../../artifacts/rag/r5-20261103/demo.json) giữ lỗi distractor/
+bản cũ đứng đầu; không công bố cải thiện service khi chưa có.
+
+Thêm 3 unit tests metric (synthetic, **3 passed**, exit 0), phân biệt fraction
+Recall/any-hit, unique parents và mẫu số có error. Scoped lint/format/typecheck
+và đối chiếu nguồn khóa ở [checks.json](../../artifacts/rag/r5-20261103/checks.json).
+Không chạy lại toàn bộ suite chỉ vì thêm evaluator sau regression R4.
+
+**Gate R4 và R5 chất lượng chưa đạt; R6–R8 chưa chạy.** Việc còn phải làm là
+thay kiểm intent/scope heuristic bằng cơ chế claim/evidence có coverage và review
+nguồn đủ rộng, cùng nguồn ngày/SKU thực. Không thể đóng các gate bằng số pass,
+fixture viết tay, similarity cao hoặc tự chốt tranh chấp. Không tự commit/push.
+
+
+## Đối chiếu BTC, sửa claim và hoàn tất phép đo tiếp — 04/11/2026
+
+- Nhánh/HEAD giữ `feat/rag-pipeline`, `a6f2f0c69e25c4942d398bee4956bfbd6c452287`.
+  Không commit/push, không đổi nhánh. Hai file BTC mới giữ bytes. Xem
+  [BTC_CLARIFICATIONS.md](BTC_CLARIFICATIONS.md); probe AST/synthetic ở
+  `artifacts/rag/btc-review-20261103/reference-6a4ec2dacab344beb62a5ab1c63f7483.json`.
+- Q&A câu 9 đóng tranh chấp scoring COD đúng 10 triệu. Service yêu cầu quote
+  xác minh thay handoff chỉ vì biên; không xác nhận giao dịch. Evaluator mới sửa
+  alias order ID/ASR; rag_eval AST không đổi. Phân biệt BTC any-hit và fraction
+  recall, giữ missing/error trong mẫu số; không đổi acceptance targets.
+- Policy revision `source-claims/2`: kiểm ý hỏi từ body, nhiều parent có thể bổ
+  sung claims; đủ source-linked dependencies trong budget; trace required/covered
+  claims. Tách thời hạn thanh toán/hoàn tiền/đổi trả, không mượn hạn nghiệp vụ khác.
+  Dùng lại compiler/repository/retrievers; knowledge/1.0 không đổi, không migration.
+- Demo đầu `live-46b6e658810c4a38b98e00be6e1f2f7c.json` exit 1 phát hiện ghép nhầm
+  hạn giữ đơn; giữ artifact, thêm regression rồi sửa. Regression cuối **247 passed,
+  0 skipped/failure/error, 187,78 s**, report `reports/rag/r4/a8bcd05bf807452cae09e889b2d40d28/`.
+- Demo sau sửa **exit 0**, 23 ca + 4 smoke + 6 lỗi thật, 97 passage recompute sai
+  số 0,0: `artifacts/rag/btc-review-20261103/live-1295477c275144f79e4d7b04d566406a.json`.
+  `checks.json` exit 0 kỹ thuật; `semantic-review.json` ghi review nguồn của Codex,
+  không phải human answer review độc lập. Smoke dài/online payment/room vẫn mở.
+- Tiếp tục sáng 04/11: precheck R5 phát hiện container PostgreSQL stopped; lệnh
+  dừng exit 1 trước ingest. Khởi động lại container có sẵn, không reset/đổi volume,
+  rồi đo R5 exit 0. Report mới `artifacts/rag/r5-20261103/development-0a9bf3a30bd84e06929d316d1fa08ba2.json`.
+  Giữ tên thư mục 20261103 cho chuỗi thí nghiệm; timestamp report ghi đúng UTC.
+- Mỗi mode đủ 40 development, 0 operational errors, request/source/input set khớp.
+  BM25 ranking fraction R@5 78,21%, full multi-hop 62,50%, warm p95 750ms;
+  dense 80,77% / 75% / 719ms. Cả hai evidence fraction R@5 **26,92%** (cũ 2,56%),
+  10 answerable / 21 abstain / 8 clarification / 1 handoff. Không suy 10 câu đúng
+  cuối cùng từ decision; review còn 15 lỗi coverage/intent, evidence multi-hop 0%.
+- Grid offline weighted RRF k=10/30/60 × lexical weight=0,25/0,5/1. Best measured
+  k30/w0,5: fraction R@5 87,18%, BTC any-hit 92,31%, multi-hop 75%; không đạt
+  target nội bộ. Chưa có hybrid service/safety/latency, không bật mặc định.
+  Fuzzy/reranker not_run, ANN off. Không tải model mới; RAM precheck khoảng 1,1GB.
+- Dense active cuối `ba1094b4d985d4d3cf2d3f3d5ee9fa80d5b6f45791fb23236944c9712a7d8f63`,
+  config `504d89bdb2c571f741cdedb6a6b2f4a038d6b53d2a0143cb2b0f0ce27d66cd6c`.
+  Reingest có chủ đích, giữ snapshots lịch sử; không đổi HEAD trong artifact.
+  `final-state.json` xác nhận 97 vectors, Memory/checksum 0001..0005/BTC bytes
+  không đổi. `development-review.json` phân loại 40 dev, không đọc expected để
+  điền context. Validation 20 và R6–R8 chưa chạy; không sinh answer/agent giả.
+
+**R0–R3 kỹ thuật giữ đạt; R4/R5 chất lượng chưa đạt.** Nguồn mới giúp đóng COD
+scoring và cách chấm, không bổ sung ngày nhận/SKU được xác minh, Q57 hoặc Q43.
+Phần còn lại là coverage/claim/scope/entity và provenance, không được dùng số
+pass, any-hit hay fixture để đóng gate. Giữ dense baseline là best measured
+service hiện có, chưa gọi cấu hình production đạt mục tiêu.
+
+
+## Chặng A — sửa evidence policy, 04/11/2026
+
+Phạm vi A đã triển khai, kiểm và đo lại; **không đóng quality gate R4/R5**.
+Xem [STAGE_A.md](STAGE_A.md). Không chạy B–D, validation 20 hoặc đủ 60 QA;
+không có responder/answer LLM. Không commit/push/đổi nhánh.
+
+- Đọc AGENTS hai cấp, meeting, kế hoạch/quy ước, handoff, code và nguồn thật.
+  Git đầu/cuối feat/rag-pipeline, HEAD a6f2f0c69e25c4942d398bee4956bfbd6c452287.
+  Giữ thay đổi trước đó và hai file BTC mới; DB chỉ đọc kiểm lại trước ingest.
+- Tái đo baseline đúng 40 dev × BM25/dense, 0 errors: report
+  `artifacts/rag/r5-20261103/development-7dd60973c8c447e0aaf60abd48d26ba0.json`.
+  Baseline reference/hash/protected sources/Memory ở
+  `artifacts/rag/stage-a-20261104/baseline.json`.
+- Policy **bound-claims/3** bổ sung intent/claim có nguồn, cú pháp/quantity theo
+  vai trò, scope theo subject, typed time windows, privacy guidance/action,
+  callback/quote/promotion/stock routing. Không tăng stop words để vá từng query,
+  không QID/expected/labels trong runtime. Witness local chỉ IDs/body hash.
+- Không mượn pin AA/cân nặng Medela cho Spectra. Subject rút gọn chưa bind được
+  hoặc multi-entity không có alignment thì fail closed. Table SKU caller không
+  tự là provenance. CL-04 không được đánh dấu phải áp dụng cho Xiaomi.
+- Kiểm biên phòng, strict dưới 15m² và unit spacing; hỏi chiều cao để tính CADR.
+  FAQ dưới 15m²/Mini không đủ thay catalog Mini tối đa12m²; cần catalog source
+  ưu tiên. Không sửa corpus để giải quyết khác biệt. Xóa thật cần handoff,
+  không xác nhận đã xóa; knowledge/1.0 không có tool privacy.delete.
+- Một lượt warm-up operational failure khi import sorting làm bytes đổi lúc
+  ingest, chưa chạy development: giữ operational-attempts.json. Evaluator nay
+  lưu cả precheck/warmup/error/counts, không dùng lỗi đó làm refusal đúng.
+  Regression biên có một lượt failed rồi được sửa unit normalization; XML/log
+  giữ nguyên. Lỗi in cp1258 được tránh bằng PYTHONIOENCODING=utf-8 cho lượt sau.
+- Regression cuối **265 passed, 0 skipped/failure/error, 245,22s**, exit0:
+  `reports/rag/r4/9d761e606fe944ee9f3ec45417afe116/`. Unit fake ranking/provider
+  chỉ kiểm cơ chế. Demo cuối **exit0**, 34 service + 4 smoke + 5 lỗi thật, 97
+  passage recompute sai số0,0:
+  `artifacts/rag/stage-a-20261104/live-ec70f411bd304628803c1f447475c454.json`.
+  Không có reingest-required failure ở build cuối vì active đã đúng version;
+  các demo trước trong cùng thư mục giữ ca đó. Không xóa failed/intermediate.
+- Candidate đúng 40 dev mỗi mode, 0 operational errors:
+  `artifacts/rag/r5-20261103/development-b7cfea476e804bea8e26af35090ad7b7.json`.
+  Comparison `artifacts/rag/stage-a-20261104/comparison-4afcca84141c4e63b2dfc14377880f0b.json`
+  xác nhận request/context/source/embedding inputs khớp, ranking giữ nguyên
+  từng parent. Cải thiện là policy/selection, không phải thay retriever.
+- Dense raw fraction R@3/R@5 **73,08%/80,77%**, BTC any-hit@5 **84,62%**, full
+  ranking multi-hop **75%**, không đổi. Evidence fraction R@5 **26,92%→44,87%**;
+  BM25 **26,92%→42,31%**. Evidence full multi-hop vẫn **0%**. Denominator retrieval
+  39, multi-hop8; tất cả40 vẫn chạy. Không đổi labels/targets để hợp thức hóa số.
+- Dense decisions 13 answerable/20 clarification/6 abstain/1 handoff;
+  BM25 14/19/6/1. Q41 chọn QT-01 so VC-03+related khiến mức thận trọng/quote còn
+  khác. Không coi clarification hay số answerable là final answers đúng.
+  Warm p95 BM25 234ms/dense610ms; cold đầu warm-up13328/13562ms, loại3 warm-up.
+  Tài nguyên/process cùng chạy ảnh hưởng, không tuyên bố speedup do policy/SLA.
+- Review cả40 query+source+result/model_view ở
+  `artifacts/rag/stage-a-20261104/development-review-b7cfea47.json`; body nguồn và
+  mọi source_hash đã đối chiếu. Review Codex được revalidate output/source từ
+  lượt review trước, không phải human answer review độc lập. Không dùng fixtures
+  viết tay để gọi đây là bằng chứng LLM/agent.
+- Dense cuối `53fc9d1d0f6bf337476b0fb9cf274425d77da053c489f707047f008009a5837b`,
+  BM25 `cc84ffffa36bfa708dcd3e3ea09959fcde8998764888f6b5dc5d6eb9bce5a696`, config
+  `db10c5319ed104287d5e4f40b5c32c0698f922483f1a1c17e68488904fc8668b`.
+  Same space/input không thay việc version/reingest; snapshot cũ giữ lại.
+  `final-state.json`: 97 vectors, source bytes được bảo vệ/Memory/checksums
+  0001..0005 không đổi, current code khớp manifest và candidate corpus.
+  `checks-locked-build.json` liên kết final code/config/live/tests, không overwrite
+  `checks-final.json` của build trung gian. Không bật hybrid/fuzzy/reranker/ANN.
+
+**Gate còn mở / readiness:** table row/entity binding Q14/Q34; partial claim
+coverage Q23/Q33/Q37/Q59; chiều cao/catalog Q30; order/receipt provenance Q42/Q43;
+basket quote Q57; raw ranking targets và full multi-hop evidence; answer/provider/
+agent chưa có. Không tuyên bố tất cả15 lỗi cũ thành câu trả lời đúng chỉ vì đã
+định tuyến tool. Giữ dense best measured service, chưa phải production accepted.
+Có thể thực hiện B khi được yêu cầu để giải quyết nguồn/tool/provider;
+**chưa sẵn freeze chạy validation C**. Chặng A không tự triển khai B.
+
+Commit đề xuất theo thay đổi: `fix(rag): bind evidence to query subjects`,
+`test(rag): compare development policy trials`, `docs(rag): record stage A evidence`.
+
+## 04/11/2026 — Chặng B: phần tích hợp độc lập có bằng chứng
+
+Tiếp tục `feat/rag-pipeline`, HEAD `a6f2f0c69e25c4942d398bee4956bfbd6c452287`.
+Đọc AGENTS hai cấp, meeting4, quy tắc/bàn giao bốn chặng, kết quả A và code
+harness/contracts/identity/registry/mock thực. Không commit/push/đổi nhánh,
+không chạy C/D, QA development/validation hoặc60. Giữ thay đổi A trước đó và
+hai file BTC người dùng thêm. Người dùng xác nhận **chưa có provider/model team**;
+không dùng env API key chưa xác nhận, không gọi LLM/download model.
+
+**Đã triển khai trong phạm vi B:**
+
+- Optional knowledge/grounded responder injection vào AgentHarness; không inject
+  thì giữ hành vi cũ. Full/baseline đều gọi cùng service; chỉ Memory theo mode.
+  Evidence-only output độc lập, thiếu provider không tạo agent answer/TTFT giả.
+  Sidecar link run/scenario/call/turn/request_id, không đổi strict BTC TraceLog,
+  không đưa RAG IDs vào facts_used. Có export riêng bỏ raw perception/tool args.
+- ContextBroker dùng resolver identity hiện có, host authorizer default deny và
+  kiểm membership đơn trong CRM của đúng identity; order_id/phone không đủ quyền.
+  Registry chặn private status/update trước backend OR-by-phone. Catalog SKU
+  được xác minh tách khỏi SKU order line; source/date caller không tự verified.
+- Attestation MAC, request binding, TTL90s, source/backend hash, chống replay ở
+  trusted-host boundary ngoài JSON knowledge1.0; worker kiểm lại. Giữ schemas và
+  contract1.0. Lấy created_on thực từ runtime order.status, không promote seed
+  date hoặc delivered thành created_on/received_on. Đơn cũ có ngày đã xác minh
+  được chọn policy cũ + changelog có điều kiện, vẫn clarification nếu thiếu receipt.
+- Nối quote/status/update qua registry chuẩn; dùng lại BTCMockTools/formulas,
+  mỗi ReferenceSession có owned process/state riêng. Không mutation DB/đơn thật.
+  Private guard, action approval, date binding, missing required tools rõ.
+  Tạo đơn knowledge1.0 vẫn handoff.transfer; không thay bằng order.update.
+- Sửa timeout adapter cũ chờ executor shutdown. Reference process bị terminate
+  khi quá hạn và quarantine, không replay mutation. Generic callback dùng daemon
+  thread chỉ dừng chờ/quarantine, không bảo đảm hủy side effect của callback tùy ý.
+  Service45s vẫn worker deadline thực. Tool context timeout/source invalid là
+  OPERATIONAL_ERROR với evidence rỗng, không biến thành clarification/refusal đúng.
+- Public tool projection allowlist bỏ giá sàn, stock qty, CRM/PII và promo chưa
+  kiểm disclosure. Ngày forecast quá hạn không tự thành in_stock. Responder seam
+  chỉ nhận model_view + safe observations + Memory scalar; chặn error/missing tool,
+  citation giả, unsafe/empty response và telemetry thiếu. Provider exception/
+  timeout tách mã; transport cancellation/answer entailment thật chưa được kiểm.
+
+**Lệnh và bằng chứng:**
+
+- Read-only `scripts/rag_cli.py check`: DB PostgreSQL17.11/vector0.8.7 hiện hoạt
+  động; pinned cache E5 có đủ files. Exit1 vì model-smoke chưa chạy ở precheck và
+  provider chưa cấu hình, không phải DB hỏng. Sandbox không truy cập được endpoint;
+  lượt đọc ngoài sandbox đã xác minh DB trước reingest, không suy từ artifact A.
+- `scripts/rag_stage_b_verify.py`: build cố định **331 passed, 0 skipped/error/
+  failure, 382,88s, exit0**; UUID DB test runner sở hữu, cleanup đúng ownership.
+  Log/XML `reports/rag/r4/d6d720b37e924a078587e11dc30fc9f5/`. Trong đó23 test B
+  phân biệt unit fake service/auth/provider/Memory với actual BTC backend.
+  Lượt `fa90db90a7734bbead09da702444a0cb` có328 pass/1 fail do sửa code khi suite
+  chạy; guard phát hiện hash đổi. Giữ log, chạy lại khi code đã cố định, không sửa
+  test/expected để né guard. Lượt unit cuối trước suite23 pass/56,58s.
+- `scripts/rag_stage_b_demo.py --ingest`, exit0: DB/E5 thật, cache offline,
+  compiler/repository/CLI cũ; new corpus
+  `802222aa24ed9e338a1852ed2951acd6a19f74cc4678590e8f44f4181df5ba98`, config
+  vẫn `db10c5319ed104287d5e4f40b5c32c0698f922483f1a1c17e68488904fc8668b`,
+  dense20/expanded60/deadline45000ms, không bật kỹ thuật R5 mới.
+  `artifacts/rag/stage-b-20261104/live-f54eb1b5420c42d8b3d1c7d6dd164318.json`:
+  20 lượt (10ca×2mode), 4 operational negatives thật. Owned order.create có ID
+  thực từ BTC cho setup call_1→call_2, không gọi đó là order do agent tạo.
+  Xác thực kênh là callback mô phỏng được gắn nhãn, không phải auth production.
+- `scripts/rag_stage_b_tools_demo.py`, exit0:
+  `tools-9305fb03f88e4f1bbcdb082801e30af9.json`, 7 probe thực trên BTC owned
+  backend: expired promo, inventory, error SKU, authorization deny, date override,
+  fingerprint cũ được inject và deadline transport. Timeout16ms, kill/quarantine;
+  không khẳng định backend function đã chạy. Unit slow-worker riêng kiểm kill
+  in-flight bằng marker; không dùng timing fake làm tốc độ tool/model thật.
+- `scripts/rag_stage_b_review.py <live-report>`, exit0:
+  `review-fe846e42bf104b0db2efdd5369dc591c.json`, đối chiếu cả20 result/model_view
+  với source/projection thật; full/baseline cùng output/observations sau bỏ ID/
+  timing. Đây là Codex self-review, không phải nhãn gold hoặc human answer review.
+- `scripts/rag_stage_b_checks.py --live ... --tools ... --review ... --tests ...`,
+  exit0: `checks-8002ec50ac5040bda95d04c79a0ce552.json`. 97 vectors, code/manifest
+  khớp active version; giữ corpus A cũ. Cùng97 input hashes, stored vector diff0,0
+  so A (không phải fresh-process recompute). Memory/protected source bytes/
+  migrations0001..0005 không đổi. Không sửa BTC/dataset/Memory/contracts/labels.
+- Ruff check exit0; format check38 file exit0; Pyright0 errors/warnings, exit0;
+  `python -m scripts.validate_scenario_handoff --check-schemas` exit0 (authoring/
+  contract examples, không phải live pipeline); git diff --check exit0. Không sửa
+  generated schemas. Số test pass không thay bằng chứng retrieval/answer quality.
+
+**Gate đã có bằng chứng mới / vẫn mở:**
+
+| Gate | Bằng chứng B | Trạng thái |
+|---|---|---|
+| Service DB/E5 | Request→result→model_view, đúng version và negative context | Kỹ thuật trong20 lượt, không quality pass toàn bộ |
+| Context từ reference | created_on + order SKU thực, catalog SKU scope riêng; deny truy cập | Đạt phạm vi mock có auth fixture |
+| Ngày nhận | Backend không có received_on | Mở; không suy từ status/date |
+| Tools | Chín adapter chuẩn, projection, errors, owned timeout | Kỹ thuật mock; backend production chưa nghiệm thu |
+| Authorization thật | Repo chỉ có identity resolver, chưa có channel authentication | Mở, default deny |
+| Provider/responder | Seam + fake unit regression; user chưa có cấu hình team | Mở; không LLM answer thật |
+| Agent full/baseline | RAG chạy cả hai, unit Memory isolation; live demo Memory=None | Mở; chưa integrated-ready/100 turns |
+| R4/R5/A chất lượng | Chỉ context có thêm nguồn; chưa đo lại development | Mở; không dùng B để đổi Recall/answer gate |
+
+Giới hạn đã quan sát: SKU đúng/sai đều còn table clarification; đa ý giá/tồn kho
+chỉ đủ tool vì host demo chỉ định, service chưa tự giữ đủ pricing intent; cách hỏi
+“Xiaomi 4 Pro có hàng hiện tại chưa?” còn abstain/chặn inventory. Probe inventory
+trực tiếp không xóa lỗi routing. Post-tool decision/answer protocol, claim/entity
+coverage, Q57/Q43 và targets raw ranking/multi-hop vẫn mở; không điều chỉnh expected.
+Ngày nhận/provider/auth thật thiếu không thể đóng bằng contract mới hoặc fixtures.
+**Chưa sẵn freeze validation C, không tự chạy C/D hay gọi R7 nghiệm thu.**
+
+Boundary diagram, field→source→trust, lệnh demo/verify, giới hạn deadline và điểm
+nối cho Vinh/Phụng ở `docs/rag/STAGE_B.md`. Không gửi tin nhắn cho thành viên.
+Commit gợi ý để người dùng tự review: `feat(rag): verify tool-sourced context`
+(tools/broker/service/trust phụ thuộc nhau), `feat(agent): inject grounded knowledge`
+(harness/responder/regression), `test(rag): record stage B evidence` (scripts/
+docs/artifacts). Tách/review hunks A đã có trước, không stage cache/model/debug.log.
