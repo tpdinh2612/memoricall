@@ -1,0 +1,106 @@
+{
+  "stage": "B",
+  "timestamp_utc": "2026-11-04T08:47:36.250296+00:00",
+  "head": "5ceaf6ed0e616599b05f075007e00ff300180970",
+  "branch": "feat/rag-pipeline",
+  "config_hash": "d128ebd2124fda906bc559a96df0f834c28f065762da1cb9a0631d9dfebe5779",
+  "active_corpus": "bbd33e1d815b917bf1525f9856a4d04b2b61cd640ba98a5cd187dc1b9cd5c48b",
+  "prior_corpus": "bbd33e1d815b917bf1525f9856a4d04b2b61cd640ba98a5cd187dc1b9cd5c48b",
+  "prior_snapshot_retained": true,
+  "vectors": 97,
+  "tests": {
+    "tests": "355",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "103.718"
+  },
+  "artifacts": {
+    "artifacts/rag/stage-b-20261104/live-3385ca758aee4019901b82bdac76c674.json": "fafb42595f1df75e923036446533e4899d5446977ff4ef87f3823ee8651e46e8",
+    "artifacts/rag/stage-b-20261104/tools-39714741831245b0a5b7e084b4701212.json": "1cf34635897f1ddde168d37e80cb827b4fdcd40c0d78a42b793d06ddb636547a",
+    "artifacts/rag/stage-b-20261104/review-72e03006b2e945959acbd599635c9158.json": "1453dc476319652d7f863b004a923bdff617e6952e607209e95a5dfaca440800",
+    "reports/rag/r4/1fe653e49fba4cb990015d33959fcc59/final-tests.xml": "eeeabe80b65d5ec74c771159703b7e0c566ab12560a030e26dd152a793813fcf",
+    "reports/rag/r4/1fe653e49fba4cb990015d33959fcc59/final-tests.log": "9125ddaf88cf2edb6a714f1559bac06f50979f1122c31a82c56d69e03e35760d",
+    "reports/rag/r4/1fe653e49fba4cb990015d33959fcc59/test-command.json": "ccf3470bf29412698a341732fc3cb7462f50d80d6e77e5edda97cbddc476fad7"
+  },
+  "code_hashes": {
+    "src/rag/__init__.py": "bebb7e6fdb116217d7d19c868863d89a0639d42226c48203e31d8d3e4187fab5",
+    "src/rag/chunking.py": "a6ee42f5944a9c83148aa012097e5552c86caf56277c7370b9863cd1e46bc121",
+    "src/rag/config.py": "901977edc36d0ed0b154c116e3a8ea816ab8ab7344b3ec9b893cad6693b8d4eb",
+    "src/rag/corpus.py": "22b2d9286d78a7f5b3cb78ca5bbe9e013b068e472619f8555d457a2487319627",
+    "src/rag/embeddings.py": "e95aafec0adfbd52c647bc0f99c2fe92020bb4c2066ff7dd8393b7f3ad7d80cd",
+    "src/rag/ingest.py": "9619ba9ff77cf88b8a97f3ee8d1dca8a262c6279f0b06a3b5a28817cc16319db",
+    "src/rag/lexical.py": "fb610a2a2c8d1eda94cf09cd5b5986bd9ccbe846e00bb48ed630e56606c20361",
+    "src/rag/metadata.py": "c98d6d3d46fe2788fce8549e6ffdadb268f9e665b707e39dbb6b4a359b5974ab",
+    "src/rag/model_smoke.py": "a831190b05c5156f56044dd698d5ad99dfd39e4b6e907aa6761aaded7df71592",
+    "src/rag/models.py": "e04498ce34eea8d782e87932121ec79aed95635f418036fae54900f6f6dc2631",
+    "src/rag/policy.py": "9eb2d248bfde8a33b2c160e04aa0c2d792eae53edcf09fb579a85db31c914806",
+    "src/rag/preflight.py": "3492206f95882051c26a19d4924578fd19a2ddc8039c8cd9b3fb7f349fde9607",
+    "src/rag/projection.py": "c3f8341d20a3f89022f8681208935bbb53cc661b8c6a402c7d6f842a05b376f4",
+    "src/rag/repository.py": "e818953bc6a91feee5f46765007594eae267505591f32993295e1eb43122c3b1",
+    "src/rag/retrieval.py": "204e190b277d0fe1f5cc40d38333a5d821f211498d7f2b8bfac9a79eefaa23ad",
+    "src/rag/service.py": "90551264acb9162f40018c1ab3be98bb91a23b26ef52116a315aeee57989dc5e",
+    "src/rag/trust.py": "825ed1e4abbdaf273b3ad8f37295ed9985df1bde0b9582a21200ae302c3c5649",
+    "src/tools/__init__.py": "04984c679a69e67749ee897eb7650cb5cd90658f4344c9a76c89d0932ed8f75e",
+    "src/tools/adapters.py": "c794ebed96433c5246f0d2865fd0ad74c8391aa8e51bff93d4bc5056f94bb0e6",
+    "src/tools/registry.py": "a6ebb747f68e6af23b2865ee6bb717799001ec9a6c3500e4c7c0097fbd6ea770",
+    "src/tools/schemas.py": "1f37eab13cb6ea1d48f2a402ae87c7fa58d44627d564e06de0330c59f75f439a",
+    "src/tools/session.py": "8ed5fc558d524d0112dc85f69e77426c8077a33ccfc4e012ff864a0392ae1999",
+    "src/agent/harness.py": "2e1eb883ebe1716450f021e60234471110f15caeea29a20de69aebb05fcfea51",
+    "src/agent/knowledge.py": "5037f43992d37d423a810f19df2daab9793c15ac8751e16a82a3d2e59d5684d9",
+    "src/agent/knowledge_responder.py": "dcc6f6991267d3d846c0dd81bda4be5891846ac7ead679a7c9a98bd29a62fce1",
+    "tests/rag/test_stage_b.py": "edd7042f150d1884cc8a0f7df7406c25dd54838530f7d68de332f375f7e7e039",
+    "scripts/rag_stage_b_checks.py": "ac9e274bec7072e6a0dc8d69e2fd85b227e26742a03d3233e2784b3df9ce9863",
+    "scripts/rag_stage_b_demo.py": "7d056c94424a41aab4e1d7c7ba2a63d875161c29b74464df9ef2ec0472b580bb",
+    "scripts/rag_stage_b_review.py": "e88bc09d90a69a5aad2204ae29e72b9c4152eff2cf2136d67bc6d4d003f26237",
+    "scripts/rag_stage_b_tools_demo.py": "0366fddebacded2828be355e5fb42ed4455b9a189227815a8d677db34ccfdaa9",
+    "scripts/rag_stage_b_verify.py": "78cfb99c3ad3e8edbc4f133cb48bc6feb18a80a758be72b8d956dcafe9e08afd"
+  },
+  "qa_count": 0,
+  "validation_run": false,
+  "answer_generated": false,
+  "real_agent_used": false,
+  "source_manifest_matches": true,
+  "protected_source_bytes_unchanged": true,
+  "memory_unchanged": true,
+  "backend_matches": true,
+  "input_set_matches_A": true,
+  "stored_vector_max_abs_diff_vs_A": 0.0,
+  "vector_comparison_kind": "stored_vs_stored_not_fresh_process_recompute",
+  "migrations": [
+    {
+      "version": "0001",
+      "sha256": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664"
+    },
+    {
+      "version": "0002",
+      "sha256": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b"
+    },
+    {
+      "version": "0003",
+      "sha256": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622"
+    },
+    {
+      "version": "0004",
+      "sha256": "bfe9abf4e4fac0888322c6734e3e87631035417bd5aeb56533f2a5fa0a794ee3"
+    },
+    {
+      "version": "0005",
+      "sha256": "71e33c7463dcb62acbc13d114fe0e879a766aeb100935c14e0a390916e5f6f34"
+    }
+  ],
+  "migrations_unchanged": true,
+  "technical_checks_passed": true,
+  "gates": {
+    "service_DB_E5": "technical_demo_only",
+    "context_reference_mock": "technical_demo_only",
+    "tools_reference_mock": "technical_demo_only",
+    "production_authorization": "open",
+    "received_on": "open_backend_missing",
+    "provider": "open_user_confirmed_unavailable",
+    "agent": "open_no_real_LLM_trace",
+    "A_R4_R5_quality": "open",
+    "C_freeze_ready": false,
+    "R7_acceptance": false
+  }
+}

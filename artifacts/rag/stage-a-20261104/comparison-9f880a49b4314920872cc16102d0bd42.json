@@ -1,0 +1,166 @@
+{
+  "stage": "A",
+  "validation_executed": 0,
+  "trials": [
+    {
+      "mode": "bm25",
+      "before_corpus": "94d48097d9d255c208dcb253884b9a6b9fae2362b844e9455c9f32dd8b24434f",
+      "after_corpus": "6818d1598346f3cb74d32262a968aec8ebf448d2c297689e8cd197642a8dc243",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.4230769230769231,
+        "recall_at_5": 0.4230769230769231,
+        "btc_any_hit_at_3": 0.46153846153846156,
+        "btc_any_hit_at_5": 0.46153846153846156,
+        "multi_hop_full_at_5": 0.0
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.3974358974358974,
+        "recall_at_5": 0.3974358974358974,
+        "btc_any_hit_at_3": 0.4358974358974359,
+        "btc_any_hit_at_5": 0.4358974358974359,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decisions_before": {
+        "answerable": 14,
+        "abstain": 6,
+        "needs_clarification": 19,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q05",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "DT-03",
+              "CL-01"
+            ],
+            "intent": "returns",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "stock",
+            "coverage_failure": null
+          }
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "before_corpus": "802222aa24ed9e338a1852ed2951acd6a19f74cc4678590e8f44f4181df5ba98",
+      "after_corpus": "5acaacef682228c8771eee662707a9efb135975da0a0587a9bcd302d59a8b654",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.44871794871794873,
+        "recall_at_5": 0.44871794871794873,
+        "btc_any_hit_at_3": 0.48717948717948717,
+        "btc_any_hit_at_5": 0.48717948717948717,
+        "multi_hop_full_at_5": 0.0
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.4230769230769231,
+        "recall_at_5": 0.4230769230769231,
+        "btc_any_hit_at_3": 0.46153846153846156,
+        "btc_any_hit_at_5": 0.46153846153846156,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 12,
+        "abstain": 6,
+        "needs_clarification": 21,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q05",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "DT-03",
+              "CL-01"
+            ],
+            "intent": "returns",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "stock",
+            "coverage_failure": null
+          }
+        }
+      ]
+    }
+  ],
+  "answer_generated": false,
+  "review_status": "metric comparison; semantic decisions require source review",
+  "reports": {
+    "artifacts\\rag\\r5-20261103\\development-0c21e92fd6364ab3844fe0591860dc22.json": "d897e3e20ba5500cf8a5660c8d78f938ab45f8ac1d487320a9e05d6bfbb27f90",
+    "artifacts\\rag\\r5-20261103\\development-7f008fe365aa4d1eb937b75d8fac10a4.json": "4ffb83c9aca6923c31755271dc3cb644410264d32b88cfb1ae0a5a3544198307"
+  }
+}

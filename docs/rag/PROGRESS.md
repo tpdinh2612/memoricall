@@ -1067,3 +1067,204 @@ Commit gợi ý để người dùng tự review: `feat(rag): verify tool-source
 (tools/broker/service/trust phụ thuộc nhau), `feat(agent): inject grounded knowledge`
 (harness/responder/regression), `test(rag): record stage B evidence` (scripts/
 docs/artifacts). Tách/review hunks A đã có trước, không stage cache/model/debug.log.
+
+## 04/11/2026 — Tiếp A/B, chuẩn bị readiness C (chưa validation)
+
+HEAD người dùng đã commit `5ceaf6ed0e616599b05f075007e00ff300180970`, nhánh
+feat/rag-pipeline. Trước sửa chỉ có debug.log untracked, giữ nguyên. Đọc bàn giao
+A/B, meeting4, hai AGENTS và code thực. Check DB chỉ đọc hoạt động PostgreSQL17.11/
+vector0.8.7; cache E5 pin hợp lệ. Check exit1 vì provider chưa cấu hình/model-smoke
+chưa chạy trong precheck, không phải DB hỏng. Không commit/push/đổi nhánh/reset,
+không sửa BTC/labels/Memory/contracts/migrations, không chạy20 validation/60 QA/D.
+
+**Code đã sửa, policy revision bound-claims/4:**
+
+- Nhận diện độc lập commerce predicates giá/tồn kho; câu có cả hai cần catalog,
+  inventory và quote. Bổ sung quan hệ có/còn/hết hàng. Đổi/trả phải có đối tượng
+  hành động, không lấy từ “trả” trong “trả lời” làm intent trả hàng.
+- Table witness theo một SKU literal duy nhất, đúng row/header/cell và ô có
+  giá trị; catalog-attested SKU phải khớp witness để answerable về thông số chung.
+  Wrong SKU/alias chưa xác minh/unknown attribute/row trùng/ô rỗng không nâng
+  decision. Không ánh xạ QID/query→ID; giữ nguyên verified compiler projection.
+- Broker sau tool ghi facts theo SKU, date, tool-call ID và response hash; khác
+  SKU/trùng phản hồi/lỗi giữ missing claim. Sidecar chỉ lấy subject SKU từ public
+  observation đã kiểm, không echo args không an toàn. `all_query_claims_proven=false`,
+  decision không tự nâng; không xác nhận hành động/quyền lợi đơn hoặc answer LLM.
+  Đây là protocol fact hẹp cho price/stock, chưa là semantic parser mọi câu hỏi.
+- `C_READINESS.md`, `rag_c_readiness.py`: context protocol/rubric theo claim,
+  kiểm đủ development IDs/error và ngưỡng gốc; không truy cập câu validation hoặc
+  thực thi QA. Exit0 nghĩa thu report thành công, freeze_C vẫn false.
+
+**Các lượt đo có lịch sử (chỉ40 dev mỗi mode, dùng runner R5 hiện có):**
+
+1. Baseline `development-0c21e92fd6364ab3844fe0591860dc22.json`, exit0.
+2. Trial `development-7f008fe365aa4d1eb937b75d8fac10a4.json`: rule tồn kho rộng
+   làm Q05 mất evidence đổi size hết hàng; dense evidence R@5 giảm44,87→42,31%.
+   Giữ trial, không chọn. Comparison `comparison-9f880a49b4314920872cc16102d0bd42.json`.
+3. Trial `development-a282deb683eb4a288738429452a9220f.json`: khôi phục evidence
+   nhưng từ “trả lời” làm Q36 chuyển clarification→abstain. Comparison
+   `comparison-549f99d6dd1d4839bb85e363491e0a00.json`; giữ lỗi và sửa quan hệ chung.
+4. Final `development-4f10bc22d9904869b8e4e99b7da498e9.json`, exit0. Comparison
+   `comparison-cb90a24a7747470b83004562fe6dc977.json`: cùng source/input/request
+   context, ranking giữ nguyên cả40 mỗi mode; evidence/decision/intent và
+   required_tools khớp baseline. Không quảng cáo Recall tăng hoặc mọi lỗi A đã sửa.
+
+Reports development ở artifacts/rag/r5-20261103; comparisons ở stage-a-20261104.
+Final dense raw R@3/R@5 **73,08%/80,77%**, any-hit@5 **84,62%**, multi-hop75%;
+evidence R@5 **44,87%**, full multi-hop evidence **0%**. BM25 raw R@5 **78,21%**,
+evidence42,31%. Denominator retrieval39/multi-hop8, đủ40 requests/mode,0 errors.
+Warm p95 BM25234ms/dense579ms; có regression chạy cùng máy, không kết luận speedup.
+Runner có offline RRF replays đi kèm, không chọn/bật hybrid/fuzzy/reranker/ANN.
+
+**Regression và demo cuối:**
+
+- `scripts/rag_stage_b_verify.py`: **345 passed,0 skip/error/failure,269,11s,
+  exit0**, reports/rag/r4/5d852c3140d74e489cc2c53665845d1c. DB UUID test có ownership.
+  Có14 cases mới gồm paraphrase, đa ý, row/cell/unknown, sai SKU sau tool và
+  evaluator missing/duplicate. Unit fake ranking/auth được ghi rõ, không là Recall.
+  Lượt trước343 pass/1 fail tại reports/rag/r4/88cb6b0d6bb84c5a9fad8499945d5ba1:
+  tokenizer fixture chạy trước R0 global sys.modules assertion; đưa test mới vào
+  nhóm test_stage_continuation.py, không nới assertion hay đổi lazy-load runtime.
+- `scripts/rag_stage_b_demo.py`, exit0, reused DB/E5/tools thật:
+  stage-b-20261104/live-6dad882af7fe4d1591ccd7247f1121ad.json,20 lượt/2mode,
+  3 negatives service (flag giả/replay/source hash giả). Đã đúng corpus nên không
+  lặp reingest-required failure. Bản demo trung gian live-3caf82be... giữ lại.
+  SKU verified về khóa trẻ em answerable với đúng row/header/value; SKU sai vẫn
+  clarification. Đa ý price/stock yêu cầu cả hai tools, có bound facts thực nhưng
+  không tự thành answerable. Câu “Xiaomi 4 Pro có hàng hiện tại chưa?” đã route
+  stock/tool; friendly-name→SKU trong host demo chưa là mapping provenance tự động,
+  post-tool vẫn incomplete khi không có literal SKU. Đây không phải agent/planner thật.
+- `scripts/rag_continuation_review.py <live>`, exit0:
+  review-cc27460bed0f4813a2405fbac590acbd.json, đối chiếu20 model_view/projections/
+  source hashes và cùng result/observations hai mode. Codex review, không verdict
+  answer độc lập. `tools-4b5b3a579b20492eb7eb8d1a91d8f523.json`:7 probe BTC thực,
+  exit0; deadline transport khác unit slow-worker kiểm in-flight termination.
+- `scripts/rag_dev_source_review.py <final-dev>`, exit0:
+  continuation-20261104/source-review-3a0e15bc88ff48e098706c45cc9cc865.json,
+  đủ40 query/result/model_view mỗi mode, evidence khớp source/projection compiler.
+  Source revalidation không chứng minh mọi claim đủ/answer đúng; answers unreviewed.
+- `scripts/rag_c_readiness.py <final-dev>`, exit0:
+  continuation-20261104/readiness-91bd189d58714d4f855bddfe1207d8f0.json.
+- `scripts/rag_stage_b_checks.py` với final live/tools/review/tests, exit0:
+  stage-b-20261104/checks-abcb73d889404aea8978e124b9cbda20.json. Active dense
+  `8898aea94a3f5ba4c607c136a02baf2d7eba0fa50f62f03a1e2875e3ce87eeb6`,97 vectors,
+  config `3295711d7c1cd9b22d67370fb709c12c1c98d775ff402c147c2d0f7228274c19`.
+  Manifest khớp code/input/space, snapshots cũ giữ lại; Memory, protected source
+  bytes và0001..0005 không đổi. So vector trong collector là stored/stored,
+  không gọi là fresh-process recompute. Không sửa HEAD trong artifact lịch sử.
+- Ruff check/format22 file exit0, Pyright0 errors/warnings exit0; schema authoring
+  check exit0 (không phải live pipeline); git diff --check exit0.
+
+**Readiness quyết định:**
+
+| Phạm vi | Kết quả mới | Đủ freeze C? |
+|---|---|---|
+| Retrieval | Live và tái lập được; ranking targets chưa đạt | Chưa |
+| Service/context | Cơ chế row/cell và commerce có regression/demo; claim coverage/multi-hop còn thiếu | Chưa |
+| Tool facts | Đúng SKU/date/source cho price/stock literal; không tự nâng decision | Protocol hẹp, chưa đủ mọi intent |
+| Answer | Chưa có provider,0 generated answers; không dùng fake gọi live | Chưa |
+| Agent | Auth channel/receipt/provider/Memory xuyên phiên thật chưa kiểm | Chưa |
+
+Có thể tiếp tục chuẩn bị evaluator/rubric trên40 dev theo C_READINESS.md; **không
+freeze/mở20 validation trong lượt này**. Gate A/R4/R5, Q57/Q43, general entity/claim
+coverage, received_on và auth/provider vẫn mở. Không hạ targets/đổi expected để
+đóng. Điểm sửa tiếp: source-backed friendly-name resolution và đầy đủ các claim/
+hop; triển khai provider/channel authorizer khi có dependency thực. Không tự chạy D.
+
+Commit gợi ý sau review: `fix(rag): bind commerce and table claims`,
+`feat(agent): reconcile tool facts`, `test(rag): prepare evaluation readiness`.
+
+## 04/11/2026 — Tiếp cải thiện evidence và catalog subjects
+
+Giữ HEAD `5ceaf6ed0e616599b05f075007e00ff300180970`/feat/rag-pipeline và toàn bộ
+working tree trước đó. Đọc lại AGENTS hai cấp, meeting4, kế hoạch/bàn giao, code
+và40 dev; DB check chỉ đọc xác nhận endpoint/cache còn hoạt động. Không commit/
+push/đổi nhánh/reset, không sửa corpus/BTC/labels/Memory/migrations, không chạy
+20 validation/60 QA/C/D. Provider/auth/received_on chưa có nguồn mới.
+
+**Thay đổi có cơ sở, policy bound-claims/5:**
+
+- COD: tách claim số lần gọi/khoảng thời gian liên lạc khỏi claim giữ/hủy đơn.
+  Query về không liên lạc được/hủy cần đủ các witness; không lấy một đoạn gần
+  nghĩa làm đủ toàn câu. QT-01 và VC-05 được chọn từ nội dung/facets trong budget,
+  không gán QID hoặc dùng relevant IDs runtime. General guidance khác xác nhận
+  đơn thật hủy; rule thời hạn thanh toán/đổi trả không được nới.
+- Broker reference: đọc catalog đầy đủ đã pin, suy alias từ full name/SKU/suffix
+  bắt đầu ở brand có nguồn; exact unique maximal match, rồi catalog.search thật
+  xác minh SKU. Không dựa20 items đầu để nói duy nhất. Giữ model/version và phần
+  query ngoài tên (phủ định/số/điều kiện), lưu original_query_hash và snapshot hash.
+  Request canonical được attested cùng response hash/linkage chuẩn.
+- Chặn tên gần giống, brand thiếu model, nhiều entity, qualifier version/model
+  chưa khớp; loại sản phẩm xung đột (màng lọc cho máy) không gán thành máy. Heads
+  lấy từ catalog, không danh sách query/QID. Không fuzzy/đoán viết tắt; Xiaomi
+  4 Pro chưa tự được coi là Xiaomi Smart4Pro. Production backend chưa được phép
+  mặc định dùng snapshot reference; catalog SKU vẫn không chứng minh order line.
+- Chi tiết boundary và giới hạn: `docs/rag/CATALOG_RESOLUTION.md`.
+
+**Kết quả đo thực:**
+
+- Baseline giữ report40dev trước đúng bytes policy4:
+  `development-4f10bc22d9904869b8e4e99b7da498e9.json`. Candidate mới chạy
+  `scripts/rag_r5_development.py`, exit0:
+  `artifacts/rag/r5-20261103/development-966bcd302c624921b97faa7d984dbe18.json`.
+  Cùng40dev/mode,0 operational errors, không dùng expected làm context.
+- `comparison-61968e4fbbea4a91bfd3e85591bd4a82.json`: source/input/request khớp,
+  raw ranking không đổi. Dense evidence fraction Recall@5 **44,87→46,15%**;
+  BM25 **42,31→43,59%**. Evidence full multi-hop **0/8→1/8** ở cả hai. Ca đổi
+  evidence là Q35, từ QT-01 sang QT-01+VC-05; đây là ID trong evaluator/report,
+  không có branch theo QID trong service. Decision guidance không đổi.
+- Dense raw R@3/R@5 vẫn **73,08%/80,77%**, any-hit@5 **84,62%**, raw full multi-hop
+  **75%**; không đạt target retrieval. Denominator retrieval39/multi-hop8, đủ40.
+  Warm p95 dense282ms/BM25125ms ở run này; không kết luận speedup do policy vì
+  tải máy/run trước khác. Không chọn/bật hybrid/fuzzy/reranker/ANN.
+- Catalog normalization chỉ chạy broker; không trộn context vào benchmark standalone
+  để tăng điểm. Demo mapping có bằng chứng riêng, không tính thành Recall QA.
+
+**Verification / artifacts:**
+
+- Unit mới23 cases rồi thêm guard phụ kiện thành24 cases, fake ranking/auth ghi
+  rõ; fixture COD phải đưa cả hai source vào candidate budget để kiểm policy,
+  không giả rằng alphabetical fake ranking tìm đúng. Lượt unit đầu21 pass/1 fail
+  vì VC-05 ngoài budget fake; không đổi runtime/expected labels để né failure.
+- Regression cuối `scripts/rag_stage_b_verify.py`: **355 passed,0 skipped/error/
+  failure,103,72s,exit0**, reports/rag/r4/1fe653e49fba4cb990015d33959fcc59.
+  Lượt354 pass trước guard phụ kiện ở70d2bcbc966e4f028c976d3c9231ee29 giữ nguyên.
+  Dùng DB UUID test có ownership; không mutation DB Memory thật.
+- `scripts/rag_catalog_demo.py`, exit0:
+  improvement-20261104/catalog-live-98e9f5b3297648ee9a94eec3a924323c.json,
+  5 query ngoài QA, DB/E5 và tool reference thật, không provider/mutation.
+  AirPureY→SKU qua nguồn: đúng table row/cell, commerce facts bound theo SKU/date;
+  tên sai/nhiều entity/version thừa không tự verified/answerable. Memory/source
+  bytes không đổi. Demo trước a7d4b447... giữ lại cùng fingerprint cũ.
+- `scripts/rag_stage_b_demo.py`, exit0: live-3385ca758aee4019901b82bdac76c674.json,
+  20 cases/2mode +3 lỗi service thật. Không có LLM answer, Memory=None trong live
+  harness; authorization mock fixture, không production auth. Tool probes7ca thực
+  tools-39714741831245b0a5b7e084b4701212.json exit0; deadline có kill/quarantine.
+- `scripts/rag_continuation_review.py <live>`, exit0:
+  review-72e03006b2e945959acbd599635c9158.json kiểm source/model_view của20ca.
+  Source revalidation đủ40dev/mode tại continuation-20261104/
+  source-review-93e01d8b5c1e42e7ae383655a730a09c.json. Codex/source checks,
+  không phải human answer verdict độc lập;0 generated answers.
+- `scripts/rag_c_readiness.py <dev>`, exit0 thu report:
+  readiness-90341f3246554b7b8377db80f3093d85.json, freeze_C=false.
+- `scripts/rag_stage_b_checks.py` với final artifacts/tests, exit0:
+  checks-bc58c5efa2e7414c8c77f50311631db6.json. Active dense
+  `bbd33e1d815b917bf1525f9856a4d04b2b61cd640ba98a5cd187dc1b9cd5c48b`,97 vectors,
+  config `d128ebd2124fda906bc559a96df0f834c28f065762da1cb9a0631d9dfebe5779`.
+  Code/manifest/input/space khớp; reingest có chủ đích, snapshots cũ còn nguyên;
+  Memory/protected source/0001..0005 không đổi. Stored/stored comparison không
+  được gọi fresh-process recompute. Artifact HEAD lịch sử không bị sửa.
+- Ruff check/format20 file exit0, Pyright0errors/warnings, schema authoring check
+  exit0; không có thay đổi tracked ở corpus/catalog/rag QA/migrations/Memory/
+  contracts/schemas/BTC. Chỉ số test không dùng làm bằng chứng answer đúng.
+
+**Readiness:** có cải thiện evidence đo được và reference catalog mapping chạy
+thật. Retrieval vẫn dưới mục tiêu, evidence multi-hop mới1/8; mapping tên viết tắt,
+generic entity/claim coverage và các ca A chưa đủ nguồn còn mở. Chưa freeze C,
+chưa mở20 validation. Source/receipt/auth/provider/answer/agent gates vẫn mở;
+Q57/Q43 không bị sửa nhãn/chốt tranh chấp. Không dùng fixture hoặc vài tool success
+để gọi toàn RAG hoàn chỉnh. Tiếp theo cần phân tích các hop thiếu còn lại và
+scope/entity của recommendation; chuẩn bị evaluator có thể tiếp tục trên40dev.
+
+Commit gợi ý sau review: `fix(rag): retain COD contact evidence`,
+`feat(agent): resolve catalog subjects`, `test(rag): verify catalog provenance`.

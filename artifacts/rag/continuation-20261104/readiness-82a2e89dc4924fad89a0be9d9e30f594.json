@@ -1,0 +1,89 @@
+{
+  "scope": "development_only_not_R6_acceptance",
+  "validation_executed": 0,
+  "screens": [
+    {
+      "mode": "bm25",
+      "config_hash": "61411cb2a2a9379c1e6384b6544ccf73dd970bdcfb4efbb0023abd3b9b91bf8f",
+      "corpus_version": "9add52b8936d07862f28b1f80dea973ba0b0b1f8f669fa8d7950c257e35a2a30",
+      "development_target_screen": {
+        "recall3": false,
+        "recall5": false,
+        "multi_hop": false,
+        "no_operational_errors": true,
+        "warm_latency": true
+      },
+      "ranking_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.4230769230769231,
+        "recall_at_5": 0.4230769230769231,
+        "btc_any_hit_at_3": 0.46153846153846156,
+        "btc_any_hit_at_5": 0.46153846153846156,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decision_counts": {
+        "answerable": 14,
+        "abstain": 7,
+        "needs_clarification": 18,
+        "handoff_required": 1
+      }
+    },
+    {
+      "mode": "dense",
+      "config_hash": "3295711d7c1cd9b22d67370fb709c12c1c98d775ff402c147c2d0f7228274c19",
+      "corpus_version": "8ca1b186b6af8cdc121142b48127d43aca73e9c191cef55e6f6de279d748e102",
+      "development_target_screen": {
+        "recall3": false,
+        "recall5": false,
+        "multi_hop": false,
+        "no_operational_errors": true,
+        "warm_latency": true
+      },
+      "ranking_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.44871794871794873,
+        "recall_at_5": 0.44871794871794873,
+        "btc_any_hit_at_3": 0.48717948717948717,
+        "btc_any_hit_at_5": 0.48717948717948717,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decision_counts": {
+        "answerable": 13,
+        "abstain": 7,
+        "needs_clarification": 19,
+        "handoff_required": 1
+      }
+    }
+  ],
+  "answer_review": "not_run_no_provider",
+  "review_kind": "automated_metric_screen_not_semantic_verdict",
+  "gates": {
+    "freeze_C": false,
+    "source_context_protocol": "conditional_missing_receipt",
+    "semantic_claim_review": "open",
+    "production_authorization": "open",
+    "answer_provider": "open",
+    "agent": "open"
+  },
+  "development_report": "artifacts\\rag\\r5-20261103\\development-a282deb683eb4a288738429452a9220f.json"
+}

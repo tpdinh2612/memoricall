@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-11-04T08:49:47.589579+00:00",
+  "head": "5ceaf6ed0e616599b05f075007e00ff300180970",
+  "source_hashes": {
+    "config/rag.toml": "5fd90dc3ac708db48fdcef5a605454c19244a7962ab2c75065a085e7139e36df",
+    "src/rag/config.py": "901977edc36d0ed0b154c116e3a8ea816ab8ab7344b3ec9b893cad6693b8d4eb",
+    "src/rag/policy.py": "9eb2d248bfde8a33b2c160e04aa0c2d792eae53edcf09fb579a85db31c914806",
+    "src/agent/knowledge.py": "5037f43992d37d423a810f19df2daab9793c15ac8751e16a82a3d2e59d5684d9",
+    "tests/rag/test_stage_continuation.py": "de6fd25cf87c240679d226fc8fc72f536be593fb6d7ec94d6be612ffe4b0f177",
+    "scripts/rag_catalog_demo.py": "9cff34c1c18b8be18e88d636ad92504342a8387253051b62605b1da9dc990470",
+    "docs/rag/CATALOG_RESOLUTION.md": "f591175f6e12a609e864696ce69682422aba8422124abbf6f1dfcc2df1451ed3",
+    "docs/rag/PROGRESS.md": "1b19f47d9a72694c6867d3c685fb17ae2ca2e744fecd143d571aee4144668159"
+  },
+  "development": "artifacts/rag/r5-20261103/development-966bcd302c624921b97faa7d984dbe18.json",
+  "comparison": "artifacts/rag/stage-a-20261104/comparison-61968e4fbbea4a91bfd3e85591bd4a82.json",
+  "checks": "artifacts/rag/stage-b-20261104/checks-bc58c5efa2e7414c8c77f50311631db6.json",
+  "catalog_demo": "artifacts/rag/improvement-20261104/catalog-live-98e9f5b3297648ee9a94eec3a924323c.json",
+  "regression": "reports/rag/r4/1fe653e49fba4cb990015d33959fcc59",
+  "freeze_C": false,
+  "validation_executed": 0,
+  "provider": null,
+  "answer_generated": false
+}

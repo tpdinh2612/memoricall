@@ -1,0 +1,30 @@
+{
+  "head": "5ceaf6ed0e616599b05f075007e00ff300180970",
+  "source_hashes": {
+    "config/rag.toml": "6dc0bdf5852a155f13c7de3968a31c4e900f10238fc95283f0fd4f00a1af2ab0",
+    "src/rag/config.py": "1455197dcac8daa1a6c9062d502c89666aa1b6ffe23d5fea6edb20767a2035f1",
+    "src/rag/policy.py": "d054729b78bb3eff91f642d75234c7c6e58edd684ede90feeffc2675140f1ac5",
+    "src/rag/service.py": "90551264acb9162f40018c1ab3be98bb91a23b26ef52116a315aeee57989dc5e",
+    "src/agent/knowledge.py": "a8634aacdab1901f06ebf6b8eeebc42b456cdb7f3d11acab0fc694d452011f57",
+    "tests/rag/test_stage_continuation.py": "cff1a4d14e030c3595b99c26375d573460fae917f849036467d21d1ef3aaa504",
+    "scripts/rag_c_readiness.py": "7a4469b749fe7f35f9f497da2fe537aa3c503792f084ac783b0f494b049d5736",
+    "scripts/rag_dev_source_review.py": "0a68c51899899eb786af42239c1107ca07df2a7028968939511e7875ed8d692a",
+    "scripts/rag_continuation_review.py": "bdee793cbea1b8b5776efb291d528ab368fed626439fedfee6aef4fe16926d31",
+    "docs/rag/C_READINESS.md": "eed3a9c9f09af252f9c8c6d6e3d053ff8234c097f0548dbcfd3206c38c506e1a",
+    "docs/rag/PROGRESS.md": "32111cc308e798b5accc1a689b6aa8564c5bb01fb0aa9ab6912f236044e4a60d",
+    "docs/rag/acceptance.toml": "18f8a9071b714ea0534663451b8eae638206c0a38463933fc1bca3c8761eefdd",
+    "docs/rag/validation_manifest.json": "05a6f1ba574bf63fe0f5cf655ad0fe56f8a45f2bfc8e1005012304ce6d396f85",
+    "rag/qa_labeled.json": "37f5b617bedb7377dd3398d12c8da45b347ed697909b159d13fb1482237dc323"
+  },
+  "technical_checks": "artifacts/rag/stage-b-20261104/checks-abcb73d889404aea8978e124b9cbda20.json",
+  "baseline": "artifacts/rag/r5-20261103/development-0c21e92fd6364ab3844fe0591860dc22.json",
+  "candidate": "artifacts/rag/r5-20261103/development-4f10bc22d9904869b8e4e99b7da498e9.json",
+  "comparison": "artifacts/rag/stage-a-20261104/comparison-cb90a24a7747470b83004562fe6dc977.json",
+  "qa_scope": "40 development per mode only",
+  "validation_executed": 0,
+  "freeze_C": false,
+  "provider": null,
+  "answer_generated": false,
+  "live_auth": "simulation fixture only",
+  "test_report": "reports/rag/r4/5d852c3140d74e489cc2c53665845d1c"
+}
