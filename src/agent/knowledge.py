@@ -15,7 +15,7 @@ from src.contracts.knowledge import KnowledgeRequest
 from src.memory.identity import resolve_identity
 from src.memory.models import IdentityRequest
 from src.rag.config import digest
-from src.rag.policy import boundary_safe
+from src.rag.policy import boundary_safe, commerce_claims, fold
 from src.rag.trust import issue
 from src.tools.session import source_fingerprint
 
@@ -273,6 +273,24 @@ class ContextBroker:
         fields, sources, values = set(), {}, {}
         context_error = None
         status = "no_order_context"
+        name_resolution = None
+        if catalog_sku is None and order_id is None and self.tools.reference_session is not None:
+            # Pinned reference catalog only. Always verify the selected SKU with
+            # the real registry tool below; no claim about production adapters.
+            import json
+
+            from src.tools.session import ROOT
+
+            raw_catalog = {
+                "items": json.loads((ROOT / "catalog/products.json").read_text("utf-8"))["products"]
+            }
+            if raw_catalog:
+                name_resolution = resolve_catalog_subject(query, raw_catalog)
+                if name_resolution["status"] == "unique":
+                    catalog_sku = name_resolution["sku"]
+                    name_resolution["original_query_hash"] = digest(query)
+                    name_resolution["catalog_snapshot_hash"] = digest(raw_catalog)
+                    query = name_resolution["canonical_query"]
         if catalog_sku is not None and order_id is None:
             raw = self.tools.execute("catalog.search", {"sku": catalog_sku})
             if raw.get("error"):
@@ -391,6 +409,7 @@ class ContextBroker:
                 "request_id": request.request_id,
                 "context_status": status,
                 "context_error": context_error,
+                "name_resolution": name_resolution,
                 "verified_fields": sorted(fields),
                 "sources": sources,
                 "receipt_available": "received_on" in fields,
@@ -400,6 +419,7 @@ class ContextBroker:
                 "answer_mode": "evidence_only",
                 "ttft_ms": None,
                 "tools": [],
+                "post_tool": {"status": "pending", "facts": [], "missing_claims": []},
                 "unavailable_required_tools": [
                     x for x in result.required_tools if not self.tools.available(x)
                 ],
@@ -447,13 +467,72 @@ class ContextBroker:
             "status": "error" if raw.get("error") or safe.get("error") else "ok",
             "response_hash": digest(raw),
             "model_observation": safe,
+            "subject_sku": safe.get("sku") if safe.get("sku") == args.get("sku") else None,
+            "call_date": self.call_date.isoformat(),
         }
         prepared["sidecar"]["tools"].append(receipt)
         done = {x["tool"] for x in prepared["sidecar"]["tools"] if x["status"] == "ok"}
         prepared["sidecar"]["missing_required_tools"] = [
             x for x in result.required_tools if x not in done
         ]
+        self.reconcile_tools(prepared)
         return safe
+
+    def reconcile_tools(self, prepared):
+        """Expose bound tool facts, never promote service decision or order eligibility."""
+        import re
+
+        request = prepared["request"]
+        claims = commerce_claims(request.query_redacted)
+        skus = set(
+            re.findall(
+                r"(?<![\w-])SKU-[A-Z0-9]+(?:-[A-Z0-9]+)*(?![\w-])", request.query_redacted.upper()
+            )
+        )
+        if (
+            not skus
+            and (prepared["sidecar"].get("name_resolution") or {}).get("status") == "unique"
+        ):
+            skus = set(request.sku_refs)
+        facts, missing = [], []
+        for claim in claims:
+            tool, field = (
+                ("inventory.check", "in_stock")
+                if claim == "stock"
+                else ("pricing.get_quote", "final_price_vnd")
+            )
+            matches = [
+                r
+                for r in prepared["sidecar"]["tools"]
+                if r["tool"] == tool
+                and r["status"] == "ok"
+                and r["call_date"] == request.call_date.isoformat()
+                and len(skus) == 1
+                and r["subject_sku"] in skus
+                and r["model_observation"].get("sku") == r["subject_sku"]
+                and field in r["model_observation"]
+            ]
+            if len(matches) != 1:
+                missing.append(claim)
+                continue
+            r = matches[0]
+            facts.append(
+                {
+                    "claim": claim,
+                    "sku": r["subject_sku"],
+                    "field": field,
+                    "value": r["model_observation"][field],
+                    "tool_call_id": r["tool_call_id"],
+                    "response_hash": r["response_hash"],
+                }
+            )
+        prepared["sidecar"]["post_tool"] = {
+            "status": "bound_commerce_facts" if claims and not missing else "incomplete",
+            "facts": facts,
+            "missing_claims": missing,
+            "all_query_claims_proven": False,
+            "decision_promoted": False,
+        }
 
     def safe_memory(self, memory):
         # Closed scalar slots only. Raw names/free-form summaries remain local.
@@ -484,3 +563,71 @@ def export_knowledge_turn(output):
         "observations": deepcopy(output["observations"]),
         "answer": deepcopy(output["answer"]),
     }
+
+
+def resolve_catalog_subject(query, catalog):
+    """Exact contiguous source aliases, unique maximal matches; no fuzzy guessing.
+
+    Aliases use the suffix starting at the catalog's brand. Catalog names alone
+    may contain parenthesized version/size; those are retained, never discarded.
+    Public existence only, never order ownership or variant inference.
+    """
+    import re
+
+    text = fold(query)
+    candidates = []
+    suffixes = {
+        fold(p.get("name", "").split()[-1])
+        for p in catalog.get("items", [])
+        if isinstance(p.get("name"), str) and p["name"].split()
+    }
+    heads = set()
+    for p in catalog.get("items", []):
+        name, brand = p.get("name", ""), p.get("brand", "")
+        if isinstance(name, str) and isinstance(brand, str) and brand and brand in name:
+            prefix = fold(name[: name.index(brand)]).split()
+            if len(prefix) >= 2:
+                heads.add(" ".join(prefix[:2]))
+    for item in catalog.get("items", []):
+        sku, name = item.get("sku"), item.get("name")
+        if not isinstance(sku, str) or not isinstance(name, str) or not boundary_safe(name):
+            continue
+        aliases = [sku, name]
+        brand = item.get("brand")
+        if isinstance(brand, str) and brand and brand in name:
+            aliases.append(name[name.index(brand) :])
+        for alias in aliases:
+            normalized = " ".join(fold(alias).split())
+            match = re.search(r"(?<![\w-])" + re.escape(normalized) + r"(?![\w-])", text)
+            if match:
+                own_head = (
+                    " ".join(fold(name[: name.index(brand)]).split()[:2])
+                    if (isinstance(brand, str) and brand and brand in name)
+                    else ""
+                )
+                if any(
+                    h != own_head and re.search(r"\b" + re.escape(h) + r"\b", text[: match.start()])
+                    for h in heads
+                ):
+                    continue  # A different catalog entity type precedes this name.
+                tail = re.match(r"\s+(\w+)", text[match.end() :])
+                if (tail and tail.group(1) in suffixes) or re.match(
+                    r"\s+(?:ban\s+)?\d{4}\b", text[match.end() :]
+                ):
+                    continue  # Extra catalog model qualifier is not part of this alias.
+            if match and fold(query[match.start() : match.end()]) == match.group():
+                candidates.append((normalized, sku, match.span()))
+    maximal = [
+        (a, s, span)
+        for a, s, span in candidates
+        if not any(a != b and a in b for b, _, _ in candidates)
+    ]
+    skus = {s for _, s, _ in maximal}
+    result = {
+        "status": "unique" if len(skus) == 1 else "ambiguous" if skus else "unresolved",
+        "sku": next(iter(skus)) if len(skus) == 1 else None,
+    }
+    if len(skus) == 1:
+        alias, sku, (start, end) = max(maximal, key=lambda x: len(x[0]))
+        result["canonical_query"] = query[:start] + sku + query[end:]
+    return result
