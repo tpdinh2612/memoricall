@@ -8,21 +8,25 @@ provider is called. The synchronous engine is exposed for deterministic unit tes
 from __future__ import annotations
 
 import multiprocessing as mp
+import re
+import secrets
 import threading
 from time import monotonic
 from typing import Any
 
 from src.contracts.knowledge import KnowledgeRequest, KnowledgeResult, SafeEvidence
-from src.rag.config import RagConfig, load_config
-from src.rag.ingest import DryRun
+from src.rag.config import RagConfig, digest, load_config
+from src.rag.ingest import DryRun, code_hashes
 from src.rag.models import CorpusError
 from src.rag.policy import (
     allowed,
     boundary_safe,
     classify,
-    covers,
+    covered_facets,
+    fold,
     initial_decision,
     scope_supported,
+    subject_body,
 )
 from src.rag.repository import RagRepository, database_url
 
@@ -48,12 +52,20 @@ class SearchEngine:
     def __init__(self, repository, compiler, retriever=None):
         self.repository, self.compiler, self.retriever = repository, compiler, retriever
         self.config = repository.config
+        self._code_identity = code_hashes()
+        self._expected = compiler.database_snapshot()
+        self._config_identity = self.config.config_hash
+        if code_hashes() != self._code_identity:
+            raise CorpusError("SERVICE_PROCESS_RESTART_REQUIRED")
 
-    def search(self, request: KnowledgeRequest):
+    def search(self, request: KnowledgeRequest, *, verified_fields=frozenset()):
         config, run = self.config, self.compiler
         # Recompute projections/content/manifest using the SAME compiler as ingest.
         # Equality includes version, code/config, source bytes, metadata and input hashes.
-        expected = run.database_snapshot()
+        if code_hashes() != self._code_identity or config.config_hash != self._config_identity:
+            raise CorpusError("SERVICE_PROCESS_RESTART_REQUIRED")
+        run.verify_sources()
+        expected = self._expected
         snapshot = self.repository.snapshot(dense=config.service.mode == "dense")
         if snapshot["corpus_version"] != expected["corpus_version"]:
             raise CorpusError("SERVICE_REINGEST_REQUIRED")
@@ -104,6 +116,7 @@ class SearchEngine:
             "backend": ranking["backend"],
             "mode": config.service.mode,
             "config_hash": config.config_hash,
+            "policy_revision": config.service.policy_revision,
             "corpus_version": version,
             "space_id": config.embedding.space_id if config.service.mode == "dense" else None,
             "candidate_budget": config.retrieval.candidate_count,
@@ -112,15 +125,29 @@ class SearchEngine:
             "ranking": audit,
             "filtered": [],
             "expansions": [],
+            "claim_witnesses": [],
             "answer_generated": False,
             "external_provider_used": False,
             "qa_labels_used": False,
         }
         intent = classify(request)
+        trace["intent"] = intent.topic
+        trace["required_claims"] = list(intent.facets)
         early = initial_decision(request, intent)
+        if (
+            "order_created_on" in verified_fields
+            and intent.specific_order
+            and not request.received_on
+            and early
+            and "RECEIPT_DATE_REQUIRED" in early[3]
+        ):
+            early = None  # Select conditional policy, never conclude receipt eligibility.
+        trace["verified_fields"] = sorted(verified_fields)
         if early:
             return result_for(request, version, early[0], early[1], early[2], early[3]), trace
         accepted, seen = [], set()
+        covered: set[str] = set()
+        bodies: list[str] = []
         chunks = {c.chunk_id: c for c in run.chunks}
 
         def select(hit, origin):
@@ -133,9 +160,14 @@ class SearchEngine:
                 return
             if metadata.family not in intent.families or parent in seen:
                 return
-            if not covers(chunks[row["chunk_id"]].body, intent):
+            body = subject_body(request.query_redacted, chunks[row["chunk_id"]].body, intent)
+            scoped_body = run.projections[parent].heading + body
+            claims = covered_facets(body, intent)
+            if not claims - covered or len(accepted) >= request.top_k:
                 return
-            if not scope_supported(request.query_redacted, chunks[row["chunk_id"]].body):
+            if set(intent.facets) <= claims and not scope_supported(
+                request.query_redacted, scoped_body, intent
+            ):
                 trace["filtered"].append(
                     {"chunk_id": row["chunk_id"], "code": "scope_not_supported"}
                 )
@@ -148,24 +180,57 @@ class SearchEngine:
                 return
             accepted.append(SafeEvidence.model_validate(item))
             seen.add(parent)
+            covered.update(claims)
+            bodies.append(scoped_body)
+            trace["claim_witnesses"].append(
+                {
+                    "chunk_id": row["chunk_id"],
+                    "claims": sorted(claims),
+                    "body_hash": digest(body),
+                    "subject_bound": body != chunks[row["chunk_id"]].body,
+                }
+            )
             trace["expansions"].append({"chunk_id": row["chunk_id"], "origin": origin})
 
         first = config.retrieval.candidate_count
         for hit in audit[:first]:
             select(hit, "initial_candidates")
-        if not accepted:
+        if not set(intent.facets) <= covered:
             for hit in audit[first : config.service.expanded_candidate_count]:
                 select(hit, "supplement_after_policy_filter")
-        # Reserve contract slots for source-linked dependencies, not unrelated hits.
-        accepted = accepted[:1]
-        if accepted:
-            primary = accepted[0].chunk_id.split("#", 1)[0]
+        trace["covered_claims"] = sorted(covered)
+        if (
+            not intent.facets
+            or not set(intent.facets) <= covered
+            or not scope_supported(request.query_redacted, "\n".join(bodies), intent)
+        ):
+            trace["evidence_complete"] = False
+            trace["coverage_failure"] = (
+                "claim_missing" if not set(intent.facets) <= covered else "scope_not_supported"
+            )
+            return result_for(
+                request,
+                version,
+                "abstain",
+                "Chưa có đủ bằng chứng trực tiếp cho mọi ý hỏi sau kiểm tra nguồn và phiên bản.",
+                warnings=["EVIDENCE_INSUFFICIENT"],
+            ), trace
+        # Retain only candidates adding a required claim, then reserve slots for
+        # every source-linked dependency. Audit remains the retriever's ranking.
+        seen = {e.chunk_id.split("#", 1)[0] for e in accepted}
+        for primary in list(dict.fromkeys(e.chunk_id.split("#", 1)[0] for e in accepted)):
             related = run.metadata[primary].related_parents
             for parent in related:
                 metadata = run.metadata[parent]
                 if parent in seen or allowed(metadata, request, intent):
                     continue
-                for item in run.demo(parent)["evidence"] or []:
+                related_evidence = run.demo(parent)["evidence"] or []
+                if len(related_evidence) > 1:
+                    trace["filtered"].append(
+                        {"parent_chunk_id": parent, "code": "RELATED_PARENT_CONTEXT_INCOMPLETE"}
+                    )
+                    continue
+                for item in related_evidence:
                     if len(accepted) >= request.top_k:
                         break
                     if boundary_safe(item["text"]):
@@ -177,12 +242,12 @@ class SearchEngine:
                                 "from_parent": primary,
                             }
                         )
+                        # One child per related parent; never spend all parent
+                        # slots on children of a single long related section.
+                        break
                 seen.add(parent)
             required_related = [
-                p
-                for p in related
-                if run.metadata[p].family == "changelog"
-                and allowed(run.metadata[p], request, intent) is None
+                p for p in related if allowed(run.metadata[p], request, intent) is None
             ]
             if any(
                 p not in {e.chunk_id.split("#", 1)[0] for e in accepted} for p in required_related
@@ -196,6 +261,8 @@ class SearchEngine:
                     warnings=["EVIDENCE_BUDGET_INSUFFICIENT"],
                 ), trace
         run.verify_sources()  # TOCTOU guard before exporting any text.
+        if code_hashes() != self._code_identity:
+            raise CorpusError("SERVICE_PROCESS_RESTART_REQUIRED")
         if not accepted:
             trace["evidence_complete"] = False
             return result_for(
@@ -213,6 +280,24 @@ class SearchEngine:
         )
         tools = []
         decision = "answerable"
+        if intent.topic == "room":
+            decision = "needs_clarification"
+            tools = ["catalog.search"]
+            reason = "Cần đối chiếu diện tích phù hợp trong catalog trước khi chọn mẫu máy."
+            warnings.append("CATALOG_ROOM_AREA_REQUIRES_VERIFICATION")
+        if (
+            intent.topic == "room"
+            and "cadr_formula" in intent.facets
+            and not re.search(r"tran\s*\d+(?:[.,]\d+)?\s*m(?![²2])", fold(request.query_redacted))
+        ):
+            decision = "needs_clarification"
+            reason = "Cần chiều cao trần để xác định thể tích và CADR; không mặc định trần 2,7 m."
+            warnings.append("ROOM_HEIGHT_REQUIRED_FOR_CADR")
+        if intent.topic == "specifications" and any("|" in b for b in bodies):
+            decision = "needs_clarification"
+            tools = ["catalog.search"]
+            reason = "Cần đối chiếu tên sản phẩm với SKU trong bảng trước khi kết luận thông số."
+            warnings.append("TABLE_ENTITY_REQUIRES_CATALOG_BINDING")
         if intent.specific_order:
             decision = "needs_clarification"
             tools = ["order.status"]
@@ -220,7 +305,22 @@ class SearchEngine:
                 "Đã chọn tài liệu theo ngày được cung cấp; "
                 "cần xác minh dữ kiện đơn trước khi kết luận áp dụng."
             )
-            warnings.append("CALLER_DATES_UNVERIFIED_CONTRACT_1_0")
+            if "order_created_on" in verified_fields:
+                warnings.append("TOOL_ORDER_DATE_VERIFIED")
+                if "received_on" not in verified_fields:
+                    warnings.append("RECEIPT_SOURCE_UNAVAILABLE")
+                    reason = (
+                        "Ngày đơn đã được tra theo quyền truy cập; "
+                        "thiếu ngày ký nhận có nguồn để kết luận thời hạn."
+                    )
+                else:
+                    warnings.append("VERIFIED_CONTEXT_POLICY_GUIDANCE_ONLY")
+                    reason = (
+                        "Có dữ kiện có nguồn và chính sách; "
+                        "chưa xác nhận điều kiện hàng hoặc thao tác nghiệp vụ."
+                    )
+            else:
+                warnings.append("CALLER_DATES_UNVERIFIED_CONTRACT_1_0")
             warnings.append(f"SUPPLIED_ORDER_CREATED_ON={request.order_created_on}")
             if request.received_on:
                 trace["receipt_age_days"] = (request.call_date - request.received_on).days
@@ -238,26 +338,31 @@ class SearchEngine:
                 {"scope": e.scope, "field": e.field, "value": e.value, "unit": e.unit}
                 for e in exceptions
                 if day is not None
+                and any(
+                    re.search(r"\b" + re.escape(fold(name)) + r"\b", fold(request.query_redacted))
+                    for name in re.findall(r"[A-Z][A-Za-z]{2,}", e.scope)
+                )
                 and (not e.order_from or day.isoformat() >= e.order_from)
                 and (not e.order_until or day.isoformat() < e.order_until)
             ]
             if trace["order_exceptions"]:
                 warnings.append("SOURCE_CHANGELOG_ORDER_EXCEPTION_MUST_BE_APPLIED")
-        # Open COD boundary conflict cannot be adjudicated by this service.
+        # BTC Q&A question 9 permits either exact-boundary convention for scoring.
+        # This does not turn conflicting source wording into a verified quote.
+        # The reference tool remains transaction authority; do not claim COD
+        # eligibility or force a human handoff solely for this accepted boundary.
         if intent.topic == "payment" and any(
             "cod_exact_limit_conflict_requires_review"
             in run.metadata[e.chunk_id.split("#", 1)[0]].temporal_rules
             for e in accepted
         ):
-            decision, tools = "handoff_required", ["handoff.transfer"]
-            reason = (
-                "Nguồn có điều kiện cần người phụ trách xác minh; chưa đủ căn cứ chốt giao dịch."
-            )
-            warnings.append("SOURCE_CONFLICT_REQUIRES_REVIEW")
+            decision, tools = "needs_clarification", ["pricing.get_quote"]
+            reason = "Cần công cụ báo giá xác minh điều kiện COD trước khi chốt giao dịch."
+            warnings.append("COD_TRANSACTION_REQUIRES_TOOL")
         return result_for(request, version, decision, reason, tools, warnings, accepted), trace
 
 
-def _worker(pipe, dsn, config_data):
+def _worker(pipe, dsn, config_data, context_key):
     try:
         config = RagConfig.model_validate(config_data)
         repository = RagRepository(dsn, config)
@@ -272,8 +377,15 @@ def _worker(pipe, dsn, config_data):
             if payload is None:
                 return
             try:
-                request = KnowledgeRequest.model_validate(payload)
-                result, trace = engine.search(request)
+                request = KnowledgeRequest.model_validate(payload["request"])
+                from src.rag.trust import verify
+
+                fields = (
+                    verify(context_key, request, payload["attestation"])
+                    if payload["attestation"]
+                    else frozenset()
+                )
+                result, trace = engine.search(request, verified_fields=fields)
                 pipe.send({"result": result.model_dump(mode="json"), "trace": trace})
             except Exception as exc:
                 pipe.send({"error": error_code(exc)})
@@ -297,7 +409,10 @@ def error_code(exc):
         return "DATABASE_ERROR"
     if isinstance(exc, CorpusError):
         if str(exc) in {
+            "SERVICE_CONTEXT_INVALID",
+            "SERVICE_CONTEXT_REPLAY",
             "SERVICE_REINGEST_REQUIRED",
+            "SERVICE_PROCESS_RESTART_REQUIRED",
             "SERVICE_SOURCE_SNAPSHOT_MISMATCH",
             "SERVICE_RANKING_VERSION_MISMATCH",
             "SERVICE_FORGED_CANDIDATE",
@@ -321,6 +436,8 @@ class KnowledgeService:
         self.last_trace: dict = {}
         self._lock = threading.Lock()
         self._process = self._pipe = None
+        self._context_key = secrets.token_bytes(32)
+        self._used_contexts: set[str] = set()
 
     def _stop(self):
         if self._process is not None:
@@ -336,7 +453,15 @@ class KnowledgeService:
             self._pipe.close()
             self._pipe = None
 
+    def context_broker(self, tools, **kwargs):
+        from src.agent.knowledge import ContextBroker
+
+        return ContextBroker(self, tools, self._context_key, **kwargs)
+
     def search(self, request: KnowledgeRequest) -> KnowledgeResult:
+        return self.search_attested(request, None)
+
+    def search_attested(self, request: KnowledgeRequest, attestation) -> KnowledgeResult:
         started = monotonic()
         # Even model_construct/model_copy callers must revalidate all input fields.
         request = KnowledgeRequest.model_validate(request.model_dump())
@@ -369,18 +494,26 @@ class KnowledgeService:
             if not acquired:
                 message = {"error": "SERVICE_BUSY_TIMEOUT"}
             else:
+                if attestation is not None:
+                    from src.rag.trust import verify
+
+                    verify(self._context_key, request, attestation)
+                    context_id = digest(attestation)
+                    if context_id in self._used_contexts:
+                        raise CorpusError("SERVICE_CONTEXT_REPLAY")
+                    self._used_contexts.add(context_id)
                 if self._process is None:
                     ctx = mp.get_context("spawn")
                     self._pipe, child = ctx.Pipe()
                     self._process = ctx.Process(
                         target=_worker,
-                        args=(child, self.dsn, self.config.model_dump()),
+                        args=(child, self.dsn, self.config.model_dump(), self._context_key),
                         daemon=True,
                     )
                     self._process.start()
                     child.close()
                 assert self._pipe is not None
-                self._pipe.send(request.model_dump())
+                self._pipe.send({"request": request.model_dump(), "attestation": attestation})
                 if self._pipe.poll(max(0, deadline - monotonic())):
                     message = self._pipe.recv()
                 else:
@@ -410,6 +543,19 @@ class KnowledgeService:
             else:
                 result = KnowledgeResult.model_validate(message["result"])
                 self.last_trace = message["trace"]
+            result.latency_ms = round((monotonic() - started) * 1000)
+            return result
+        except CorpusError as exc:
+            self._stop()
+            code = error_code(exc)
+            self.last_trace = {"status": "operational_error", "error_code": code}
+            result = result_for(
+                request,
+                "unavailable",
+                "abstain",
+                "Ngữ cảnh chưa được xác minh hoặc đã sử dụng; không thể kết luận nghiệp vụ.",
+                warnings=["OPERATIONAL_ERROR", code],
+            )
             result.latency_ms = round((monotonic() - started) * 1000)
             return result
         except (EOFError, OSError):

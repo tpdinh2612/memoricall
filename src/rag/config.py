@@ -98,7 +98,7 @@ class ServiceConfig(Settings):
     mode: Literal["dense", "bm25"] = "dense"
     deadline_ms: int = Field(default=45000, ge=1, le=120000)
     expanded_candidate_count: int = Field(default=60, ge=10, le=1000)
-    policy_revision: Literal["conservative-evidence/1"] = "conservative-evidence/1"
+    policy_revision: Literal["bound-claims/3"] = "bound-claims/3"
 
 
 class RagConfig(Settings):

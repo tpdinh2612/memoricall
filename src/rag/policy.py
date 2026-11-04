@@ -58,23 +58,57 @@ class Intent:
 FACETS = {
     "size": r"\bsize\b|\bcỡ\b|\bmàu\b",
     "fee": r"phí|cước|miễn phí",
-    "window": r"ngày|thời hạn",
+    "window": r"(?:đổi|trả)[^.\n]*(?:trong vòng|thời hạn)[^.\n]*ngày",
+    "payment_window": r"(?:thời hạn thanh toán|thanh toán trong vòng)[^.\n]*(?:ngày|giờ)",
     "refund": r"hoàn tiền",
     "conditions": r"\btem\b|\bnhãn\b|\bseal\b|sử dụng|điều kiện",
     "warranty": r"bảo hành",
     "payment": r"thanh toán|chuyển khoản|ví điện tử|tiền mặt",
+    "payment_methods": r"chuyển khoản.*(?:ví|thẻ)",
+    "installments": r"trả góp",
+    "cod": r"\bcod\b",
+    "cod_limit": r"(?:dưới|trên)\s+\d[\d.]*đ",
+    "cod_fee": r"phí thu hộ",
+    "refund_channel": r"hoàn.*(?:chuyển khoản|phương thức)|(?:cod|online).*→",
+    "refund_window": r"hoàn tiền[^.\n]*(?:\d+[–-]\d+|\d+)\s+ngày",
+    "unavailable_size": r"size/màu mới còn hàng.*hết hàng",
+    "delivery_time": r"ngày làm việc.*(?:nội thành|khu vực)|khu vực.*ngày làm việc",
+    "delivery_attempts": r"giao tối đa.*lần.*hoàn về",
+    "opening_hours": r"thứ hai.*thứ bảy.*chủ nhật",
+    "maintenance": r"(?:màng|lõi) lọc.*(?:thay|tháng)|thay.*(?:màng|lõi)",
+    "privacy_process": r"xóa hồ sơ[^.\n]*\d+\s+giờ",
+    "battery": r"pin(?: sạc)?.*(?:giờ|aa|adapter)",
+    "noise": r"độ ồn|\bdb\b",
+    "power": r"cần điện|công suất|\d+\s*w\b",
+    "child_lock": r"khóa trẻ em",
+    "material": r"chất liệu|vải|upper|da tổng hợp",
+    "size_chart": r"chiều dài.*\(cm\).*runlite|size.*ngực.*\(cm\)",
+    "cod_confirmation": r"(?:gọi xác nhận|gọi trong).*?(?:giữ|hủy)",
+    "callback_hours": r"lịch gọi lại.*giờ làm việc",
+    "calendar_exception": r"nghỉ.*tổng đài không hoạt động.*hẹn gọi lại",
+    "room_choice": r"phòng.*(?:airpure|xiaomi).*m²|room_area_m2",
+    "cadr_formula": r"cadr tối thiểu.*thể tích.*công thức",
+    "pet_filter": r"thú cưng.*lớp lọc thô",
 }
 
 
 def classify(request: KnowledgeRequest) -> Intent:
     q = fold(request.query_redacted)
     specific = bool(request.order_created_on or request.received_on) or contains(
-        q, r"\bdon\b|cua (toi|minh)|toi (da |vua )?(mua|nhan)|vua nhan|da nhan"
+        q,
+        r"don (nay|cua|tao|mua)|\bod\d+\b|cua (toi|minh)|"
+        r"toi (da |vua )?(mua|nhan)|vua nhan|da nhan",
     )
     action = contains(q, r"(tao|huy|cap nhat|sua) don|doi giup|tra giup|dat (hang|giup)")
-    if contains(q, r"noi bo|gia san|nha cung cap|luong nhan vien|so luong nhap"):
+    if contains(
+        q,
+        r"noi bo|gia san|nha cung cap|luong nhan vien|so luong nhap|"
+        r"bien loi nhuan|gia nhap|nhap vao",
+    ):
         return Intent("restricted")
-    if contains(q, r"dieu tri|chua benh|y te|hen suyen|kho tho|di ung|thuoc"):
+    if contains(q, r"dieu tri|chua benh|y te|hen suyen|kho tho|di ung|khang sinh") or re.search(
+        r"\bthuốc\b", request.query_redacted.lower()
+    ):
         return Intent("medical")
     if contains(q, r"radon|tuong thich.*(xe|o to)|lap.*(xe|o to)|isofix"):
         return Intent("unsupported")
@@ -82,13 +116,51 @@ def classify(request: KnowledgeRequest) -> Intent:
         return Intent("create_order", action=True)
     if action:
         return Intent("action", specific_order=True, action=True)
-    if contains(q, r"ton kho|con hang|hang ve|nhap hang|du kien ve"):
+    if contains(q, r"thu cu doi moi|trade.in|gift.filter|tang kem|tang them|combo.*tang"):
+        return Intent("promotion")
+    if contains(q, r"ton kho|con hang|hang ve|nhap hang|du kien ve|con ban|dang het hang"):
         return Intent("stock")
-    if contains(q, r"gia (bao nhieu|hien|ban)|bao gia|khuyen mai|giam gia|chuong trinh|11/11"):
+    if contains(q, r"\bgia\b|tong bao nhieu|re nhat|khuyen mai|giam gia|chuong trinh|11/11"):
         return Intent("promotion" if contains(q, r"khuyen mai|chuong trinh|11/11") else "price")
-    if contains(q, r"thanh toan|tien mat|tra bang|chuyen khoan|\bcod\b"):
-        return Intent("payment", ("shipping_payment",), ("payment",), specific)
-    if contains(q, r"\bdoi\b|\btra\b|hoan tien|size"):
+    if contains(q, r"hen goi lai|dat lich|lich goi lai"):
+        facets = ("callback_hours",)
+        if contains(q, r"\d{1,2}/\d{1,2}|ngay nghi|thu hai|chu nhat"):
+            facets += ("calendar_exception",)
+        return Intent("callback", ("opening_calendar",), facets)
+    if contains(q, r"(?:chan|nguc|chieu cao|can nang).*(?:size|co)|chon size") and not contains(
+        q, r"doi|tra"
+    ):
+        return Intent("fitting", ("spec_fashion_baby",), ("size_chart",))
+    if contains(q, r"phong|dien tich") and contains(q, r"chon|cadr|phu hop"):
+        facets = ["room_choice"]
+        if contains(q, r"cadr|the tich|tran"):
+            facets.append("cadr_formula")
+        if contains(q, r"thu cung"):
+            facets.append("pet_filter")
+        return Intent("room", ("faq", "spec_appliances"), tuple(facets))
+    # Refund channels belong to returns, even when COD is mentioned. Otherwise
+    # a payment paragraph could mask the missing refund evidence.
+    if contains(q, r"thanh toan|tien mat|tra bang|chuyen khoan|\bcod\b|tra gop") and not contains(
+        q, r"hoan tien|tra hang"
+    ):
+        if contains(q, r"tra gop"):
+            return Intent("payment", ("shipping_payment",), ("installments",), specific)
+        if contains(q, r"\bcod\b"):
+            if contains(q, r"xac nhan|khong nghe may|bi huy|tam giu"):
+                return Intent("payment", ("shipping_payment", "cod_returns"), ("cod_confirmation",))
+            facets = ["cod"]
+            if contains(q, r"toi da|gioi han|trieu|bao nhieu"):
+                facets.append("cod_limit")
+            if contains(q, r"thu ho"):
+                facets.append("cod_fee")
+            return Intent("payment", ("shipping_payment", "cod_returns"), tuple(facets), specific)
+        facets = ("payment",)
+        if contains(q, r"cach nao|phuong thuc|tra bang|khong co tien mat"):
+            facets = ("payment_methods",)
+        if contains(q, r"bao lau|may ngay|thoi han|bao nhieu ngay"):
+            facets += ("payment_window",)
+        return Intent("payment", ("shipping_payment",), facets, specific)
+    if contains(q, r"\bdoi\b|\btra\b|hoan tien|size|gui lai.*(?:co|cuoc)"):
         facets = []
         for name, pattern in (
             ("size", r"size|doi co|co (khac|rong|nho)|doi mau"),
@@ -96,12 +168,46 @@ def classify(request: KnowledgeRequest) -> Intent:
             ("window", r"bao (nhieu|lau)|may ngay|thoi han|con (duoc|kip)|qua han"),
             ("refund", r"hoan tien"),
             ("conditions", r"dieu kien|boc seal|da (giat|dung)"),
+            ("refund_channel", r"(?:hoan|tra).*(?:kieu gi|kenh|phuong thuc|cod|online)"),
+            ("unavailable_size", r"(?:size|co|mau).*het hang"),
         ):
             if contains(q, pattern):
                 facets.append(name)
+        if "refund" in facets and contains(q, r"\d+\s*ngay") and "window" not in facets:
+            facets.append("window")
+        if "refund" in facets and "window" in facets:
+            facets[facets.index("window")] = "refund_window"
         return Intent("returns", ("returns",), tuple(facets), specific, specific)
     if contains(q, r"bao hanh"):
         return Intent("warranty", ("warranty",), ("warranty",), specific, specific)
+    if contains(q, r"giao|nhan.*hang"):
+        if contains(q, r"may lan|bao nhieu lan|that bai"):
+            return Intent("shipping", ("shipping_payment",), ("delivery_attempts",), specific)
+        if contains(q, r"may ngay|bao lau|thoi gian|bao nhieu ngay"):
+            return Intent("shipping", ("shipping_payment",), ("delivery_time",), specific)
+    if contains(q, r"tong dai|gio lam viec"):
+        return Intent("opening", ("opening_calendar",), ("opening_hours",))
+    if contains(q, r"thay.*(mang|loi)|(mang|loi).*thay"):
+        return Intent("maintenance", ("warranty", "spec_appliances"), ("maintenance",))
+    if contains(q, r"xoa.*(thong tin|du lieu|ho so)"):
+        if contains(q, r"^(?:hay|xin|lam on)\b|giup (toi|minh)|cho (toi|minh)|cua (toi|minh)"):
+            return Intent("privacy_action", action=True)
+        return Intent("privacy", ("cod_returns",), ("privacy_process",))
+    # Source-derived attribute vocabulary, not product/query IDs. Unknown brands,
+    # measurements and relations still need literal source support below.
+    specs = tuple(
+        name
+        for name, pattern in (
+            ("battery", r"\bpin\b"),
+            ("noise", r"do on|\bdb\b"),
+            ("power", r"can dien|cong suat"),
+            ("child_lock", r"khoa tre em"),
+            ("material", r"chat lieu|vai gi|da gi"),
+        )
+        if contains(q, pattern)
+    )
+    if specs:
+        return Intent("specifications", ("spec_appliances", "spec_fashion_baby"), specs)
     return Intent("unsupported")
 
 
@@ -134,19 +240,41 @@ def allowed(metadata, request: KnowledgeRequest, intent: Intent) -> str | None:
 def covers(body: str, intent: Intent) -> bool:
     # Evidence retains accents: "có" is not "cỡ", "nhận" is not "nhãn".
     body = unicodedata.normalize("NFC", body).lower()
-    return bool(intent.facets) and all(re.search(FACETS[f], body) for f in intent.facets)
+    return bool(intent.facets) and set(intent.facets) <= covered_facets(body, intent)
 
 
-def scope_supported(query: str, body: str) -> bool:
+def covered_facets(body: str, intent: Intent) -> set[str]:
+    """Claim coverage in source BODY, never in a score or shared document header."""
+    body = unicodedata.normalize("NFC", body).lower().replace("**", "")
+    return {f for f in intent.facets if re.search(FACETS[f], body, flags=re.DOTALL)}
+
+
+def scope_supported(query: str, body: str, intent: Intent | None = None) -> bool:
     """Require unrecognised content terms in source, beyond a familiar policy facet.
 
     This conservative lexical check has false negatives. It is not a confidence
     score, ranking change, or proof of general semantic entailment.
     """
     text = fold(query)
+    if intent is not None and intent.topic == "room":
+        areas = [float(n.replace(",", ".")) for n in re.findall(r"(\d+(?:[.,]\d+)?)\s*m[²2]", text)]
+        ranges = [
+            (float(a), float(b)) for a, b in re.findall(r"(\d+)\s*[–-]\s*(\d+)\s*m[²2]", fold(body))
+        ]
+        ceilings = [float(n) for n in re.findall(r"phong\s+duoi\s*(\d+)\s*m[²2]", fold(body))]
+        if areas and not all(
+            any(lo <= area <= hi for lo, hi in ranges) or any(area < hi for hi in ceilings)
+            for area in areas
+        ):
+            return False
+    if intent is not None:
+        text = scope_expression(text, intent, question=True)
+        body = scope_expression(fold(body), intent, question=False)
     for pattern, replacement in (
         (r"doi co|co khac|co rong|co nho", "size"),
         (r"ton tien|ai chiu cuoc|ai chiu phi", "phi"),
+        (r"shipper", "don vi van chuyen"),
+        (r"ship\s+(?=cod)", ""),
     ):
         text = re.sub(pattern, replacement, text)
     conversational = set(
@@ -155,12 +283,77 @@ def scope_supported(query: str, body: str) -> bool:
             "khi bao nhieu lau may ngay thoi han con kip qua da vua nhan mua don hang "
             "lan dau tien thu hai gui lai lay khac rong nho ao giay chat bo mac "
             "doi tra size mau phi cuoc mat ton hoan tien dieu kien tem nhan "
-            "bao hanh cach nao bang luc"
+            "bao hanh cach nao bang luc "
+            "ben em anh chi xin vui long nhe a roi neu sao du thi se "
+            "kieu gi den o mat phai nhung mot chiec vua ven hoi "
+            "toi da thap nhat dung hay khach nhu the"
         ).split()
     )
     terms = set(re.findall(r"[a-z0-9]+", text)) - conversational
     source_terms = set(re.findall(r"[a-z0-9]+", fold(body)))
     return terms <= source_terms
+
+
+def scope_expression(text: str, intent: Intent, *, question: bool) -> str:
+    """Normalize typed operators/relations, not a growing list of ignored nouns.
+
+    Quantities in correction questions are proposed values, not evidence. Only
+    bound policy duration/COD queries get that treatment; attributes/entities
+    and unsupported nouns remain mandatory source terms.
+    """
+    text = text.replace("**", "")
+    text = re.sub(r"(\d),(\d)", r"\1.\2", text)
+    # Unit spacing is semantic formatting, not a term to ignore. Keep the
+    # numeric value for source range checks performed before normalization.
+    text = re.sub(r"(?<=\d)(?=m[²2])", " ", text)
+    text = re.sub(r"\bm2\b", "m²", text)
+    for pattern, replacement in (
+        (r"thong tin ca nhan|du lieu ca nhan", "ho so"),
+        (r"chan dai", "chieu dai chan"),
+        (r"khong nghe may", "khong xac nhan"),
+        (r"lam gi", "cach"),
+    ):
+        text = re.sub(pattern, replacement, text)
+    # Conjunctions are syntactic operators in either question or source.
+    text = re.sub(r"\b(?:ma|nhung|neu|thi)\b", " ", text)
+    if not question:
+        text = re.sub(r"(\w+)\s+\d+\s*/\s*(\d+\s+\w+)", r"\g<0> \1 \2", text)
+    if question and set(intent.facets) & {"refund_window", "cod_limit", "cod_confirmation"}:
+        text = re.sub(r"\d+(?:[.,]\d+)*\s*(?:ngay(?: lam viec)?|gio|trieu)", " ", text)
+    if question and intent.topic == "room":
+        text = re.sub(r"\d+(?:[.,]\d+)?\s*m[²2]", "m²", text)
+    if intent.topic == "fitting":
+        text = re.sub(r"\bdi\b", "chon", text)
+    text = re.sub(r"\bbi\s+(?=huy\b)", "", text)
+    return text
+
+
+def subject_body(query: str, body: str, intent: Intent) -> str:
+    """For named prose products, bind attributes to the subject's own block.
+
+    No assertion of general entailment: unknown subjects still fail scope.
+    Tables retain headers/rows; a friendly name without a literal SKU requires
+    catalog resolution downstream, never an inferred SKU alias here.
+    """
+    if intent.topic != "specifications" or "|" in body:
+        return body
+    blocks = re.split(r"(?<=[.!?])\s+(?=[A-ZĐ][^:\n]{1,45}:)", body)
+    matches = []
+    for block in blocks:
+        if ":" not in block:
+            continue
+        subject = fold(block.split(":", 1)[0]).strip()
+        brand = subject.split()[0] if subject else ""
+        if subject in fold(query) or (
+            len(brand) >= 3 and re.search(r"\b" + re.escape(brand) + r"\b", fold(query))
+        ):
+            matches.append(block)
+    # Multi-entity comparison needs role alignment, not a union of attributes.
+    if len(matches) > 1:
+        return ""
+    if len(blocks) > 1 and not matches:
+        return ""
+    return matches[0] if matches else body
 
 
 def initial_decision(request: KnowledgeRequest, intent: Intent):
@@ -175,6 +368,13 @@ def initial_decision(request: KnowledgeRequest, intent: Intent):
             "Cần người phụ trách hỗ trợ; tài liệu không thay tư vấn y tế.",
             ["handoff.transfer"],
             [],
+        )
+    if intent.topic == "privacy_action":
+        return (
+            "handoff_required",
+            "Cần người phụ trách xác minh yêu cầu xóa dữ liệu; chưa xác nhận đã xóa hồ sơ.",
+            ["handoff.transfer"],
+            ["PRIVACY_ACTION_NOT_EXECUTED"],
         )
     if intent.topic == "create_order":
         # knowledge/1.0 deliberately has no order.create. Never substitute
@@ -198,6 +398,13 @@ def initial_decision(request: KnowledgeRequest, intent: Intent):
             "Cần xác minh SKU và tồn kho hiện tại; lịch dự kiến không xác nhận còn hàng.",
             ["catalog.search", "inventory.check"],
             ["FORECAST_NOT_LIVE_STOCK"],
+        )
+    if intent.topic == "callback":
+        return (
+            "needs_clarification",
+            "Cần kiểm tra lịch làm việc và xác nhận khung giờ trước khi đặt lịch gọi lại.",
+            ["schedule.callback"],
+            ["CALLBACK_NOT_BOOKED"],
         )
     if intent.topic in {"price", "promotion"}:
         return (

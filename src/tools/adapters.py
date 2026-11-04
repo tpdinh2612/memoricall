@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeoutError
-from datetime import date
-from typing import Any, Callable, Generic, TypeVar
+from collections.abc import Callable
+from queue import Empty, Queue
+from threading import Thread
+from typing import Any, Generic, TypeVar
 
 from pydantic import ValidationError
 
@@ -15,7 +16,10 @@ from .schemas import (
     HandoffArgs,
     InventoryArgs,
     OrderArgs,
+    QuoteArgs,
+    StatusArgs,
     ToolArgs,
+    UpdateArgs,
     dump_tool_args,
 )
 
@@ -38,13 +42,16 @@ def _reference_function(name: str) -> Callable[..., dict[str, Any]]:
 
         return getattr(mock_tools, name)
     except (ImportError, AttributeError) as exc:
-        raise ToolAdapterError("backend_unavailable", f"Reference mock {name!r} is unavailable") from exc
+        raise ToolAdapterError(
+            "backend_unavailable", f"Reference mock {name!r} is unavailable"
+        ) from exc
 
 
-class ToolAdapter(Generic[ArgsT]):
+class ToolAdapter(Generic[ArgsT]):  # noqa: UP046 - preserve existing generic adapter API
     """Common enabled/timeout/error behavior for all adapters."""
 
     tool_name: str
+    backend_name: str
     args_model: type[ArgsT]
     ignored_backend_args: frozenset[str] = frozenset()
 
@@ -68,8 +75,8 @@ class ToolAdapter(Generic[ArgsT]):
             return {"error": "tool_disabled", "tool": self.tool_name}
         try:
             validated = self.args_model.model_validate(args)
-        except ValidationError as exc:
-            return {"error": "invalid_args", "tool": self.tool_name, "details": exc.errors()}
+        except ValidationError:
+            return {"error": "invalid_args", "tool": self.tool_name}
         try:
             function = self._function or _reference_function(self.backend_name)
             backend_args = {
@@ -77,19 +84,29 @@ class ToolAdapter(Generic[ArgsT]):
                 for key, value in dump_tool_args(validated).items()
                 if key not in self.ignored_backend_args
             }
-            with ThreadPoolExecutor(max_workers=1) as executor:
-                result = executor.submit(function, **backend_args).result(
-                    timeout=self.timeout_seconds
-                )
+            queue: Queue = Queue(maxsize=1)
+
+            def invoke():
+                try:
+                    queue.put((True, function(**backend_args)))
+                except Exception:
+                    queue.put((False, None))
+
+            Thread(target=invoke, daemon=True).start()
+            try:
+                ok, result = queue.get(timeout=self.timeout_seconds)
+            except Empty:
+                self.enabled = False  # Quarantine: remote/injected side effects may be unknown.
+                return {"error": "timeout", "tool": self.tool_name, "outcome_unknown": True}
+            if not ok:
+                return {"error": "backend_error", "tool": self.tool_name}
             if not isinstance(result, dict):
                 return {"error": "invalid_backend_result", "tool": self.tool_name}
             return result
-        except FutureTimeoutError:
-            return {"error": "timeout", "tool": self.tool_name}
         except ToolAdapterError:
             raise
-        except Exception as exc:
-            return {"error": "backend_error", "tool": self.tool_name, "message": str(exc)}
+        except Exception:
+            return {"error": "backend_error", "tool": self.tool_name}
 
     def set_enabled(self, enabled: bool) -> None:
         """Change availability for callers that manage an adapter directly."""
@@ -113,6 +130,19 @@ class InventoryAdapter(ToolAdapter[InventoryArgs]):
 
 class OrderAdapter(ToolAdapter[OrderArgs]):
     tool_name, backend_name, args_model = "order.create", "order_create", OrderArgs
+
+
+class QuoteAdapter(ToolAdapter[QuoteArgs]):
+    tool_name, backend_name, args_model = "pricing.get_quote", "pricing_get_quote", QuoteArgs
+
+
+class StatusAdapter(ToolAdapter[StatusArgs]):
+    tool_name, backend_name, args_model = "order.status", "order_status", StatusArgs
+    ignored_backend_args = frozenset({"on"})
+
+
+class UpdateAdapter(ToolAdapter[UpdateArgs]):
+    tool_name, backend_name, args_model = "order.update", "order_update", UpdateArgs
 
 
 class CallbackAdapter(ToolAdapter[CallbackArgs]):

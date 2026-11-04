@@ -28,10 +28,32 @@ class CatalogArgs(ToolArgs):
     max_price_vnd: int | None = Field(default=None, ge=0)
     min_room_area_m2: int | None = Field(default=None, ge=0)
     on: date | None = None
+    include_discontinued: bool = False
 
 
 class InventoryArgs(ToolArgs):
     sku: str
+    on: date | None = None
+
+
+class QuoteArgs(InventoryArgs):
+    qty: int = Field(default=1, ge=1)
+    customer_phone: str | None = None
+    address: str | None = None
+    basket_skus: list[str] | None = None
+
+
+class StatusArgs(ToolArgs):
+    order_id: str | None = None
+    customer_phone: str | None = None
+    on: date | None = None
+
+
+class UpdateArgs(ToolArgs):
+    order_id: str
+    action: Literal["exchange_size", "exchange_product", "return", "update_address"]
+    new_variant_sku: str | None = None
+    reason: str | None = None
     on: date | None = None
 
 
@@ -81,10 +103,20 @@ class HandoffArgs(ToolArgs):
     on: date | None = None
 
 
-ToolArgsModel = CrmArgs | CatalogArgs | InventoryArgs | OrderArgs | CallbackArgs | HandoffArgs
+ToolArgsModel = (
+    CrmArgs
+    | CatalogArgs
+    | InventoryArgs
+    | OrderArgs
+    | CallbackArgs
+    | HandoffArgs
+    | QuoteArgs
+    | StatusArgs
+    | UpdateArgs
+)
 
 
-def dump_tool_args(model: ToolArgsModel) -> dict[str, Any]:
+def dump_tool_args(model: ToolArgs) -> dict[str, Any]:
     """Serialize validated arguments using mock-compatible JSON values."""
 
     return model.model_dump(mode="json", exclude_none=True)
