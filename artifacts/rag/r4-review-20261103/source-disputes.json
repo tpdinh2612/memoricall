@@ -1,0 +1,44 @@
+{
+  "backend": "BTC reference mock, not real business tool or agent",
+  "quote_date": "2026-10-15",
+  "quote_public": [
+    {
+      "sku": "SKU-AP-PRO",
+      "final_price_vnd": 7690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "AIR-OCT",
+          "type": "fixed",
+          "discount_vnd": 300000
+        }
+      ]
+    },
+    {
+      "sku": "SKU-AP-X",
+      "final_price_vnd": 2445000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "AIR-2ND-50",
+          "type": "percent_second_item",
+          "discount_vnd": 2445000
+        }
+      ]
+    }
+  ],
+  "sum_vnd": 10135000,
+  "mutations": false,
+  "source_sha256": "e1264037edeec98fb090b851061cc6e653ca8279752f899278e7ab057286f926",
+  "cod_boundary": "Static source: total > 10000000; policy says below; no order.create called",
+  "receipt_source": "No received_on/delivered_on in order_status implementation; cannot infer receipt date",
+  "verdict": "disputes_open; no reference labels changed; no QA loaded"
+}

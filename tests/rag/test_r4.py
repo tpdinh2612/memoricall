@@ -16,8 +16,229 @@ from src.contracts.knowledge import KnowledgeRequest, SafeEvidence
 from src.rag.config import load_config
 from src.rag.ingest import DryRun
 from src.rag.models import CorpusError
-from src.rag.policy import allowed, boundary_safe, classify
+from src.rag.policy import Intent, allowed, boundary_safe, classify, scope_supported
 from src.rag.service import KnowledgeService, SearchEngine, error_code
+
+
+def test_worker_pins_code_identity(compiled, monkeypatch):
+    service_engine = engine(compiled)
+    monkeypatch.setattr("src.rag.service.code_hashes", lambda: {"service.py": "changed"})
+    with pytest.raises(CorpusError, match="SERVICE_PROCESS_RESTART_REQUIRED"):
+        service_engine.search(request())
+
+
+def test_compiler_snapshot_cache_still_checks_sources(compiled, monkeypatch):
+    service_engine = engine(compiled)
+
+    def changed_source():
+        raise CorpusError("SOURCE_CHANGED_DURING_INGEST")
+
+    monkeypatch.setattr(compiled, "verify_sources", changed_source)
+    with pytest.raises(CorpusError, match="SOURCE_CHANGED"):
+        service_engine.search(request())
+
+
+def test_payment_duration_needs_duration_evidence(compiled):
+    result, _ = engine(compiled, ("VC-04", "VC-03", "VC-05")).search(request("Thanh toán bao lâu?"))
+    assert result.decision == "abstain" and not result.safe_evidence
+
+
+@pytest.mark.parametrize(
+    "query,parent",
+    [
+        ("Đổi màu mà màu mới hết hàng thì sao?", "DT-03"),
+        ("Hoàn tiền mất 9 ngày làm việc đúng không?", "DT-04"),
+        ("Khách muốn xóa dữ liệu cá nhân thì làm gì?", "QT-06"),
+        ("Chân dài 26,0 cm thì đi RunLite 2 Pro size mấy?", "SP-SN-01"),
+    ],
+)
+def test_bound_policy_relations(compiled, query, parent):
+    result, trace = engine(compiled, (parent,)).search(request(query))
+    assert result.decision == "answerable"
+    assert parent in result.retrieved_chunk_ids
+    assert trace["claim_witnesses"]
+
+
+@pytest.mark.parametrize(
+    "query,tools",
+    [
+        ("Thu cũ đổi mới áp dụng thế nào?", ["catalog.search", "pricing.get_quote"]),
+        ("Hai máy cùng đơn tổng bao nhiêu?", ["catalog.search", "pricing.get_quote"]),
+        ("Combo có tặng thêm quà không?", ["catalog.search", "pricing.get_quote"]),
+        ("Khách hẹn gọi lại vào ngày nghỉ thì đặt lịch thế nào?", ["schedule.callback"]),
+        ("Máy đang hết hàng, bao giờ có?", ["catalog.search", "inventory.check"]),
+    ],
+)
+def test_tool_intents_do_not_become_returns(compiled, query, tools):
+    result, _ = engine(compiled).search(request(query))
+    assert result.decision == "needs_clarification" and result.required_tools == tools
+
+
+def test_payment_methods_not_cod_and_subject_attributes_do_not_cross(compiled):
+    result, _ = engine(compiled, ("VC-03", "VC-04")).search(
+        request("Không có tiền mặt lúc nhận hàng, trả bằng cách nào?")
+    )
+    assert result.decision == "answerable" and result.retrieved_chunk_ids == ["VC-04"]
+    for query in (
+        "Spectra S1 dùng pin AA không?",
+        "Spectra S1 nặng 0,4 kg không?",
+        "Spectra dùng pin AA không?",
+        "S1 dùng pin AA không?",
+        "Spectra S1 pin AA và Medela pin sạc ba giờ đúng không?",
+    ):
+        result, _ = engine(compiled, ("SP-MB-01",)).search(request(query))
+        assert result.decision == "abstain" and not result.safe_evidence
+
+
+def test_table_sku_refs_not_trusted_as_entity_binding(compiled):
+    result, _ = engine(compiled).search(
+        request("AirPure Y có khóa trẻ em không?", sku_refs=["SKU-AP-X"])
+    )
+    assert result.decision != "answerable"
+
+
+def test_privacy_guidance_not_an_executed_delete(compiled):
+    result, _ = engine(compiled).search(request("Hãy xóa hồ sơ của tôi"))
+    assert result.decision == "handoff_required"
+    assert result.required_tools == ["handoff.transfer"]
+    assert "PRIVACY_ACTION_NOT_EXECUTED" in result.warnings
+
+
+def test_warranty_exception_subject_is_not_another_brand(compiled):
+    result, trace = engine(compiled, ("BH-01",)).search(
+        request("Máy lọc không khí Xiaomi bảo hành bao lâu?")
+    )
+    assert result.decision == "needs_clarification"
+    assert trace["order_exceptions"] == []
+    assert "SOURCE_CHANGELOG_ORDER_EXCEPTION_MUST_BE_APPLIED" not in result.warnings
+
+
+def test_room_area_and_ceiling_are_source_conditions(compiled):
+    body = compiled.projections["FAQ-01"].body
+    assert scope_supported("Phòng 14 m²", body, Intent("room"))
+    assert not scope_supported("Phòng 15 m²", body, Intent("room"))
+    result, _ = engine(compiled, ("FAQ-01", "SP-AIR-02")).search(
+        request("Phòng 35 m² có thú cưng, nên chọn máy nào và CADR tối thiểu bao nhiêu?")
+    )
+    assert result.decision == "needs_clarification"
+    assert "ROOM_HEIGHT_REQUIRED_FOR_CADR" in result.warnings
+    assert result.required_tools == ["catalog.search"]
+    result, _ = engine(compiled, ("FAQ-01", "SP-AIR-02")).search(
+        request("Phòng 14 m², chọn máy nào?")
+    )
+    assert result.decision == "needs_clarification"
+    assert "CATALOG_ROOM_AREA_REQUIRES_VERIFICATION" in result.warnings
+    result, _ = engine(compiled, ("FAQ-01", "SP-AIR-02")).search(
+        request("Phòng 800 m² có thú cưng, nên chọn máy nào và CADR tối thiểu bao nhiêu?")
+    )
+    assert result.decision == "abstain" and not result.safe_evidence
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "Đổi màu mới hết hàng và trả bằng bitcoin được không?",
+        "Hoàn tiền mất 9 ngày hay uranium?",
+        "Khách muốn xóa hồ sơ bằng phép thuật thì làm gì?",
+        "UnknownBrand chân dài 26,0 cm đi size mấy?",
+    ],
+)
+def test_unknown_predicate_cannot_be_removed_as_grammar(compiled, query):
+    result, _ = engine(compiled).search(request(query))
+    assert result.decision == "abstain" and not result.safe_evidence
+
+
+def test_refund_duration_cannot_prove_exchange_window(compiled):
+    result, _ = engine(compiled, ("DT-04", "DT-03", "DT-01")).search(
+        request("Đổi size có phí không và thời hạn bao nhiêu ngày?")
+    )
+    assert result.decision == "answerable"
+    assert "DT-01" in result.retrieved_chunk_ids and "DT-04" not in result.retrieved_chunk_ids
+
+
+@pytest.mark.parametrize(
+    "query,parent",
+    [
+        ("Shop có hỗ trợ trả góp không?", "VC-04"),
+        ("Ngoại thành Hà Nội giao hàng bao nhiêu ngày?", "VC-01"),
+        ("Giao hàng thất bại thì giao tối đa bao nhiêu lần?", "VC-07"),
+        ("Thời hạn thay màng lọc HEPA bao lâu?", "BH-04"),
+        ("Xóa hồ sơ khách hàng theo yêu cầu như thế nào?", "QT-06"),
+        ("Bình sữa đã bóc seal có đổi trả được không?", "DT-02"),
+        ("Hoàn tiền bao lâu và hoàn qua phương thức nào?", "DT-04"),
+        ("Spectra S1 dùng pin sạc bao lâu?", "SP-MB-01"),
+    ],
+)
+def test_source_reviewed_policy_claims(compiled, query, parent):
+    result, trace = engine(compiled, (parent,)).search(request(query))
+    assert result.decision == "answerable"
+    assert parent in result.retrieved_chunk_ids
+    assert set(trace["required_claims"]) <= set(trace["covered_claims"])
+
+
+def test_multiple_claims_need_multiple_sources(compiled):
+    result, trace = engine(compiled, ("DT-03", "DT-01")).search(
+        request("Đổi size có phí không và thời hạn bao nhiêu ngày?")
+    )
+    assert result.decision == "answerable"
+    assert {"DT-03", "DT-01", "CL-01"} <= set(result.retrieved_chunk_ids)
+    assert trace["ranking"][0]["chunk_id"] == "DT-03"
+    result, _ = engine(compiled, ("DT-03", "DT-01")).search(
+        request("Đổi size có phí không và thời hạn bao nhiêu ngày?", top_k=1)
+    )
+    assert result.decision == "abstain" and not result.safe_evidence
+
+
+@pytest.mark.parametrize("suffix", ["và có lọc uranium không", "và có trả bằng bitcoin không"])
+def test_unknown_clause_cannot_hide_behind_supported_claim(compiled, suffix):
+    result, _ = engine(compiled).search(request("Đổi size có phí không " + suffix))
+    assert result.decision == "abstain" and not result.safe_evidence
+
+
+def test_unknown_product_attribute_and_entity_never_inferred(compiled):
+    for query in ("Spectra S1 pin sạc có uranium không?", "UnknownBrand dùng pin sạc bao lâu?"):
+        result, _ = engine(compiled, ("SP-MB-01",)).search(request(query))
+        assert result.decision == "abstain" and not result.safe_evidence
+
+
+def test_cod_general_policy_requires_quote_not_receipt_or_human(compiled):
+    result, _ = engine(compiled, ("VC-03",)).search(request("Đơn COD có phí thu hộ không?"))
+    assert result.decision == "needs_clarification"
+    assert result.required_tools == ["pricing.get_quote"]
+    assert "COD_TRANSACTION_REQUIRES_TOOL" in result.warnings
+
+
+def test_general_order_word_is_not_verified_order_identity():
+    assert not classify(request("Đơn COD có phí thu hộ không?")).specific_order
+    assert classify(request("Đơn này tạo hôm qua có đổi size được không?")).specific_order
+
+
+def test_discarded_candidate_can_still_be_required_relation(compiled, monkeypatch):
+    # Synthetic metadata relation for mechanism testing, not a corpus/QA change.
+    metadata = dict(compiled.metadata)
+    metadata["DT-03"] = replace(metadata["DT-03"], related_parents=("CL-01", "DT-02"))
+    monkeypatch.setattr(compiled, "metadata", metadata)
+    result, _ = engine(compiled, ("DT-03", "DT-02")).search(
+        request("Chính sách đổi size có được không?")
+    )
+    assert set(result.retrieved_chunk_ids) == {"DT-03", "DT-02", "CL-01"}
+
+
+def test_all_required_relations_need_budget(compiled, monkeypatch):
+    metadata = dict(compiled.metadata)
+    metadata["DT-03"] = replace(metadata["DT-03"], related_parents=("CL-01", "DT-02"))
+    monkeypatch.setattr(compiled, "metadata", metadata)
+    result, _ = engine(compiled).search(request(top_k=2))
+    assert result.decision == "abstain" and not result.safe_evidence
+
+
+def test_split_relation_cannot_claim_complete_evidence(compiled, monkeypatch):
+    metadata = dict(compiled.metadata)
+    metadata["DT-03"] = replace(metadata["DT-03"], related_parents=("SP-AIR-01",))
+    monkeypatch.setattr(compiled, "metadata", metadata)
+    result, trace = engine(compiled).search(request())
+    assert result.decision == "abstain" and not result.safe_evidence
+    assert any(x["code"] == "RELATED_PARENT_CONTEXT_INCOMPLETE" for x in trace["filtered"])
 
 
 def request(query="Chính sách đổi size lần đầu có phí không?", **kwargs):

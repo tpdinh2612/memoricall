@@ -1,5 +1,15 @@
 # R4 — Knowledge service độc lập
 
+Rà soát tiếp và kết quả development mới: [R4_REVIEW.md](R4_REVIEW.md),
+[R5_DECISION.md](R5_DECISION.md). Snapshot compiler nay được ghim và tái sử dụng
+sau khi kiểm source/metadata/code/config, vẫn so toàn bộ snapshot DB mỗi request.
+Code đổi cần restart worker; mọi related evidence được phép phải đủ budget,
+related parent nhiều child chưa đủ context sẽ abstain. Gate chất lượng còn mở.
+Đối chiếu BTC mới và policy `source-claims/2`: [BTC_CLARIFICATIONS.md](BTC_CLARIFICATIONS.md).
+**Bản hiện tại sau chặng A:** [STAGE_A.md](STAGE_A.md), policy `bound-claims/3`.
+Các mốc source-claims/2 là baseline lịch sử. Giữ knowledge/1.0; thay đổi ở lớp
+chọn evidence/decision, không có answer LLM. Gate chất lượng vẫn mở.
+
 `KnowledgeService.search(KnowledgeRequest) -> KnowledgeResult` đã triển khai ở
 `src/rag/service.py`. Giữ `knowledge/1.0`, không sửa schema/fixture contract.
 Đây là output chọn bằng chứng và quyết định, **không phải câu trả lời do LLM sinh**.
@@ -21,18 +31,18 @@ và artifact cuối được chỉ rõ trong [PROGRESS.md](PROGRESS.md).
    similarity/score làm confidence hoặc kết luận answerable. Quy tắc nhận dạng
    intent/phạm vi là local, hạn chế và có thể từ chối dư; không phải entailment
    model hay bằng chứng coverage toàn bộ corpus.
-5. Initial candidate budget **20**, bổ sung đến **60** nếu chưa có evidence sau
+5. Initial candidate budget **20**, bổ sung đến **60** nếu chưa đủ các ý hỏi sau
    lọc. Dense R3 vẫn tính exact ranking toàn bộ children; budget này là ngân sách
    xét policy, không đổi SQL/ranking. Kiểm facet evidence giữ dấu tiếng Việt để
-   không nhầm “có” thành “cỡ”, “nhận” thành “nhãn”. Chọn một primary trực tiếp, thêm các related
-   parents từ metadata có nguồn. Thiếu chỗ cho changelog bắt buộc thì abstain,
+   không nhầm “có” thành “cỡ”, “nhận” thành “nhãn”. Chọn các parent bổ sung claim
+   còn thiếu, thêm related parents từ metadata có nguồn. Thiếu chỗ cho nguồn bắt buộc thì abstain,
    không bỏ ngoại lệ để gắn answerable. Gộp parent trước cấp evidence.
 6. Revalidate source lần cuối; xuất `KnowledgeResult` và `model_view()` đã lọc.
    Không gọi external model/reranker. Ranh giới cho tích hợp tương lai là
    `model_view`, không phải audit/candidate text hay `SafeEvidence` caller tự tạo.
 
 `config/rag.toml [service]` chọn **dense** tường minh, deadline **45000 ms**,
-policy revision `conservative-evidence/1`. Trace ghi mode, budgets, deadline,
+policy revision `bound-claims/3` (baseline lịch sử: `source-claims/2`, `conservative-evidence/1`). Trace ghi mode, budgets, deadline,
 config/corpus/space và nguồn expansion. BM25 vẫn có CLI baseline và đường service
 chọn tường minh, dùng `BM25Snapshot.candidates`, không có retriever thứ hai.
 Không fallback BM25, hybrid/fuzzy/reranker/ANN, không đọc QA/QID trong runtime.
@@ -51,7 +61,7 @@ Sau thay code/config cần reingest và khởi động lại instance service.
 | `answerable` | Có primary trực tiếp đủ facet/phạm vi, đúng version/quyền/nguồn và dependencies cần thiết. Chỉ đủ evidence chính sách; không xác nhận thao tác nghiệp vụ |
 | `needs_clarification` | Thiếu ngày quyết định, cần SKU/giá/tồn kho/tool, hoặc ngày đơn caller chưa có provenance trong contract 1.0 |
 | `abstain` | Không có evidence trực tiếp, ngoài phạm vi hỗ trợ, restricted, input unsafe hoặc thiếu budget evidence. Lỗi vận hành dùng envelope tương thích bên dưới và phải tính riêng |
-| `handoff_required` | Yêu cầu y tế, hoặc evidence payment chạm điều kiện COD có tranh chấp nguồn; cần `handoff.transfer` |
+| `handoff_required` | Yêu cầu y tế hoặc tạo đơn ngoài knowledge/1.0; cần `handoff.transfer`. COD cần quote dùng `needs_clarification` với `pricing.get_quote` |
 
 - Chính sách chung dùng `call_date`; đơn cụ thể dùng `order_created_on` để chọn
   `[order_from, order_until)`. Nhắc đơn/ngày trong query không thành ngày đã
@@ -134,5 +144,5 @@ kernel inference đang treo. Mọi artifact đều UUID mới, kể cả lượt
 Gate kỹ thuật demo và gate chất lượng được tách. Ranking R3 còn lỗi nguyên trạng;
 câu đổi cỡ dài và câu tư vấn máy lọc ngoài intent coverage vẫn abstain. Chưa đo
 60 QA/false abstain/answer correctness/p95; không tune validation, không mở R5.
-Provider/responder/agent, provenance ngày/SKU và Q57/Q43/COD vẫn mở. Xem gate cuối
+Provider/responder/agent, provenance ngày/SKU và Q57/Q43 vẫn mở. COD scoring đã có giải đáp BTC câu 9. Xem gate cuối
 trong PROGRESS thay vì lấy số test pass thay bằng chứng này.
