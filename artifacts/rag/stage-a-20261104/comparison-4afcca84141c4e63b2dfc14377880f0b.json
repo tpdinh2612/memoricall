@@ -1,0 +1,702 @@
+{
+  "stage": "A",
+  "validation_executed": 0,
+  "trials": [
+    {
+      "mode": "bm25",
+      "before_corpus": "757e2a5c8681aff143c42ce9600347e0fa11913794d147b6d417ca910a80e061",
+      "after_corpus": "cc84ffffa36bfa708dcd3e3ea09959fcde8998764888f6b5dc5d6eb9bce5a696",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.2692307692307692,
+        "recall_at_5": 0.2692307692307692,
+        "btc_any_hit_at_3": 0.28205128205128205,
+        "btc_any_hit_at_5": 0.28205128205128205,
+        "multi_hop_full_at_5": 0.0
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.4230769230769231,
+        "recall_at_5": 0.4230769230769231,
+        "btc_any_hit_at_3": 0.46153846153846156,
+        "btc_any_hit_at_5": 0.46153846153846156,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decisions_before": {
+        "answerable": 10,
+        "abstain": 21,
+        "needs_clarification": 8,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 14,
+        "abstain": 6,
+        "needs_clarification": 19,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q05",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "DT-03",
+              "CL-01"
+            ],
+            "intent": "returns",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q07",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "payment",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "VC-03",
+              "CL-03",
+              "QT-01"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q14",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "SP-AIR-02",
+              "SP-AIR-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "SP-AIR-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q16",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "SP-SN-01"
+            ],
+            "intent": "fitting",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q18",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "privacy",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-06"
+            ],
+            "intent": "privacy",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q23",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "scope_not_supported"
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q27",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q30",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "FAQ-01"
+            ],
+            "intent": "room",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q33",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "callback",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q34",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "SP-WF-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-WF-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q35",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "payment",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q36",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "scope_not_supported"
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "stock",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q37",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q40",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "DT-04",
+              "CL-01"
+            ],
+            "intent": "returns",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q41",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "payment",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q57",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q59",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "before_corpus": "ba1094b4d985d4d3cf2d3f3d5ee9fa80d5b6f45791fb23236944c9712a7d8f63",
+      "after_corpus": "53fc9d1d0f6bf337476b0fb9cf274425d77da053c489f707047f008009a5837b",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.2692307692307692,
+        "recall_at_5": 0.2692307692307692,
+        "btc_any_hit_at_3": 0.28205128205128205,
+        "btc_any_hit_at_5": 0.28205128205128205,
+        "multi_hop_full_at_5": 0.0
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.44871794871794873,
+        "recall_at_5": 0.44871794871794873,
+        "btc_any_hit_at_3": 0.48717948717948717,
+        "btc_any_hit_at_5": 0.48717948717948717,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decisions_before": {
+        "answerable": 10,
+        "abstain": 21,
+        "needs_clarification": 8,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q05",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "DT-03",
+              "CL-01"
+            ],
+            "intent": "returns",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q07",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "payment",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "VC-03",
+              "CL-03",
+              "QT-01"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q14",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "SP-AIR-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q16",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "SP-SN-01"
+            ],
+            "intent": "fitting",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q18",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "privacy",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-06"
+            ],
+            "intent": "privacy",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q23",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "scope_not_supported"
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q27",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q30",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "FAQ-01"
+            ],
+            "intent": "room",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q33",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "callback",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q34",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "SP-WF-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-WF-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q35",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "payment",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q36",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "scope_not_supported"
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "stock",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q37",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q40",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "returns",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "DT-04",
+              "CL-01"
+            ],
+            "intent": "returns",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q41",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "payment",
+            "coverage_failure": "claim_missing"
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "VC-03",
+              "CL-03",
+              "QT-01"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q57",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q59",
+          "before": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "unsupported",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    }
+  ],
+  "answer_generated": false,
+  "review_status": "metric comparison; semantic decisions require source review",
+  "reports": {
+    "artifacts\\rag\\r5-20261103\\development-7dd60973c8c447e0aaf60abd48d26ba0.json": "0da4012caf13029594881f28dc2b8858addfc5bc0db8436138500c5193f4d3d4",
+    "artifacts\\rag\\r5-20261103\\development-b7cfea476e804bea8e26af35090ad7b7.json": "971ffc8e14ab23351c4ef1d5ba17c49b00dff2a96ecc1f202b8095b1eae96f88"
+  }
+}

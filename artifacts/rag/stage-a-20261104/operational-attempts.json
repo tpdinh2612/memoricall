@@ -1,0 +1,15 @@
+{
+  "candidate_attempts": [
+    {
+      "status": "failed_at_warmup",
+      "executed_development_requests": 0,
+      "command": "scripts/rag_r5_development.py",
+      "exit_code": 1,
+      "observed": "OPERATIONAL_ERROR assertion at warmup",
+      "exact_service_error_code": "not persisted by prior evaluator",
+      "cause_assessment": "source bytes changed by import sorting while ingest was running; code/corpus mismatch is the likely cause",
+      "action": "stabilize code, retain old corpus; reingest normally; evaluator now persists precheck/warmup failures"
+    }
+  ],
+  "validation_executed": 0
+}

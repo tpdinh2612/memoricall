@@ -1,0 +1,124 @@
+{
+  "timestamp_utc": "2026-11-04T02:21:26.038959+00:00",
+  "head": "a6f2f0c69e25c4942d398bee4956bfbd6c452287",
+  "branch": "feat/rag-pipeline",
+  "config_hash": "db10c5319ed104287d5e4f40b5c32c0698f922483f1a1c17e68488904fc8668b",
+  "active_corpus": "53fc9d1d0f6bf337476b0fb9cf274425d77da053c489f707047f008009a5837b",
+  "vectors": 97,
+  "code_manifest_match": true,
+  "protected_source_bytes_unchanged": true,
+  "memory_unchanged": true,
+  "migrations_unchanged": true,
+  "retained_corpora": [
+    {
+      "corpus_version": "0045d2a1a34a042e827426f3740621615ce295b5f967df8ab19a5cfbece01929",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "0175d37a07b7f396e47469bf003aa1300040921444b21848a26111ebc1bff892",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "043709d4013d0f65a8b150c8a7c5eacfe4ca32922f1268d77cea5d5eb7729535",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "3b033b3fcf8dbc55d898c4a08e7b2b3313070fe0516825219a5f2b834d4ecb51",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "4adfdce1239364fe63dc9fb3397a472347c96e7a28a09edda40d3a45643b13ca",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "4fe775cdb050909a697d77802b83afecebd28bb43d564c50bc6a50234499be35",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "53fc9d1d0f6bf337476b0fb9cf274425d77da053c489f707047f008009a5837b",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "618c91afad1260e75213fd263024314bb4516a13609566daffd345ee4a71df8d",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "70d916288e94fbec037c6333bee332f9dd34d921580f1bc230453903e33f32e1",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "718bb2bac5c8159281ef49d52219ff003465f4f4b769624114daaf361381c2a0",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "757e2a5c8681aff143c42ce9600347e0fa11913794d147b6d417ca910a80e061",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "81ac4edafedd1198dea7f10ec293524910030dabef597f14b8b3e14eb4e1b22d",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "943b70d6baa3b6c3f6062b93810ae85dfef93a57730f54304445b90335c297ce",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "ab97bdb343f5b42880ae4d17b3d4f418f15c6a56e1d502273fd930f9d6191730",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "b2e5bae631521457528eddce252ba8bc21d11218ce32e841952b54e8bab9e3cd",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "ba1094b4d985d4d3cf2d3f3d5ee9fa80d5b6f45791fb23236944c9712a7d8f63",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "c91349bc39d80b10861a5065f5808e459dbbda41ee9289b3be50e6aebd37caf3",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "cc84ffffa36bfa708dcd3e3ea09959fcde8998764888f6b5dc5d6eb9bce5a696",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "cf9194550f87b76a60937df47a1b56314388f4b7ae53c905842e3dbdae64df3c",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "d2aae1d9e0f3e852cb33cabe9470f5728aebeec332a84341accb88e06ce2e52e",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "d3d83fea1c00231b8373448dfb637189b7c5aa44a99347c2531d0de239f83119",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "e0363f4434e3840814977ceda84046d779aaf39c4d5c0fbe3abdb3f555e3efd9",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "e224f003f5b9cb1201c6485ee3107f09dffa2b905756e9751a5c75e811ea4b65",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "e6444ccefd41e410686c0d71301ee5ab8a5218fd5ab18d86296f9d77a0710fb5",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "eade60e38068e555eeb77d6e97a27efab8ae26010ea1034f61bf2d582243080a",
+      "status": "lexical_ready"
+    },
+    {
+      "corpus_version": "fa5d7f29493e3581c3f2f43b57c6e924aacd11524c4514328a56c7d0fea92d6c",
+      "status": "lexical_ready"
+    }
+  ],
+  "qa_validation_executed": 0,
+  "B_C_D_executed": false,
+  "answer_generated": false,
+  "R4_quality": "open",
+  "R5_quality": "open",
+  "freeze_readiness": false
+}

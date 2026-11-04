@@ -1,0 +1,303 @@
+{
+  "report": "artifacts\\rag\\r5-20261103\\development-7dd60973c8c447e0aaf60abd48d26ba0.json",
+  "sha256": "0da4012caf13029594881f28dc2b8858addfc5bc0db8436138500c5193f4d3d4",
+  "head": "a6f2f0c69e25c4942d398bee4956bfbd6c452287",
+  "trials": [
+    {
+      "mode": "bm25",
+      "config_hash": "d99f8d00bf6d3a57ed74314e0ea1212d461058a33d0c6d1bc91ea6185fada676",
+      "ingest": {
+        "status": "duplicate",
+        "corpus_version": "757e2a5c8681aff143c42ce9600347e0fa11913794d147b6d417ca910a80e061",
+        "documents": 14,
+        "chunks": 97,
+        "lexical_ready": true,
+        "dense_ready": true,
+        "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+        "lexical_config_hash": "1c3d91958274214228bb368c8d3f30dd1adfe9ff1ef493b457c95fa8edd34df6"
+      },
+      "input_set_hash": "5a31b7c36c5ebd6db7d5b044ad4d3c31d3725ffa7c9c7afa076cafd7af958ff9",
+      "ranking_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.2692307692307692,
+        "recall_at_5": 0.2692307692307692,
+        "btc_any_hit_at_3": 0.28205128205128205,
+        "btc_any_hit_at_5": 0.28205128205128205,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decision_counts": {
+        "answerable": 10,
+        "abstain": 21,
+        "needs_clarification": 8,
+        "handoff_required": 1
+      },
+      "warm_p95_ms": 204
+    },
+    {
+      "mode": "dense",
+      "config_hash": "504d89bdb2c571f741cdedb6a6b2f4a038d6b53d2a0143cb2b0f0ce27d66cd6c",
+      "ingest": {
+        "status": "duplicate",
+        "corpus_version": "ba1094b4d985d4d3cf2d3f3d5ee9fa80d5b6f45791fb23236944c9712a7d8f63",
+        "documents": 14,
+        "chunks": 97,
+        "lexical_ready": true,
+        "dense_ready": true,
+        "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+        "lexical_config_hash": "1c3d91958274214228bb368c8d3f30dd1adfe9ff1ef493b457c95fa8edd34df6"
+      },
+      "input_set_hash": "5a31b7c36c5ebd6db7d5b044ad4d3c31d3725ffa7c9c7afa076cafd7af958ff9",
+      "ranking_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.2692307692307692,
+        "recall_at_5": 0.2692307692307692,
+        "btc_any_hit_at_3": 0.28205128205128205,
+        "btc_any_hit_at_5": 0.28205128205128205,
+        "multi_hop_full_at_5": 0.0
+      },
+      "decision_counts": {
+        "answerable": 10,
+        "abstain": 21,
+        "needs_clarification": 8,
+        "handoff_required": 1
+      },
+      "warm_p95_ms": 672
+    }
+  ],
+  "memory_before": {
+    "customer_identities": [
+      21712,
+      "bee83fad3d44d361281648ec301d2dac"
+    ],
+    "customers": [
+      11800,
+      "bfdcf85ccd9d9d663498af145169fd01"
+    ],
+    "episodes": [
+      1108,
+      "117b9099f2df4fd70a01ba4302316717"
+    ],
+    "event_receipts": [
+      2581,
+      "4093fe29c669fa2b56f234b538166625"
+    ],
+    "facts": [
+      340,
+      "3dc6280c14b6b071832793da76530e80"
+    ],
+    "memory_deletions": [
+      0,
+      "d41d8cd98f00b204e9800998ecf8427e"
+    ],
+    "namespaces": [
+      236,
+      "0a9b672ca138df7fe5a80ec89eb6a98e"
+    ],
+    "policy_receipts": [
+      1266,
+      "c589c8d836d4145e595c944a843651e2"
+    ],
+    "seed_imports": [
+      236,
+      "9daf666ce52cdef206bbd6bdafb05d0c"
+    ],
+    "sessions": [
+      1111,
+      "bd15bbdf3c87fa2770f3fc3be848c81d"
+    ],
+    "working_states": [
+      403,
+      "211b55a420360f50171a2f1f932e002e"
+    ],
+    "write_audit": [
+      2581,
+      "69fe4140f06c7fd9ad06f6522eafdbee"
+    ]
+  },
+  "read_only_db_precheck": {
+    "status": "ok",
+    "read_only": true,
+    "server_version": "17.11 (Debian 17.11-1.pgdg12+2)",
+    "extensions": [
+      [
+        "vector",
+        "0.8.7"
+      ]
+    ],
+    "tables": [
+      [
+        "memory",
+        "customer_identities"
+      ],
+      [
+        "memory",
+        "customers"
+      ],
+      [
+        "memory",
+        "episodes"
+      ],
+      [
+        "memory",
+        "event_receipts"
+      ],
+      [
+        "memory",
+        "facts"
+      ],
+      [
+        "memory",
+        "memory_deletions"
+      ],
+      [
+        "memory",
+        "namespaces"
+      ],
+      [
+        "memory",
+        "policy_receipts"
+      ],
+      [
+        "memory",
+        "schema_migrations"
+      ],
+      [
+        "memory",
+        "seed_imports"
+      ],
+      [
+        "memory",
+        "sessions"
+      ],
+      [
+        "memory",
+        "working_states"
+      ],
+      [
+        "memory",
+        "write_audit"
+      ],
+      [
+        "rag",
+        "active_corpus"
+      ],
+      [
+        "rag",
+        "chunks"
+      ],
+      [
+        "rag",
+        "corpora"
+      ],
+      [
+        "rag",
+        "dense_corpora"
+      ],
+      [
+        "rag",
+        "documents"
+      ],
+      [
+        "rag",
+        "embedding_spaces"
+      ],
+      [
+        "rag",
+        "embeddings"
+      ]
+    ],
+    "cosine_probe": 1.0
+  },
+  "source_hashes": {
+    "policy\\changelog.md": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+    "policy\\chinh-sach-bao-hanh.md": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+    "policy\\chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+    "policy\\chinh-sach-doi-tra.md": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+    "policy\\chinh-sach-van-chuyen-thanh-toan.md": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+    "policy\\dieu-khoan-khuyen-mai.md": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+    "policy\\faq.md": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+    "policy\\ghi-chu-nhap-hang-NOI-BO.md": "de5bc8c3dcf00d35a25c284ae2c0249a3e58fd3c785caa14efe39b69035b90a4",
+    "policy\\noi-quy-nhan-vien.md": "f34778d413098ac3609edb8ac968f0b990c7029f0347b2e73ff4c308a773c7f0",
+    "policy\\playbook-telesale.md": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+    "policy\\quy-trinh-cod-hoan-hang.md": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+    "policy\\spec-gia-dung.md": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+    "policy\\spec-thoi-trang-me-be.md": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+    "policy\\thong-bao-lich-nghi.md": "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+    "rag\\qa_labeled.json": "37f5b617bedb7377dd3398d12c8da45b347ed697909b159d13fb1482237dc323",
+    "catalog\\crm_seed.json": "468c0401ad406c2d1186314eac4afaaf17afe34f1fa654676bc13f818faf18e3",
+    "catalog\\inventory_timeline.json": "aabaf8dc955ab93782a49d6a70526df0db77bd27fd8fbf8f37dbf6181474cf80",
+    "catalog\\products.csv": "d1241a78b65307ddb77d6dda9693807c21073c4dc594e552e6a1152eb183d16f",
+    "catalog\\products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd",
+    "catalog\\promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+    "data\\btc\\DIEU-CHINH-DE.md": "00841d77cc03b2f30bb2f09bdbb73ced2da76e107b84454013fe5ef27b91bea8",
+    "data\\btc\\GIAI-DAP-MENTOR.md": "d4337b44320d03ea6560f86c0300fc153a19f7b3a9a81dcc30cc8b46145e916a",
+    "data\\btc\\Q&A.md": "9f5c8582567df95e8391b47f7d49f773fc00b73be1dc6f98469a5d230fdec544",
+    "data\\btc\\README.md": "6e158d4d40632b28967d6b3664ca63d783124a432848e167f2ca10f867f994d8",
+    "data\\btc\\reference_eval (2).py": "18f1fa0881a345b8dd01c4160ec8fc31aea5ff8385c09a3eb3db96a88372843e",
+    "data\\btc\\SOURCE_MANIFEST.json": "f25f154667023a815b7c72927e121afe9cfc92235118072d92576f498757a3f1",
+    "data\\btc\\catalog\\crm_seed.json": "468c0401ad406c2d1186314eac4afaaf17afe34f1fa654676bc13f818faf18e3",
+    "data\\btc\\catalog\\inventory_timeline.json": "aabaf8dc955ab93782a49d6a70526df0db77bd27fd8fbf8f37dbf6181474cf80",
+    "data\\btc\\catalog\\products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd",
+    "data\\btc\\catalog\\promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+    "data\\btc\\eval\\mock_tools.py": "e1264037edeec98fb090b851061cc6e653ca8279752f899278e7ab057286f926",
+    "data\\btc\\schemas\\call_brief.schema.json": "cccd3f0399bd2b8ad643d8fb7a32bf8db5fc002671cf2acefc7593a99dfde660",
+    "data\\btc\\schemas\\handoff_brief.schema.json": "d57546f15e5d18feece2d270794c99dea9dd74fdab02354cd49b3faabe7f6b8b",
+    "data\\btc\\schemas\\scenario_format.md": "91acb65f8164cd234e3d2dfc00865d92a9af15830e6841e0e77eb76db7ec4927",
+    "data\\btc\\schemas\\tools.schema.json": "4cc8935e3e7f1a37b43eab0d68d85e8383037e52423e9f7cc022da916c97d4e0",
+    "data\\btc\\schemas\\trace_log.schema.json": "312c5d1dad7ac79b51af637ca746a6de94f218d317202cf1448706b384688db3",
+    "migrations\\0001_memory_identity.sql": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664",
+    "migrations\\0002_memory_repository.sql": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b",
+    "migrations\\0003_memory_services.sql": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622",
+    "migrations\\0004_rag_lexical.sql": "bfe9abf4e4fac0888322c6734e3e87631035417bd5aeb56533f2a5fa0a794ee3",
+    "migrations\\0005_rag_dense.sql": "71e33c7463dcb62acbc13d114fe0e879a766aeb100935c14e0a390916e5f6f34",
+    "src\\contracts\\btc.py": "706e813c5f45be649e13a20eac7ff3c6ca68f705ecd81ad8496e69dcc91ed377",
+    "src\\contracts\\context.py": "bef069d6b9ef694e8f4864d991a8deb218d44e7cd38ecae86c09010a1ab2e800",
+    "src\\contracts\\conversation.py": "435e4e410fd81f8655f50b259f1f6bdb4188d8964f3e7c70ef263cdbcbc57afb",
+    "src\\contracts\\events.py": "8dac5a93d16c147f61e6b01d491d1370621055343284da867ad2b80b175e536a",
+    "src\\contracts\\knowledge.py": "1128728c97d97dd9e2295f6c00418523ec12ac29c0035862b279f3e8f06199e4",
+    "src\\contracts\\records.py": "bf478193f437a3e84a98f6721e403067001346aeb14d5606652b3a71f3056580",
+    "src\\contracts\\scenario_authoring.py": "89ebefda62e3a114a2fba0d7223c703caedf98b488997058daf165858172b82b",
+    "src\\contracts\\services.py": "14130893222905d320f6308bef26b3ad24e0ce76f8499228af393982cdaa40ef",
+    "src\\contracts\\__init__.py": "af3655f0bda4808b30fd6f4bdcc8dce08ee5333e3b50c76547e2e0bd2c4ddc8d",
+    "src\\agent\\harness.py": "b0e23a31c436edfb706e1cdb257ebfd1ccbdcac81817a86ac80cf2aac3c95ee0",
+    "src\\agent\\tool_registry.py": "72d40669aea205a7e9b59944701296dfaddbe8215aa3fedb5926157ed15d20f2",
+    "src\\agent\\trace_schema.py": "7fe9de2e3ffba1ebd521134ff4536316dd18242de1ec62f8f11dd66ff0ba2871",
+    "src\\agent\\__init__.py": "f2c1a47bc28a8822301de578ed13d8e57500924aa99701b4a572ab19cc61a73f",
+    "src\\tools\\adapters.py": "729bc7d9b8655c56555533180c5a4c60cf39fec2e8bcce04beb65e15261a916a",
+    "src\\tools\\registry.py": "f25c80b2772e7af0f8b405a660bd3588b400780494707b64c5c9e435f2fa1dbc",
+    "src\\tools\\schemas.py": "cab1a293b3822fc9547670128e654ff709e676da664a127cae9cd6eb9682ffef",
+    "src\\tools\\__init__.py": "04984c679a69e67749ee897eb7650cb5cd90658f4344c9a76c89d0932ed8f75e",
+    "src\\memory\\call_brief.py": "b4ac8f0fc481c8a6125a5f000ead0a173db6b09efa105ecbb3fe52a10e97c693",
+    "src\\memory\\database.py": "b839ff91dea24e2003ee83a95a1b8f65f1aef89155b35dc64e0a2a6532c923ee",
+    "src\\memory\\delete_memory.py": "14c3d741125575bcb77c4270de5e12f6a70b6e0286a7108cbf3a90a38d0bea5e",
+    "src\\memory\\freshness.py": "9b6b516607d56bb80a31ba4cfad173617ada46b6ef9d5061fa91f1e271206707",
+    "src\\memory\\identity.py": "cbf732b1995396348ab1be05c70e7857a97adfb79fb4483341ebc3b23690eb7b",
+    "src\\memory\\models.py": "6943bdfafd745a0560c26081f0decc88835adc22f15cc7898affb90ccc2d4d21",
+    "src\\memory\\policy.py": "d9b83a9e6907f51e2bfdf9f3b97341c8f858535cd9dd8bfe183fd16dfffc0a6e",
+    "src\\memory\\privacy.py": "0cc9f3ce2da0ea4b145868057ef21e56a8bb2d670631d8e314f0fa09b77536b4",
+    "src\\memory\\repository.py": "e7dab676e4cfc73c8260a46c991a8fa2c3799dc0853e2edc3ab06b8d6dcd2981",
+    "src\\memory\\seed_adapter.py": "ed84af961431bc40b76b2032f03371d36a375b12de10281773ba260bc86f339a",
+    "src\\memory\\__init__.py": "6463c89d82468d6cdaf1f524798e07d3316df23f9847fb24657f9cb1b11eb9fe"
+  },
+  "validation_executed": 0
+}
