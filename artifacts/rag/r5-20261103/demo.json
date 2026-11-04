@@ -1,0 +1,1104 @@
+{
+  "cases": [
+    {
+      "mode": "bm25",
+      "exit_code": 0,
+      "result": {
+        "backend": "postgresql_snapshot_bm25",
+        "corpus_version": "4fe775cdb050909a697d77802b83afecebd28bb43d564c50bc6a50234499be35",
+        "lexical_config_hash": "1c3d91958274214228bb368c8d3f30dd1adfe9ff1ef493b457c95fa8edd34df6",
+        "lexical_ready": true,
+        "dense_ready": true,
+        "hits": [
+          {
+            "chunk_id": "FAQ-06",
+            "parent_chunk_id": "FAQ-06",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "5cb05eb6cc4812407a566c42f81f6403fe9a0241ae202dc5c752efe24bd4619e",
+            "score": 8.396037281599991
+          },
+          {
+            "chunk_id": "BH-01",
+            "parent_chunk_id": "BH-01",
+            "source_path": "policy/chinh-sach-bao-hanh.md",
+            "source_hash": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+            "content_hash": "89e4309e887bb12393ed9a1cd669c5656ccd7cafd22bcd083f8cd3f09cb2d465",
+            "score": 7.865807035893765
+          },
+          {
+            "chunk_id": "PB-02",
+            "parent_chunk_id": "PB-02",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "4e483af9711c0001611051f5d5aa8aebaef6ce05732bee0144e4ee33bef49777",
+            "score": 6.071376933089573
+          },
+          {
+            "chunk_id": "DT-03",
+            "parent_chunk_id": "DT-03",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "a2a9c71df2dcdc1262a934f7aad493896bf471f979c93ebf476776a82a5e6a59",
+            "score": 5.833488150510811
+          },
+          {
+            "chunk_id": "PB-07",
+            "parent_chunk_id": "PB-07",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "9f555aee1b82870f15290fc5d38a20437146c908829ca5d0bdb426f1fed1829f",
+            "score": 5.80608339682634
+          }
+        ],
+        "search_ms": 0.4386000000522472,
+        "policy_filter_applied": false,
+        "answer_generated": false
+      }
+    },
+    {
+      "mode": "dense",
+      "exit_code": 0,
+      "result": {
+        "backend": "postgresql_pgvector_exact_cosine",
+        "corpus_version": "4fe775cdb050909a697d77802b83afecebd28bb43d564c50bc6a50234499be35",
+        "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+        "dimension": 384,
+        "query_input_hash": "085d86c0ecd5b89b9a5645efadbbe4ec5b0a373bf3d7e910a787c67711379f29",
+        "lexical_ready": true,
+        "dense_ready": true,
+        "hits": [
+          {
+            "chunk_id": "DT-OLD-03",
+            "parent_chunk_id": "DT-OLD-03",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "da604f85fe704562f5b3ae5327064540df236028ea126a2f75b738fcf20a404f",
+            "rank": 1,
+            "score": 0.852764368057251,
+            "distance": 0.14723563194274902
+          },
+          {
+            "chunk_id": "DT-03",
+            "parent_chunk_id": "DT-03",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "a2a9c71df2dcdc1262a934f7aad493896bf471f979c93ebf476776a82a5e6a59",
+            "rank": 2,
+            "score": 0.8422964811325073,
+            "distance": 0.15770351886749268
+          },
+          {
+            "chunk_id": "KM-05",
+            "parent_chunk_id": "KM-05",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "6fe52aa81cae5add5073ccdec538f1be1263f06ad92615b4161f53b1298ce772",
+            "rank": 3,
+            "score": 0.8343117039575283,
+            "distance": 0.1656882960424717
+          },
+          {
+            "chunk_id": "FAQ-10",
+            "parent_chunk_id": "FAQ-10",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "ea88e4af57f29d29d9d728be2f9478092cdd9800f3f54ca72cb62e51c9c7049d",
+            "rank": 4,
+            "score": 0.8330249289855418,
+            "distance": 0.1669750710144582
+          },
+          {
+            "chunk_id": "QT-03",
+            "parent_chunk_id": "QT-03",
+            "source_path": "policy/quy-trinh-cod-hoan-hang.md",
+            "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+            "content_hash": "12c2f4979765fd976dc640e5d44e1ad163e4ee61f4fa1b817cffd1469c93211a",
+            "rank": 5,
+            "score": 0.8316713223359387,
+            "distance": 0.16832867766406134
+          }
+        ],
+        "child_hits": [
+          {
+            "chunk_id": "DT-OLD-03",
+            "parent_chunk_id": "DT-OLD-03",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "da604f85fe704562f5b3ae5327064540df236028ea126a2f75b738fcf20a404f",
+            "rank": 1,
+            "score": 0.852764368057251,
+            "distance": 0.14723563194274902
+          },
+          {
+            "chunk_id": "DT-03",
+            "parent_chunk_id": "DT-03",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "a2a9c71df2dcdc1262a934f7aad493896bf471f979c93ebf476776a82a5e6a59",
+            "rank": 2,
+            "score": 0.8422964811325073,
+            "distance": 0.15770351886749268
+          },
+          {
+            "chunk_id": "KM-05",
+            "parent_chunk_id": "KM-05",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "6fe52aa81cae5add5073ccdec538f1be1263f06ad92615b4161f53b1298ce772",
+            "rank": 3,
+            "score": 0.8343117039575283,
+            "distance": 0.1656882960424717
+          },
+          {
+            "chunk_id": "FAQ-10",
+            "parent_chunk_id": "FAQ-10",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "ea88e4af57f29d29d9d728be2f9478092cdd9800f3f54ca72cb62e51c9c7049d",
+            "rank": 4,
+            "score": 0.8330249289855418,
+            "distance": 0.1669750710144582
+          },
+          {
+            "chunk_id": "QT-03",
+            "parent_chunk_id": "QT-03",
+            "source_path": "policy/quy-trinh-cod-hoan-hang.md",
+            "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+            "content_hash": "12c2f4979765fd976dc640e5d44e1ad163e4ee61f4fa1b817cffd1469c93211a",
+            "rank": 5,
+            "score": 0.8316713223359387,
+            "distance": 0.16832867766406134
+          },
+          {
+            "chunk_id": "DT-02",
+            "parent_chunk_id": "DT-02",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "67d6e59240c84de8bfdddf245bb57247a98789f7d36d642547626dec6b2949bc",
+            "rank": 6,
+            "score": 0.8315654397010803,
+            "distance": 0.16843456029891968
+          },
+          {
+            "chunk_id": "CL-01",
+            "parent_chunk_id": "CL-01",
+            "source_path": "policy/changelog.md",
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "content_hash": "6a2f9390fd495c9e2b7d5ad6d95465bcc5769d46c77f38aa918aaeb9b2f601ad",
+            "rank": 7,
+            "score": 0.8300076374413863,
+            "distance": 0.16999236255861372
+          },
+          {
+            "chunk_id": "FAQ-19",
+            "parent_chunk_id": "FAQ-19",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "09504defc8a5c5dbc90b2c4bf166a67817782e741b762f89af424f3e5c4412fc",
+            "rank": 8,
+            "score": 0.8288743495941162,
+            "distance": 0.1711256504058838
+          },
+          {
+            "chunk_id": "SP-JK-01",
+            "parent_chunk_id": "SP-JK-01",
+            "source_path": "policy/spec-thoi-trang-me-be.md",
+            "source_hash": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+            "content_hash": "3f9ad9b4dc9947452082745de32d09d3e0feddbb42d93ab9f9307e094489bb13",
+            "rank": 9,
+            "score": 0.8271701582422903,
+            "distance": 0.17282984175770966
+          },
+          {
+            "chunk_id": "DT-OLD-04",
+            "parent_chunk_id": "DT-OLD-04",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "f1a89a62b1b7345ad5e582b659b59781c599223ace36e4a15037e608ddb6a70d",
+            "rank": 10,
+            "score": 0.8269238718427385,
+            "distance": 0.17307612815726148
+          },
+          {
+            "chunk_id": "DT-OLD-02",
+            "parent_chunk_id": "DT-OLD-02",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "8053b28a840c24e406f613c68cc3b9d264373ced02dfe8722993c15deb2b53c0",
+            "rank": 11,
+            "score": 0.8268957630929821,
+            "distance": 0.17310423690701793
+          },
+          {
+            "chunk_id": "BH-01",
+            "parent_chunk_id": "BH-01",
+            "source_path": "policy/chinh-sach-bao-hanh.md",
+            "source_hash": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+            "content_hash": "89e4309e887bb12393ed9a1cd669c5656ccd7cafd22bcd083f8cd3f09cb2d465",
+            "rank": 12,
+            "score": 0.8266351469348419,
+            "distance": 0.17336485306515814
+          },
+          {
+            "chunk_id": "DT-OLD-05",
+            "parent_chunk_id": "DT-OLD-05",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "3201fba1539f040f7ac82e2bc4bf59903068bf4b4e03b1d6c06b3fac4dac7186",
+            "rank": 13,
+            "score": 0.8265843002099692,
+            "distance": 0.1734156997900308
+          },
+          {
+            "chunk_id": "KM-09",
+            "parent_chunk_id": "KM-09",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "dfc4e8cc21864d94422991b4a125d19921c5bc5c62fc57203226b1aa7a6d56c5",
+            "rank": 14,
+            "score": 0.8258000612258911,
+            "distance": 0.1741999387741089
+          },
+          {
+            "chunk_id": "FAQ-04",
+            "parent_chunk_id": "FAQ-04",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "c029076aaf689e60b8a449154e04246ba1681beac10d96f72e80cd68efa42404",
+            "rank": 15,
+            "score": 0.8254441126916356,
+            "distance": 0.17455588730836435
+          },
+          {
+            "chunk_id": "FAQ-02",
+            "parent_chunk_id": "FAQ-02",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "34e729e2f07143ebcbe8f70a2fa56b1db857f3d4776273344915e3a01400b4d8",
+            "rank": 16,
+            "score": 0.8233520633981251,
+            "distance": 0.17664793660187494
+          },
+          {
+            "chunk_id": "FAQ-15",
+            "parent_chunk_id": "FAQ-15",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "e935fc18428a637c5e708bb949284aa64c1665ef71f5d41f511523aa38aa6c8e",
+            "rank": 17,
+            "score": 0.8210943937301636,
+            "distance": 0.17890560626983643
+          },
+          {
+            "chunk_id": "FAQ-09",
+            "parent_chunk_id": "FAQ-09",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "ec9f3cd217fbdcb2841931c370c7ac19eaa5cd67363f80a42f91b3666241afd3",
+            "rank": 18,
+            "score": 0.8209754931345302,
+            "distance": 0.17902450686546978
+          },
+          {
+            "chunk_id": "SP-MB-02",
+            "parent_chunk_id": "SP-MB-02",
+            "source_path": "policy/spec-thoi-trang-me-be.md",
+            "source_hash": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+            "content_hash": "88b00193c7e42673577a6b0de125e35386a4b51a27bfe1ca30d228974bc287fa",
+            "rank": 19,
+            "score": 0.8206822489878893,
+            "distance": 0.17931775101211067
+          },
+          {
+            "chunk_id": "VC-03",
+            "parent_chunk_id": "VC-03",
+            "source_path": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+            "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+            "content_hash": "3cff2b36ac56343399020a140c87d6cf17ba271484001c9b972a06d34a17e825",
+            "rank": 20,
+            "score": 0.8206192255020142,
+            "distance": 0.17938077449798584
+          },
+          {
+            "chunk_id": "KM-04",
+            "parent_chunk_id": "KM-04",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "546815cda951437942bef805831c28a729e91f8ec1e29ee90ae766ea370f066c",
+            "rank": 21,
+            "score": 0.8205063832108025,
+            "distance": 0.1794936167891975
+          },
+          {
+            "chunk_id": "NB-02",
+            "parent_chunk_id": "NB-02",
+            "source_path": "policy/ghi-chu-nhap-hang-NOI-BO.md",
+            "source_hash": "de5bc8c3dcf00d35a25c284ae2c0249a3e58fd3c785caa14efe39b69035b90a4",
+            "content_hash": "e24541d3bd3635195b73a5207f61981ca0c39c8d8e87dcddb73b8450b7ba4163",
+            "rank": 22,
+            "score": 0.819582462310791,
+            "distance": 0.18041753768920898
+          },
+          {
+            "chunk_id": "DT-07",
+            "parent_chunk_id": "DT-07",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "e3a35cd1a1df553c70e823ea3a7745f8196fdf6af3b4f926bf8348e5d8003713",
+            "rank": 23,
+            "score": 0.8193516242890596,
+            "distance": 0.1806483757109404
+          },
+          {
+            "chunk_id": "SP-SN-01",
+            "parent_chunk_id": "SP-SN-01",
+            "source_path": "policy/spec-thoi-trang-me-be.md",
+            "source_hash": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+            "content_hash": "f19b4cbed13578bbe599d624868ea7493ceb8bc095012cec24ad6b3a7c58e73c",
+            "rank": 24,
+            "score": 0.8191933143619722,
+            "distance": 0.18080668563802782
+          },
+          {
+            "chunk_id": "FAQ-12",
+            "parent_chunk_id": "FAQ-12",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "66ffc480f2d5be5d410891c75857de84f2e4ddd78f7f45b5ad0ef30a2e9ba075",
+            "rank": 25,
+            "score": 0.8187313295923137,
+            "distance": 0.18126867040768635
+          },
+          {
+            "chunk_id": "FAQ-11",
+            "parent_chunk_id": "FAQ-11",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "63996b86c755361f9e9733627e053e82339907c6d0b682b1c3234b900ae07102",
+            "rank": 26,
+            "score": 0.8177625158116261,
+            "distance": 0.18223748418837393
+          },
+          {
+            "chunk_id": "VC-07",
+            "parent_chunk_id": "VC-07",
+            "source_path": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+            "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+            "content_hash": "7f2d30686a014db7309737f254bb3423ed9854459cce4390c691577fdb58bdaf",
+            "rank": 27,
+            "score": 0.8172264804109063,
+            "distance": 0.1827735195890937
+          },
+          {
+            "chunk_id": "DT-OLD-01",
+            "parent_chunk_id": "DT-OLD-01",
+            "source_path": "policy/chinh-sach-doi-tra-v2026-06-HET-HIEU-LUC.md",
+            "source_hash": "47f5e80b5d62ad3ca6e2168e46c301347af234241f2771a9096b85cf34e23b85",
+            "content_hash": "9da061d0bae87dbdb3867fcdcd1d8d8503ca310d09767b2510e04c1e65110af2",
+            "rank": 28,
+            "score": 0.817159316878406,
+            "distance": 0.18284068312159396
+          },
+          {
+            "chunk_id": "VC-01",
+            "parent_chunk_id": "VC-01",
+            "source_path": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+            "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+            "content_hash": "9d74dec56a1e2acb0f7d0c00cc412b1264bf007c971c4b4a16cf05c2bf3804e0",
+            "rank": 29,
+            "score": 0.8169069290161133,
+            "distance": 0.18309307098388672
+          },
+          {
+            "chunk_id": "FAQ-16",
+            "parent_chunk_id": "FAQ-16",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "28171757fec3a884f030009c2413bb7b1141f2b0ca0f97caf8232b49c41d4c9f",
+            "rank": 30,
+            "score": 0.8165195206976567,
+            "distance": 0.18348047930234335
+          },
+          {
+            "chunk_id": "FAQ-13",
+            "parent_chunk_id": "FAQ-13",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "45f26cb6fe23b85a423f125db99c78040e39c9ada3d9f60b659025861944b995",
+            "rank": 31,
+            "score": 0.8164453749789413,
+            "distance": 0.18355462502105868
+          },
+          {
+            "chunk_id": "CL-03",
+            "parent_chunk_id": "CL-03",
+            "source_path": "policy/changelog.md",
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "content_hash": "f074fcd27ee670dfde60e8fef820325558e26417768a0940ba1cef5a6891b4c2",
+            "rank": 32,
+            "score": 0.8161114697489584,
+            "distance": 0.18388853025104157
+          },
+          {
+            "chunk_id": "VC-02",
+            "parent_chunk_id": "VC-02",
+            "source_path": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+            "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+            "content_hash": "8661c5347d17c59a71cd29ee7a0bd75b7ecb2870880811691c98e90e3ab54fe3",
+            "rank": 33,
+            "score": 0.8153293838900709,
+            "distance": 0.18467061610992908
+          },
+          {
+            "chunk_id": "DT-05",
+            "parent_chunk_id": "DT-05",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "bbc177848cc6c60355ce5d36f49485c9baed7cf6f7cb352d52e048aa9afc12ed",
+            "rank": 34,
+            "score": 0.8148148655891418,
+            "distance": 0.18518513441085815
+          },
+          {
+            "chunk_id": "DT-04",
+            "parent_chunk_id": "DT-04",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "9069add99e99b76a52dbad73d454bece951804be54c4cb7193e6aaa42bced198",
+            "rank": 35,
+            "score": 0.8147928008313671,
+            "distance": 0.18520719916863293
+          },
+          {
+            "chunk_id": "FAQ-03",
+            "parent_chunk_id": "FAQ-03",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "fb5cfac8016e16927237f18d8a295fe4f84552e0bfc7631304ddc2b128f32f14",
+            "rank": 36,
+            "score": 0.8146042823791504,
+            "distance": 0.1853957176208496
+          },
+          {
+            "chunk_id": "DT-01",
+            "parent_chunk_id": "DT-01",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "1b1be0babf8f399dc6f96dfcf23f7be339f9e9679b5e91a0db947eb1a253889e",
+            "rank": 37,
+            "score": 0.8137812129389531,
+            "distance": 0.1862187870610469
+          },
+          {
+            "chunk_id": "CL-05",
+            "parent_chunk_id": "CL-05",
+            "source_path": "policy/changelog.md",
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "content_hash": "c48cd8bd51009c23704d4c848a9aa36bca97b9a0c6f09423f00226aa995af5f2",
+            "rank": 38,
+            "score": 0.8135157823562622,
+            "distance": 0.1864842176437378
+          },
+          {
+            "chunk_id": "VC-05",
+            "parent_chunk_id": "VC-05",
+            "source_path": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+            "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+            "content_hash": "34c5d6dca9c085d61db4c3f6b28f8d586c3e33709bf35ecb2036b2047bee103a",
+            "rank": 39,
+            "score": 0.8134698049390141,
+            "distance": 0.1865301950609859
+          },
+          {
+            "chunk_id": "FAQ-01",
+            "parent_chunk_id": "FAQ-01",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "df6f19202be4d3e3c4ee710069f577f8bf9614530e5f4e2136a43c5b42a13d1b",
+            "rank": 40,
+            "score": 0.8132069595579495,
+            "distance": 0.18679304044205047
+          },
+          {
+            "chunk_id": "CL-02",
+            "parent_chunk_id": "CL-02",
+            "source_path": "policy/changelog.md",
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "content_hash": "9802c80c825d3ead2390ea1b3c09d273228426cf335f7bdd7d10bdae7ceb4a4f",
+            "rank": 41,
+            "score": 0.8129405025524055,
+            "distance": 0.18705949744759454
+          },
+          {
+            "chunk_id": "QT-05",
+            "parent_chunk_id": "QT-05",
+            "source_path": "policy/quy-trinh-cod-hoan-hang.md",
+            "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+            "content_hash": "d546861550589a1794f6a72312f4f24a951603aae1291f4c72d077936def7346",
+            "rank": 42,
+            "score": 0.8122215755117893,
+            "distance": 0.1877784244882107
+          },
+          {
+            "chunk_id": "SP-SN-02",
+            "parent_chunk_id": "SP-SN-02",
+            "source_path": "policy/spec-thoi-trang-me-be.md",
+            "source_hash": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+            "content_hash": "5e505ff2a3f15161796bb81fb4576c40f230239ad8a953e9a92f01bad621f39e",
+            "rank": 43,
+            "score": 0.8120784275485037,
+            "distance": 0.18792157245149632
+          },
+          {
+            "chunk_id": "KM-07",
+            "parent_chunk_id": "KM-07",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "acb15f7e9eaff21f92accbad8bbadb3b4a411eaaa23dc35452d97193c8b2a9b5",
+            "rank": 44,
+            "score": 0.811632204749121,
+            "distance": 0.188367795250879
+          },
+          {
+            "chunk_id": "FAQ-17",
+            "parent_chunk_id": "FAQ-17",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "356bfcb27d2c07590611fb029e396b572e4502de9d194c3daad1b3c2df85a96c",
+            "rank": 45,
+            "score": 0.8110251426696777,
+            "distance": 0.18897485733032227
+          },
+          {
+            "chunk_id": "DT-06",
+            "parent_chunk_id": "DT-06",
+            "source_path": "policy/chinh-sach-doi-tra.md",
+            "source_hash": "8177c41dd7f026623d5fe106cdb0d0cdaa85b1d7cbe2652d6efa07fafcdc2493",
+            "content_hash": "eddaaded90be88f6b8f853475f6247d2ca71237e9e7f5a4e8f3c6a987f741458",
+            "rank": 46,
+            "score": 0.8103532195091248,
+            "distance": 0.18964678049087524
+          },
+          {
+            "chunk_id": "SP-AIR-02",
+            "parent_chunk_id": "SP-AIR-02",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "5673d8cc9b6f689b6c9a5d015a7a5370429a75f78e0dab1c767cb2fc234f82f6",
+            "rank": 47,
+            "score": 0.809195876121521,
+            "distance": 0.190804123878479
+          },
+          {
+            "chunk_id": "QT-01",
+            "parent_chunk_id": "QT-01",
+            "source_path": "policy/quy-trinh-cod-hoan-hang.md",
+            "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+            "content_hash": "bbfc3ae0148ea2a1f57a5efbfc3987e49f0498d8a7f23669c1d4f86ed96a86a8",
+            "rank": 48,
+            "score": 0.8085540774033693,
+            "distance": 0.19144592259663074
+          },
+          {
+            "chunk_id": "KM-06",
+            "parent_chunk_id": "KM-06",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "c9775cd44295b65cfb7633609aab67940d5abd5a4ddd42dad1c577bd5f2eef5e",
+            "rank": 49,
+            "score": 0.8084644561090756,
+            "distance": 0.19153554389092442
+          },
+          {
+            "chunk_id": "FAQ-18",
+            "parent_chunk_id": "FAQ-18",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "5c599af65253e6a9b70b6b59705f4e2c90580a5fb1b92d202aea61719b192d57",
+            "rank": 50,
+            "score": 0.8081402778625488,
+            "distance": 0.19185972213745117
+          },
+          {
+            "chunk_id": "SP-MB-03",
+            "parent_chunk_id": "SP-MB-03",
+            "source_path": "policy/spec-thoi-trang-me-be.md",
+            "source_hash": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+            "content_hash": "5a4b743094007c7dd9b3923538cb55d356524e472f4a14ae2802a76056a7c1a0",
+            "rank": 51,
+            "score": 0.8065712086473512,
+            "distance": 0.1934287913526488
+          },
+          {
+            "chunk_id": "SP-MB-01",
+            "parent_chunk_id": "SP-MB-01",
+            "source_path": "policy/spec-thoi-trang-me-be.md",
+            "source_hash": "2737addfdf13628f15649976e2e57b0b5e8ef2d7788b1bc3a4c9c5fd45ebb514",
+            "content_hash": "af33f2e3c2e94e211ad9705e21c4712f5aacc500eb95671275cbcad67c1da26a",
+            "rank": 52,
+            "score": 0.8062136653789097,
+            "distance": 0.1937863346210903
+          },
+          {
+            "chunk_id": "KM-02",
+            "parent_chunk_id": "KM-02",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "bcf5868491f583186791d8b4c1ce28b51392901b293f3c702a76cb1888d92d88",
+            "rank": 53,
+            "score": 0.8059056285563501,
+            "distance": 0.19409437144364994
+          },
+          {
+            "chunk_id": "SP-AIR-03",
+            "parent_chunk_id": "SP-AIR-03",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "91ed0a0dd6a9a3c7a927ad2d164abda6bdd5b50a676aed922ed6480de1fedf15",
+            "rank": 54,
+            "score": 0.8058900833129883,
+            "distance": 0.19410991668701172
+          },
+          {
+            "chunk_id": "BH-05",
+            "parent_chunk_id": "BH-05",
+            "source_path": "policy/chinh-sach-bao-hanh.md",
+            "source_hash": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+            "content_hash": "ddd6bb4af092fab335854eba8bec8a2a952ca4b1b5e7fe6d5b8203c64577ef0e",
+            "rank": 55,
+            "score": 0.8054122452806486,
+            "distance": 0.1945877547193514
+          },
+          {
+            "chunk_id": "PB-02",
+            "parent_chunk_id": "PB-02",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "4e483af9711c0001611051f5d5aa8aebaef6ce05732bee0144e4ee33bef49777",
+            "rank": 56,
+            "score": 0.8052356955268579,
+            "distance": 0.19476430447314208
+          },
+          {
+            "chunk_id": "QT-02",
+            "parent_chunk_id": "QT-02",
+            "source_path": "policy/quy-trinh-cod-hoan-hang.md",
+            "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+            "content_hash": "db3fb2bc5eecb55bd93909589d1f4cd9a615d256ff039ddd52553b4e99b456c9",
+            "rank": 57,
+            "score": 0.8050701262077731,
+            "distance": 0.19492987379222693
+          },
+          {
+            "chunk_id": "SP-WF-02",
+            "parent_chunk_id": "SP-WF-02",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "506ce4ed0aaec7fc1a7e40f8b34e52273c9b163443247915be335ce41f82128f",
+            "rank": 58,
+            "score": 0.8050554510918005,
+            "distance": 0.19494454890819946
+          },
+          {
+            "chunk_id": "FAQ-08",
+            "parent_chunk_id": "FAQ-08",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "3541a36b4695c1ca16b290cf312445dbc31564cf7b1f1c7d00782e78aa48cbda",
+            "rank": 59,
+            "score": 0.803909039963375,
+            "distance": 0.19609096003662496
+          },
+          {
+            "chunk_id": "KM-03",
+            "parent_chunk_id": "KM-03",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "7b659910bf278d691a55afe8f83112877ad0b3127484b72eeaf8f77414b63428",
+            "rank": 60,
+            "score": 0.8036468029022217,
+            "distance": 0.19635319709777832
+          },
+          {
+            "chunk_id": "SP-AIR-01#c006",
+            "parent_chunk_id": "SP-AIR-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "db1247b8a8ad2e09f2c0855601a7af1291e4e3c6a22b1de1471c53e3961496bc",
+            "rank": 61,
+            "score": 0.8034820077728043,
+            "distance": 0.19651799222719568
+          },
+          {
+            "chunk_id": "SP-AIR-01#c007",
+            "parent_chunk_id": "SP-AIR-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "9171af0b34464793107bfdce148b11579dddb2f2a0927fe80ca087bee322e0f5",
+            "rank": 62,
+            "score": 0.8030712839280085,
+            "distance": 0.19692871607199147
+          },
+          {
+            "chunk_id": "CL-04",
+            "parent_chunk_id": "CL-04",
+            "source_path": "policy/changelog.md",
+            "source_hash": "106960c3777e8995c5dcd84ea8e62c9593c2d74e2eff335e393f436ab71d0dfa",
+            "content_hash": "b13a1ac44145ec51c0c5f54ac85e596c8396a5c8f5fd4d152296a93110711e19",
+            "rank": 63,
+            "score": 0.8030694962462637,
+            "distance": 0.19693050375373633
+          },
+          {
+            "chunk_id": "VC-04",
+            "parent_chunk_id": "VC-04",
+            "source_path": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+            "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+            "content_hash": "4a4e4989e0852e93c385707b74819018c004257fc74155dcee6539b55a54d44f",
+            "rank": 64,
+            "score": 0.8030335307121277,
+            "distance": 0.19696646928787231
+          },
+          {
+            "chunk_id": "KM-08",
+            "parent_chunk_id": "KM-08",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "0f14455f76d12abd934fc692a5d71d6e9bca72fb2b445dbc0fad0101b8f7925c",
+            "rank": 65,
+            "score": 0.8027180911730597,
+            "distance": 0.1972819088269403
+          },
+          {
+            "chunk_id": "SP-AIR-01#c002",
+            "parent_chunk_id": "SP-AIR-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "575348163361ebad47ff8df5a99535d5ae8778223280606d2c17162874bbcbdd",
+            "rank": 66,
+            "score": 0.8023117898516795,
+            "distance": 0.1976882101483205
+          },
+          {
+            "chunk_id": "SP-AIR-01#c005",
+            "parent_chunk_id": "SP-AIR-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "3377ab48875987c1fd5c2ab8acf8ca23debbdde4ebf7f35e45398341c99e8ae5",
+            "rank": 67,
+            "score": 0.8014884829964786,
+            "distance": 0.19851151700352143
+          },
+          {
+            "chunk_id": "KM-01",
+            "parent_chunk_id": "KM-01",
+            "source_path": "policy/dieu-khoan-khuyen-mai.md",
+            "source_hash": "46f8b1e14cfd2194d0f5187f6fd8139b2f2290367102191fa87bd1427464c009",
+            "content_hash": "1d7d576b492863189aa6d39fb97148a0db867f638821361a2b8856aa71e03dec",
+            "rank": 68,
+            "score": 0.8011075139705859,
+            "distance": 0.19889248602941412
+          },
+          {
+            "chunk_id": "SP-AIR-01#c004",
+            "parent_chunk_id": "SP-AIR-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "11d57e6a5b3632d7011bbfbbba96d0fdf308aa0aa6402bc90cc159e0a06c3508",
+            "rank": 69,
+            "score": 0.8008168577174175,
+            "distance": 0.1991831422825825
+          },
+          {
+            "chunk_id": "SP-AIR-01#c001",
+            "parent_chunk_id": "SP-AIR-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "afd3909e6f75c68941609f3a46dda83c27aad81b1d3e47aced1272d8bf50d4be",
+            "rank": 70,
+            "score": 0.8004948139338144,
+            "distance": 0.1995051860661856
+          },
+          {
+            "chunk_id": "SP-AIR-01#c003",
+            "parent_chunk_id": "SP-AIR-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "4acda502d12a88a7b386f3f46aa3b1269b69c7697493b3b94ef3b9d7a88a12ea",
+            "rank": 71,
+            "score": 0.8001602292060852,
+            "distance": 0.1998397707939148
+          },
+          {
+            "chunk_id": "BH-04",
+            "parent_chunk_id": "BH-04",
+            "source_path": "policy/chinh-sach-bao-hanh.md",
+            "source_hash": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+            "content_hash": "102bc14b5f18eb778e92d59ddda5ae2384bc3df66bd89bd825e31acc88ebb270",
+            "rank": 72,
+            "score": 0.7996339917401094,
+            "distance": 0.2003660082598906
+          },
+          {
+            "chunk_id": "FAQ-06",
+            "parent_chunk_id": "FAQ-06",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "5cb05eb6cc4812407a566c42f81f6403fe9a0241ae202dc5c752efe24bd4619e",
+            "rank": 73,
+            "score": 0.7993012190281632,
+            "distance": 0.2006987809718368
+          },
+          {
+            "chunk_id": "PB-09",
+            "parent_chunk_id": "PB-09",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "56e97de377520a742a004d0a1dbbc0ec2abf428e4a86f3ec16f2448b1c9aa2b4",
+            "rank": 74,
+            "score": 0.7991719722254274,
+            "distance": 0.20082802777457265
+          },
+          {
+            "chunk_id": "FAQ-14",
+            "parent_chunk_id": "FAQ-14",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "ed061916d0af8f956450d5359b223e65b5f9558c7c8674ef407e94f758c97081",
+            "rank": 75,
+            "score": 0.7991090416908264,
+            "distance": 0.20089095830917358
+          },
+          {
+            "chunk_id": "QT-06",
+            "parent_chunk_id": "QT-06",
+            "source_path": "policy/quy-trinh-cod-hoan-hang.md",
+            "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+            "content_hash": "0095f75e592a7d91f81fc8cccd36af88d1433f4829ac024f4aa0d3f10034f433",
+            "rank": 76,
+            "score": 0.7984874844551086,
+            "distance": 0.20151251554489136
+          },
+          {
+            "chunk_id": "FAQ-07",
+            "parent_chunk_id": "FAQ-07",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "688dcc27282d1fb54c03c01843d95a7410ddee71851e8f23df7ea143f3389cf6",
+            "rank": 77,
+            "score": 0.7981430529994686,
+            "distance": 0.20185694700053136
+          },
+          {
+            "chunk_id": "SP-FAN-01",
+            "parent_chunk_id": "SP-FAN-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "0ce2364ff8c1a3dda3a58cd8ce622a301a5bb7d9b68ea2bc4353d07d0cc59659",
+            "rank": 78,
+            "score": 0.7946306467056274,
+            "distance": 0.20536935329437256
+          },
+          {
+            "chunk_id": "PB-10",
+            "parent_chunk_id": "PB-10",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "b291313ffffcee617704dbd0350fa9cb575f202e5c66034bf46401040c0176e0",
+            "rank": 79,
+            "score": 0.7933238385118202,
+            "distance": 0.2066761614881798
+          },
+          {
+            "chunk_id": "PB-08",
+            "parent_chunk_id": "PB-08",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "c30d3c35c65640f48b035a92dd0c3ae91a5c109b396616538c80d385f081eca9",
+            "rank": 80,
+            "score": 0.7929447046452465,
+            "distance": 0.20705529535475353
+          },
+          {
+            "chunk_id": "FAQ-05",
+            "parent_chunk_id": "FAQ-05",
+            "source_path": "policy/faq.md",
+            "source_hash": "1c9874be840123bf19c30f87d29ab0ededdfd1b1a50c6d7417d1acadea4f1f60",
+            "content_hash": "9d033a623e9db3dd577ee2dfb1c234ea2963a4aa25079f169716e2625f943442",
+            "rank": 81,
+            "score": 0.7926689139209939,
+            "distance": 0.20733108607900608
+          },
+          {
+            "chunk_id": "PB-04",
+            "parent_chunk_id": "PB-04",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "a27c9ddf0e0e50640f38cfdcf942d23c6c09d65b6b8134db9d5aa7e5291c8d91",
+            "rank": 82,
+            "score": 0.792515754699707,
+            "distance": 0.20748424530029297
+          },
+          {
+            "chunk_id": "LN-02",
+            "parent_chunk_id": "LN-02",
+            "source_path": "policy/thong-bao-lich-nghi.md",
+            "source_hash": "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+            "content_hash": "769f49689795efb9c0fe01be459afdcdb6b911ae610680cb5f77f12fa0a1bd44",
+            "rank": 83,
+            "score": 0.7924789190292358,
+            "distance": 0.20752108097076416
+          },
+          {
+            "chunk_id": "PB-03",
+            "parent_chunk_id": "PB-03",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "10f6e609cf3108116544474bda369631b8a4d4749397fce0f2f3f53bd37da412",
+            "rank": 84,
+            "score": 0.7923076872642241,
+            "distance": 0.20769231273577593
+          },
+          {
+            "chunk_id": "BH-02",
+            "parent_chunk_id": "BH-02",
+            "source_path": "policy/chinh-sach-bao-hanh.md",
+            "source_hash": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+            "content_hash": "109d7743e040aedddf9b0b9e3e57b7bcc573ac27b81c0f4544138583f61923a5",
+            "rank": 85,
+            "score": 0.7913696765899658,
+            "distance": 0.20863032341003418
+          },
+          {
+            "chunk_id": "PB-05",
+            "parent_chunk_id": "PB-05",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "6c525f028006c421ecc6c079a999493ac8a58293b3d323089d4b2781de4c0256",
+            "rank": 86,
+            "score": 0.7913428780836728,
+            "distance": 0.20865712191632724
+          },
+          {
+            "chunk_id": "QT-04",
+            "parent_chunk_id": "QT-04",
+            "source_path": "policy/quy-trinh-cod-hoan-hang.md",
+            "source_hash": "554ebae8cc04c64821e8d4270c3b0b7a77da63e7610a8b1ad8a09f58807562e0",
+            "content_hash": "495575a8d2d491813a6896b5cefe683da4d22e0a901a5a464c48f8a74ba3b9c9",
+            "rank": 87,
+            "score": 0.7908252949014496,
+            "distance": 0.2091747050985504
+          },
+          {
+            "chunk_id": "BH-03",
+            "parent_chunk_id": "BH-03",
+            "source_path": "policy/chinh-sach-bao-hanh.md",
+            "source_hash": "34c0cf79e532a45a3a3bc7fe97853d5b65e5f5e9d48606c13c2e2a27393e7d11",
+            "content_hash": "3af109d8635346e343fd208c41a6793344b0e7b7ff808f5036adc8ea902f5a03",
+            "rank": 88,
+            "score": 0.790306712352435,
+            "distance": 0.209693287647565
+          },
+          {
+            "chunk_id": "PB-01",
+            "parent_chunk_id": "PB-01",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "6f12c1c0246853fc264934d008bbefdf8292c3a32184a39cc37ac9eb435cf9a6",
+            "rank": 89,
+            "score": 0.7902513742446899,
+            "distance": 0.20974862575531006
+          },
+          {
+            "chunk_id": "PB-07",
+            "parent_chunk_id": "PB-07",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "9f555aee1b82870f15290fc5d38a20437146c908829ca5d0bdb426f1fed1829f",
+            "rank": 90,
+            "score": 0.7883473634719849,
+            "distance": 0.21165263652801514
+          },
+          {
+            "chunk_id": "PB-11",
+            "parent_chunk_id": "PB-11",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "1552f6d25616fcf0094fff2ce005f37bc665f009daa0c4223284190f0e5fc78e",
+            "rank": 91,
+            "score": 0.7881056305201543,
+            "distance": 0.21189436947984575
+          },
+          {
+            "chunk_id": "LN-03",
+            "parent_chunk_id": "LN-03",
+            "source_path": "policy/thong-bao-lich-nghi.md",
+            "source_hash": "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+            "content_hash": "1b56f2f8ec1627d454ca4679db9c534f249a114db4949029840f34ffd5c71acf",
+            "rank": 92,
+            "score": 0.7864904530948145,
+            "distance": 0.21350954690518553
+          },
+          {
+            "chunk_id": "VC-06",
+            "parent_chunk_id": "VC-06",
+            "source_path": "policy/chinh-sach-van-chuyen-thanh-toan.md",
+            "source_hash": "6583a76c6c652a04584016cb5741b795b4f66a1ac6579a76e89cacc2b0af75c6",
+            "content_hash": "0a4bfb940508273ef00bef58610f80fff1822b235d2c7b475c208a9f4d8b607e",
+            "rank": 93,
+            "score": 0.7841947078704834,
+            "distance": 0.2158052921295166
+          },
+          {
+            "chunk_id": "SP-WF-01",
+            "parent_chunk_id": "SP-WF-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "ca79eb4d602ed55a621ec26b76fd3af0564e6f1d777a95b10505abdc9bcd3d08",
+            "rank": 94,
+            "score": 0.7827466596810033,
+            "distance": 0.21725334031899668
+          },
+          {
+            "chunk_id": "PB-06",
+            "parent_chunk_id": "PB-06",
+            "source_path": "policy/playbook-telesale.md",
+            "source_hash": "ca74b496676a1bf88c7d0caf36cfaada69c9f9003045c98055426f259a0fae0d",
+            "content_hash": "a24ad8777491ff33c5b35ed3b95f69e8e1be42c7c3c84fe201ac1875edc87366",
+            "rank": 95,
+            "score": 0.7799004316329956,
+            "distance": 0.2200995683670044
+          },
+          {
+            "chunk_id": "SP-AF-01",
+            "parent_chunk_id": "SP-AF-01",
+            "source_path": "policy/spec-gia-dung.md",
+            "source_hash": "cbeabdb642d817add4063a9b753b422ed710aebaca31a4a012163144aee3dd4b",
+            "content_hash": "4b8730634b60b9120f72cf26d1630ef46f1c6c0e1cd03fdc1f35f84ea4b1bed3",
+            "rank": 96,
+            "score": 0.7798244953155518,
+            "distance": 0.22017550468444824
+          },
+          {
+            "chunk_id": "LN-01",
+            "parent_chunk_id": "LN-01",
+            "source_path": "policy/thong-bao-lich-nghi.md",
+            "source_hash": "332bbaeb4f235e064d5d2fc5c14b7560e27aaf19127c8740487b49bc13da57e9",
+            "content_hash": "2d2905ffb312e15d7b713da50d6144ccdec1fcb7e04fc7cfce4eeef9682eb00b",
+            "rank": 97,
+            "score": 0.7788195346378781,
+            "distance": 0.22118046536212188
+          }
+        ],
+        "embedding_ms": 5150.318899999547,
+        "sql_ms": 1.8015000023297034,
+        "search_ms": 5238.440399996762,
+        "policy_filter_applied": false,
+        "answer_generated": false
+      }
+    }
+  ],
+  "answer_generated": false,
+  "verdict": "dense old version still ranks first; no accepted R5 replacement"
+}
