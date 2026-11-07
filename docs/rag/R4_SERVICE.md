@@ -1,5 +1,23 @@
 # R4 — Knowledge service độc lập
 
+**Cập nhật tiếp nối 07/11:** policy `bound-claims/9`, scope theo từng lần nhắc tên
+và nguồn sản phẩm được ưu tiên trước offers bổ sung sau guidance bắt buộc.
+17ca DB/E5 có cải thiện ngoài QA;40dev giữ nguyên evidence67,95%, full6/8.
+457regression đạt; không dùng con số này làm verdict answer. Xem
+[DEVELOPMENT_PRODUCT_CONTEXT](DEVELOPMENT_PRODUCT_CONTEXT.md) và PROGRESS.
+Quyết định/tool không tự nâng; claim/answer gates vẫn mở.
+
+## Cập nhật tiếp nối 07/11
+
+Xem [DEVELOPMENT_COMMERCE](DEVELOPMENT_COMMERCE.md): policy `bound-claims/7`,
+promotion guidance kiểm hash/ngày, COD predicate và tool request độc lập ranking,
+quote/basket provenance có giới hạn. Knowledge1.0 không đổi; gate chất lượng
+vẫn mở. Nội dung dưới giữ các mốc triển khai trước.
+
+**Mốc trước 07/11:** policy bound-claims/6; xem
+[DEVELOPMENT_GUIDANCE.md](DEVELOPMENT_GUIDANCE.md) và PROGRESS. Các số liệu và
+mô tả chưa tích hợp bên dưới là lịch sử R4 ban đầu, không thay bàn giao A/B mới.
+
 Rà soát tiếp và kết quả development mới: [R4_REVIEW.md](R4_REVIEW.md),
 [R5_DECISION.md](R5_DECISION.md). Snapshot compiler nay được ghim và tái sử dụng
 sau khi kiểm source/metadata/code/config, vẫn so toàn bộ snapshot DB mỗi request.

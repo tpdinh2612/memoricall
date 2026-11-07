@@ -1,5 +1,18 @@
 # Chặng B — context/tool/responder boundary
 
+**Lượt cuối 07/11, policy9:** [DEVELOPMENT_PRODUCT_CONTEXT](DEVELOPMENT_PRODUCT_CONTEXT.md),
+457regression và20lượt DB/E5 full/baseline trên build mới;7tool probes,
+`checks-96fd75ba781c44b7a5a41869d88873f7.json` technical gate đạt.
+Resolver dùng chung `subjects.py` kiểm từng span; partial context không hoàn tất
+claim. Reference backend/auth fixture/Memory=None không là agent acceptance.
+Auth/receipt/provider thật vẫn mở. Artifact/hashes đầy đủ ở PROGRESS.
+
+Cập nhật07/11: [DEVELOPMENT_COMMERCE](DEVELOPMENT_COMMERCE.md) bổ sung typed
+`ContextBroker.quote_basket`, quote context/request linkage và projection promo
+active đã kiểm nguồn. Chỉ1–2SKU khác nhau, qty1, tổng quote đơn vị chưa là checkout;
+decision/all-query-claims không tự nâng. Provider/authorization/receipt thật vẫn
+pending. Các snapshot dưới giữ nguyên như lịch sử.
+
 Ngày 04/11/2026. Đây là phần đầu R7, hỗ trợ R4; không thay kết quả A,
 không chạy C/D hoặc validation. `knowledge/1.0`, bốn decisions và strict BTC
 TraceLog giữ nguyên. Không có provider/model của team: người dùng đã xác nhận
@@ -52,7 +65,7 @@ flowchart LR
 | SKU/variant của đơn | Dòng đơn `order.status.sku` | Cùng kiểm quyền và nguồn đơn; không lấy từ expected answer hoặc catalog để gán vào đơn |
 | SKU catalog | Exact `catalog.search` product/variant | Xác minh tồn tại công khai, không chứng minh sở hữu đơn; hint NLP sai không được tin |
 | Inventory | `inventory.check` tại call_date | Dùng `in_stock` thực, không xuất stock quantity; forecast đã qua chỉ gắn stale, không tự thành có hàng |
-| Pricing | `pricing.get_quote` tại call_date, cùng qty/customer/basket context | Công thức mock nguyên bản; lọc giá sàn và các trường promo chưa có kiểm disclosure độc lập |
+| Pricing | `pricing.get_quote` tại call_date, cùng qty/customer/basket context | Công thức mock nguyên bản; giữ giá sàn/expired/ineligible local; chỉ promo đã áp dụng và kiểm catalog/date được xuất |
 | Tool result | Registry chuẩn, owned persistent backend | Canonical name/args giữ nguyên; chỉ success thật mới đáp ứng required tool; lỗi vẫn ở sidecar |
 | Caller/NLP entity | Lời khai/hint | Không tạo provenance; NLP chịu redaction/chuẩn hóa trước broker, không truyền hồ sơ thô vào model |
 

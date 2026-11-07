@@ -1,5 +1,10 @@
 # Chặng A — sửa evidence policy, 04/11/2026
 
+**Bản tiếp nối mới nhất:** [DEVELOPMENT_PRODUCT_CONTEXT](DEVELOPMENT_PRODUCT_CONTEXT.md),
+policy9 và live40dev67,95% evidence R@5. Sửa multi-mention/source budget đã có
+demo17ca, không tăng điểm dev hoặc đổi ranking. Phần dưới giữ số liệu chặng A
+ban đầu, không phải trạng thái runtime hiện tại.
+
 Phạm vi: hoàn thiện R4/thí nghiệm R5 trên 40 development. Không chạy B–D,
 validation 20 hoặc benchmark đủ 60, không có responder/answer LLM. Contract
 knowledge/1.0 và bốn decisions giữ nguyên. Không đổi ranking, hybrid/fuzzy/

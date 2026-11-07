@@ -1,5 +1,41 @@
 # Protocol chuẩn bị C — chưa freeze / chưa chạy validation
 
+**Lượt tiếp nối 07/11, policy9:** đã sửa phạm vi các lần nhắc sản phẩm và ưu tiên
+nguồn chủ thể trước offers bổ sung;17ca DB/E5 có bằng chứng cải thiện ngoài QA.
+`development-ef6b17a6d39148e1b1a49824a84df8e4.json`:40dev/mode,0errors, toàn bộ
+model_view bằng build8 sau kiểm nguồn lại. Evidence Recall@5=67,95%, full6/8,
+best raw RRF87,18% vẫn dưới target. Không nhận diện được tên mơ hồ thành claim đủ.
+Readiness `readiness-b07857602752477e882c11ef39344999.json` giữ freeze_C=false.
+Regression/tool evidence cuối và hashes ở PROGRESS. Answer/provider/auth/receipt
+thật còn mở; chưa chạy validation/C/D. Các mốc dưới là lịch sử.
+
+**Build8 07/11:** [DEVELOPMENT_PRODUCT_CONTEXT](DEVELOPMENT_PRODUCT_CONTEXT.md): evidence Recall@5=67,95%, full evidence6/8; ranking giữ nguyên, best RRF87,18% vẫn dưới target.446regression, DB/E5/tools và source checks đã chạy; freeze_C=false. Readiness `readiness-0718aaca58c04cc3b419526a6539ea2c.json`. Các số64,10%/5/8 bên dưới là mốc trước.
+
+**Mốc mới nhất 07/11:** [DEVELOPMENT_COMMERCE](DEVELOPMENT_COMMERCE.md). Đã kiểm
+promotion/date, quote linkage và live RRF. Dense evidence R@5=64,10%, full5/8;
+best raw RRF75,64/87,18/75 dưới targets80/90/80. Default vẫn dense. Collector
+`readiness-66f5fb50a46f420cbc5b4186a5012ab1.json` và checks kỹ thuật mới giữ
+freeze_C=false.418tests không thay review semantic/answer. Mốc dưới là lịch sử.
+
+Điều kiện đề nghị freeze C theo phạm vi:
+
+| Scope | Sẵn sàng hiện tại | Điều kiện còn lại |
+|---|---|---|
+| Retrieval | Chạy/replay được; chưa freeze | Config được chọn đạt targets hoặc có quyết định phạm vi đánh giá rõ; không hạ target, không tune validation |
+| Service | Guardrails đã kiểm trong ca có bằng chứng | Review đủ claim/entity/multi-hop và conditional decisions; context protocol ổn định, không lỗi an toàn đã biết |
+| Answer | Chưa có provider | Provider/model/config thật và rubric/citation/uncertainty; không gọi evidence-only là answer |
+| Agent | Đầu nối có, chưa nghiệm thu | Authorization, receipt nguồn thật khi cần, full/baseline Memory và telemetry thực |
+
+Trước validation phải pin code/source/auxiliary sources/corpus/model/config/tool
+backend/context/evaluator/rubric. Thiếu provider không bắt dừng phát triển hoặc
+đo retrieval/service, nhưng không được lấp answer gate. Chưa tự mở validation
+chỉ vì đã có adapter hoặc số tests cao; cần lệnh C và readiness đúng phạm vi.
+
+**Cập nhật 07/11:** [DEVELOPMENT_GUIDANCE.md](DEVELOPMENT_GUIDANCE.md): raw ranking
+chưa đạt targets, evidence full multi-hop4/8; conditional guidance không là đủ
+mọi claim. Readiness `readiness-25a49a0352944679982f5b446f8c036e.json` vẫn
+freeze_C=false. Provider/auth/receipt thiếu nguồn thật; không mở20validation.
+
 Phần bổ sung sau A/B ở HEAD người dùng đã commit `5ceaf6e`. Chi tiết chạy và
 gate mới nhất đọc PROGRESS; các report A/B trước đó là lịch sử, không sửa HEAD.
 

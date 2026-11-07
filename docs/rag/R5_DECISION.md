@@ -1,5 +1,72 @@
 # R5 — Ablation development, chưa đạt nghiệm thu chất lượng
 
+## Lượt tiếp nối 07/11 — policy9, giữ dense
+
+`development-ef6b17a6d39148e1b1a49824a84df8e4.json` đo lại40dev/mode:
+ranking/model_view/decisions không đổi so policy8,0operational errors. Source,
+embedding inputs và request context cùng nhau; mỗi full config có corpus riêng.
+Evidence Recall@5=67,95%, full6/8; dense raw80,77%, RRF raw87,18%.
+Warm service p95 BM25/dense/RRF=172/312/360ms. Chưa đạt targets80/90/80;
+không đổi default hoặc hạ target. Không có answer LLM để chấm.
+
+Policy9 sửa phạm vi từng lần nhắc tên và ưu tiên nguồn sản phẩm đã nêu trước
+offers bổ sung trong budget sau guidance bắt buộc. DB/E517paraphrase ngoài QA
+chứng minh thêm nguồn cho sản phẩm thứ hai; đây là cải thiện selection, không
+phải cải thiện ranking hoặc điểm40dev. So live trước/sau cùng request/ranking
+ở `product-context-20261107/comparison-07c95bb24609415593ad92742f1342f3.json`.
+Giữ artifact demo draft thất bại; không sửa fixture/labels để biến nó thành đạt.
+
+Current config `66437775ac822ca4918e6b3fe5924d7a1ff7531a78dc5960b140840336efecea`,
+corpus `4701275e26a84d881e4e5656d968e81e87f39322fdf85e254586be8370a57ad2`.
+Readiness `readiness-b07857602752477e882c11ef39344999.json`:freeze_C=false.
+Fuzzy/reranker/ANN không bật; snapshot/model/cache/source cũ được giữ.
+
+## Mốc trước 07/11 — policy8 không đổi ranking
+
+[DEVELOPMENT_PRODUCT_CONTEXT](DEVELOPMENT_PRODUCT_CONTEXT.md) và PROGRESS ghi
+final `development-4034d96e8ec14e2b8109a3f7f958edc5.json`:40dev/mode,0errors;
+policy source context giúp evidence Recall@5=67,95%, full6/8. Ranking từng parent
+giữ nguyên so policy7. Cả3modes có cùng evidence/decisions; RRF vẫn là best
+measured raw87,18% nhưng dưới80/90/80, chưa có lý do đổi default dense.
+
+Candidate20/expanded60/deadline45000ms giữ nguyên; không bật fuzzy/reranker/ANN,
+không tải model mới. Từng full config có corpus riêng; auxiliary products hash
+được thêm có chủ đích, source/input/request context được đối chiếu. Metadata
+anchors/SKU/category không lấy từ QA. Không xem Recall hoặc446tests là answer
+correctness hay R4 passed; readiness freeze_C=false. Các quyết định và số đo
+bên dưới giữ nguyên như lịch sử, không sửa artifact để khớp HEAD/code mới.
+
+## Quyết định mới nhất 07/11 — RRF live vẫn là trial
+
+[DEVELOPMENT_COMMERCE](DEVELOPMENT_COMMERCE.md) ghi số đo cuối:
+`development-2a80d6794202480e89b4479ff97fbe26.json`,40dev/mode,0errors. RRF thật
+k30/lexical0,5 đạt raw Recall@5=87,18%, cao hơn dense80,77%; full multi-hop75%
+và R@3=75,64% vẫn dưới targets. Evidence sau policy cùng64,10%, không tự chọn
+hybrid. Default dense20/60/45000ms, fuzzy/reranker/ANN vẫn off/not_run. Cùng
+source/input/context, mỗi full config có corpus riêng; audit component gốc giữ.
+Các số replay và ghi nhận dưới đây là lịch sử, không thay bằng run mới.
+
+## Quyết định trước — 07/11/2026
+
+Chọn policy `bound-claims/6`, giữ dense 20/60 và deadline45000ms. Đây là sửa
+selection/conditional guidance, **không phải trial ranking**. So baseline mới
+`development-ff9294216bd34289ad3415ce3be5a43b.json` với final
+`development-fec54e08ed4a40319d835dd4662d0fef.json`: source/input/context khớp,
+raw ranking không đổi,0 operational errors/40dev mỗi mode. Dense evidence R@5
+46,15→56,41%, BM25 43,59→53,85%; full evidence multi-hop1/8→4/8 cả hai. Decision
+counts không tăng answerable. Conditional evidence không phải answer correctness.
+
+Giữ trial trung gian `development-61682f348d654b199421a1a9ca01476f.json` có lỗi
+BM25 bỏ sót sibling bảng; bản cuối dùng manifest để bổ sung child cùng parent
+trong budget, không sửa audit ranking. Chi tiết [DEVELOPMENT_GUIDANCE.md](DEVELOPMENT_GUIDANCE.md).
+Không suy chất lượng từ số test; regression cuối377pass và live demo được
+ghi riêng ở PROGRESS. Không thay mục tiêu để chọn cấu hình pass.
+
+Raw dense R@3/5 73,08/80,77% và full multi-hop75% vẫn dưới targets80/90/80.
+Không có bằng chứng mới để chọn runtime hybrid. Fuzzy/reranker not_run, ANN off;
+không tải model mới trên máy16GB đang ít RAM khả dụng. RRF lịch sử chỉ là replay.
+Không freeze C, không validation. Các đoạn bên dưới là lịch sử, giữ nguyên.
+
 **Bàn giao mới nhất chặng A (04/11):** xem [STAGE_A.md](STAGE_A.md). Baseline
 được tái đo trên 40 dev trước sửa, so cùng request/context/input set sau sửa.
 Raw ranking giữ nguyên; dense evidence fraction R@5 tăng 26,92% → 44,87%,

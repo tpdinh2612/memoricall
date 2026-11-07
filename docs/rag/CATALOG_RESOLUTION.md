@@ -1,12 +1,18 @@
 # Catalog subject resolution — phạm vi reference backend
 
+**Cập nhật 07/11:** resolver dùng chung chuyển sang `src/rag/subjects.py`; broker vẫn xác minh bằng registry. Nguồn phụ products được hash trong manifest cho context có điều kiện; không thay attestation, order authorization hoặc quote. Xem [DEVELOPMENT_PRODUCT_CONTEXT](DEVELOPMENT_PRODUCT_CONTEXT.md).
+
 Tiếp nối A/B, chưa freeze C. Không sửa catalog/BTC/gold. Dùng lại registry và
 KnowledgeService; không thêm retriever, fuzzy, hybrid hoặc model khác.
 
 Broker reference có thể đọc đầy đủ catalog đã pin bởi source_fingerprint, tránh
 coi 20 items đầu từ tool là toàn bộ catalog. Chỉ tạo candidate từ full name,
 SKU hoặc suffix bắt đầu tại brand có thật trong catalog. Giữ nguyên model/version.
-Chỉ chấp nhận một SKU duy nhất sau loại prefix ngắn bị tên đầy đủ bao phủ.
+Chỉ chấp nhận một SKU duy nhất sau loại prefix ngắn bị tên đầy đủ bao phủ tại
+cùng span. Build9 xét mọi lần nhắc, không loại alias ở vế khác chỉ vì tên dài có
+chứa nó. Loại sản phẩm được kiểm trong cụm danh từ hiện tại; không mang loại của
+vế trước qua liên từ phối hợp để loại mất sản phẩm khác. Tên mơ hồ ở một lần nhắc
+không được xác minh bằng tên đầy đủ của lần nhắc khác.
 Không suy model từ một brand chung, không chọn một trong nhiều sản phẩm.
 
 Sau candidate, vẫn gọi catalog.search bằng SKU qua registry để xác minh. Name
