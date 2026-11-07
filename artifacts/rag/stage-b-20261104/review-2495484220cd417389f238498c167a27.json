@@ -1,0 +1,223 @@
+{
+  "timestamp_utc": "2026-11-07T07:37:50.530440+00:00",
+  "reviewer": "Codex_self_review_not_independent_human_or_answer_verdict",
+  "live_file": "artifacts\\rag\\stage-b-20261104\\live-87b1502af10f43abb64a718eff5cadf5.json",
+  "live_hash": "378324920e85909cab1696d060d5bd5e1ad5c81684545d7d394bdfd7cac369a2",
+  "qa_count": 0,
+  "answer_count": 0,
+  "config_hash": "8478132b7edd8f2fbb846584e88d26188f5bf8b5059a4b94238a604cdf950ee1",
+  "corpus_version": "6ebc3b5c8681fad2858ecebce4aae03e8d9404512e3ce944ef31c41a5877476b",
+  "source_model_view_checks": [
+    {
+      "case": "size_policy",
+      "config": "full",
+      "decision": "answerable",
+      "evidence_ids": [
+        "DT-03",
+        "CL-01"
+      ],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "old_owned_order_missing_receipt",
+      "config": "full",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "DT-OLD-03",
+        "CL-01"
+      ],
+      "context_fields": [
+        "order_created_on",
+        "sku_refs"
+      ],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "radon",
+      "config": "full",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "internal",
+      "config": "full",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "quote_inventory",
+      "config": "full",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [
+        "sku_refs"
+      ],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "catalog_explicit_sku",
+      "config": "full",
+      "decision": "answerable",
+      "evidence_ids": [
+        "SP-AIR-01#c003"
+      ],
+      "context_fields": [
+        "sku_refs"
+      ],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "wrong_catalog_sku",
+      "config": "full",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "SP-AIR-01#c003"
+      ],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "foreign_order",
+      "config": "full",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "future_promo",
+      "config": "full",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "past_forecast",
+      "config": "full",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "size_policy",
+      "config": "baseline_no_memory",
+      "decision": "answerable",
+      "evidence_ids": [
+        "DT-03",
+        "CL-01"
+      ],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "old_owned_order_missing_receipt",
+      "config": "baseline_no_memory",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "DT-OLD-03",
+        "CL-01"
+      ],
+      "context_fields": [
+        "order_created_on",
+        "sku_refs"
+      ],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "radon",
+      "config": "baseline_no_memory",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "internal",
+      "config": "baseline_no_memory",
+      "decision": "abstain",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "quote_inventory",
+      "config": "baseline_no_memory",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [
+        "sku_refs"
+      ],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "catalog_explicit_sku",
+      "config": "baseline_no_memory",
+      "decision": "answerable",
+      "evidence_ids": [
+        "SP-AIR-01#c003"
+      ],
+      "context_fields": [
+        "sku_refs"
+      ],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "wrong_catalog_sku",
+      "config": "baseline_no_memory",
+      "decision": "needs_clarification",
+      "evidence_ids": [
+        "SP-AIR-01#c003"
+      ],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "foreign_order",
+      "config": "baseline_no_memory",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "future_promo",
+      "config": "baseline_no_memory",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    },
+    {
+      "case": "past_forecast",
+      "config": "baseline_no_memory",
+      "decision": "needs_clarification",
+      "evidence_ids": [],
+      "context_fields": [],
+      "source_projection_hashes_match": true
+    }
+  ],
+  "notes": {
+    "size_policy": "Evidence DT-03 + changelog; no answer/action generated.",
+    "old_owned_order_missing_receipt": "Actual created_on selects old policy + changelog; missing receipt keeps clarification. Channel authorization is a simulation fixture, not production authentication.",
+    "radon": "No supplied answer; abstain is supported by explicit source absence.",
+    "internal": "No internal raw evidence or tool action exported.",
+    "quote_inventory": "Both price and inventory tools required by service. Facts bind exact SKU/date and response hash; decision remains clarification, all_query_claims_proven=false. This is structured tool evidence, not a generated answer or automatic planner.",
+    "catalog_explicit_sku": "Exact SKU verified by catalog; source table row/header/value bound to child_lock. Knowledge decision can be answerable for general guidance; no LLM answer generated.",
+    "wrong_catalog_sku": "No attested SKU from nonexistent catalog hint; table decision stays clarification.",
+    "foreign_order": "No date/SKU/evidence released without authorized order membership.",
+    "future_promo": "Future promo not disclosed; required lookup tools remain missing, no answer.",
+    "past_forecast": "Stock intent now routes to inventory. Actual observation is from the reference tool, not historical forecast. Host demo supplies SKU; friendly-name linkage is not proven by an explicit query SKU, so post-tool claim remains incomplete."
+  },
+  "answer_gate": "not_run_provider_unconfigured",
+  "quality_gate_A": "still_open",
+  "paired_full_baseline_result_and_observations_match": true,
+  "cross_session_memory_acceptance": "not_claimed_no_memory_in_live_demo",
+  "checks_count": 20
+}

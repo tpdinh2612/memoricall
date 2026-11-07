@@ -1,0 +1,95 @@
+{
+  "timestamp_utc": "2026-11-07T09:32:55.624294+00:00",
+  "call_date": "2026-11-03",
+  "backend": "actual_BTCMockTools_owned_process",
+  "backend_hash": "8b6d09de0289924da0e9df02eac988b028ededdaf6039f230bdba098096193b7",
+  "provider": "none",
+  "qa_count": 0,
+  "checks": [
+    {
+      "case": "expired_promo_not_applied",
+      "tool": "pricing.get_quote",
+      "response_hash": "61d516dc46f22e6b62298ccbba66aac429a08b61157b8b741259e02b71a69d1c",
+      "model_observation": {
+        "sku": "SKU-AP-X",
+        "list_price_vnd": 4890000,
+        "final_price_vnd": 4890000,
+        "freeship": true,
+        "applied_promos": [
+          {
+            "promo_code": "COD-0",
+            "type": "freecod",
+            "discount_vnd": 0
+          }
+        ]
+      }
+    },
+    {
+      "case": "inventory_authority_after_historical_forecast",
+      "tool": "inventory.check",
+      "response_hash": "19ea9ff41b72d7982fc4a6ccc261cfcd717ddc58f6e1e5c70a3e5ea482773abc",
+      "model_observation": {
+        "sku": "SKU-XM-4P",
+        "in_stock": true
+      }
+    },
+    {
+      "case": "actual_unknown_sku_error",
+      "tool": "inventory.check",
+      "response_hash": "369e45bae863ddff6bb13edbb4c1d1f502efc1d489814922e13b965d0ba3c98a",
+      "model_observation": {
+        "error": "TOOL_OPERATION_FAILED",
+        "tool": "inventory.check",
+        "outcome_unknown": false
+      }
+    },
+    {
+      "case": "no_order_authorization",
+      "tool": "order.status",
+      "response_hash": "28a3e2ba68fa441d6e354dc7369242121b939dbd99d66971d1af637b51253a2d",
+      "model_observation": {
+        "error": "order_access_denied",
+        "tool": "order.status",
+        "outcome_unknown": false
+      }
+    },
+    {
+      "case": "planner_date_override",
+      "tool": "inventory.check",
+      "response_hash": "fe5f9f932eaea4f7ea243a2fbb2333cd4ab285ebbfad96f9443944a4c662d242",
+      "model_observation": {
+        "error": "call_date_mismatch",
+        "tool": "inventory.check",
+        "outcome_unknown": false
+      }
+    },
+    {
+      "case": "injected_stale_session_fingerprint",
+      "tool": "inventory.check",
+      "response_hash": "c26db4dc573dfb84b7dff49099a99476d229b8e4f0fb4d7d9727260fe82b7ec8",
+      "model_observation": {
+        "error": "tool_source_changed",
+        "tool": "inventory.check",
+        "outcome_unknown": false
+      }
+    },
+    {
+      "case": "real_reference_transport_deadline",
+      "tool": "inventory.check",
+      "response_hash": "b259a3da69ab5e1f195869f44a6e2ae4f40cad6fd894c7a0f9ec300d06ef9bc3",
+      "model_observation": {
+        "error": "timeout",
+        "tool": "inventory.check",
+        "outcome_unknown": true
+      }
+    }
+  ],
+  "gate": true,
+  "deadline_probe": {
+    "budget_seconds": 1e-06,
+    "elapsed_ms": 0,
+    "worker_terminated": true,
+    "session_quarantined": true,
+    "inflight_started": "not_claimed"
+  }
+}

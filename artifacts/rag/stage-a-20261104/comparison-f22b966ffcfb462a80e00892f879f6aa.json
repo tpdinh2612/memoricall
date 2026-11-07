@@ -1,0 +1,353 @@
+{
+  "stage": "A",
+  "validation_executed": 0,
+  "trials": [
+    {
+      "mode": "bm25",
+      "before_corpus": "960d9214d3376239135ad3654f78ec0d73ef0703cb2841a9bcc0bd3c2e719a81",
+      "after_corpus": "ac0f3a0e34027aeaa45eddbc6cd84ed319230f83712cea2cec50200a6b738827",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.4358974358974359,
+        "recall_at_5": 0.4358974358974359,
+        "btc_any_hit_at_3": 0.46153846153846156,
+        "btc_any_hit_at_5": 0.46153846153846156,
+        "multi_hop_full_at_5": 0.125
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.5,
+        "recall_at_5": 0.5,
+        "btc_any_hit_at_3": 0.5384615384615384,
+        "btc_any_hit_at_5": 0.5384615384615384,
+        "multi_hop_full_at_5": 0.375
+      },
+      "decisions_before": {
+        "answerable": 14,
+        "abstain": 6,
+        "needs_clarification": 19,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 14,
+        "abstain": 7,
+        "needs_clarification": 18,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q30",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "FAQ-01"
+            ],
+            "intent": "room",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "abstain",
+            "evidence": [],
+            "intent": "room",
+            "coverage_failure": "claim_missing"
+          }
+        },
+        {
+          "qid": "Q33",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "callback",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "LN-01",
+              "LN-02"
+            ],
+            "intent": "callback",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q34",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-WF-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-06",
+              "SP-WF-01",
+              "FAQ-05"
+            ],
+            "intent": "water_choice",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q36",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "stock",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-17"
+            ],
+            "intent": "stock",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q37",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-18"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q59",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "FAQ-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "before_corpus": "bbd33e1d815b917bf1525f9856a4d04b2b61cd640ba98a5cd187dc1b9cd5c48b",
+      "after_corpus": "fa5b1a569a0d1c67b1b034fd3dfb9350953d8510d9de82a5c8e174b5ff02f475",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.46153846153846156,
+        "recall_at_5": 0.46153846153846156,
+        "btc_any_hit_at_3": 0.48717948717948717,
+        "btc_any_hit_at_5": 0.48717948717948717,
+        "multi_hop_full_at_5": 0.125
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.5641025641025641,
+        "recall_at_5": 0.5641025641025641,
+        "btc_any_hit_at_3": 0.5897435897435898,
+        "btc_any_hit_at_5": 0.5897435897435898,
+        "multi_hop_full_at_5": 0.5
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q30",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "FAQ-01"
+            ],
+            "intent": "room",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "FAQ-01",
+              "SP-AIR-01"
+            ],
+            "intent": "room",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q33",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "callback",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "LN-01",
+              "LN-02"
+            ],
+            "intent": "callback",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q34",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-WF-01"
+            ],
+            "intent": "specifications",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-06",
+              "FAQ-05",
+              "SP-WF-01"
+            ],
+            "intent": "water_choice",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q36",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "stock",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-17"
+            ],
+            "intent": "stock",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q37",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-18"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q59",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "SP-AIR-02",
+              "FAQ-01",
+              "SP-AIR-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    }
+  ],
+  "answer_generated": false,
+  "review_status": "metric comparison; semantic decisions require source review",
+  "reports": {
+    "artifacts\\rag\\r5-20261103\\development-ff9294216bd34289ad3415ce3be5a43b.json": "abb4c9cf761b07a05828951fa281d6133ddf2b5d8004b2b128008191b53410ef",
+    "artifacts\\rag\\r5-20261103\\development-61682f348d654b199421a1a9ca01476f.json": "1520b660fd021f436c0048997e3a45d75c6ede72f4cb497cd5529d77397939e1"
+  }
+}

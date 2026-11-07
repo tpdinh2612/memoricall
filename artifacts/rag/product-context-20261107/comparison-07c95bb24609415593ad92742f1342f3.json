@@ -1,0 +1,84 @@
+{
+  "before": "artifacts/rag/product-context-20261107/live-a294fc6e363345969c321490ee60e1aa.json",
+  "after": "artifacts/rag/product-context-20261107/live-105ec3bef7fd448aad7ff777aff76677.json",
+  "before_sha256": "430b9cf31740466b82f6aaedbf03791ad5b79d850b2a8325f73bc935e5ee3a95",
+  "after_sha256": "445a87761b85a7eec5266292a8588ed9ad3b978ffd2e19f50b98d56af323200a",
+  "failed_before_gate_retained": true,
+  "after_technical_gate": true,
+  "cases": [
+    {
+      "case": "variant_source",
+      "same_request_context": true,
+      "same_raw_ranking": true,
+      "same_decision_tools": true,
+      "evidence_before": [
+        "KM-05",
+        "CL-02",
+        "SP-SN-01"
+      ],
+      "evidence_after": [
+        "KM-05",
+        "CL-02",
+        "SP-SN-01"
+      ],
+      "source_verified": true
+    },
+    {
+      "case": "stock_not_size_guess",
+      "same_request_context": true,
+      "same_raw_ranking": true,
+      "same_decision_tools": true,
+      "evidence_before": [
+        "SP-JK-01"
+      ],
+      "evidence_after": [
+        "SP-JK-01"
+      ],
+      "source_verified": true
+    },
+    {
+      "case": "two_products",
+      "same_request_context": true,
+      "same_raw_ranking": true,
+      "same_decision_tools": true,
+      "evidence_before": [
+        "KM-04",
+        "CL-02",
+        "KM-05",
+        "KM-09",
+        "SP-AIR-01#c002"
+      ],
+      "evidence_after": [
+        "SP-AIR-01#c002",
+        "KM-04",
+        "CL-02",
+        "KM-05",
+        "KM-09"
+      ],
+      "source_verified": true
+    },
+    {
+      "case": "mixed_types",
+      "same_request_context": true,
+      "same_raw_ranking": true,
+      "same_decision_tools": true,
+      "evidence_before": [
+        "KM-05",
+        "CL-02",
+        "KM-04",
+        "KM-09",
+        "SP-AIR-01#c002"
+      ],
+      "evidence_after": [
+        "KM-05",
+        "CL-02",
+        "SP-AIR-01#c002",
+        "SP-JK-01",
+        "KM-04"
+      ],
+      "source_verified": true
+    }
+  ],
+  "validation_executed": 0,
+  "answer_generated": false
+}

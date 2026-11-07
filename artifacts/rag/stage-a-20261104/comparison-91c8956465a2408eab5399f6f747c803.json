@@ -1,0 +1,348 @@
+{
+  "stage": "A",
+  "validation_executed": 0,
+  "trials": [
+    {
+      "mode": "bm25",
+      "before_corpus": "388ab0e7b9a54905969888a8965433dc09568263bcdfd2e58d85b336099dc8d2",
+      "after_corpus": "5c401c6c6fe887dbf21793716521747f021ba1b705fcefb7927a48aff03e987c",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "source_match_scope": "policy_Markdown_and_embedding_inputs",
+      "auxiliary_sources_before": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be"
+      },
+      "auxiliary_sources_after": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_unchanged": false,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6410256410256411,
+        "recall_at_5": 0.6410256410256411,
+        "btc_any_hit_at_3": 0.6666666666666666,
+        "btc_any_hit_at_5": 0.6666666666666666,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q31",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02",
+              "SP-SN-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q58",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02",
+              "SP-JK-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "before_corpus": "03a524ee50b885969823e2825a383c7bba6970674ca8124f89c16bfeef46dab0",
+      "after_corpus": "5081d1cfa236cabcc92335f16365ebbc063728dd0f6757b196852d8b41340730",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "source_match_scope": "policy_Markdown_and_embedding_inputs",
+      "auxiliary_sources_before": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be"
+      },
+      "auxiliary_sources_after": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_unchanged": false,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6410256410256411,
+        "recall_at_5": 0.6410256410256411,
+        "btc_any_hit_at_3": 0.6666666666666666,
+        "btc_any_hit_at_5": 0.6666666666666666,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q31",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02",
+              "SP-SN-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q58",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02",
+              "SP-JK-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    },
+    {
+      "mode": "hybrid_rrf",
+      "before_corpus": "13c081c25996e0fbcb334da49c2ef3109fd08cf738319c4a41fb89f313824a7e",
+      "after_corpus": "1ff1bdcd4ae69d514b07af0188ed9560d9cf442342752d0aa6e660b6b8cff099",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "source_match_scope": "policy_Markdown_and_embedding_inputs",
+      "auxiliary_sources_before": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be"
+      },
+      "auxiliary_sources_after": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_unchanged": false,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7564102564102564,
+        "recall_at_5": 0.8717948717948718,
+        "btc_any_hit_at_3": 0.8717948717948718,
+        "btc_any_hit_at_5": 0.9230769230769231,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7564102564102564,
+        "recall_at_5": 0.8717948717948718,
+        "btc_any_hit_at_3": 0.8717948717948718,
+        "btc_any_hit_at_5": 0.9230769230769231,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6410256410256411,
+        "recall_at_5": 0.6410256410256411,
+        "btc_any_hit_at_3": 0.6666666666666666,
+        "btc_any_hit_at_5": 0.6666666666666666,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q31",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02",
+              "SP-SN-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q58",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02",
+              "SP-JK-01"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    }
+  ],
+  "answer_generated": false,
+  "review_status": "metric comparison; semantic decisions require source review",
+  "reports": {
+    "artifacts\\rag\\r5-20261103\\development-2a80d6794202480e89b4479ff97fbe26.json": "a9313490fdc545d8f642a3d09754f135ea448fefb48e2d8bf2d02a24ed7dda5d",
+    "artifacts\\rag\\r5-20261103\\development-4034d96e8ec14e2b8109a3f7f958edc5.json": "3cb94ac1dc0b18ec975cdf9751ffcf57d1b39856f5cc59e6520cdd7d53a6f3b5"
+  }
+}

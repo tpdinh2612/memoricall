@@ -1,0 +1,216 @@
+{
+  "stage": "A",
+  "validation_executed": 0,
+  "trials": [
+    {
+      "mode": "bm25",
+      "before_corpus": "5c401c6c6fe887dbf21793716521747f021ba1b705fcefb7927a48aff03e987c",
+      "after_corpus": "e11842f6d2e98fda6b32ed02803bfeae87246cc65db140ed49bc9c35961997a4",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "source_match_scope": "policy_Markdown_and_embedding_inputs",
+      "auxiliary_sources_before": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_after": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_unchanged": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": []
+    },
+    {
+      "mode": "dense",
+      "before_corpus": "5081d1cfa236cabcc92335f16365ebbc063728dd0f6757b196852d8b41340730",
+      "after_corpus": "4701275e26a84d881e4e5656d968e81e87f39322fdf85e254586be8370a57ad2",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "source_match_scope": "policy_Markdown_and_embedding_inputs",
+      "auxiliary_sources_before": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_after": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_unchanged": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": []
+    },
+    {
+      "mode": "hybrid_rrf",
+      "before_corpus": "1ff1bdcd4ae69d514b07af0188ed9560d9cf442342752d0aa6e660b6b8cff099",
+      "after_corpus": "b993801028ae7c3a636f37856dc1c0b964697b2b7ce5083b34fc6142732e1178",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "source_match_scope": "policy_Markdown_and_embedding_inputs",
+      "auxiliary_sources_before": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_after": {
+        "catalog/promotions.json": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+        "catalog/products.json": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd"
+      },
+      "auxiliary_sources_unchanged": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7564102564102564,
+        "recall_at_5": 0.8717948717948718,
+        "btc_any_hit_at_3": 0.8717948717948718,
+        "btc_any_hit_at_5": 0.9230769230769231,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7564102564102564,
+        "recall_at_5": 0.8717948717948718,
+        "btc_any_hit_at_3": 0.8717948717948718,
+        "btc_any_hit_at_5": 0.9230769230769231,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": []
+    }
+  ],
+  "answer_generated": false,
+  "review_status": "metric comparison; semantic decisions require source review",
+  "reports": {
+    "artifacts\\rag\\r5-20261103\\development-4034d96e8ec14e2b8109a3f7f958edc5.json": "3cb94ac1dc0b18ec975cdf9751ffcf57d1b39856f5cc59e6520cdd7d53a6f3b5",
+    "artifacts\\rag\\r5-20261103\\development-ef6b17a6d39148e1b1a49824a84df8e4.json": "7a042851a250b00f6cf963f5c585d80d0b3e6eca82cb2423d6ef780f25dc4023"
+  }
+}

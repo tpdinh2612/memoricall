@@ -1,0 +1,85 @@
+{
+  "timestamp_utc": "2026-11-07T08:25:28.906780+00:00",
+  "checks": {
+    "memory_unchanged": true,
+    "protected_unchanged": true,
+    "historical_snapshot_retained": true,
+    "current_source_manifest_matches": true,
+    "embedding_inputs_unchanged": true,
+    "development_40_each_mode_no_errors": true,
+    "default_dense_restored": true,
+    "live_technical_gate": true,
+    "no_validation": true,
+    "regression_no_skip_failure_error": true,
+    "migration_checksums_match": true
+  },
+  "technical_gate": true,
+  "freeze_C": false,
+  "head": "d35ebb50bc5191296b37b071ce65b3306db88d98",
+  "config_hash": "1e11cee4c035f9907c6e54308432c9ce59d376b07a23f7660253697ee332d9ee",
+  "corpus_version": "03a524ee50b885969823e2825a383c7bba6970674ca8124f89c16bfeef46dab0",
+  "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+  "vector_count": 97,
+  "tests": {
+    "tests": "418",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "127.266"
+  },
+  "artifacts": {
+    "artifacts/rag/policy-commerce-20261107/precheck-d04dc3aea96141f8be58382e3cc675ca.json": "6705ffb4f2372e4c70316847dbf2416c09e83e334e9e4efc58d1d25d15c0362c",
+    "artifacts/rag/r5-20261103/development-2a80d6794202480e89b4479ff97fbe26.json": "a9313490fdc545d8f642a3d09754f135ea448fefb48e2d8bf2d02a24ed7dda5d",
+    "artifacts/rag/policy-commerce-20261107/live-8b3067792a444335908717a60d1c7be0.json": "fd21393d55f615a310587a76615c8af18a27c094e6e2a1be5005dee80f046577",
+    "reports/rag/r4/99192089aaf74c7f887b3e06ea4365b8/final-tests.xml": "ff3eb236301a58fa5ed9a08911eab6153b490efd55a453dd3c0d685d8869abe5"
+  },
+  "code_hashes": {
+    "src/rag/__init__.py": "bebb7e6fdb116217d7d19c868863d89a0639d42226c48203e31d8d3e4187fab5",
+    "src/rag/chunking.py": "a6ee42f5944a9c83148aa012097e5552c86caf56277c7370b9863cd1e46bc121",
+    "src/rag/commerce.py": "56f07ee1a7a295bf3f336f9b85086c1b5db71fd0065970871cb638fd1ac78828",
+    "src/rag/config.py": "2e3b8f1ed3e394dcdff018006cdac23dca89401e4add4612ecbe80ee9937467d",
+    "src/rag/corpus.py": "22b2d9286d78a7f5b3cb78ca5bbe9e013b068e472619f8555d457a2487319627",
+    "src/rag/embeddings.py": "e95aafec0adfbd52c647bc0f99c2fe92020bb4c2066ff7dd8393b7f3ad7d80cd",
+    "src/rag/ingest.py": "18855ee18e8e759525f389173a993df103f5cde694c9688dd1f947d34805d082",
+    "src/rag/lexical.py": "fb610a2a2c8d1eda94cf09cd5b5986bd9ccbe846e00bb48ed630e56606c20361",
+    "src/rag/metadata.py": "c98d6d3d46fe2788fce8549e6ffdadb268f9e665b707e39dbb6b4a359b5974ab",
+    "src/rag/model_smoke.py": "a831190b05c5156f56044dd698d5ad99dfd39e4b6e907aa6761aaded7df71592",
+    "src/rag/models.py": "e04498ce34eea8d782e87932121ec79aed95635f418036fae54900f6f6dc2631",
+    "src/rag/policy.py": "381de8415bcf5da137df2eeffb85791cb2a31ef6ea169a768bd7c30de057577e",
+    "src/rag/preflight.py": "3492206f95882051c26a19d4924578fd19a2ddc8039c8cd9b3fb7f349fde9607",
+    "src/rag/projection.py": "c3f8341d20a3f89022f8681208935bbb53cc661b8c6a402c7d6f842a05b376f4",
+    "src/rag/promotions.py": "1c8398a0939a66789caa18052294924ac9f527bb2f5ba70bb4d6fdb8c3655378",
+    "src/rag/repository.py": "e818953bc6a91feee5f46765007594eae267505591f32993295e1eb43122c3b1",
+    "src/rag/retrieval.py": "440d14e1a117c25c7ce2ddb53c037699a45e841c06f0d0fb0f20944e10bc9855",
+    "src/rag/service.py": "ebe2c6bec8def8631e92e11e962d8d15f191eb6b525621b1502ee5a22526b57c",
+    "src/rag/trust.py": "825ed1e4abbdaf273b3ad8f37295ed9985df1bde0b9582a21200ae302c3c5649",
+    "src/agent/knowledge.py": "e7d54cf2fd936606c52345a3ce3b8c3fe6bbfe660ca7eb623c6ceb0a8b77a7bb",
+    "src/tools/session.py": "89bb36d06c0aceb66ce26f8f1680a8179f6cb9b3d2034ae6aa51dea0ed65900a",
+    "config/rag_metadata.json": "b5cbd1c760b4d242351083863c5b0fa0ebaa4add6ae6d4307fbb793c02ac37a7"
+  },
+  "migrations": [
+    {
+      "version": "0001",
+      "sha256": "e15d7a9aab10db016d48937ae887898a74627d4cddd6a35b47f62df654fb0664"
+    },
+    {
+      "version": "0002",
+      "sha256": "985a881d6c7f0035f954a6a2ee65b00f8e73c75b2bf585d76e93c66d70d7a74b"
+    },
+    {
+      "version": "0003",
+      "sha256": "0bfd4692cd55dc8674eb0221ab50825bcc54b5e6e1e2cca4f766c6fd406fc622"
+    },
+    {
+      "version": "0004",
+      "sha256": "bfe9abf4e4fac0888322c6734e3e87631035417bd5aeb56533f2a5fa0a794ee3"
+    },
+    {
+      "version": "0005",
+      "sha256": "71e33c7463dcb62acbc13d114fe0e879a766aeb100935c14e0a390916e5f6f34"
+    }
+  ],
+  "answer_generated": false,
+  "agent_accepted": false,
+  "validation_executed": 0
+}

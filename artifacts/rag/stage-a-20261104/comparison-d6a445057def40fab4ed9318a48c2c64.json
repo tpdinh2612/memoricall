@@ -1,0 +1,495 @@
+{
+  "stage": "A",
+  "validation_executed": 0,
+  "trials": [
+    {
+      "mode": "bm25",
+      "before_corpus": "6f7cb0d8b198d56c3c40c0db5e835eb49295e7958f0739a191a16a2dfad29a74",
+      "after_corpus": "388ab0e7b9a54905969888a8965433dc09568263bcdfd2e58d85b336099dc8d2",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.5384615384615384,
+        "recall_at_5": 0.5384615384615384,
+        "btc_any_hit_at_3": 0.5641025641025641,
+        "btc_any_hit_at_5": 0.5641025641025641,
+        "multi_hop_full_at_5": 0.5
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6410256410256411,
+        "recall_at_5": 0.6410256410256411,
+        "btc_any_hit_at_3": 0.6666666666666666,
+        "btc_any_hit_at_5": 0.6666666666666666,
+        "multi_hop_full_at_5": 0.625
+      },
+      "decisions_before": {
+        "answerable": 14,
+        "abstain": 6,
+        "needs_clarification": 19,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q21",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-03",
+              "KM-07",
+              "CL-02",
+              "KM-04"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q23",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-09",
+              "CL-02"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q27",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-01",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q31",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q35",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01",
+              "VC-05"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01",
+              "VC-05",
+              "CL-03",
+              "VC-03"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q37",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-18"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-18",
+              "KM-07",
+              "CL-02"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q41",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "QT-01",
+              "CL-03",
+              "VC-03"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q55",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-01",
+              "CL-02"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q57",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-01",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q58",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    },
+    {
+      "mode": "dense",
+      "before_corpus": "6ebc3b5c8681fad2858ecebce4aae03e8d9404512e3ce944ef31c41a5877476b",
+      "after_corpus": "03a524ee50b885969823e2825a383c7bba6970674ca8124f89c16bfeef46dab0",
+      "ranking_unchanged": true,
+      "matched_request_contexts": true,
+      "matched_source_and_embedding_inputs": true,
+      "ranking_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "ranking_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_before": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.5641025641025641,
+        "recall_at_5": 0.5641025641025641,
+        "btc_any_hit_at_3": 0.5897435897435898,
+        "btc_any_hit_at_5": 0.5897435897435898,
+        "multi_hop_full_at_5": 0.5
+      },
+      "evidence_after": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6410256410256411,
+        "recall_at_5": 0.6410256410256411,
+        "btc_any_hit_at_3": 0.6666666666666666,
+        "btc_any_hit_at_5": 0.6666666666666666,
+        "multi_hop_full_at_5": 0.625
+      },
+      "decisions_before": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "decisions_after": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      },
+      "operational_errors": 0,
+      "changes": [
+        {
+          "qid": "Q21",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-03",
+              "KM-07",
+              "CL-02",
+              "KM-04"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q23",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-09",
+              "CL-02"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q27",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-01",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q31",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q35",
+          "before": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01",
+              "VC-05"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "answerable",
+            "evidence": [
+              "QT-01",
+              "VC-05",
+              "CL-03",
+              "VC-03"
+            ],
+            "intent": "payment",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q37",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "FAQ-18"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-07",
+              "FAQ-18",
+              "CL-02"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q55",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "promotion",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-01",
+              "CL-02"
+            ],
+            "intent": "promotion",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q57",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-01",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        },
+        {
+          "qid": "Q58",
+          "before": {
+            "decision": "needs_clarification",
+            "evidence": [],
+            "intent": "price",
+            "coverage_failure": null
+          },
+          "after": {
+            "decision": "needs_clarification",
+            "evidence": [
+              "KM-05",
+              "CL-02"
+            ],
+            "intent": "price",
+            "coverage_failure": null
+          }
+        }
+      ]
+    }
+  ],
+  "answer_generated": false,
+  "review_status": "metric comparison; semantic decisions require source review",
+  "reports": {
+    "artifacts\\rag\\r5-20261103\\development-d36d3a1ae4d646139eea6c89f9f4c7cf.json": "b81bed9664335cc2a6ec003e8bb541a187fd3d33f64a01f06749c555f260086f",
+    "artifacts\\rag\\r5-20261103\\development-2a80d6794202480e89b4479ff97fbe26.json": "a9313490fdc545d8f642a3d09754f135ea448fefb48e2d8bf2d02a24ed7dda5d"
+  }
+}

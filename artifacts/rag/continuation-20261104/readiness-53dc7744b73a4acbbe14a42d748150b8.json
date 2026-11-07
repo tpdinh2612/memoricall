@@ -1,0 +1,125 @@
+{
+  "scope": "development_only_not_R6_acceptance",
+  "validation_executed": 0,
+  "screens": [
+    {
+      "mode": "bm25",
+      "config_hash": "1cc84d0778b3aa289e9314755926f7a1ab2504a45c1366e1b57c4a66808645a6",
+      "corpus_version": "e61c903a86fda04b13fd157d45a17b54ff4d7366a490a307e451ac461a3d80b3",
+      "development_target_screen": {
+        "recall3": false,
+        "recall5": false,
+        "multi_hop": false,
+        "no_operational_errors": true,
+        "warm_latency": true
+      },
+      "ranking_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.717948717948718,
+        "recall_at_5": 0.782051282051282,
+        "btc_any_hit_at_3": 0.8205128205128205,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.625
+      },
+      "evidence_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decision_counts": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      }
+    },
+    {
+      "mode": "dense",
+      "config_hash": "6f2f126d76e3da9dae1b9c089dd7f182aa8664b7d4f0dc16d5a073eebe24c554",
+      "corpus_version": "9351e7e1748829f676950f1828d5b9606845587baed81d7a553a3eb9b8b64608",
+      "development_target_screen": {
+        "recall3": false,
+        "recall5": false,
+        "multi_hop": false,
+        "no_operational_errors": true,
+        "warm_latency": true
+      },
+      "ranking_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7307692307692307,
+        "recall_at_5": 0.8076923076923077,
+        "btc_any_hit_at_3": 0.8461538461538461,
+        "btc_any_hit_at_5": 0.8461538461538461,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decision_counts": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      }
+    },
+    {
+      "mode": "hybrid_rrf",
+      "config_hash": "cf94e114ba83068b883dad900b3b79d4f124349eebd1f36160f7cdf0766bf1e0",
+      "corpus_version": "3e3eff4cadc503181074cbee2da2baa418a18a2eb2cb65ea0f2970000e73d926",
+      "development_target_screen": {
+        "recall3": false,
+        "recall5": false,
+        "multi_hop": false,
+        "no_operational_errors": true,
+        "warm_latency": true
+      },
+      "ranking_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.7564102564102564,
+        "recall_at_5": 0.8717948717948718,
+        "btc_any_hit_at_3": 0.8717948717948718,
+        "btc_any_hit_at_5": 0.9230769230769231,
+        "multi_hop_full_at_5": 0.75
+      },
+      "evidence_metrics": {
+        "denominator": 39,
+        "multi_hop_denominator": 8,
+        "recall_at_3": 0.6794871794871795,
+        "recall_at_5": 0.6794871794871795,
+        "btc_any_hit_at_3": 0.6923076923076923,
+        "btc_any_hit_at_5": 0.6923076923076923,
+        "multi_hop_full_at_5": 0.75
+      },
+      "decision_counts": {
+        "answerable": 13,
+        "abstain": 6,
+        "needs_clarification": 20,
+        "handoff_required": 1
+      }
+    }
+  ],
+  "answer_review": "not_run_no_provider",
+  "review_kind": "automated_metric_screen_not_semantic_verdict",
+  "gates": {
+    "freeze_C": false,
+    "source_context_protocol": "conditional_missing_receipt",
+    "semantic_claim_review": "open",
+    "production_authorization": "open",
+    "answer_provider": "open",
+    "agent": "open"
+  },
+  "development_report": "artifacts\\rag\\r5-20261103\\development-b197389c2bf743829dcb008dc4ced2b6.json"
+}

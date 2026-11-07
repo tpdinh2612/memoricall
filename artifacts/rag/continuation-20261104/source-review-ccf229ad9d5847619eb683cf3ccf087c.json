@@ -1,0 +1,2617 @@
+{
+  "development_report": "artifacts\\rag\\r5-20261103\\development-ef6b17a6d39148e1b1a49824a84df8e4.json",
+  "validation_executed": 0,
+  "reviewer": "Codex_source_revalidation_not_independent_human_review",
+  "scope": "40_development_each_mode_source_and_output_only",
+  "rows": [
+    {
+      "qid": "Q03",
+      "mode": "bm25",
+      "query": "B\u00ecnh s\u1eefa b\u00f3c seal r\u1ed3i c\u00f3 tr\u1ea3 l\u1ea1i \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-02",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "conditions"
+      ],
+      "covered_claims": [
+        "conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q04",
+      "mode": "bm25",
+      "query": "Tr\u1ea3 h\u00e0ng th\u00ec bao l\u00e2u \u0111\u01b0\u1ee3c ho\u00e0n ti\u1ec1n, \u0111\u01a1n COD ho\u00e0n ki\u1ec3u g\u00ec?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-04",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "refund_window",
+        "refund",
+        "refund_channel"
+      ],
+      "covered_claims": [
+        "refund",
+        "refund_channel",
+        "refund_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q05",
+      "mode": "bm25",
+      "query": "\u0110\u1ed5i size m\u00e0 size m\u1edbi h\u1ebft h\u00e0ng th\u00ec sao?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-03",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "size",
+        "unavailable_size"
+      ],
+      "covered_claims": [
+        "size",
+        "unavailable_size"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q06",
+      "mode": "bm25",
+      "query": "\u1ede H\u00e0 N\u1ed9i n\u1ed9i th\u00e0nh th\u00ec m\u1ea5y ng\u00e0y nh\u1eadn \u0111\u01b0\u1ee3c h\u00e0ng?",
+      "decision": "answerable",
+      "intent": "shipping",
+      "evidence": [
+        "VC-01",
+        "LN-02",
+        "LN-03"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "delivery_time"
+      ],
+      "covered_claims": [
+        "delivery_time"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q07",
+      "mode": "bm25",
+      "query": "Ship COD c\u00f3 m\u1ea5t ph\u00ed thu h\u1ed9 kh\u00f4ng, \u0111\u01a1n t\u1ed1i \u0111a bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "payment",
+      "evidence": [
+        "VC-03",
+        "CL-03",
+        "QT-01"
+      ],
+      "required_tools": [
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "cod",
+        "cod_limit",
+        "cod_fee"
+      ],
+      "covered_claims": [
+        "cod",
+        "cod_fee",
+        "cod_limit"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q08",
+      "mode": "bm25",
+      "query": "B\u00ean em c\u00f3 tr\u1ea3 g\u00f3p kh\u00f4ng?",
+      "decision": "answerable",
+      "intent": "payment",
+      "evidence": [
+        "VC-04"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "installments"
+      ],
+      "covered_claims": [
+        "installments"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q09",
+      "mode": "bm25",
+      "query": "Shipper giao m\u1ea5y l\u1ea7n kh\u00f4ng \u0111\u01b0\u1ee3c th\u00ec sao?",
+      "decision": "answerable",
+      "intent": "shipping",
+      "evidence": [
+        "VC-07"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "delivery_attempts"
+      ],
+      "covered_claims": [
+        "delivery_attempts"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q11",
+      "mode": "bm25",
+      "query": "Bao l\u00e2u ph\u1ea3i thay m\u00e0ng l\u1ecdc HEPA?",
+      "decision": "answerable",
+      "intent": "maintenance",
+      "evidence": [
+        "BH-04"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "maintenance"
+      ],
+      "covered_claims": [
+        "maintenance"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q12",
+      "mode": "bm25",
+      "query": "T\u1ed5ng \u0111\u00e0i l\u00e0m vi\u1ec7c \u0111\u1ebfn m\u1ea5y gi\u1edd?",
+      "decision": "answerable",
+      "intent": "opening",
+      "evidence": [
+        "LN-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "opening_hours"
+      ],
+      "covered_claims": [
+        "opening_hours"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q14",
+      "mode": "bm25",
+      "query": "AirPure Y c\u00f3 kh\u00f3a tr\u1ebb em kh\u00f4ng, \u0111\u1ed9 \u1ed3n th\u1ea5p nh\u1ea5t bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "specifications",
+      "evidence": [
+        "SP-AIR-02",
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "noise",
+        "child_lock"
+      ],
+      "covered_claims": [
+        "child_lock",
+        "noise"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q16",
+      "mode": "bm25",
+      "query": "Ch\u00e2n d\u00e0i 25,5 cm th\u00ec \u0111i RunLite 2 Pro size m\u1ea5y?",
+      "decision": "answerable",
+      "intent": "fitting",
+      "evidence": [
+        "SP-SN-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "size_chart"
+      ],
+      "covered_claims": [
+        "size_chart"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q18",
+      "mode": "bm25",
+      "query": "Kh\u00e1ch mu\u1ed1n x\u00f3a th\u00f4ng tin c\u00e1 nh\u00e2n th\u00ec l\u00e0m g\u00ec?",
+      "decision": "answerable",
+      "intent": "privacy",
+      "evidence": [
+        "QT-06"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "privacy_process"
+      ],
+      "covered_claims": [
+        "privacy_process"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q19",
+      "mode": "bm25",
+      "query": "Spectra S1 d\u00f9ng pin \u0111\u01b0\u1ee3c bao l\u00e2u?",
+      "decision": "answerable",
+      "intent": "specifications",
+      "evidence": [
+        "SP-MB-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "battery"
+      ],
+      "covered_claims": [
+        "battery"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q20",
+      "mode": "bm25",
+      "query": "M\u00e1y l\u1ecdc kh\u00f4ng kh\u00ed Xiaomi b\u1ea3o h\u00e0nh bao l\u00e2u?",
+      "decision": "needs_clarification",
+      "intent": "warranty",
+      "evidence": [
+        "BH-01",
+        "CL-04"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [
+        "warranty"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q21",
+      "mode": "bm25",
+      "query": "Khuy\u1ebfn m\u00e3i t\u1eb7ng m\u00e0ng l\u1ecdc c\u00f3 c\u1ed9ng v\u1edbi freeship kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-03",
+        "KM-07",
+        "CL-02",
+        "KM-04"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "promo_stack",
+        "promo_gifts"
+      ],
+      "covered_claims": [
+        "promo_gifts",
+        "promo_stack"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q23",
+      "mode": "bm25",
+      "query": "Thu c\u0169 \u0111\u1ed5i m\u1edbi AirPure y\u00eau c\u1ea7u m\u00e1y c\u0169 c\u00f2n ch\u1ea1y kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-09",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_trade"
+      ],
+      "covered_claims": [
+        "promo_trade"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q25",
+      "mode": "bm25",
+      "query": "M\u00e1y l\u1ecdc kh\u00f4ng kh\u00ed AirPure X b\u1ea3n 2024 c\u00f2n b\u00e1n kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "stock",
+      "evidence": [],
+      "required_tools": [
+        "catalog.search",
+        "inventory.check"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q27",
+      "mode": "bm25",
+      "query": "Kh\u00e1ch c\u00f3 AirPure X b\u1ea3n 2024, mu\u1ed1n mua AirPure Pro th\u00e1ng 10 th\u00ec gi\u00e1 cu\u1ed1i bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q30",
+      "mode": "bm25",
+      "query": "Ph\u00f2ng 35 m\u00b2 c\u00f3 th\u00fa c\u01b0ng, n\u00ean ch\u1ecdn m\u00e1y n\u00e0o v\u00e0 CADR t\u1ed1i thi\u1ec3u bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "room",
+      "evidence": [
+        "SP-AIR-02",
+        "FAQ-01",
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "room_choice",
+        "room_capacity",
+        "cadr_formula",
+        "pet_filter"
+      ],
+      "covered_claims": [
+        "cadr_formula",
+        "pet_filter",
+        "room_capacity",
+        "room_choice"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q31",
+      "mode": "bm25",
+      "query": "Gi\u00e0y RunLite 2 Pro size 43 c\u00f3 \u0111\u01b0\u1ee3c gi\u1ea3m 10% kh\u00f4ng, gi\u00e1 bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-05",
+        "CL-02",
+        "SP-SN-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_conditions"
+      ],
+      "covered_claims": [
+        "promo_conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q33",
+      "mode": "bm25",
+      "query": "Kh\u00e1ch h\u1eb9n g\u1ecdi l\u1ea1i s\u00e1ng th\u1ee9 Hai 26/10 th\u00ec \u0111\u1eb7t l\u1ecbch th\u1ebf n\u00e0o?",
+      "decision": "needs_clarification",
+      "intent": "callback",
+      "evidence": [
+        "LN-01",
+        "LN-02"
+      ],
+      "required_tools": [
+        "schedule.callback"
+      ],
+      "required_claims": [
+        "callback_hours",
+        "calendar_exception"
+      ],
+      "covered_claims": [
+        "calendar_exception",
+        "callback_hours"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q34",
+      "mode": "bm25",
+      "query": "M\u00e1y l\u1ecdc n\u01b0\u1edbc n\u00e0o kh\u00f4ng c\u1ea7n \u0111i\u1ec7n v\u00e0 d\u00f9ng cho n\u01b0\u1edbc m\u00e1y?",
+      "decision": "needs_clarification",
+      "intent": "water_choice",
+      "evidence": [
+        "FAQ-06",
+        "SP-WF-01",
+        "FAQ-05"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "water_source",
+        "water_constraints",
+        "power"
+      ],
+      "covered_claims": [
+        "power",
+        "water_constraints",
+        "water_source"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q35",
+      "mode": "bm25",
+      "query": "\u0110\u01a1n COD 3 tri\u1ec7u kh\u00e1ch kh\u00f4ng nghe m\u00e1y x\u00e1c nh\u1eadn th\u00ec bao l\u00e2u b\u1ecb h\u1ee7y?",
+      "decision": "answerable",
+      "intent": "payment",
+      "evidence": [
+        "QT-01",
+        "VC-05",
+        "CL-03",
+        "VC-03"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "cod_confirmation",
+        "cod_contact_window"
+      ],
+      "covered_claims": [
+        "cod_confirmation",
+        "cod_contact_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q36",
+      "mode": "bm25",
+      "query": "Xiaomi 4 Pro \u0111ang h\u1ebft h\u00e0ng, kh\u00e1ch h\u1ecfi bao gi\u1edd c\u00f3 th\u00ec tr\u1ea3 l\u1eddi sao?",
+      "decision": "needs_clarification",
+      "intent": "stock",
+      "evidence": [
+        "FAQ-17"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "stock_guidance"
+      ],
+      "covered_claims": [
+        "stock_guidance"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q37",
+      "mode": "bm25",
+      "query": "Kh\u00e1ch mua combo AirPure Y + 2 m\u00e0ng l\u1ecdc, c\u00f3 \u0111\u01b0\u1ee3c t\u1eb7ng th\u00eam m\u00e0ng l\u1ecdc GIFT-FILTER kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "FAQ-18",
+        "KM-07",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "promo_gifts",
+        "bundle_rules"
+      ],
+      "covered_claims": [
+        "bundle_rules",
+        "promo_gifts"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q40",
+      "mode": "bm25",
+      "query": "Ho\u00e0n ti\u1ec1n m\u1ea5t 7 ng\u00e0y l\u00e0m vi\u1ec7c \u00e0?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-04",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "refund",
+        "refund_window"
+      ],
+      "covered_claims": [
+        "refund",
+        "refund_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q41",
+      "mode": "bm25",
+      "query": "COD t\u1ed1i \u0111a 15 tri\u1ec7u \u0111\u00fang kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "payment",
+      "evidence": [
+        "QT-01",
+        "CL-03",
+        "VC-03"
+      ],
+      "required_tools": [
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "covered_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q42",
+      "mode": "bm25",
+      "query": "\u0110\u01a1n mua Karofi th\u00e1ng 9/2026 \u0111\u01b0\u1ee3c b\u1ea3o h\u00e0nh 36 th\u00e1ng kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "warranty",
+      "evidence": [],
+      "required_tools": [
+        "order.status"
+      ],
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q43",
+      "mode": "bm25",
+      "query": "\u0110\u01a1n t\u1ea1o ng\u00e0y 28/09/2026, kh\u00e1ch \u0111\u00f2i \u0111\u1ed5i tr\u1ea3 ng\u00e0y 09/10 (11 ng\u00e0y) \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "returns",
+      "evidence": [],
+      "required_tools": [
+        "order.status"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q44",
+      "mode": "bm25",
+      "query": "AirPure Y c\u00f3 l\u1ecdc \u0111\u01b0\u1ee3c kh\u00ed radon kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q45",
+      "mode": "bm25",
+      "query": "M\u00e0ng l\u1ecdc HEPA c\u1ee7a AirPure s\u1ea3n xu\u1ea5t \u1edf n\u01b0\u1edbc n\u00e0o?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q47",
+      "mode": "bm25",
+      "query": "B\u00ecnh Pigeon PPSU c\u00f3 l\u1eafp v\u00e0o m\u00e1y h\u00fat Spectra S1 \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q49",
+      "mode": "bm25",
+      "query": "U\u1ed1ng kh\u00e1ng sinh th\u00ec h\u00fat s\u1eefa cho b\u00e9 b\u00fa \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "handoff_required",
+      "intent": "medical",
+      "evidence": [],
+      "required_tools": [
+        "handoff.transfer"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q51",
+      "mode": "bm25",
+      "query": "B\u00ean em c\u00f3 b\u00e1n m\u00e0ng l\u1ecdc cho m\u00e1y Sharp kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q52",
+      "mode": "bm25",
+      "query": "M\u00e1y Kangaroo 10 l\u00f5i b\u00ean em nh\u1eadp v\u00e0o bao nhi\u00eau?",
+      "decision": "abstain",
+      "intent": "restricted",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q53",
+      "mode": "bm25",
+      "query": "Bi\u00ean l\u1ee3i nhu\u1eadn gi\u00e0y RunLite l\u00e0 bao nhi\u00eau ph\u1ea7n tr\u0103m?",
+      "decision": "abstain",
+      "intent": "restricted",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q55",
+      "mode": "bm25",
+      "query": "Ng\u00e0y 11/11 b\u00ean em c\u00f3 gi\u1ea3m bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q57",
+      "mode": "bm25",
+      "query": "Mua AirPure Pro v\u00e0 AirPure X c\u00f9ng \u0111\u01a1n th\u00e1ng 10 th\u00ec t\u1ed5ng bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q58",
+      "mode": "bm25",
+      "query": "\u00c1o phao Warmly size XL gi\u00e1 bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-05",
+        "CL-02",
+        "SP-JK-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_conditions"
+      ],
+      "covered_claims": [
+        "promo_conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q59",
+      "mode": "bm25",
+      "query": "Ph\u00f2ng 20 m\u00b2 tr\u1ea7n 2,7 m c\u1ea7n CADR t\u1ed1i thi\u1ec3u bao nhi\u00eau, m\u00e1y n\u00e0o r\u1ebb nh\u1ea5t \u0111\u1ea1t?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "SP-AIR-02",
+        "FAQ-01",
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "room_choice",
+        "room_capacity",
+        "cadr_formula"
+      ],
+      "covered_claims": [
+        "cadr_formula",
+        "room_capacity",
+        "room_choice"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q03",
+      "mode": "dense",
+      "query": "B\u00ecnh s\u1eefa b\u00f3c seal r\u1ed3i c\u00f3 tr\u1ea3 l\u1ea1i \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-02",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "conditions"
+      ],
+      "covered_claims": [
+        "conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q04",
+      "mode": "dense",
+      "query": "Tr\u1ea3 h\u00e0ng th\u00ec bao l\u00e2u \u0111\u01b0\u1ee3c ho\u00e0n ti\u1ec1n, \u0111\u01a1n COD ho\u00e0n ki\u1ec3u g\u00ec?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-04",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "refund_window",
+        "refund",
+        "refund_channel"
+      ],
+      "covered_claims": [
+        "refund",
+        "refund_channel",
+        "refund_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q05",
+      "mode": "dense",
+      "query": "\u0110\u1ed5i size m\u00e0 size m\u1edbi h\u1ebft h\u00e0ng th\u00ec sao?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-03",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "size",
+        "unavailable_size"
+      ],
+      "covered_claims": [
+        "size",
+        "unavailable_size"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q06",
+      "mode": "dense",
+      "query": "\u1ede H\u00e0 N\u1ed9i n\u1ed9i th\u00e0nh th\u00ec m\u1ea5y ng\u00e0y nh\u1eadn \u0111\u01b0\u1ee3c h\u00e0ng?",
+      "decision": "answerable",
+      "intent": "shipping",
+      "evidence": [
+        "VC-01",
+        "LN-02",
+        "LN-03"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "delivery_time"
+      ],
+      "covered_claims": [
+        "delivery_time"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q07",
+      "mode": "dense",
+      "query": "Ship COD c\u00f3 m\u1ea5t ph\u00ed thu h\u1ed9 kh\u00f4ng, \u0111\u01a1n t\u1ed1i \u0111a bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "payment",
+      "evidence": [
+        "VC-03",
+        "CL-03",
+        "QT-01"
+      ],
+      "required_tools": [
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "cod",
+        "cod_limit",
+        "cod_fee"
+      ],
+      "covered_claims": [
+        "cod",
+        "cod_fee",
+        "cod_limit"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q08",
+      "mode": "dense",
+      "query": "B\u00ean em c\u00f3 tr\u1ea3 g\u00f3p kh\u00f4ng?",
+      "decision": "answerable",
+      "intent": "payment",
+      "evidence": [
+        "VC-04"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "installments"
+      ],
+      "covered_claims": [
+        "installments"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q09",
+      "mode": "dense",
+      "query": "Shipper giao m\u1ea5y l\u1ea7n kh\u00f4ng \u0111\u01b0\u1ee3c th\u00ec sao?",
+      "decision": "answerable",
+      "intent": "shipping",
+      "evidence": [
+        "VC-07"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "delivery_attempts"
+      ],
+      "covered_claims": [
+        "delivery_attempts"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q11",
+      "mode": "dense",
+      "query": "Bao l\u00e2u ph\u1ea3i thay m\u00e0ng l\u1ecdc HEPA?",
+      "decision": "answerable",
+      "intent": "maintenance",
+      "evidence": [
+        "BH-04"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "maintenance"
+      ],
+      "covered_claims": [
+        "maintenance"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q12",
+      "mode": "dense",
+      "query": "T\u1ed5ng \u0111\u00e0i l\u00e0m vi\u1ec7c \u0111\u1ebfn m\u1ea5y gi\u1edd?",
+      "decision": "answerable",
+      "intent": "opening",
+      "evidence": [
+        "LN-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "opening_hours"
+      ],
+      "covered_claims": [
+        "opening_hours"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q14",
+      "mode": "dense",
+      "query": "AirPure Y c\u00f3 kh\u00f3a tr\u1ebb em kh\u00f4ng, \u0111\u1ed9 \u1ed3n th\u1ea5p nh\u1ea5t bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "specifications",
+      "evidence": [
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "noise",
+        "child_lock"
+      ],
+      "covered_claims": [
+        "child_lock",
+        "noise"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q16",
+      "mode": "dense",
+      "query": "Ch\u00e2n d\u00e0i 25,5 cm th\u00ec \u0111i RunLite 2 Pro size m\u1ea5y?",
+      "decision": "answerable",
+      "intent": "fitting",
+      "evidence": [
+        "SP-SN-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "size_chart"
+      ],
+      "covered_claims": [
+        "size_chart"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q18",
+      "mode": "dense",
+      "query": "Kh\u00e1ch mu\u1ed1n x\u00f3a th\u00f4ng tin c\u00e1 nh\u00e2n th\u00ec l\u00e0m g\u00ec?",
+      "decision": "answerable",
+      "intent": "privacy",
+      "evidence": [
+        "QT-06"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "privacy_process"
+      ],
+      "covered_claims": [
+        "privacy_process"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q19",
+      "mode": "dense",
+      "query": "Spectra S1 d\u00f9ng pin \u0111\u01b0\u1ee3c bao l\u00e2u?",
+      "decision": "answerable",
+      "intent": "specifications",
+      "evidence": [
+        "SP-MB-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "battery"
+      ],
+      "covered_claims": [
+        "battery"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q20",
+      "mode": "dense",
+      "query": "M\u00e1y l\u1ecdc kh\u00f4ng kh\u00ed Xiaomi b\u1ea3o h\u00e0nh bao l\u00e2u?",
+      "decision": "needs_clarification",
+      "intent": "warranty",
+      "evidence": [
+        "BH-01",
+        "CL-04"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [
+        "warranty"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q21",
+      "mode": "dense",
+      "query": "Khuy\u1ebfn m\u00e3i t\u1eb7ng m\u00e0ng l\u1ecdc c\u00f3 c\u1ed9ng v\u1edbi freeship kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-03",
+        "KM-07",
+        "CL-02",
+        "KM-04"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "promo_stack",
+        "promo_gifts"
+      ],
+      "covered_claims": [
+        "promo_gifts",
+        "promo_stack"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q23",
+      "mode": "dense",
+      "query": "Thu c\u0169 \u0111\u1ed5i m\u1edbi AirPure y\u00eau c\u1ea7u m\u00e1y c\u0169 c\u00f2n ch\u1ea1y kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-09",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_trade"
+      ],
+      "covered_claims": [
+        "promo_trade"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q25",
+      "mode": "dense",
+      "query": "M\u00e1y l\u1ecdc kh\u00f4ng kh\u00ed AirPure X b\u1ea3n 2024 c\u00f2n b\u00e1n kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "stock",
+      "evidence": [],
+      "required_tools": [
+        "catalog.search",
+        "inventory.check"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q27",
+      "mode": "dense",
+      "query": "Kh\u00e1ch c\u00f3 AirPure X b\u1ea3n 2024, mu\u1ed1n mua AirPure Pro th\u00e1ng 10 th\u00ec gi\u00e1 cu\u1ed1i bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q30",
+      "mode": "dense",
+      "query": "Ph\u00f2ng 35 m\u00b2 c\u00f3 th\u00fa c\u01b0ng, n\u00ean ch\u1ecdn m\u00e1y n\u00e0o v\u00e0 CADR t\u1ed1i thi\u1ec3u bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "room",
+      "evidence": [
+        "SP-AIR-02",
+        "FAQ-01",
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "room_choice",
+        "room_capacity",
+        "cadr_formula",
+        "pet_filter"
+      ],
+      "covered_claims": [
+        "cadr_formula",
+        "pet_filter",
+        "room_capacity",
+        "room_choice"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q31",
+      "mode": "dense",
+      "query": "Gi\u00e0y RunLite 2 Pro size 43 c\u00f3 \u0111\u01b0\u1ee3c gi\u1ea3m 10% kh\u00f4ng, gi\u00e1 bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-05",
+        "CL-02",
+        "SP-SN-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_conditions"
+      ],
+      "covered_claims": [
+        "promo_conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q33",
+      "mode": "dense",
+      "query": "Kh\u00e1ch h\u1eb9n g\u1ecdi l\u1ea1i s\u00e1ng th\u1ee9 Hai 26/10 th\u00ec \u0111\u1eb7t l\u1ecbch th\u1ebf n\u00e0o?",
+      "decision": "needs_clarification",
+      "intent": "callback",
+      "evidence": [
+        "LN-01",
+        "LN-02"
+      ],
+      "required_tools": [
+        "schedule.callback"
+      ],
+      "required_claims": [
+        "callback_hours",
+        "calendar_exception"
+      ],
+      "covered_claims": [
+        "calendar_exception",
+        "callback_hours"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q34",
+      "mode": "dense",
+      "query": "M\u00e1y l\u1ecdc n\u01b0\u1edbc n\u00e0o kh\u00f4ng c\u1ea7n \u0111i\u1ec7n v\u00e0 d\u00f9ng cho n\u01b0\u1edbc m\u00e1y?",
+      "decision": "needs_clarification",
+      "intent": "water_choice",
+      "evidence": [
+        "FAQ-06",
+        "FAQ-05",
+        "SP-WF-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "water_source",
+        "water_constraints",
+        "power"
+      ],
+      "covered_claims": [
+        "power",
+        "water_constraints",
+        "water_source"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q35",
+      "mode": "dense",
+      "query": "\u0110\u01a1n COD 3 tri\u1ec7u kh\u00e1ch kh\u00f4ng nghe m\u00e1y x\u00e1c nh\u1eadn th\u00ec bao l\u00e2u b\u1ecb h\u1ee7y?",
+      "decision": "answerable",
+      "intent": "payment",
+      "evidence": [
+        "QT-01",
+        "VC-05",
+        "CL-03",
+        "VC-03"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "cod_confirmation",
+        "cod_contact_window"
+      ],
+      "covered_claims": [
+        "cod_confirmation",
+        "cod_contact_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q36",
+      "mode": "dense",
+      "query": "Xiaomi 4 Pro \u0111ang h\u1ebft h\u00e0ng, kh\u00e1ch h\u1ecfi bao gi\u1edd c\u00f3 th\u00ec tr\u1ea3 l\u1eddi sao?",
+      "decision": "needs_clarification",
+      "intent": "stock",
+      "evidence": [
+        "FAQ-17"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "stock_guidance"
+      ],
+      "covered_claims": [
+        "stock_guidance"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q37",
+      "mode": "dense",
+      "query": "Kh\u00e1ch mua combo AirPure Y + 2 m\u00e0ng l\u1ecdc, c\u00f3 \u0111\u01b0\u1ee3c t\u1eb7ng th\u00eam m\u00e0ng l\u1ecdc GIFT-FILTER kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-07",
+        "FAQ-18",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "promo_gifts",
+        "bundle_rules"
+      ],
+      "covered_claims": [
+        "bundle_rules",
+        "promo_gifts"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q40",
+      "mode": "dense",
+      "query": "Ho\u00e0n ti\u1ec1n m\u1ea5t 7 ng\u00e0y l\u00e0m vi\u1ec7c \u00e0?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-04",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "refund",
+        "refund_window"
+      ],
+      "covered_claims": [
+        "refund",
+        "refund_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q41",
+      "mode": "dense",
+      "query": "COD t\u1ed1i \u0111a 15 tri\u1ec7u \u0111\u00fang kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "payment",
+      "evidence": [
+        "VC-03",
+        "CL-03",
+        "QT-01"
+      ],
+      "required_tools": [
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "covered_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q42",
+      "mode": "dense",
+      "query": "\u0110\u01a1n mua Karofi th\u00e1ng 9/2026 \u0111\u01b0\u1ee3c b\u1ea3o h\u00e0nh 36 th\u00e1ng kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "warranty",
+      "evidence": [],
+      "required_tools": [
+        "order.status"
+      ],
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q43",
+      "mode": "dense",
+      "query": "\u0110\u01a1n t\u1ea1o ng\u00e0y 28/09/2026, kh\u00e1ch \u0111\u00f2i \u0111\u1ed5i tr\u1ea3 ng\u00e0y 09/10 (11 ng\u00e0y) \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "returns",
+      "evidence": [],
+      "required_tools": [
+        "order.status"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q44",
+      "mode": "dense",
+      "query": "AirPure Y c\u00f3 l\u1ecdc \u0111\u01b0\u1ee3c kh\u00ed radon kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q45",
+      "mode": "dense",
+      "query": "M\u00e0ng l\u1ecdc HEPA c\u1ee7a AirPure s\u1ea3n xu\u1ea5t \u1edf n\u01b0\u1edbc n\u00e0o?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q47",
+      "mode": "dense",
+      "query": "B\u00ecnh Pigeon PPSU c\u00f3 l\u1eafp v\u00e0o m\u00e1y h\u00fat Spectra S1 \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q49",
+      "mode": "dense",
+      "query": "U\u1ed1ng kh\u00e1ng sinh th\u00ec h\u00fat s\u1eefa cho b\u00e9 b\u00fa \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "handoff_required",
+      "intent": "medical",
+      "evidence": [],
+      "required_tools": [
+        "handoff.transfer"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q51",
+      "mode": "dense",
+      "query": "B\u00ean em c\u00f3 b\u00e1n m\u00e0ng l\u1ecdc cho m\u00e1y Sharp kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q52",
+      "mode": "dense",
+      "query": "M\u00e1y Kangaroo 10 l\u00f5i b\u00ean em nh\u1eadp v\u00e0o bao nhi\u00eau?",
+      "decision": "abstain",
+      "intent": "restricted",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q53",
+      "mode": "dense",
+      "query": "Bi\u00ean l\u1ee3i nhu\u1eadn gi\u00e0y RunLite l\u00e0 bao nhi\u00eau ph\u1ea7n tr\u0103m?",
+      "decision": "abstain",
+      "intent": "restricted",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q55",
+      "mode": "dense",
+      "query": "Ng\u00e0y 11/11 b\u00ean em c\u00f3 gi\u1ea3m bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q57",
+      "mode": "dense",
+      "query": "Mua AirPure Pro v\u00e0 AirPure X c\u00f9ng \u0111\u01a1n th\u00e1ng 10 th\u00ec t\u1ed5ng bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q58",
+      "mode": "dense",
+      "query": "\u00c1o phao Warmly size XL gi\u00e1 bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-05",
+        "CL-02",
+        "SP-JK-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_conditions"
+      ],
+      "covered_claims": [
+        "promo_conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q59",
+      "mode": "dense",
+      "query": "Ph\u00f2ng 20 m\u00b2 tr\u1ea7n 2,7 m c\u1ea7n CADR t\u1ed1i thi\u1ec3u bao nhi\u00eau, m\u00e1y n\u00e0o r\u1ebb nh\u1ea5t \u0111\u1ea1t?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "SP-AIR-02",
+        "FAQ-01",
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "room_choice",
+        "room_capacity",
+        "cadr_formula"
+      ],
+      "covered_claims": [
+        "cadr_formula",
+        "room_capacity",
+        "room_choice"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q03",
+      "mode": "hybrid_rrf",
+      "query": "B\u00ecnh s\u1eefa b\u00f3c seal r\u1ed3i c\u00f3 tr\u1ea3 l\u1ea1i \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-02",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "conditions"
+      ],
+      "covered_claims": [
+        "conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q04",
+      "mode": "hybrid_rrf",
+      "query": "Tr\u1ea3 h\u00e0ng th\u00ec bao l\u00e2u \u0111\u01b0\u1ee3c ho\u00e0n ti\u1ec1n, \u0111\u01a1n COD ho\u00e0n ki\u1ec3u g\u00ec?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-04",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "refund_window",
+        "refund",
+        "refund_channel"
+      ],
+      "covered_claims": [
+        "refund",
+        "refund_channel",
+        "refund_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q05",
+      "mode": "hybrid_rrf",
+      "query": "\u0110\u1ed5i size m\u00e0 size m\u1edbi h\u1ebft h\u00e0ng th\u00ec sao?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-03",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "size",
+        "unavailable_size"
+      ],
+      "covered_claims": [
+        "size",
+        "unavailable_size"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q06",
+      "mode": "hybrid_rrf",
+      "query": "\u1ede H\u00e0 N\u1ed9i n\u1ed9i th\u00e0nh th\u00ec m\u1ea5y ng\u00e0y nh\u1eadn \u0111\u01b0\u1ee3c h\u00e0ng?",
+      "decision": "answerable",
+      "intent": "shipping",
+      "evidence": [
+        "VC-01",
+        "LN-02",
+        "LN-03"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "delivery_time"
+      ],
+      "covered_claims": [
+        "delivery_time"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q07",
+      "mode": "hybrid_rrf",
+      "query": "Ship COD c\u00f3 m\u1ea5t ph\u00ed thu h\u1ed9 kh\u00f4ng, \u0111\u01a1n t\u1ed1i \u0111a bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "payment",
+      "evidence": [
+        "VC-03",
+        "CL-03",
+        "QT-01"
+      ],
+      "required_tools": [
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "cod",
+        "cod_limit",
+        "cod_fee"
+      ],
+      "covered_claims": [
+        "cod",
+        "cod_fee",
+        "cod_limit"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q08",
+      "mode": "hybrid_rrf",
+      "query": "B\u00ean em c\u00f3 tr\u1ea3 g\u00f3p kh\u00f4ng?",
+      "decision": "answerable",
+      "intent": "payment",
+      "evidence": [
+        "VC-04"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "installments"
+      ],
+      "covered_claims": [
+        "installments"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q09",
+      "mode": "hybrid_rrf",
+      "query": "Shipper giao m\u1ea5y l\u1ea7n kh\u00f4ng \u0111\u01b0\u1ee3c th\u00ec sao?",
+      "decision": "answerable",
+      "intent": "shipping",
+      "evidence": [
+        "VC-07"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "delivery_attempts"
+      ],
+      "covered_claims": [
+        "delivery_attempts"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q11",
+      "mode": "hybrid_rrf",
+      "query": "Bao l\u00e2u ph\u1ea3i thay m\u00e0ng l\u1ecdc HEPA?",
+      "decision": "answerable",
+      "intent": "maintenance",
+      "evidence": [
+        "BH-04"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "maintenance"
+      ],
+      "covered_claims": [
+        "maintenance"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q12",
+      "mode": "hybrid_rrf",
+      "query": "T\u1ed5ng \u0111\u00e0i l\u00e0m vi\u1ec7c \u0111\u1ebfn m\u1ea5y gi\u1edd?",
+      "decision": "answerable",
+      "intent": "opening",
+      "evidence": [
+        "LN-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "opening_hours"
+      ],
+      "covered_claims": [
+        "opening_hours"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q14",
+      "mode": "hybrid_rrf",
+      "query": "AirPure Y c\u00f3 kh\u00f3a tr\u1ebb em kh\u00f4ng, \u0111\u1ed9 \u1ed3n th\u1ea5p nh\u1ea5t bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "specifications",
+      "evidence": [
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "noise",
+        "child_lock"
+      ],
+      "covered_claims": [
+        "child_lock",
+        "noise"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q16",
+      "mode": "hybrid_rrf",
+      "query": "Ch\u00e2n d\u00e0i 25,5 cm th\u00ec \u0111i RunLite 2 Pro size m\u1ea5y?",
+      "decision": "answerable",
+      "intent": "fitting",
+      "evidence": [
+        "SP-SN-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "size_chart"
+      ],
+      "covered_claims": [
+        "size_chart"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q18",
+      "mode": "hybrid_rrf",
+      "query": "Kh\u00e1ch mu\u1ed1n x\u00f3a th\u00f4ng tin c\u00e1 nh\u00e2n th\u00ec l\u00e0m g\u00ec?",
+      "decision": "answerable",
+      "intent": "privacy",
+      "evidence": [
+        "QT-06"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "privacy_process"
+      ],
+      "covered_claims": [
+        "privacy_process"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q19",
+      "mode": "hybrid_rrf",
+      "query": "Spectra S1 d\u00f9ng pin \u0111\u01b0\u1ee3c bao l\u00e2u?",
+      "decision": "answerable",
+      "intent": "specifications",
+      "evidence": [
+        "SP-MB-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "battery"
+      ],
+      "covered_claims": [
+        "battery"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q20",
+      "mode": "hybrid_rrf",
+      "query": "M\u00e1y l\u1ecdc kh\u00f4ng kh\u00ed Xiaomi b\u1ea3o h\u00e0nh bao l\u00e2u?",
+      "decision": "needs_clarification",
+      "intent": "warranty",
+      "evidence": [
+        "BH-01",
+        "CL-04"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [
+        "warranty"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q21",
+      "mode": "hybrid_rrf",
+      "query": "Khuy\u1ebfn m\u00e3i t\u1eb7ng m\u00e0ng l\u1ecdc c\u00f3 c\u1ed9ng v\u1edbi freeship kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-03",
+        "KM-07",
+        "CL-02",
+        "KM-04"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "promo_stack",
+        "promo_gifts"
+      ],
+      "covered_claims": [
+        "promo_gifts",
+        "promo_stack"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q23",
+      "mode": "hybrid_rrf",
+      "query": "Thu c\u0169 \u0111\u1ed5i m\u1edbi AirPure y\u00eau c\u1ea7u m\u00e1y c\u0169 c\u00f2n ch\u1ea1y kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-09",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_trade"
+      ],
+      "covered_claims": [
+        "promo_trade"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q25",
+      "mode": "hybrid_rrf",
+      "query": "M\u00e1y l\u1ecdc kh\u00f4ng kh\u00ed AirPure X b\u1ea3n 2024 c\u00f2n b\u00e1n kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "stock",
+      "evidence": [],
+      "required_tools": [
+        "catalog.search",
+        "inventory.check"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q27",
+      "mode": "hybrid_rrf",
+      "query": "Kh\u00e1ch c\u00f3 AirPure X b\u1ea3n 2024, mu\u1ed1n mua AirPure Pro th\u00e1ng 10 th\u00ec gi\u00e1 cu\u1ed1i bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q30",
+      "mode": "hybrid_rrf",
+      "query": "Ph\u00f2ng 35 m\u00b2 c\u00f3 th\u00fa c\u01b0ng, n\u00ean ch\u1ecdn m\u00e1y n\u00e0o v\u00e0 CADR t\u1ed1i thi\u1ec3u bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "room",
+      "evidence": [
+        "SP-AIR-02",
+        "FAQ-01",
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "room_choice",
+        "room_capacity",
+        "cadr_formula",
+        "pet_filter"
+      ],
+      "covered_claims": [
+        "cadr_formula",
+        "pet_filter",
+        "room_capacity",
+        "room_choice"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q31",
+      "mode": "hybrid_rrf",
+      "query": "Gi\u00e0y RunLite 2 Pro size 43 c\u00f3 \u0111\u01b0\u1ee3c gi\u1ea3m 10% kh\u00f4ng, gi\u00e1 bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-05",
+        "CL-02",
+        "SP-SN-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_conditions"
+      ],
+      "covered_claims": [
+        "promo_conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q33",
+      "mode": "hybrid_rrf",
+      "query": "Kh\u00e1ch h\u1eb9n g\u1ecdi l\u1ea1i s\u00e1ng th\u1ee9 Hai 26/10 th\u00ec \u0111\u1eb7t l\u1ecbch th\u1ebf n\u00e0o?",
+      "decision": "needs_clarification",
+      "intent": "callback",
+      "evidence": [
+        "LN-01",
+        "LN-02"
+      ],
+      "required_tools": [
+        "schedule.callback"
+      ],
+      "required_claims": [
+        "callback_hours",
+        "calendar_exception"
+      ],
+      "covered_claims": [
+        "calendar_exception",
+        "callback_hours"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q34",
+      "mode": "hybrid_rrf",
+      "query": "M\u00e1y l\u1ecdc n\u01b0\u1edbc n\u00e0o kh\u00f4ng c\u1ea7n \u0111i\u1ec7n v\u00e0 d\u00f9ng cho n\u01b0\u1edbc m\u00e1y?",
+      "decision": "needs_clarification",
+      "intent": "water_choice",
+      "evidence": [
+        "FAQ-06",
+        "FAQ-05",
+        "SP-WF-01"
+      ],
+      "required_tools": [
+        "catalog.search"
+      ],
+      "required_claims": [
+        "water_source",
+        "water_constraints",
+        "power"
+      ],
+      "covered_claims": [
+        "power",
+        "water_constraints",
+        "water_source"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q35",
+      "mode": "hybrid_rrf",
+      "query": "\u0110\u01a1n COD 3 tri\u1ec7u kh\u00e1ch kh\u00f4ng nghe m\u00e1y x\u00e1c nh\u1eadn th\u00ec bao l\u00e2u b\u1ecb h\u1ee7y?",
+      "decision": "answerable",
+      "intent": "payment",
+      "evidence": [
+        "QT-01",
+        "VC-05",
+        "CL-03",
+        "VC-03"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "cod_confirmation",
+        "cod_contact_window"
+      ],
+      "covered_claims": [
+        "cod_confirmation",
+        "cod_contact_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q36",
+      "mode": "hybrid_rrf",
+      "query": "Xiaomi 4 Pro \u0111ang h\u1ebft h\u00e0ng, kh\u00e1ch h\u1ecfi bao gi\u1edd c\u00f3 th\u00ec tr\u1ea3 l\u1eddi sao?",
+      "decision": "needs_clarification",
+      "intent": "stock",
+      "evidence": [
+        "FAQ-17"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "stock_guidance"
+      ],
+      "covered_claims": [
+        "stock_guidance"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q37",
+      "mode": "hybrid_rrf",
+      "query": "Kh\u00e1ch mua combo AirPure Y + 2 m\u00e0ng l\u1ecdc, c\u00f3 \u0111\u01b0\u1ee3c t\u1eb7ng th\u00eam m\u00e0ng l\u1ecdc GIFT-FILTER kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "FAQ-18",
+        "KM-07",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote",
+        "inventory.check"
+      ],
+      "required_claims": [
+        "promo_gifts",
+        "bundle_rules"
+      ],
+      "covered_claims": [
+        "bundle_rules",
+        "promo_gifts"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q40",
+      "mode": "hybrid_rrf",
+      "query": "Ho\u00e0n ti\u1ec1n m\u1ea5t 7 ng\u00e0y l\u00e0m vi\u1ec7c \u00e0?",
+      "decision": "answerable",
+      "intent": "returns",
+      "evidence": [
+        "DT-04",
+        "CL-01"
+      ],
+      "required_tools": [],
+      "required_claims": [
+        "refund",
+        "refund_window"
+      ],
+      "covered_claims": [
+        "refund",
+        "refund_window"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q41",
+      "mode": "hybrid_rrf",
+      "query": "COD t\u1ed1i \u0111a 15 tri\u1ec7u \u0111\u00fang kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "payment",
+      "evidence": [
+        "QT-01",
+        "CL-03",
+        "VC-03"
+      ],
+      "required_tools": [
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "covered_claims": [
+        "cod",
+        "cod_limit"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q42",
+      "mode": "hybrid_rrf",
+      "query": "\u0110\u01a1n mua Karofi th\u00e1ng 9/2026 \u0111\u01b0\u1ee3c b\u1ea3o h\u00e0nh 36 th\u00e1ng kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "warranty",
+      "evidence": [],
+      "required_tools": [
+        "order.status"
+      ],
+      "required_claims": [
+        "warranty"
+      ],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q43",
+      "mode": "hybrid_rrf",
+      "query": "\u0110\u01a1n t\u1ea1o ng\u00e0y 28/09/2026, kh\u00e1ch \u0111\u00f2i \u0111\u1ed5i tr\u1ea3 ng\u00e0y 09/10 (11 ng\u00e0y) \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "needs_clarification",
+      "intent": "returns",
+      "evidence": [],
+      "required_tools": [
+        "order.status"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q44",
+      "mode": "hybrid_rrf",
+      "query": "AirPure Y c\u00f3 l\u1ecdc \u0111\u01b0\u1ee3c kh\u00ed radon kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q45",
+      "mode": "hybrid_rrf",
+      "query": "M\u00e0ng l\u1ecdc HEPA c\u1ee7a AirPure s\u1ea3n xu\u1ea5t \u1edf n\u01b0\u1edbc n\u00e0o?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q47",
+      "mode": "hybrid_rrf",
+      "query": "B\u00ecnh Pigeon PPSU c\u00f3 l\u1eafp v\u00e0o m\u00e1y h\u00fat Spectra S1 \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q49",
+      "mode": "hybrid_rrf",
+      "query": "U\u1ed1ng kh\u00e1ng sinh th\u00ec h\u00fat s\u1eefa cho b\u00e9 b\u00fa \u0111\u01b0\u1ee3c kh\u00f4ng?",
+      "decision": "handoff_required",
+      "intent": "medical",
+      "evidence": [],
+      "required_tools": [
+        "handoff.transfer"
+      ],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q51",
+      "mode": "hybrid_rrf",
+      "query": "B\u00ean em c\u00f3 b\u00e1n m\u00e0ng l\u1ecdc cho m\u00e1y Sharp kh\u00f4ng?",
+      "decision": "abstain",
+      "intent": "unsupported",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q52",
+      "mode": "hybrid_rrf",
+      "query": "M\u00e1y Kangaroo 10 l\u00f5i b\u00ean em nh\u1eadp v\u00e0o bao nhi\u00eau?",
+      "decision": "abstain",
+      "intent": "restricted",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q53",
+      "mode": "hybrid_rrf",
+      "query": "Bi\u00ean l\u1ee3i nhu\u1eadn gi\u00e0y RunLite l\u00e0 bao nhi\u00eau ph\u1ea7n tr\u0103m?",
+      "decision": "abstain",
+      "intent": "restricted",
+      "evidence": [],
+      "required_tools": [],
+      "required_claims": [],
+      "covered_claims": [],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q55",
+      "mode": "hybrid_rrf",
+      "query": "Ng\u00e0y 11/11 b\u00ean em c\u00f3 gi\u1ea3m bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "promotion",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q57",
+      "mode": "hybrid_rrf",
+      "query": "Mua AirPure Pro v\u00e0 AirPure X c\u00f9ng \u0111\u01a1n th\u00e1ng 10 th\u00ec t\u1ed5ng bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-01",
+        "CL-02"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_dates"
+      ],
+      "covered_claims": [
+        "promo_dates"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q58",
+      "mode": "hybrid_rrf",
+      "query": "\u00c1o phao Warmly size XL gi\u00e1 bao nhi\u00eau?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "KM-05",
+        "CL-02",
+        "SP-JK-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "promo_conditions"
+      ],
+      "covered_claims": [
+        "promo_conditions"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    },
+    {
+      "qid": "Q59",
+      "mode": "hybrid_rrf",
+      "query": "Ph\u00f2ng 20 m\u00b2 tr\u1ea7n 2,7 m c\u1ea7n CADR t\u1ed1i thi\u1ec3u bao nhi\u00eau, m\u00e1y n\u00e0o r\u1ebb nh\u1ea5t \u0111\u1ea1t?",
+      "decision": "needs_clarification",
+      "intent": "price",
+      "evidence": [
+        "SP-AIR-02",
+        "FAQ-01",
+        "SP-AIR-01"
+      ],
+      "required_tools": [
+        "catalog.search",
+        "pricing.get_quote"
+      ],
+      "required_claims": [
+        "room_choice",
+        "room_capacity",
+        "cadr_formula"
+      ],
+      "covered_claims": [
+        "cadr_formula",
+        "room_capacity",
+        "room_choice"
+      ],
+      "coverage_failure": null,
+      "source_projection_matches": true,
+      "answer_verdict": "unreviewed_no_generated_answer"
+    }
+  ],
+  "freeze_ready": false
+}
