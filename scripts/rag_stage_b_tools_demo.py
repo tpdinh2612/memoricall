@@ -54,7 +54,10 @@ def main():
         assert expired["promo_code"] in quote["expired_promos"]
         assert expired["promo_code"] not in {p["promo_code"] for p in quote["applied_promos"]}
         assert safe["final_price_vnd"] == quote["final_price_vnd"]
-        assert "_internal" not in json.dumps(safe) and "promo" not in json.dumps(safe)
+        assert "_internal" not in json.dumps(safe)
+        active = {p["promo_code"] for p in promos if p["start"] <= day.isoformat() <= p["end"]}
+        assert {p["promo_code"] for p in safe["applied_promos"]} <= active
+        assert not {"expired_promos", "ineligible_promos", "not_applied_exclusive"} & safe.keys()
 
         inventory = tools.execute("inventory.check", {"sku": "SKU-XM-4P"})
         safe = record("inventory_authority_after_historical_forecast", inventory, "inventory.check")

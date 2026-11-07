@@ -21,6 +21,10 @@ def source_fingerprint():
         ROOT / "src/tools/registry.py",
         ROOT / "src/tools/schemas.py",
         ROOT / "src/agent/knowledge.py",
+        ROOT / "src/rag/commerce.py",
+        ROOT / "src/rag/promotions.py",
+        ROOT / "src/rag/subjects.py",
+        ROOT / "config/rag_metadata.json",
         *sorted((ROOT / "catalog").glob("*.json")),
     ]
     return hashlib.sha256(

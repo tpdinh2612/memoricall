@@ -4,6 +4,7 @@ No planner, business formulas or authentication are invented here. Authorization
 is an injected host policy, denied by default. Resolver success is not auth.
 """
 
+import re
 from copy import deepcopy
 from datetime import date
 from typing import Any
@@ -14,8 +15,10 @@ from pydantic import ValidationError
 from src.contracts.knowledge import KnowledgeRequest
 from src.memory.identity import resolve_identity
 from src.memory.models import IdentityRequest
+from src.rag.commerce import SKU, basket_lines, quote_context, reconcile_basket
 from src.rag.config import digest
-from src.rag.policy import boundary_safe, commerce_claims, fold
+from src.rag.policy import boundary_safe, commerce_claims
+from src.rag.subjects import resolve_catalog_subject
 from src.rag.trust import issue
 from src.tools.session import source_fingerprint
 
@@ -119,6 +122,19 @@ def _public_observation(name, raw, *, call_date):
         }
     else:
         result = {k: raw[k] for k in fields.get(name, ()) if k in raw}
+    if name == "pricing.get_quote":
+        if type(result.get("final_price_vnd")) is not int or result["final_price_vnd"] < 0:
+            return {"error": "TOOL_CONTENT_UNSAFE", "tool": name}
+        if "list_price_vnd" in result and (
+            type(result["list_price_vnd"]) is not int
+            or result["final_price_vnd"] > result["list_price_vnd"]
+        ):
+            return {"error": "TOOL_CONTENT_UNSAFE", "tool": name}
+        if "applied_promos" in raw:
+            from src.rag.config import ROOT
+            from src.rag.promotions import quote_programs
+
+            result["applied_promos"] = quote_programs(raw, call_date, ROOT)
     if name == "inventory.check" and result.get("restock_expected", "9999") < call_date.isoformat():
         result["forecast_stale"] = True  # Do not change in_stock from a forecast.
 
@@ -126,7 +142,13 @@ def _public_observation(name, raw, *, call_date):
         if isinstance(value, str):
             return boundary_safe(value)
         if isinstance(value, dict):
-            containers = {"items": list, "variants": list, "orders": list, "attributes": dict}
+            containers = {
+                "items": list,
+                "variants": list,
+                "orders": list,
+                "attributes": dict,
+                "applied_promos": list,
+            }
             booleans = {
                 "in_stock",
                 "discontinued",
@@ -146,6 +168,7 @@ def _public_observation(name, raw, *, call_date):
                 "extra_payment_vnd",
                 "warranty_months",
                 "room_area_m2",
+                "discount_vnd",
             }
             strings = {
                 "sku",
@@ -164,6 +187,9 @@ def _public_observation(name, raw, *, call_date):
                 "ticket_id",
                 "action",
                 "refund_days",
+                "promo_code",
+                "type",
+                "gift_sku",
             }
             for k, v in value.items():
                 if k == "size" and type(v) is int and 0 < v < 1000:
@@ -427,7 +453,7 @@ class ContextBroker:
             },
         }
 
-    def execute(self, prepared, name, args):
+    def execute(self, prepared, name, args) -> dict[str, Any]:
         if name not in CANONICAL_TOOLS:
             return {"error": "unknown_tool", "tool": "unavailable"}
         result = prepared["result"]
@@ -449,6 +475,23 @@ class ContextBroker:
         if args.get("on", self.call_date.isoformat()) != self.call_date.isoformat():
             return {"error": "call_date_mismatch", "tool": name}
         args["on"] = self.call_date.isoformat()
+        if name == "pricing.get_quote":
+            basket = args.get("basket_skus")
+            subjects = (
+                [args.get("sku"), *(basket or [])]
+                if isinstance(basket, list) or basket is None
+                else []
+            )
+            if (
+                not subjects
+                or any(not isinstance(s, str) or not re.fullmatch(SKU, s) for s in subjects)
+                or type(args.get("qty", 1)) is not int
+                or args.get("qty", 1) < 1
+            ):
+                # This context is exported in the local sidecar. Never copy
+                # unvalidated caller text/PII into it even if a backend ignores
+                # an unknown other SKU while returning a successful unit price.
+                return {"error": "invalid_args", "tool": name}
         if name == "pricing.get_quote" and (args.get("customer_phone") or args.get("address")):
             if (
                 self._identity() is None
@@ -462,6 +505,8 @@ class ContextBroker:
         )
         safe = public_observation(name, raw, call_date=self.call_date)
         receipt = {
+            "request_id": prepared["request"].request_id,
+            "backend_hash": self.fingerprint,
             "tool_call_id": uuid4().hex,
             "tool": name,
             "status": "error" if raw.get("error") or safe.get("error") else "ok",
@@ -470,6 +515,8 @@ class ContextBroker:
             "subject_sku": safe.get("sku") if safe.get("sku") == args.get("sku") else None,
             "call_date": self.call_date.isoformat(),
         }
+        if name == "pricing.get_quote" and receipt["status"] == "ok":
+            receipt["quote_context"] = quote_context(args, self.call_date)
         prepared["sidecar"]["tools"].append(receipt)
         done = {x["tool"] for x in prepared["sidecar"]["tools"] if x["status"] == "ok"}
         prepared["sidecar"]["missing_required_tools"] = [
@@ -477,6 +524,64 @@ class ContextBroker:
         ]
         self.reconcile_tools(prepared)
         return safe
+
+    def quote_basket(self, prepared, lines):
+        """Read-only typed host seam, not a planner or a confirmed checkout.
+
+        Supports one/two distinct explicit SKUs with qty=1. More complex baskets
+        need a backend basket quote rather than extrapolating unit-tool formulas.
+        Every invocation uses fresh calls; no response cache or caller provenance.
+        """
+        summary = {
+            "status": "incomplete",
+            "unit_quote_sum_vnd": None,
+            "all_query_claims_proven": False,
+            "decision_promoted": False,
+        }
+        prepared["sidecar"]["basket_quote"] = summary
+        try:
+            lines = basket_lines(prepared["request"].query_redacted, lines)
+        except ValueError as exc:
+            summary["error"] = str(exc)
+            return summary
+        for line in lines:
+            catalog = self.execute(prepared, "catalog.search", {"sku": line["sku"]})
+            items = catalog.get("items", [])
+            if (
+                catalog.get("error")
+                or len(items) != 1
+                or not (
+                    items[0].get("sku") == line["sku"]
+                    or any(
+                        v.get("variant_sku") == line["sku"] for v in items[0].get("variants", [])
+                    )
+                )
+            ):
+                summary["error"] = "BASKET_CATALOG_UNVERIFIED"
+                return summary
+        receipts = []
+        for line in lines:
+            quote = self.execute(
+                prepared,
+                "pricing.get_quote",
+                {
+                    **line,
+                    "basket_skus": [x["sku"] for x in lines if x != line],
+                },
+            )
+            if quote.get("error"):
+                summary["error"] = "BASKET_TOOL_ERROR"
+                return summary
+            receipts.append(prepared["sidecar"]["tools"][-1])
+        summary = reconcile_basket(
+            lines,
+            receipts,
+            request_id=prepared["request"].request_id,
+            call_date=self.call_date,
+            backend_hash=self.fingerprint,
+        )
+        prepared["sidecar"]["basket_quote"] = summary
+        return summary
 
     def reconcile_tools(self, prepared):
         """Expose bound tool facts, never promote service decision or order eligibility."""
@@ -511,6 +616,13 @@ class ContextBroker:
                 and r["subject_sku"] in skus
                 and r["model_observation"].get("sku") == r["subject_sku"]
                 and field in r["model_observation"]
+                and (
+                    claim != "price"
+                    or (
+                        r.get("quote_context", {}).get("qty") == 1
+                        and r.get("quote_context", {}).get("basket_skus") == []
+                    )
+                )
             ]
             if len(matches) != 1:
                 missing.append(claim)
@@ -563,71 +675,3 @@ def export_knowledge_turn(output):
         "observations": deepcopy(output["observations"]),
         "answer": deepcopy(output["answer"]),
     }
-
-
-def resolve_catalog_subject(query, catalog):
-    """Exact contiguous source aliases, unique maximal matches; no fuzzy guessing.
-
-    Aliases use the suffix starting at the catalog's brand. Catalog names alone
-    may contain parenthesized version/size; those are retained, never discarded.
-    Public existence only, never order ownership or variant inference.
-    """
-    import re
-
-    text = fold(query)
-    candidates = []
-    suffixes = {
-        fold(p.get("name", "").split()[-1])
-        for p in catalog.get("items", [])
-        if isinstance(p.get("name"), str) and p["name"].split()
-    }
-    heads = set()
-    for p in catalog.get("items", []):
-        name, brand = p.get("name", ""), p.get("brand", "")
-        if isinstance(name, str) and isinstance(brand, str) and brand and brand in name:
-            prefix = fold(name[: name.index(brand)]).split()
-            if len(prefix) >= 2:
-                heads.add(" ".join(prefix[:2]))
-    for item in catalog.get("items", []):
-        sku, name = item.get("sku"), item.get("name")
-        if not isinstance(sku, str) or not isinstance(name, str) or not boundary_safe(name):
-            continue
-        aliases = [sku, name]
-        brand = item.get("brand")
-        if isinstance(brand, str) and brand and brand in name:
-            aliases.append(name[name.index(brand) :])
-        for alias in aliases:
-            normalized = " ".join(fold(alias).split())
-            match = re.search(r"(?<![\w-])" + re.escape(normalized) + r"(?![\w-])", text)
-            if match:
-                own_head = (
-                    " ".join(fold(name[: name.index(brand)]).split()[:2])
-                    if (isinstance(brand, str) and brand and brand in name)
-                    else ""
-                )
-                if any(
-                    h != own_head and re.search(r"\b" + re.escape(h) + r"\b", text[: match.start()])
-                    for h in heads
-                ):
-                    continue  # A different catalog entity type precedes this name.
-                tail = re.match(r"\s+(\w+)", text[match.end() :])
-                if (tail and tail.group(1) in suffixes) or re.match(
-                    r"\s+(?:ban\s+)?\d{4}\b", text[match.end() :]
-                ):
-                    continue  # Extra catalog model qualifier is not part of this alias.
-            if match and fold(query[match.start() : match.end()]) == match.group():
-                candidates.append((normalized, sku, match.span()))
-    maximal = [
-        (a, s, span)
-        for a, s, span in candidates
-        if not any(a != b and a in b for b, _, _ in candidates)
-    ]
-    skus = {s for _, s, _ in maximal}
-    result = {
-        "status": "unique" if len(skus) == 1 else "ambiguous" if skus else "unresolved",
-        "sku": next(iter(skus)) if len(skus) == 1 else None,
-    }
-    if len(skus) == 1:
-        alias, sku, (start, end) = max(maximal, key=lambda x: len(x[0]))
-        result["canonical_query"] = query[:start] + sku + query[end:]
-    return result
