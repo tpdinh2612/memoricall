@@ -4,6 +4,7 @@ Creates immutable corpora with the existing compiler, retains dense as active
 after the final trial. No validation execution, responder, business tool or ANN.
 """
 
+import argparse
 import json
 import math
 import os
@@ -68,6 +69,11 @@ def metrics(rows, field):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--hybrid-trial", action="store_true", help="Explicit live RRF trial; retain dense default"
+    )
+    args = parser.parse_args()
     config = load_config()
     manifest = json.loads((ROOT / "docs/rag/validation_manifest.json").read_text("utf-8"))
     source = (ROOT / "rag/qa_labeled.json").read_bytes()
@@ -130,9 +136,10 @@ def main():
 
     embedder = LocalEmbedder(config)
     input_identity = None
-    for mode in ("bm25", "dense"):
+    for mode in ("bm25", "dense", "hybrid_rrf") if args.hybrid_trial else ("bm25", "dense"):
         raw = config.model_dump()
         raw["service"]["mode"] = mode
+        raw["retrieval"]["hybrid"] = mode == "hybrid_rrf"
         trial_config = RagConfig.model_validate(raw)
         run = DryRun(trial_config)
         inputs = {c.chunk_id: c.content_hash for c in run.chunks}
@@ -194,7 +201,21 @@ def main():
                         required_claims=service.last_trace.get("required_claims", []),
                         covered_claims=service.last_trace.get("covered_claims", []),
                         coverage_failure=service.last_trace.get("coverage_failure"),
+                        evidence_role=service.last_trace.get("evidence_role", "policy_evidence"),
+                        evidence_complete=service.last_trace.get("evidence_complete", False),
+                        guidance_complete=service.last_trace.get("guidance_complete"),
+                        all_query_claims_proven=service.last_trace.get("all_query_claims_proven"),
+                        recommendation_witnesses=service.last_trace.get(
+                            "recommendation_witnesses", []
+                        ),
+                        product_context_witnesses=service.last_trace.get(
+                            "product_context_witnesses", []
+                        ),
+                        product_subjects=service.last_trace.get("product_subjects", []),
+                        product_context_partial=service.last_trace.get("product_context_partial"),
                         model_view=result.model_view(),
+                        component_rankings=service.last_trace.get("component_rankings", {}),
+                        rrf=service.last_trace.get("rrf"),
                         decision_review="unreviewed; evidence output is not a generated answer",
                     )
                     row["rss_bytes"] = sum(
@@ -221,7 +242,7 @@ def main():
         save()
     # Exploratory fusion of real rankings only, explicitly NOT a deployed hybrid
     # service. It cannot establish policy safety, latency or service readiness.
-    maps = [{r["qid"]: r for r in t["rows"]} for t in report["trials"]]
+    maps = [{r["qid"]: r for r in t["rows"]} for t in report["trials"][:2]]
     report["matched_request_contexts"] = all(
         maps[0][q].get("request_context_hash") == maps[1][q].get("request_context_hash")
         and maps[0][q].get("request_context_hash") is not None
@@ -284,7 +305,17 @@ def main():
     )["mode"]
     report["production_selection"] = "retain dense baseline; full service quality not established"
     report["r4_gate"] = "open: coverage, provenance and source disputes"
-    report["r5_gate"] = "partial: two live baselines; exploratory RRF lacks service acceptance"
+    report["r5_gate"] = "partial: measured development; quality/context gates remain open"
+    if args.hybrid_trial:
+        report["hybrid_hypothesis"] = (
+            "Dense and BM25 have complementary dev misses; prior k30 lexical_weight0.5 replay "
+            "improved Recall5. Test unchanged policy on live RRF with both original audits."
+        )
+        # Full config is corpus identity, so restore via compiler/repository, not
+        # by using hybrid vectors under a dense version or editing the pointer.
+        report["restored_default"] = RagRepository(dsn, config).ingest(
+            DryRun(config), embedder=embedder
+        )
     report["validation_and_r6_r8"] = "not_run"
     save()
     print(

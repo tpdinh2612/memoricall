@@ -13,7 +13,9 @@ def compare(before, after):
     assert before["validation_executed"] == after["validation_executed"] == 0
     assert before["qa_source_sha256"] == after["qa_source_sha256"]
     comparisons = []
-    for old, new in zip(before["trials"], after["trials"], strict=True):
+    after_modes = {t["mode"]: t for t in after["trials"]}
+    for old in before["trials"]:
+        new = after_modes[old["mode"]]
         assert old["mode"] == new["mode"]
         assert old["input_set_hash"] == new["input_set_hash"]
         assert old["manifest"]["source_files"] == new["manifest"]["source_files"]
@@ -30,6 +32,11 @@ def compare(before, after):
                 "ranking_unchanged": all(a[q]["ranked"] == b[q]["ranked"] for q in a),
                 "matched_request_contexts": True,
                 "matched_source_and_embedding_inputs": True,
+                "source_match_scope": "policy_Markdown_and_embedding_inputs",
+                "auxiliary_sources_before": old["manifest"].get("auxiliary_sources", {}),
+                "auxiliary_sources_after": new["manifest"].get("auxiliary_sources", {}),
+                "auxiliary_sources_unchanged": old["manifest"].get("auxiliary_sources", {})
+                == new["manifest"].get("auxiliary_sources", {}),
                 "ranking_before": old["ranking_metrics"],
                 "ranking_after": new["ranking_metrics"],
                 "evidence_before": old["evidence_metrics"],
