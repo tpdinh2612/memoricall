@@ -67,7 +67,10 @@ FACETS = {
     "payment_methods": r"chuyển khoản.*(?:ví|thẻ)",
     "installments": r"trả góp",
     "cod": r"\bcod\b",
-    "cod_limit": r"(?:dưới|trên)\s+\d[\d.]*đ",
+    "cod_limit": (
+        r"chấp nhận\s+COD[^;\n!?]*?đơn\s+dưới\s+\d[\d.]*đ|"
+        r"đơn\s+trên\s+\d[\d.]*đ\s+không\s+áp dụng\s+COD"
+    ),
     "cod_fee": r"phí thu hộ",
     "refund_channel": r"hoàn.*(?:chuyển khoản|phương thức)|(?:cod|online).*→",
     "refund_window": r"hoàn tiền[^.\n]*(?:\d+[–-]\d+|\d+)\s+ngày",
@@ -90,6 +93,19 @@ FACETS = {
     "room_choice": r"phòng.*(?:airpure|xiaomi).*m²|room_area_m2",
     "cadr_formula": r"cadr tối thiểu.*thể tích.*công thức",
     "pet_filter": r"thú cưng.*lớp lọc thô",
+    "room_capacity": r"\|\s*SKU\s*\|\s*CADR.*Diện tích phù hợp",
+    "water_source": r"nước máy[^.\n]*:\s*(?:RO|UF)",
+    "water_constraints": r"nguồn nước phù hợp",
+    "stock_guidance": r"inventory\.check.*in_stock.*false.*không tạo đơn chờ",
+    "bundle_rules": r"combo.*SKU riêng.*không áp thêm.*thành phần",
+    "promo_dates": r"ngày.*tạo đơn.*start.*end.*đơn đã tạo",
+    "promo_stack": r"stackable: true.*stackable: false.*không.*cộng",
+    "promo_choice": r"giá cuối.*giá niêm yết.*giá thấp nhất",
+    "promo_conditions": r"conditions.*min_qty.*exclude_variant_size",
+    "promo_gifts": r"quà tặng.*sản phẩm chính còn hàng.*quà còn tồn",
+    "promo_region": r"conditions.region.*địa chỉ giao hàng.*không theo đầu số",
+    "promo_trade": r"đơn đã giao chứa.*CRM.*máy cũ.*không yêu cầu.*hoạt động",
+    "promo_authority": r"không được tự giảm giá.*chuyển cho quản lý",
 }
 
 
@@ -117,7 +133,11 @@ def classify(request: KnowledgeRequest) -> Intent:
         return Intent("create_order", action=True)
     if action:
         return Intent("action", specific_order=True, action=True)
-    if contains(q, r"thu cu doi moi|trade.in|gift.filter|tang kem|tang them|combo.*tang"):
+    if contains(
+        q,
+        r"thu cu doi moi|trade.in|gift.filter|tang kem|tang them|qua tang|cong don|"
+        r"combo.*(?:tang|qua|cong don)",
+    ):
         return Intent("promotion")
     if "stock" in commerce_claims(q) and not contains(
         q, r"doi (?:size|co|mau)|(?:doi|tra) (?:lai )?(?:hang|san pham)|hoan tien"
@@ -135,12 +155,17 @@ def classify(request: KnowledgeRequest) -> Intent:
     ):
         return Intent("fitting", ("spec_fashion_baby",), ("size_chart",))
     if contains(q, r"phong|dien tich") and contains(q, r"chon|cadr|phu hop"):
-        facets = ["room_choice"]
+        facets = ["room_choice", "room_capacity"]
         if contains(q, r"cadr|the tich|tran"):
             facets.append("cadr_formula")
         if contains(q, r"thu cung"):
             facets.append("pet_filter")
         return Intent("room", ("faq", "spec_appliances"), tuple(facets))
+    if contains(q, r"may loc nuoc") and contains(q, r"nao|chon|phu hop"):
+        facets = ["water_source", "water_constraints"]
+        if contains(q, r"dien"):
+            facets.append("power")
+        return Intent("water_choice", ("faq", "spec_appliances"), tuple(facets))
     # Refund channels belong to returns, even when COD is mentioned. Otherwise
     # a payment paragraph could mask the missing refund evidence.
     if contains(q, r"thanh toan|tien mat|tra bang|chuyen khoan|\bcod\b|tra gop") and not contains(
@@ -217,7 +242,9 @@ def classify(request: KnowledgeRequest) -> Intent:
     return Intent("unsupported")
 
 
-def allowed(metadata, request: KnowledgeRequest, intent: Intent) -> str | None:
+def allowed(
+    metadata, request: KnowledgeRequest, intent: Intent, *, promotion_reviewed=False
+) -> str | None:
     if metadata.disclosure == "restricted":
         return "restricted"
     day = request.order_created_on if intent.specific_order else request.call_date
@@ -231,12 +258,12 @@ def allowed(metadata, request: KnowledgeRequest, intent: Intent) -> str | None:
     # Historical changelog with order exceptions remains necessary for old orders.
     if metadata.effective_from and request.call_date < date.fromisoformat(metadata.effective_from):
         return "not_effective"
-    # Corpus has no reviewed program start/end data. Never export program examples
-    # as live promotions; catalog/pricing tools own dates and amounts.
+    # A reviewed calendar permits conditional application guidance only.
+    # Pricing tools still own amounts/eligibility; this is not proof of a quote.
     if (
         metadata.family == "promotions"
         or "no_disclosure_before_program_start" in metadata.temporal_rules
-    ):
+    ) and not promotion_reviewed:
         return "promotion_requires_tool"
     if metadata.disclosure == "restock_projection":
         return "forecast_requires_tool"
@@ -252,7 +279,122 @@ def covers(body: str, intent: Intent) -> bool:
 def covered_facets(body: str, intent: Intent) -> set[str]:
     """Claim coverage in source BODY, never in a score or shared document header."""
     body = unicodedata.normalize("NFC", body).lower().replace("**", "")
-    return {f for f in intent.facets if re.search(FACETS[f], body, flags=re.DOTALL)}
+    return {f for f in intent.facets if re.search(FACETS[f], body, flags=re.DOTALL | re.IGNORECASE)}
+
+
+def guidance_intent(request: KnowledgeRequest, intent: Intent) -> Intent | None:
+    """Optional conditional context for a decision which STILL needs a tool.
+
+    This never proves all query claims, changes a decision or authorizes an action.
+    Only reviewed public guidance is eligible; promotion/forecast denials remain.
+    """
+    q = request.query_redacted
+    if intent.topic == "callback":
+        return intent
+    if intent.topic == "stock" and contains(q, r"het hang|tra loi|tu van|xu ly"):
+        return Intent("stock_guidance", ("faq",), ("stock_guidance",))
+    if intent.topic in {"price", "promotion"}:
+        facets = []
+        for facet, pattern in (
+            ("promo_dates", r"het han|ngay|hom|thang|bao gia|giu gia"),
+            ("promo_stack", r"cong (?:don|them|voi|chung)|dong thoi|ket hop"),
+            ("promo_choice", r"co loi|tot nhat|chon.*chuong trinh"),
+            ("promo_conditions", r"dieu kien|may thu (?:hai|2)|size|so luong"),
+            ("promo_gifts", r"tang|qua|gift"),
+            ("promo_region", r"vung|mien|dia chi|dau so"),
+            ("promo_trade", r"thu cu doi moi|trade.in"),
+            ("promo_authority", r"giam them|ngoai.*chuong trinh"),
+        ):
+            if contains(q, pattern):
+                facets.append(facet)
+        if contains(q, r"\bcombo\b"):
+            facets.append("bundle_rules")
+        if facets:
+            return Intent("promotion_guidance", ("promotions", "faq"), tuple(facets))
+    if intent.topic == "price" and contains(q, r"phong|dien tich") and contains(q, r"cadr|chon"):
+        facets = ["room_choice", "room_capacity"]
+        if contains(q, r"cadr|the tich|tran"):
+            facets.append("cadr_formula")
+        if contains(q, r"thu cung"):
+            facets.append("pet_filter")
+        return Intent("room", ("faq", "spec_appliances"), tuple(facets))
+    return None
+
+
+def table_rows(body: str) -> tuple[list[str], list[list[str]]]:
+    rows = [
+        list(map(str.strip, line.strip().strip("|").split("|")))
+        for line in body.splitlines()
+        if line.strip().startswith("|")
+    ]
+    if len(rows) < 3 or any(len(r) != len(rows[0]) for r in rows[2:]):
+        return [], []
+    if len({r[0].upper() for r in rows[2:]}) != len(rows[2:]):
+        return [], []
+    return rows[0], rows[2:]
+
+
+def recommendation_rows(query: str, body: str, intent: Intent) -> list[dict]:
+    """Conjoin constraints on ONE source row, never across products or columns.
+
+    These are candidate witnesses, not catalog availability or a final choice.
+    Unknown attributes stay unresolved; no brand aliases or numeric defaults.
+    """
+    header, rows = table_rows(body)
+    names = [fold(x).lower() for x in header]
+    q = fold(query)
+    fields: dict[str, int] = {}
+    matches = []
+    if intent.topic == "room":
+        areas = re.findall(r"(?<![\d.,+\-])(\d+(?:[.,]\d+)?)\s*m[²2]\b", q)
+        if len(areas) != 1 or "dien tich phu hop" not in names:
+            return []
+        area = float(areas[0].replace(",", "."))
+        if area <= 0 or contains(q, r"\d+\s*(?:-|–|den)\s*\d+\s*m[²2]"):
+            return []
+        fields["room_area"] = names.index("dien tich phu hop")
+        for row in rows:
+            value = re.fullmatch(r"≤\s*(\d+(?:[.,]\d+)?)\s*m²", row[fields["room_area"]])
+            if value and area <= float(value[1].replace(",", ".")):
+                matches.append(row)
+    elif intent.topic == "water_choice":
+        if "can dien" not in names or "nguon nuoc phu hop" not in names:
+            return []
+        fields = {
+            "power": names.index("can dien"),
+            "water_source": names.index("nguon nuoc phu hop"),
+        }
+        # A query must state its source; an unknown source cannot borrow a row's.
+        sources = [s for s in ("nuoc may", "nuoc gieng khoan", "nuoc nhiem phen") if s in q]
+        if len(sources) != 1:
+            return []
+        if contains(q, r"khong (?:phai|chi|nhat thiet).{0,30}dien"):
+            return []  # Negation scope is ambiguous; do not guess a boolean.
+        technologies = set(re.findall(r"\b(?:ro|uf)\b", q))
+        if len(technologies) > 1:
+            return []
+        if technologies and "cong nghe" not in names:
+            return []
+        no_power = contains(q, r"khong (?:can|dung|ton) dien")
+        for row in rows:
+            if technologies and fold(row[names.index("cong nghe")]) not in technologies:
+                continue
+            if sources[0] not in fold(row[fields["water_source"]]):
+                continue
+            if "power" in intent.facets and (
+                (no_power and fold(row[fields["power"]]) != "khong")
+                or (not no_power and not fold(row[fields["power"]]).startswith("co"))
+            ):
+                continue
+            matches.append(row)
+    return [
+        {
+            "sku": row[0],
+            "cells": {f: {"header": header[i], "value": row[i]} for f, i in fields.items()},
+        }
+        for row in matches
+        if re.fullmatch(r"SKU-[A-Z0-9]+(?:-[A-Z0-9]+)*", row[0])
+    ]
 
 
 def scope_supported(query: str, body: str, intent: Intent | None = None) -> bool:
@@ -417,7 +559,12 @@ def initial_decision(request: KnowledgeRequest, intent: Intent):
         return (
             "needs_clarification",
             "Cần công cụ xác minh điều kiện và thông tin được phép công bố tại ngày gọi.",
-            ["catalog.search", "pricing.get_quote"],
+            ["catalog.search", "pricing.get_quote"]
+            + (
+                ["inventory.check"]
+                if contains(request.query_redacted, r"qua|tang|gift|het hang")
+                else []
+            ),
             [],
         )
     if intent.topic == "unsupported":

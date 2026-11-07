@@ -140,3 +140,52 @@ class DenseRetriever:
             "policy_filter_applied": False,
             "answer_generated": False,
         }
+
+
+def fuse_rankings(dense, lexical, snapshot, *, k, lexical_weight):
+    """RRF on unique-parent ranks; retain both unchanged component audits.
+
+    Called only in explicit hybrid trials. No fallback, new embedder or ANN.
+    Dense's first child represents each parent; source siblings remain available
+    to policy selection. Component scores never share a numerical scale.
+    """
+    version = snapshot["corpus_version"]
+    if dense["corpus_version"] != version or lexical["corpus_version"] != version:
+        raise CorpusError("SERVICE_RANKING_VERSION_MISMATCH")
+    rows = {r["chunk_id"]: r for r in snapshot["chunks"]}
+    scores, representatives, positions = {}, {}, {}
+    components = {"dense": dense["child_hits"], "bm25": lexical["hits"]}
+    for name, hits in components.items():
+        seen = set()
+        for hit in hits:
+            row = rows.get(hit["chunk_id"])
+            if row is None or any(
+                hit[x] != row[x]
+                for x in ("parent_chunk_id", "source_path", "source_hash", "content_hash")
+            ):
+                raise CorpusError("SERVICE_FORGED_CANDIDATE")
+            parent = hit["parent_chunk_id"]
+            if parent in seen:
+                continue
+            seen.add(parent)
+            rank = len(seen)
+            scores[parent] = scores.get(parent, 0.0) + (
+                1.0 if name == "dense" else lexical_weight
+            ) / (k + rank)
+            representatives.setdefault(parent, hit)
+            positions.setdefault(parent, {})[name] = rank
+    hits = []
+    for rank, parent in enumerate(sorted(scores, key=lambda p: (-scores[p], p)), 1):
+        hit = {
+            x: representatives[parent][x]
+            for x in ("chunk_id", "parent_chunk_id", "source_path", "source_hash", "content_hash")
+        }
+        hits.append({**hit, "score": scores[parent], "rank": rank})
+    return {
+        "backend": "postgresql_exact_dense_bm25_rrf",
+        "corpus_version": version,
+        "hits": hits,
+        "component_rankings": components,
+        "parent_component_ranks": positions,
+        "rrf": {"k": k, "dense_weight": 1.0, "lexical_weight": lexical_weight},
+    }

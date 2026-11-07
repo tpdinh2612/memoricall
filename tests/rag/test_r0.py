@@ -129,6 +129,7 @@ def test_manifest_rejects_missing_qa(tmp_path: Path):
 
 
 def test_cli_reports_missing_optional_dependencies_without_loading_model(monkeypatch, capsys):
+    import builtins
     import sys
 
     from scripts import rag_cli
@@ -138,11 +139,21 @@ def test_cli_reports_missing_optional_dependencies_without_loading_model(monkeyp
     monkeypatch.setattr(rag_cli, "docker_check", lambda: {"status": "unavailable"})
     monkeypatch.setattr(rag_cli, "hardware_check", lambda: {})
     monkeypatch.setattr(rag_cli, "model_cache_check", lambda config: {"status": "missing"})
+    # Other corpus tests may already have loaded torch. Check this call's import
+    # boundary rather than depending on filename/test execution order.
+    previous_torch = sys.modules.get("torch")
+    original_import = builtins.__import__
+
+    def no_model_import(name, *args, **kwargs):
+        assert name.split(".")[0] not in {"torch", "transformers"}
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "__import__", no_model_import)
     assert main(["check"]) == 1
     report = json.loads(capsys.readouterr().out)
     assert report["model"]["status"] == "not_run"
     assert not report["r0_live_ready"]
-    assert "torch" not in sys.modules
+    assert sys.modules.get("torch") is previous_torch
 
 
 def test_cli_model_error_has_no_fake_success(monkeypatch, capsys):

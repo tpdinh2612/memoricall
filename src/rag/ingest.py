@@ -66,11 +66,23 @@ class DryRun:
                 )
         if len({c.chunk_id for c in self.chunks}) != len(self.chunks):
             raise CorpusError("DUPLICATE_CHILD_ID")
+        from src.rag.promotions import PromotionCalendar
+
+        self.promotion_calendar = PromotionCalendar(
+            root, self.registry.rules.get("promotion_guidance"), self.projections
+        )
+        from src.rag.subjects import ProductContextIndex
+
+        self.product_context = ProductContextIndex(
+            root, self.registry.rules.get("product_context"), self.chunks
+        )
         # Revalidate every source at the end: don't publish a partially changed snapshot.
         if read_corpus(root) != self.parents:
             raise CorpusError("SOURCE_CHANGED_DURING_DRY_RUN")
 
     def verify_sources(self) -> None:
+        self.promotion_calendar.verify_sources()
+        self.product_context.verify_sources()
         if read_corpus(self.root) != self.parents:
             raise CorpusError("SOURCE_CHANGED_DURING_INGEST")
         fresh = MetadataRegistry(self.parents, self.metadata_path)
@@ -168,6 +180,10 @@ class DryRun:
         identity = {
             "schema_version": "rag-dry-run/1",
             "source_files": sources,
+            "auxiliary_sources": {
+                **self.promotion_calendar.source_hashes,
+                **self.product_context.source_hashes,
+            },
             "parser_revision": PARSER_REVISION,
             "chunker_revision": CHUNKER_REVISION,
             "projection_revision": PROJECTION_REVISION,

@@ -339,6 +339,19 @@
           "self"
         ]
       }
+    },
+    "QT-01": {
+      "related_parents": [
+        "VC-03",
+        "CL-03"
+      ],
+      "proofs": {
+        "related_parents": [
+          "self",
+          "VC-03",
+          "CL-03"
+        ]
+      }
     }
   },
   "projections": {
@@ -365,5 +378,66 @@
         "Yêu cầu giảm thêm cho đơn số lượng lớn (từ 3 sản phẩm cùng loại) phải chuyển cho quản lý duyệt; agent không hứa mức giảm."
       ]
     }
+  },
+  "promotion_guidance": {
+    "revision": "source-promotion-guidance/1",
+    "source_path": "catalog/promotions.json",
+    "source_hash": "e22d9bfa68e3b1d153324fad2de872061d632e518ff4f305a8c8d88e1c5c25be",
+    "parents": {
+      "KM-01": [],
+      "KM-03": [],
+      "KM-04": [
+        "AIR-OCT",
+        "TRADE-IN-AP"
+      ],
+      "KM-05": [
+        "RUN-10",
+        "AIR-2ND-50"
+      ],
+      "KM-06": [],
+      "KM-07": [],
+      "KM-08": [],
+      "KM-09": [
+        "TRADE-IN-AP",
+        "AIR-OCT"
+      ]
+    }
+  },
+  "product_context": {
+    "revision": "source-product-context/1",
+    "source_path": "catalog/products.json",
+    "source_hash": "ba8f86b5bf80d6570d2cc84649c66d12a2a7050c4622458af942b41232adc2cd",
+    "records": [
+      {
+        "sku": "SKU-SN-RUN1",
+        "parent": "SP-SN-01",
+        "anchor": "RunLite 1 / 2 Pro (khuyến nghị)"
+      },
+      {
+        "sku": "SKU-SN-RUN2",
+        "parent": "SP-SN-01",
+        "anchor": "RunLite 1 / 2 Pro (khuyến nghị)"
+      },
+      {
+        "sku": "SKU-SN-CAS",
+        "parent": "SP-SN-01",
+        "anchor": "Urban Classic"
+      },
+      {
+        "sku": "SKU-SN-TRK",
+        "parent": "SP-SN-01",
+        "anchor": "HikePro"
+      },
+      {
+        "sku": "SKU-JK-WND",
+        "parent": "SP-JK-01",
+        "anchor": "Windbreak: vải polyester"
+      },
+      {
+        "sku": "SKU-JK-DWN",
+        "parent": "SP-JK-01",
+        "anchor": "Warmly: lông vũ"
+      }
+    ]
   }
 }

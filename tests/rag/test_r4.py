@@ -64,7 +64,10 @@ def test_bound_policy_relations(compiled, query, parent):
     [
         ("Thu cũ đổi mới áp dụng thế nào?", ["catalog.search", "pricing.get_quote"]),
         ("Hai máy cùng đơn tổng bao nhiêu?", ["catalog.search", "pricing.get_quote"]),
-        ("Combo có tặng thêm quà không?", ["catalog.search", "pricing.get_quote"]),
+        (
+            "Combo có tặng thêm quà không?",
+            ["catalog.search", "pricing.get_quote", "inventory.check"],
+        ),
         ("Khách hẹn gọi lại vào ngày nghỉ thì đặt lịch thế nào?", ["schedule.callback"]),
         ("Máy đang hết hàng, bao giờ có?", ["catalog.search", "inventory.check"]),
     ],
@@ -117,13 +120,14 @@ def test_room_area_and_ceiling_are_source_conditions(compiled):
     body = compiled.projections["FAQ-01"].body
     assert scope_supported("Phòng 14 m²", body, Intent("room"))
     assert not scope_supported("Phòng 15 m²", body, Intent("room"))
-    result, _ = engine(compiled, ("FAQ-01", "SP-AIR-02")).search(
+    # Fake ranking supplies the capacity row required by the new conjunction check.
+    result, _ = engine(compiled, ("FAQ-01", "SP-AIR-02", "SP-AIR-01#c004")).search(
         request("Phòng 35 m² có thú cưng, nên chọn máy nào và CADR tối thiểu bao nhiêu?")
     )
     assert result.decision == "needs_clarification"
     assert "ROOM_HEIGHT_REQUIRED_FOR_CADR" in result.warnings
     assert result.required_tools == ["catalog.search"]
-    result, _ = engine(compiled, ("FAQ-01", "SP-AIR-02")).search(
+    result, _ = engine(compiled, ("FAQ-01", "SP-AIR-02", "SP-AIR-01#c004")).search(
         request("Phòng 14 m², chọn máy nào?")
     )
     assert result.decision == "needs_clarification"

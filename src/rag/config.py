@@ -77,7 +77,9 @@ class RetrievalConfig(Settings):
     top_k: int = Field(ge=1, le=10)
     child_target_tokens: int = Field(ge=1, le=512)
     child_overlap_tokens: int = Field(ge=0)
-    hybrid: Literal[False]
+    hybrid: bool
+    rrf_k: int = Field(default=30, ge=1, le=1000)
+    rrf_lexical_weight: float = Field(default=0.5, gt=0, le=5)
     fuzzy: Literal[False]
     reranker: Literal[False]
 
@@ -95,12 +97,18 @@ class AnswerConfig(Settings):
 
 
 class ServiceConfig(Settings):
-    mode: Literal["dense", "bm25"] = "dense"
+    mode: Literal["dense", "bm25", "hybrid_rrf"] = "dense"
     deadline_ms: int = Field(default=45000, ge=1, le=120000)
     expanded_candidate_count: int = Field(default=60, ge=10, le=1000)
-    policy_revision: Literal["bound-claims/3", "bound-claims/4", "bound-claims/5"] = (
-        "bound-claims/5"
-    )
+    policy_revision: Literal[
+        "bound-claims/3",
+        "bound-claims/4",
+        "bound-claims/5",
+        "bound-claims/6",
+        "bound-claims/7",
+        "bound-claims/8",
+        "bound-claims/9",
+    ] = "bound-claims/9"
 
 
 class RagConfig(Settings):
@@ -114,6 +122,8 @@ class RagConfig(Settings):
 
     @model_validator(mode="after")
     def service_budgets(self):
+        if self.retrieval.hybrid != (self.service.mode == "hybrid_rrf"):
+            raise ValueError("HYBRID_MODE_MUST_BE_EXPLICIT")
         if self.service.expanded_candidate_count < self.retrieval.candidate_count:
             raise ValueError("EXPANDED_CANDIDATE_BUDGET_TOO_SMALL")
         return self

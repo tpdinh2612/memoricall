@@ -24,7 +24,9 @@ from src.rag.policy import (
     classify,
     covered_facets,
     fold,
+    guidance_intent,
     initial_decision,
+    recommendation_rows,
     scope_supported,
     subject_body,
     table_claims,
@@ -60,6 +62,149 @@ class SearchEngine:
             raise CorpusError("SERVICE_PROCESS_RESTART_REQUIRED")
 
     def search(self, request: KnowledgeRequest, *, verified_fields=frozenset()):
+        result, trace = self._search(request, verified_fields=verified_fields)
+        # Enrich a pending commerce request from source relations only. The
+        # retriever's original query/ranking and all four decisions stay intact.
+        if (
+            result.decision == "needs_clarification"
+            and set(result.required_tools) & {"pricing.get_quote", "inventory.check"}
+            and boundary_safe(request.query_redacted)
+        ):
+            result = self._product_context(request, result, trace)
+        return result, trace
+
+    def _product_context(self, request, result, trace):
+        run = self.compiler
+        index = run.product_context
+        subjects = index.subjects(request.query_redacted)
+        trace["product_subjects"] = subjects
+        trace["product_context_witnesses"] = []
+        if not subjects:
+            return result
+        products = [index.products[s] for s in subjects]
+        evidence = list(result.safe_evidence)
+        present = {e.chunk_id.split("#", 1)[0] for e in evidence}
+        chunks = {c.chunk_id: c for c in run.chunks}
+        proposals = []
+        # Existing query guidance remains first. Give explicit subjects their
+        # source context before optional offers, so speculative promotions do not
+        # crowd another requested product out of the finite evidence budget.
+        for sku in subjects:
+            for link in index.links.get(sku, []):
+                proposals.append(
+                    (
+                        chunks[link["chunk_id"]].parent_chunk_id,
+                        link["chunk_id"],
+                        {
+                            "sku": sku,
+                            **link,
+                        },
+                    )
+                )
+        if "pricing.get_quote" in result.required_tools:
+            for parent, bindings in run.promotion_calendar.product_guidance(
+                products, request.call_date
+            ):
+                proposals.append((parent, None, {"program_bindings": bindings}))
+        inspected_ids = set(trace.get("candidate_inspected_ids", []))
+        skipped = False
+        for parent, child_id, witness in proposals:
+            if parent in present:
+                # A retained parent does not imply every product row in that
+                # parent is present. Keep the one-parent budget explicit.
+                if child_id and child_id not in {e.chunk_id for e in evidence}:
+                    skipped = True
+                continue
+            group = [parent, *run.metadata[parent].related_parents]
+            additions = []
+            blocked = False
+            for related in dict.fromkeys(group):
+                if related in present:
+                    continue
+                why = allowed(
+                    run.metadata[related],
+                    request,
+                    classify(request),
+                    promotion_reviewed=run.promotion_calendar.permits_guidance(
+                        related, request.call_date
+                    ),
+                )
+                if why:
+                    blocked = True
+                    break
+                items = run.demo(related)["evidence"] or []
+                if related == parent and child_id:
+                    items = [x for x in items if x["chunk_id"] == child_id]
+                if len(items) != 1 or not boundary_safe(items[0]["text"]):
+                    blocked = True
+                    break
+                additions.append(SafeEvidence.model_validate(items[0]))
+            if (
+                blocked
+                or not additions
+                or len(evidence) + len(additions) > request.top_k
+                or len(inspected_ids | {e.chunk_id for e in additions})
+                > self.config.service.expanded_candidate_count
+            ):
+                skipped = True
+                continue
+            evidence.extend(additions)
+            present.update(e.chunk_id.split("#", 1)[0] for e in additions)
+            inspected_ids.update(e.chunk_id for e in additions)
+            trace["product_context_witnesses"].append(
+                {
+                    "parent": parent,
+                    "catalog_sources": index.source_hashes,
+                    **witness,
+                    "role": "conditional_source_context_not_claim_completion",
+                }
+            )
+            trace["expansions"].extend(
+                {
+                    "chunk_id": e.chunk_id,
+                    "origin": "source_product_relation",
+                    "from_parent": parent,
+                }
+                for e in additions
+            )
+        run.verify_sources()
+        if code_hashes() != self._code_identity:
+            raise CorpusError("SERVICE_PROCESS_RESTART_REQUIRED")
+        trace["candidate_inspected_count"] = len(inspected_ids)
+        trace["candidate_inspected_ids"] = sorted(inspected_ids)
+        trace["product_context_partial"] = skipped
+        trace["all_query_claims_proven"] = False
+        trace["evidence_complete"] = False
+        if not trace["product_context_witnesses"]:
+            return result.model_copy(
+                update={
+                    "warnings": list(
+                        dict.fromkeys(
+                            [
+                                *result.warnings,
+                                *(["PRODUCT_CONTEXT_PARTIAL"] if skipped else []),
+                            ]
+                        )
+                    )
+                }
+            )
+        trace["evidence_role"] = "conditional_guidance_not_query_resolution"
+        warnings = [
+            *result.warnings,
+            "PRODUCT_CONTEXT_NOT_QUOTE_OR_STOCK",
+            "QUERY_CLAIMS_NOT_FULLY_VERIFIED",
+        ]
+        if skipped:
+            warnings.append("PRODUCT_CONTEXT_PARTIAL")
+        return result.model_copy(
+            update={
+                "safe_evidence": evidence,
+                "retrieved_chunk_ids": [e.chunk_id for e in evidence],
+                "warnings": list(dict.fromkeys(warnings)),
+            }
+        )
+
+    def _search(self, request: KnowledgeRequest, *, verified_fields=frozenset()):
         config, run = self.config, self.compiler
         # Recompute projections/content/manifest using the SAME compiler as ingest.
         # Equality includes version, code/config, source bytes, metadata and input hashes.
@@ -67,16 +212,28 @@ class SearchEngine:
             raise CorpusError("SERVICE_PROCESS_RESTART_REQUIRED")
         run.verify_sources()
         expected = self._expected
-        snapshot = self.repository.snapshot(dense=config.service.mode == "dense")
+        snapshot = self.repository.snapshot(dense=config.service.mode in {"dense", "hybrid_rrf"})
         if snapshot["corpus_version"] != expected["corpus_version"]:
             raise CorpusError("SERVICE_REINGEST_REQUIRED")
         if any(snapshot[k] != expected[k] for k in ("manifest", "chunks", "documents")):
             raise CorpusError("SERVICE_SOURCE_SNAPSHOT_MISMATCH")
         version = snapshot["corpus_version"]
-        if config.service.mode == "dense":
+        if config.service.mode in {"dense", "hybrid_rrf"}:
             assert self.retriever is not None
             ranking = self.retriever.search(request.query_redacted, 10, version=version)
             audit = ranking["child_hits"]
+            if config.service.mode == "hybrid_rrf":
+                from src.rag.lexical import BM25Snapshot
+                from src.rag.retrieval import fuse_rankings
+
+                ranking = fuse_rankings(
+                    ranking,
+                    BM25Snapshot(snapshot).candidates(request.query_redacted),
+                    snapshot,
+                    k=config.retrieval.rrf_k,
+                    lexical_weight=config.retrieval.rrf_lexical_weight,
+                )
+                audit = ranking["hits"]
         else:
             # Reuse BM25Snapshot. It exposes a full unique-parent ranking only for
             # service candidate collection, preserving the public CLI top-k limit.
@@ -119,15 +276,19 @@ class SearchEngine:
             "config_hash": config.config_hash,
             "policy_revision": config.service.policy_revision,
             "corpus_version": version,
-            "space_id": config.embedding.space_id if config.service.mode == "dense" else None,
+            "space_id": config.embedding.space_id if config.service.mode != "bm25" else None,
             "candidate_budget": config.retrieval.candidate_count,
             "expanded_candidate_budget": config.service.expanded_candidate_count,
             "deadline_ms": config.service.deadline_ms,
             "ranking": audit,
+            "component_rankings": ranking.get("component_rankings", {}),
+            "parent_component_ranks": ranking.get("parent_component_ranks", {}),
+            "rrf": ranking.get("rrf"),
             "filtered": [],
             "expansions": [],
             "claim_witnesses": [],
             "table_witnesses": [],
+            "recommendation_witnesses": [],
             "answer_generated": False,
             "external_provider_used": False,
             "qa_labels_used": False,
@@ -145,18 +306,43 @@ class SearchEngine:
         ):
             early = None  # Select conditional policy, never conclude receipt eligibility.
         trace["verified_fields"] = sorted(verified_fields)
-        if early:
+        guidance = guidance_intent(request, intent) if early else None
+        if early and guidance is None:
             return result_for(request, version, early[0], early[1], early[2], early[3]), trace
+        if guidance is not None:
+            intent = guidance
+            trace["guidance_topic"] = guidance.topic
+            trace["required_claims"] = list(guidance.facets)
+            trace["evidence_role"] = "conditional_guidance_not_query_resolution"
         accepted, seen = [], set()
         covered: set[str] = set()
         bodies: list[str] = []
         chunks = {c.chunk_id: c for c in run.chunks}
+        examined: set[str] = set()
+        sibling_parents: set[str] = set()
+
+        def disclosure(parent):
+            return allowed(
+                run.metadata[parent],
+                request,
+                intent,
+                promotion_reviewed=(
+                    intent.topic == "promotion_guidance"
+                    and run.promotion_calendar.permits_guidance(parent, request.call_date)
+                ),
+            )
 
         def select(hit, origin):
+            if (
+                hit["chunk_id"] in examined
+                or len(examined) >= config.service.expanded_candidate_count
+            ):
+                return
+            examined.add(hit["chunk_id"])
             row = rows[hit["chunk_id"]]
             parent = row["parent_chunk_id"]
             metadata = run.metadata[parent]
-            why = allowed(metadata, request, intent)
+            why = disclosure(parent)
             if why:
                 trace["filtered"].append({"chunk_id": row["chunk_id"], "code": why})
                 return
@@ -165,15 +351,38 @@ class SearchEngine:
             body = subject_body(request.query_redacted, chunks[row["chunk_id"]].body, intent)
             scoped_body = run.projections[parent].heading + body
             claims = covered_facets(body, intent)
+            recommended = []
+            if intent.topic in {"room", "water_choice"} and "|" in body:
+                recommended = recommendation_rows(request.query_redacted, body, intent)
+                if intent.topic == "room" and not recommended:
+                    claims.discard("room_capacity")
+                    sibling_parents.add(parent)
+                if intent.topic == "water_choice":
+                    claims -= {"power", "water_constraints"}
+                    if recommended:
+                        claims |= set(intent.facets) & {"power", "water_constraints"}
             table = None
             if intent.topic == "specifications" and "|" in body:
                 table = table_claims(request.query_redacted, body, intent.facets)
                 if table is not None:
                     claims = set(table["cells"])
+                    # Scope is the selected row and requested columns, never
+                    # another product's cells elsewhere in the same chunk.
+                    scoped_body = (
+                        table["sku"]
+                        + " "
+                        + " ".join(
+                            cell["header"] + " " + cell["value"] for cell in table["cells"].values()
+                        )
+                    )
+                else:
+                    sibling_parents.add(parent)
             if not claims - covered or len(accepted) >= request.top_k:
                 return
-            if set(intent.facets) <= claims and not scope_supported(
-                request.query_redacted, scoped_body, intent
+            if (
+                guidance is None
+                and set(intent.facets) <= claims
+                and not scope_supported(request.query_redacted, scoped_body, intent)
             ):
                 trace["filtered"].append(
                     {"chunk_id": row["chunk_id"], "code": "scope_not_supported"}
@@ -186,6 +395,10 @@ class SearchEngine:
                 trace["filtered"].append({"chunk_id": row["chunk_id"], "code": "unsafe_content"})
                 return
             accepted.append(SafeEvidence.model_validate(item))
+            if recommended:
+                trace["recommendation_witnesses"].append(
+                    {"chunk_id": row["chunk_id"], "rows": recommended, "body_hash": digest(body)}
+                )
             if table is not None:
                 trace["table_witnesses"].append({"chunk_id": row["chunk_id"], **table})
             seen.add(parent)
@@ -204,11 +417,24 @@ class SearchEngine:
         first = config.retrieval.candidate_count
         for hit in audit[:first]:
             select(hit, "initial_candidates")
+        # BM25's original audit contains one child per parent. A nonmatching table
+        # row must not hide its siblings. Expand only the same source-bound parent
+        # from the verified compiler manifest, within the existing total budget.
+        # Never insert synthetic scores/ranks or new hits into the original audit.
+        if not set(intent.facets) <= covered:
+            for parent in sorted(sibling_parents):
+                for child in run.chunks:
+                    if child.parent_chunk_id == parent and parent not in seen:
+                        select({"chunk_id": child.chunk_id}, "source_parent_child")
         if not set(intent.facets) <= covered:
             for hit in audit[first : config.service.expanded_candidate_count]:
                 select(hit, "supplement_after_policy_filter")
+                if set(intent.facets) <= covered:
+                    break
+        trace["candidate_inspected_count"] = len(examined)
+        trace["candidate_inspected_ids"] = sorted(examined)
         trace["covered_claims"] = sorted(covered)
-        if (
+        if guidance is None and (
             not intent.facets
             or not set(intent.facets) <= covered
             or not scope_supported(request.query_redacted, "\n".join(bodies), intent)
@@ -230,8 +456,7 @@ class SearchEngine:
         for primary in list(dict.fromkeys(e.chunk_id.split("#", 1)[0] for e in accepted)):
             related = run.metadata[primary].related_parents
             for parent in related:
-                metadata = run.metadata[parent]
-                if parent in seen or allowed(metadata, request, intent):
+                if parent in seen or disclosure(parent):
                     continue
                 related_evidence = run.demo(parent)["evidence"] or []
                 if len(related_evidence) > 1:
@@ -255,9 +480,7 @@ class SearchEngine:
                         # slots on children of a single long related section.
                         break
                 seen.add(parent)
-            required_related = [
-                p for p in related if allowed(run.metadata[p], request, intent) is None
-            ]
+            required_related = [p for p in related if disclosure(p) is None]
             if any(
                 p not in {e.chunk_id.split("#", 1)[0] for e in accepted} for p in required_related
             ):
@@ -274,12 +497,32 @@ class SearchEngine:
             raise CorpusError("SERVICE_PROCESS_RESTART_REQUIRED")
         if not accepted:
             trace["evidence_complete"] = False
+            if early:
+                return result_for(request, version, early[0], early[1], early[2], early[3]), trace
             return result_for(
                 request,
                 version,
                 "abstain",
                 "Chưa có đủ bằng chứng trực tiếp sau kiểm tra nguồn và phiên bản.",
                 warnings=["EVIDENCE_INSUFFICIENT"],
+            ), trace
+        if early:
+            trace["evidence_complete"] = False
+            trace["guidance_complete"] = set(intent.facets) <= covered
+            trace["all_query_claims_proven"] = False
+            warnings = [*early[3], "CONDITIONAL_GUIDANCE_ONLY", "QUERY_CLAIMS_NOT_FULLY_VERIFIED"]
+            if not trace["guidance_complete"]:
+                warnings.append("GUIDANCE_PARTIAL")
+            if intent.topic == "promotion_guidance":
+                warnings.extend(["PROMOTION_GUIDANCE_NOT_ELIGIBILITY", "QUOTE_DATE_NOT_ORDER_DATE"])
+            if intent.topic == "room":
+                warnings.append("CATALOG_ROOM_AREA_REQUIRES_VERIFICATION")
+                if "cadr_formula" in intent.facets and not re.search(
+                    r"tran\s*\d+(?:[.,]\d+)?\s*m(?![²2])", fold(request.query_redacted)
+                ):
+                    warnings.append("ROOM_HEIGHT_REQUIRED_FOR_CADR")
+            return result_for(
+                request, version, early[0], early[1], early[2], warnings, accepted
             ), trace
         trace["evidence_complete"] = True
         warnings = ["SERVICE_EVIDENCE_ONLY_NO_GENERATED_ANSWER"]
@@ -294,6 +537,19 @@ class SearchEngine:
             tools = ["catalog.search"]
             reason = "Cần đối chiếu diện tích phù hợp trong catalog trước khi chọn mẫu máy."
             warnings.append("CATALOG_ROOM_AREA_REQUIRES_VERIFICATION")
+        if intent.topic == "water_choice":
+            decision, tools = "needs_clarification", ["catalog.search"]
+            reason = (
+                "Có bằng chứng cùng hàng về điều kiện sử dụng; "
+                "cần xác minh SKU và nguồn nước trước khi chọn sản phẩm."
+            )
+            warnings.append("RECOMMENDATION_REQUIRES_CATALOG_VERIFICATION")
+        if intent.topic in {"room", "water_choice"}:
+            trace["evidence_complete"] = False
+            trace["guidance_complete"] = True
+            trace["all_query_claims_proven"] = False
+            trace["evidence_role"] = "candidate_constraints_not_final_recommendation"
+            warnings.append("QUERY_CLAIMS_NOT_FULLY_VERIFIED")
         if (
             intent.topic == "room"
             and "cadr_formula" in intent.facets
@@ -370,11 +626,7 @@ class SearchEngine:
         # This does not turn conflicting source wording into a verified quote.
         # The reference tool remains transaction authority; do not claim COD
         # eligibility or force a human handoff solely for this accepted boundary.
-        if intent.topic == "payment" and any(
-            "cod_exact_limit_conflict_requires_review"
-            in run.metadata[e.chunk_id.split("#", 1)[0]].temporal_rules
-            for e in accepted
-        ):
+        if intent.topic == "payment" and set(intent.facets) & {"cod", "cod_limit", "cod_fee"}:
             decision, tools = "needs_clarification", ["pricing.get_quote"]
             reason = "Cần công cụ báo giá xác minh điều kiện COD trước khi chốt giao dịch."
             warnings.append("COD_TRANSACTION_REQUIRES_TOOL")
