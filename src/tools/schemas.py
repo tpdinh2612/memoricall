@@ -36,13 +36,20 @@ class InventoryArgs(ToolArgs):
     on: date | None = None
 
 
+<<<<<<< Updated upstream
 class QuoteArgs(InventoryArgs):
+=======
+class PricingArgs(ToolArgs):
+    sku: str
+    on: date | None = None
+>>>>>>> Stashed changes
     qty: int = Field(default=1, ge=1)
     customer_phone: str | None = None
     address: str | None = None
     basket_skus: list[str] | None = None
 
 
+<<<<<<< Updated upstream
 class StatusArgs(ToolArgs):
     order_id: str | None = None
     customer_phone: str | None = None
@@ -57,6 +64,8 @@ class UpdateArgs(ToolArgs):
     on: date | None = None
 
 
+=======
+>>>>>>> Stashed changes
 class OrderArgs(ToolArgs):
     customer_phone: str
     sku: str
@@ -65,6 +74,21 @@ class OrderArgs(ToolArgs):
     promo_code: str | None = None
     payment: Literal["COD", "bank", "momo", "zalopay"]
     address: str | None = None
+    on: date | None = None
+    basket_skus: list[str] | None = None
+
+
+class OrderStatusArgs(ToolArgs):
+    order_id: str | None = None
+    customer_phone: str | None = None
+    on: date | None = None
+
+
+class OrderUpdateArgs(ToolArgs):
+    order_id: str
+    action: str
+    new_variant_sku: str | None = None
+    reason: str | None = None
     on: date | None = None
 
 
@@ -104,6 +128,7 @@ class HandoffArgs(ToolArgs):
 
 
 ToolArgsModel = (
+<<<<<<< Updated upstream
     CrmArgs
     | CatalogArgs
     | InventoryArgs
@@ -113,10 +138,22 @@ ToolArgsModel = (
     | QuoteArgs
     | StatusArgs
     | UpdateArgs
+=======
+    CrmArgs | CatalogArgs | InventoryArgs | PricingArgs | OrderArgs |
+    OrderStatusArgs | OrderUpdateArgs | CallbackArgs | HandoffArgs
+>>>>>>> Stashed changes
 )
 
 
 def dump_tool_args(model: ToolArgs) -> dict[str, Any]:
     """Serialize validated arguments using mock-compatible JSON values."""
 
-    return model.model_dump(mode="json", exclude_none=True)
+    output = model.model_dump(mode="json", exclude_none=True)
+    if isinstance(model, HandoffArgs):
+        # BTC requires these nullable fields, while other optional nulls are invalid.
+        output["brief"].update({
+            "customer_name": model.brief.customer_name,
+            "product_advised": model.brief.product_advised,
+            "price_quoted_vnd": model.brief.price_quoted_vnd,
+        })
+    return output

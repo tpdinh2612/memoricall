@@ -16,8 +16,14 @@ from .schemas import (
     HandoffArgs,
     InventoryArgs,
     OrderArgs,
+<<<<<<< Updated upstream
     QuoteArgs,
     StatusArgs,
+=======
+    OrderStatusArgs,
+    OrderUpdateArgs,
+    PricingArgs,
+>>>>>>> Stashed changes
     ToolArgs,
     UpdateArgs,
     dump_tool_args,
@@ -84,6 +90,7 @@ class ToolAdapter(Generic[ArgsT]):  # noqa: UP046 - preserve existing generic ad
                 for key, value in dump_tool_args(validated).items()
                 if key not in self.ignored_backend_args
             }
+<<<<<<< Updated upstream
             queue: Queue = Queue(maxsize=1)
 
             def invoke():
@@ -100,6 +107,15 @@ class ToolAdapter(Generic[ArgsT]):  # noqa: UP046 - preserve existing generic ad
                 return {"error": "timeout", "tool": self.tool_name, "outcome_unknown": True}
             if not ok:
                 return {"error": "backend_error", "tool": self.tool_name}
+=======
+            executor = ThreadPoolExecutor(max_workers=1)
+            try:
+                result = executor.submit(function, **backend_args).result(
+                    timeout=self.timeout_seconds
+                )
+            finally:
+                executor.shutdown(wait=False, cancel_futures=True)
+>>>>>>> Stashed changes
             if not isinstance(result, dict):
                 return {"error": "invalid_backend_result", "tool": self.tool_name}
             return result
@@ -128,10 +144,15 @@ class InventoryAdapter(ToolAdapter[InventoryArgs]):
     tool_name, backend_name, args_model = "inventory.check", "inventory_check", InventoryArgs
 
 
+class PricingAdapter(ToolAdapter[PricingArgs]):
+    tool_name, backend_name, args_model = "pricing.get_quote", "pricing_get_quote", PricingArgs
+
+
 class OrderAdapter(ToolAdapter[OrderArgs]):
     tool_name, backend_name, args_model = "order.create", "order_create", OrderArgs
 
 
+<<<<<<< Updated upstream
 class QuoteAdapter(ToolAdapter[QuoteArgs]):
     tool_name, backend_name, args_model = "pricing.get_quote", "pricing_get_quote", QuoteArgs
 
@@ -143,6 +164,15 @@ class StatusAdapter(ToolAdapter[StatusArgs]):
 
 class UpdateAdapter(ToolAdapter[UpdateArgs]):
     tool_name, backend_name, args_model = "order.update", "order_update", UpdateArgs
+=======
+class OrderStatusAdapter(ToolAdapter[OrderStatusArgs]):
+    tool_name, backend_name, args_model = "order.status", "order_status", OrderStatusArgs
+    ignored_backend_args = frozenset({"on"})
+
+
+class OrderUpdateAdapter(ToolAdapter[OrderUpdateArgs]):
+    tool_name, backend_name, args_model = "order.update", "order_update", OrderUpdateArgs
+>>>>>>> Stashed changes
 
 
 class CallbackAdapter(ToolAdapter[CallbackArgs]):

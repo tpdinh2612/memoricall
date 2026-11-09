@@ -1,0 +1,24 @@
+Metadata-Version: 2.4
+Name: telesale-memory
+Version: 0.1.0
+Summary: Versioned contracts and PostgreSQL Working/Profile/Episodic memory
+Requires-Python: <3.14,>=3.12
+Requires-Dist: pydantic<3,>=2.10
+Requires-Dist: psycopg[binary]<4,>=3.2
+Requires-Dist: jsonschema[format]<5,>=4.23
+Requires-Dist: langgraph<2,>=1.1
+Requires-Dist: langchain-core<2,>=1.2
+Requires-Dist: python-dotenv<2,>=1
+Requires-Dist: httpx<1,>=0.27
+Provides-Extra: mcp
+Requires-Dist: mcp<3,>=2; extra == "mcp"
+Provides-Extra: asr
+Requires-Dist: nemo-toolkit[asr]<4,>=2; extra == "asr"
+Requires-Dist: soundfile<1,>=0.12; extra == "asr"
+Requires-Dist: scipy<2,>=1.10; extra == "asr"
+Requires-Dist: sounddevice<1,>=0.5; extra == "asr"
+Requires-Dist: huggingface-hub<2,>=0.22; extra == "asr"
+Provides-Extra: api
+Requires-Dist: fastapi<1,>=0.115; extra == "api"
+Requires-Dist: uvicorn<1,>=0.30; extra == "api"
+Requires-Dist: python-multipart<1,>=0.0.9; extra == "api"

@@ -2,9 +2,10 @@
 
 ## Chạy nhanh
 
-Dùng Python 3.12 từ thư mục project:
+Dùng Python 3.12 từ thư mục project (thư mục chứa `pyproject.toml`):
 
 ```powershell
+$env:PYTHONIOENCODING = "utf-8"
 python -m compileall -q src
 python -c "from src.tools import ToolRegistry; print(ToolRegistry.with_default_tools().execute('catalog.search', {'query': 'máy lọc'}))"
 ```

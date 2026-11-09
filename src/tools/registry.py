@@ -106,6 +106,9 @@ class ToolRegistry:
             HandoffAdapter,
             InventoryAdapter,
             OrderAdapter,
+            OrderStatusAdapter,
+            OrderUpdateAdapter,
+            PricingAdapter,
         )
 
         adapters = [
@@ -114,7 +117,10 @@ class ToolRegistry:
                 CrmAdapter,
                 CatalogAdapter,
                 InventoryAdapter,
+                PricingAdapter,
                 OrderAdapter,
+                OrderStatusAdapter,
+                OrderUpdateAdapter,
                 CallbackAdapter,
                 HandoffAdapter,
             )
