@@ -1,8 +1,12 @@
 # In-the-Wild Synthetic Vietnamese Dialogue ASR & Telesale Agentic System
 
-Hệ thống tích hợp toàn diện gồm:
-1. **Synthetic Speech Data Generation Pipeline**: Sinh âm thanh hội thoại tự động (Agent & Customer) chuẩn **In-the-Wild Speech Data** cho các kịch bản cuộc gọi đa vùng miền, kết hợp mô hình sinh tiếng nói **VieNeu-TTS**, kỹ thuật **Zero-Shot Voice Cloning**, bộ mô phỏng suy hao âm học kênh truyền thực tế, và bộ lọc ảo giác chất lượng cao bằng mô hình ASR **Parakeet CTC 0.6B (Vietnamese)** lưu trữ offline/local.
-2. **Scenario Schema, RAG & Handoff Knowledge Base**: Toàn bộ hệ thống schemas (CallBrief, HandoffBrief, KnowledgeRequest/Result), kho dữ liệu catalog (`products.json`, `inventory_timeline.json`, `promotions.json`, `crm_seed.json`), chính sách nghiệp vụ (`policy/*.md`), mock tools và harness evaluation từ đề thi AI Challenge Vòng 1.
+Hệ thống tích hợp toàn diện cho bài toán Telesale Agentic & Speech/ASR tiếng Việt, gồm **5 thành phần chính**:
+
+1. **Synthetic Speech Data Generation (`main.py`)**: Sinh âm thanh hội thoại tự động (Agent & Customer) chuẩn **In-the-Wild Speech Data** đa vùng miền với **VieNeu-TTS** + **Zero-Shot Voice Cloning**, mô phỏng kênh thoại hẹp & nhiễu thực địa, trích xuất discrete units **mHuBERT-147**, và lọc ảo giác tự động bằng **Parakeet CTC 0.6B (Vietnamese)** + **UTMOS**.
+2. **ASR Model Benchmark & Reporting (`src/evaluate_asr.py`)**: Tải và đối sánh định lượng các mô hình ASR tiếng Việt (**Parakeet-CTC 0.6B**, **Whisper Large v3 Turbo**, **PhoWhisper Large**) kèm độ tương đồng ngữ nghĩa **BamiBERT** (chi tiết xem [README-ASR.md](./README-ASR.md)).
+3. **Policy RAG, Business Tools & MCP Server (`src/rag/`, `src/tools/`, `src/mcp_server.py`)**: Truy xuất chính sách `[XX-nn]` kèm guardrail (lọc bản hết hiệu lực & nội bộ), 6 tool adapters nghiệp vụ chuẩn schema và **MCP Server / CLI** cho External AI Agent.
+4. **Cross-Session Memory & Contracts (`src/memory/`, `src/contracts/`)**: Lưu trữ Working/Profile/Episodic memory trên **PostgreSQL + pgvector**, phân giải danh tính khách hàng, áp policy ghi fact, freshness/TTL và sinh **Call Brief** (chi tiết xem [README-MEM01.md](./README-MEM01.md)).
+5. **Agent Harness & Benchmark Evaluation (`src/agent/`, `eval/`)**: Khung điều phối agent 7 bước (`full` vs `baseline_no_memory`) xuất `TraceLog` JSONL và bộ chấm tham chiếu BTC (`reference_eval.py`) (chi tiết xem [README-HARNESS.md](./README-HARNESS.md)).
 
 ---
 
@@ -52,10 +56,14 @@ synthetic_asr/
 │   ├── promotions.json                     # 14 chương trình KM
 │   └── crm_seed.json                       # 50 hồ sơ khách hàng CRM
 ├── policy/                                 # 14 văn bản chính sách nghiệp vụ RAG (99 chunks)
-├── schemas/                                # JSON Schemas chuẩn (Handoff, CallBrief, RAG, Trace)
+├── schemas/                                # JSON Schemas chuẩn (Handoff, CallBrief, RAG, Memory, Trace)
+├── migrations/                             # SQL migrations PostgreSQL + pgvector
+├── fixtures/                               # Fixtures kiểm thử (contracts v1, memory, scenario_authoring, mem003)
+├── test_set/public_sample/                 # Kịch bản mẫu public (SAMPLE-01..07) cho benchmark harness
 ├── eval/                                   # Harness evaluation & mock tools
 │   ├── mock_tools.py                       # Bộ mock tools nghiệp vụ chuẩn
-│   └── reference_eval.py                   # Script chấm benchmark
+│   ├── make_example_trace.py               # Tạo trace mẫu full vs baseline_no_memory
+│   └── reference_eval.py                   # Script chấm benchmark tham chiếu BTC
 ├── data/
 │   ├── telesale_cases.json                 # 44 dialogue kịch bản benchmark (D01-D44)
 │   ├── telesale_description.json           # Mô tả chi tiết kịch bản (D01-D44)
@@ -73,32 +81,221 @@ synthetic_asr/
 │   ├── text_normalizer.py                  # Chuẩn hóa văn bản, đếm từ, tốc độ WPM
 │   ├── asr_evaluator.py                    # Parakeet CTC ASR QC & WER evaluation
 │   ├── accent_converter.py                 # Discrete token mHuBERT extractor
-│   ├── dialogue_generator.py               # Orchestrator sinh hội thoại
-│   ├── contracts/                          # Data contracts (Pydantic / Dataclasses)
-│   ├── memory/                             # Memory storage & retrieval logic
-│   └── agent/                              # Agent Harness logic
+│   ├── dialogue_generator.py               # Orchestrator sinh hội thoại synthetic
+│   ├── download_models.py                  # Tải weights ASR (Parakeet, Whisper Turbo, PhoWhisper)
+│   ├── explore_dataset.py                  # Thống kê nhanh tập kiểm thử parquet
+│   ├── test_pipeline.py                    # Smoke test BamiBERT + ASR trên 1 mẫu
+│   ├── evaluate_asr.py                     # Pipeline benchmark ASR đa mô hình
+│   ├── generate_report.py                  # Sinh REPORT_ASR_BENCHMARK.md từ CSV
+│   ├── mcp_server.py                       # MCP Server (--stdio) & CLI Runner
+│   ├── rag/                                # PolicyRetriever tra cứu [XX-nn] + guardrails
+│   ├── tools/                              # ToolSchemas, ToolAdapter, ToolRegistry
+│   ├── contracts/                          # Data contracts Pydantic v1.0 & BTC validators
+│   ├── memory/                             # SeedStore, Identity, Repository, Policy, Freshness, CallBrief
+│   └── agent/                              # AgentHarness 7 bước & TraceLog schema
+├── scripts/                                # Scripts import seed, demo, generate_schemas, verify_*
+├── tests/                                  # Unit & PostgreSQL integration tests
+├── compose.yaml                            # Docker PostgreSQL 17 + pgvector (port 55432)
+├── pyproject.toml                          # Cấu hình môi trường Memory/Harness (uv, ruff, pyright, pytest)
+├── requirements.txt                        # Thư viện phụ thuộc đầy đủ cho Speech/ASR & RAG
 ├── main.py                                 # CLI chính sinh audio tổng hợp
-├── INSTRUCTION.md                          # Hướng dẫn chi tiết quy trình 4 trụ cột
-└── requirements.txt                        # Thư viện phụ thuộc
+└── INSTRUCTION.md                          # Hướng dẫn chi tiết quy trình 5 giai đoạn
 ```
 
 ---
 
-## 🛠 Hướng Dẫn Sử Dụng CLI
+## ⚙️ Thiết Lập Môi Trường Chung
 
-### 1. Kiểm tra cấu hình (Dry run)
-```bash
+Mọi lệnh bên dưới chạy từ thư mục gốc `synthetic_asr/`.
+
+### 1. Môi trường Speech / ASR / MCP (`requirements.txt`)
+Yêu cầu Python `3.10 – 3.12` (khuyến nghị `3.12`) và `ffmpeg` trong `PATH` (cho `pydub` xử lý `.mp3`/`.m4a`):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+# Nếu chạy GPU CUDA 12.4, cài torch/torchaudio bản CUDA trước:
+# pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+```
+
+### 2. Môi trường Memory / Contracts / Harness (`uv` + PostgreSQL pgvector)
+Nếu chỉ chạy nhánh Memory/Contracts/Harness (hoặc muốn tách dependency chuẩn lockfile `uv.lock`):
+
+```powershell
+uv sync --locked --python 3.12 --cache-dir .uv-cache
+docker compose up -d --wait
+```
+
+> Cấu hình biến môi trường mẫu xem tại [`.env.example`](./.env.example) (`HF_TOKEN`, `DATABASE_URL`, `TEST_DATABASE_URL`, cổng mặc định `127.0.0.1:55432`).
+
+---
+
+## 🛠 Hướng Dẫn Chạy Đầy Đủ Cho Từng Thành Phần Con
+
+### Thành phần 1: Sinh Synthetic Audio In-the-Wild (`main.py`)
+
+Kiểm tra danh sách giọng cloning & nhiễu nền:
+```powershell
+python main.py --list-voices
+```
+
+Kiểm tra phân bổ giọng, tốc độ WPM và cấu hình không sinh file (`--dry-run`):
+```powershell
 python main.py --dialogue D05 --dry-run
 ```
 
-### 2. Sinh âm thanh cho 1 kịch bản
-```bash
+Chạy sinh âm thanh thực tế:
+```powershell
+# 1. Sinh 1 kịch bản cụ thể
 python main.py --dialogue D05
+
+# 2. Sinh nhiều kịch bản chỉ định
+python main.py --dialogues D13,D26
+
+# 3. Chọn ngẫu nhiên N kịch bản theo seed
+python main.py --random 5 --seed 42
+
+# 4. Sinh toàn bộ kịch bản (D01-D44)
+python main.py --all
 ```
 
-### 3. Sinh toàn bộ 40 hội thoại
-```bash
-python main.py --all
+Các tùy chọn tinh chỉnh thường dùng của `main.py`:
+- **Giọng & tốc độ nói:** `--agent-voice <voice_id> --customer-voice <voice_id> --agent-wpm 220 --customer-wpm 240`
+- **Mô phỏng âm học:** `--noise {coffee_shop,fan,in_bus,outdoor,random,none} --snr 20.0`, hoặc tắt từng lớp bằng `--no-telephony`, `--no-reverb`
+- **QC & trích xuất đặc trưng:** `--wer-threshold 0.5`, hoặc tắt bằng `--no-asr-qc`, `--no-utmos`, `--no-mhubert`
+- **Nhịp ngắt nghỉ:** mặc định biến thiên `300-650ms`; dùng `--fixed-pause --pause-ms 400` để cố định
+- **Kiểm tra dữ liệu kịch bản chuẩn hóa ASR (chỉ dùng stdlib):**
+  ```powershell
+  python scripts/verify_asr_sanity.py
+  ```
+
+Đầu ra được lưu tại `results/<ID>/` (`<ID>_<idx>.mp3`, `<ID>_total.mp3`, `metadata.json`) và tổng hợp ở `results/generation_manifest.json`.
+
+---
+
+### Thành phần 2: Benchmark & Đánh Giá Mô Hình ASR (`src/evaluate_asr.py`)
+
+> Xem hướng dẫn đầy đủ hơn tại [README-ASR.md](./README-ASR.md). Yêu cầu đặt tập kiểm thử tại `data/test/test_asr_performance.parquet`.
+
+```powershell
+# 1. Tải checkpoints từ Hugging Face về models/ (Parakeet, Whisper Turbo, PhoWhisper)
+python src/download_models.py
+
+# 2. Khám phá thống kê dữ liệu parquet
+python src/explore_dataset.py
+
+# 3. Smoke test pipeline (BamiBERT + Whisper + Parakeet) trên 1 mẫu
+python src/test_pipeline.py
+
+# 4. Chạy benchmark đánh giá
+python src/evaluate_asr.py --samples 200                              # Thử nhanh 200 mẫu
+python src/evaluate_asr.py --samples -1                               # Toàn bộ tập dữ liệu
+python src/evaluate_asr.py --samples 200 --models parakeet,whisper-turbo  # Chọn model cụ thể
+
+# 5. Sinh lại báo cáo Markdown từ CSV có sẵn (không chạy lại model)
+python src/generate_report.py
+```
+
+Đầu ra lưu tại `results/asr_model_comparison_metrics.csv`, `results/asr_predictions_detailed.csv`, và `results/REPORT_ASR_BENCHMARK.md`.
+
+---
+
+### Thành phần 3: Policy RAG, Business Tools & MCP Server (`src/mcp_server.py`, `src/tools/`)
+
+Kiểm tra `ToolRegistry` Python API (6 adapters: `crm.get_customer`, `catalog.search`, `inventory.check`, `order.create`, `schedule.callback`, `handoff.transfer`):
+```powershell
+python -c "from src.tools import ToolRegistry; print(ToolRegistry.with_default_tools().execute('catalog.search', {'query': 'máy lọc'}))"
+```
+
+Chạy từng tool trực tiếp qua CLI của `mcp_server.py`:
+```powershell
+# Liệt kê toàn bộ 8 tools hỗ trợ
+python src/mcp_server.py --list-tools
+
+# 1. RAG tra cứu chính sách [XX-nn] (tự lọc bản hết hiệu lực & chặn chunk nội bộ)
+python src/mcp_server.py --tool rag_search_policy --args '{"query": "thời hạn đổi trả máy lọc không khí", "top_k": 3}'
+
+# 2. Tra cứu Catalog / Tồn kho theo ngày / Báo giá KM / Hồ sơ CRM
+python src/mcp_server.py --tool catalog_search --args '{"sku": "SKU-AP-Y"}'
+python src/mcp_server.py --tool inventory_check --args '{"sku": "SKU-AP-Y", "on": "2026-10-21"}'
+python src/mcp_server.py --tool pricing_get_quote --args '{"sku": "SKU-AP-Y", "on": "2026-10-21", "qty": 1}'
+python src/mcp_server.py --tool crm_get_customer --args '{"zalo_id": "zalo_hoa73"}'
+
+# 3. Chuẩn hóa text nói ASR & kích hoạt sinh audio qua tool
+python src/mcp_server.py --tool format_asr_text --args '{"text": "Mẫu SKU-AP-Y giá 5.200.000đ"}'
+python src/mcp_server.py --tool synthesize_audio --args '{"dialogue_id": "D05", "dry_run": true}'
+```
+
+Chạy chế độ **MCP Stdio Server** (tích hợp Claude Code, Cursor, Gemini CLI):
+```powershell
+python src/mcp_server.py --stdio
+```
+
+---
+
+### Thành phần 4: Memory Xuyên Phiên (PostgreSQL + pgvector) & Contracts (`src/memory/`, `src/contracts/`)
+
+> Chi tiết kiến trúc xem [README-MEM01.md](./README-MEM01.md). Đảm bảo đã chạy `docker compose up -d --wait`.
+
+```powershell
+# 1. Nạp dữ liệu CRM seed (tự động chạy SQL migrations)
+python -m scripts.import_crm_seed
+
+# 2. Chạy các script demo từng mốc Memory
+python -m scripts.demo_mem001                          # Identity resolution & SeedStore
+python -m scripts.demo_mem002                          # MemoryRepository 2 phiên
+python -m scripts.demo_memory_services --write-example # Policy + CallBrief (xuất artifacts/call_brief.json)
+
+# 3. Replay bộ kiểm tra sanity MEM-003 trên PostgreSQL thật
+python -m scripts.run_mem003_sanity --suite core       # Bộ core sanity_cases.json
+python -m scripts.run_mem003_sanity --suite dataset    # Bộ dialogue_cases.json
+
+# 4. Kiểm tra đồng bộ JSON Schema & authoring scenario/RAG contracts
+python -m scripts.generate_schemas --check             # Bỏ --check để ghi cập nhật vào schemas/
+python -m scripts.validate_scenario_handoff --check-schemas
+```
+
+Chạy kiểm chứng chất lượng (lint + format + schema drift + pyright + pytest):
+```powershell
+# Chỉ chạy unit/schema (không cần Postgres)
+python -m scripts.verify_mem001
+python -m scripts.verify_mem002
+python -m scripts.verify_memory_services
+python -m scripts.verify_pm003
+
+# Chạy full regression kèm PostgreSQL thật (thêm --with-postgres)
+python -m scripts.verify_mem001 --with-postgres
+python -m scripts.verify_memory_services --with-postgres
+```
+
+---
+
+### Thành phần 5: Agent Harness & Đánh Giá Benchmark BTC (`src/agent/`, `eval/`)
+
+> Chi tiết contract & trace log xem [README-HARNESS.md](./README-HARNESS.md).
+
+Sinh trace mẫu đối chứng (`full` vs `baseline_no_memory`) và chạy script chấm tham chiếu BTC:
+```powershell
+# 1. Tạo file trace ví dụ tại eval/runs/full.jsonl và eval/runs/baseline.jsonl
+Push-Location eval
+python make_example_trace.py ../test_set/public_sample
+
+# 2. Chấm 5 chỉ số BTC (RQR, CCR, TSR, Hallucination Rate, Latency, Guardrails)
+python reference_eval.py --scenarios ../test_set/public_sample --trace runs/full.jsonl --baseline runs/baseline.jsonl --out runs/report_example.json
+Pop-Location
+```
+
+*(Tùy chọn khi có kết quả ASR hoặc RAG: truyền thêm `--asr ../asr` hoặc `--rag <path_to_rag_results.json>` vào `reference_eval.py` khi chạy từ `eval/`.)*
+
+Kiểm tra nhanh toàn bộ source code & test suite:
+```powershell
+python -m compileall -q src
+python -m pytest tests/test_contracts.py tests/test_pm003_contracts.py tests/test_scenario_handoff.py
+
+# Hoặc chạy toàn bộ tests (set TEST_DATABASE_URL để không skip các test Postgres)
+$env:TEST_DATABASE_URL="postgresql://telesale:local_mem001_only@127.0.0.1:55432/telesale_memory"
+python -m pytest
 ```
 
 ---
