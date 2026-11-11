@@ -29,7 +29,7 @@ Hệ thống được thiết kế theo 4 trụ cột cốt lõi để đưa ch�
   - `m_trung_phu_yen.mp3`: Nam Phú Yên (Trung / Nam Trung Bộ)
   - `m_trung_da_nang.mp3`: Nam Đà Nẵng (Trung)
   - `m_trung_hue.mp3`: Nam Huế (Trung)
-* **Khẩu âm Vùng miền & Discrete Tokens (`utter-project/mHuBERT-147`):** Module `accent_converter.py` tải và chạy trực tiếp mô hình đa ngữ `utter-project/mHuBERT-147` lưu trữ local tại `models/mHuBERT-147`. Trích xuất các discrete speech tokens (content bottleneck độc lập với âm sắc người nói) và tính toán Accent Similarity giữa lời thoại với mẫu giọng vùng miền chuẩn để kiểm thử sức chống chịu của ASR.
+* **Khẩu âm Vùng miền & Discrete Tokens (`utter-project/mHuBERT-147`):** Module `accent_converter.py` nạp mô hình đa ngữ `utter-project/mHuBERT-147` từ thư mục local `models/mHuBERT-147` (`local_files_only=True`). Trích xuất các discrete speech tokens (content bottleneck độc lập với âm sắc người nói) và tính toán Accent Similarity giữa lời thoại với mẫu giọng vùng miền chuẩn để kiểm thử sức chống chịu của ASR.
 * **Nhất quán Persona Speaker xuyên suốt Scenario:** Giữ nguyên chất giọng của Agent và Customer trong cùng một kịch bản cuộc gọi (Call 1 và Call 2).
 * **Mô phỏng tốc độ nói chuyện (Speech Tempo - WPM):** Thống nhất chuẩn tốc độ nói chuyện tự nhiên của người Việt (đơn âm tiết, đếm từ theo khoảng trắng) từ 200 đến 260 từ/phút (`TARGET_WPM_MIN = 200.0` đến `TARGET_WPM_MAX = 260.0`, mở rộng tới 300 WPM cho các trường hợp nói nhanh/tranh luận). Tốc độ WPM mục tiêu được phân bổ nhất quán cho từng nhân vật xuyên suốt cuộc gọi và hệ số `atempo` được tự động tính toán để đảm bảo câu thoại luôn đạt đúng tốc độ WPM quy định mà không bị kéo chậm nhân tạo.
 
@@ -42,7 +42,7 @@ Hệ thống được thiết kế theo 4 trụ cột cốt lõi để đưa ch�
 * **Kiểm duyệt Tỷ lệ Lỗi Từ (WER Threshold $\le 50\%$):** Mỗi lượt thoại sinh ra được Parakeet giải mã ngay lập tức và so sánh với văn bản gốc thông qua `jiwer`. Nếu WER > 50%, hệ thống tự động loại bỏ và kích hoạt sinh lại (re-synthesis retry) để đảm bảo không bị méo tiếng, nuốt từ hay ảo giác.
 * **Đánh giá Chỉ số Acoustic & UTMOS Naturalness:**
   - Đo Tỷ lệ Tín hiệu trên Nhiễu (SNR) thực tế đạt đúng dải mục tiêu 15 - 25 dB.
-  - Tích hợp mô hình **UTMOS** (`models/UTMOS/utmos22_strong.pt`) đánh giá tự động điểm số độ tự nhiên (Mean Opinion Score 1.0 - 5.0) của từng lượt thoại và ghi đầy đủ vào `metadata.json`.
+  - Tích hợp mô hình **UTMOS** (`tarepan/SpeechMOS:v1.2.0` — `utmos22_strong` qua `torch.hub`) đánh giá tự động điểm số độ tự nhiên (Mean Opinion Score 1.0 - 5.0) của từng lượt thoại và ghi đầy đủ vào `metadata.json`.
 
 ---
 
@@ -129,11 +129,31 @@ docker compose up -d --wait
 
 > Cấu hình biến môi trường mẫu xem tại [`.env.example`](./.env.example) (`HF_TOKEN`, `DATABASE_URL`, `TEST_DATABASE_URL`, cổng mặc định `127.0.0.1:55432`).
 
+### 3. Tải & Chuẩn Bị Model Weights (Bắt Buộc Trước Khi Chạy Speech / ASR)
+Thư mục `models/` nằm trong `.gitignore` nên khi clone repo sẽ **không có sẵn weights**. Ngoài **VieNeu-TTS** và **UTMOS** (`torch.hub`) tự tải ở lần chạy đầu, các model còn lại đều đọc local nên **cần tải trước**:
+
+```powershell
+# 1. Tải Parakeet-CTC 0.6B (dùng cho main.py & evaluate_asr.py), Whisper Large v3 Turbo và PhoWhisper Large
+python src/download_models.py
+
+# 2. Tải mHuBERT-147 về models/mHuBERT-147 (bắt buộc cho main.py nếu không tắt --no-mhubert)
+python -c "from huggingface_hub import snapshot_download; snapshot_download('utter-project/mHuBERT-147', local_dir='models/mHuBERT-147')"
+
+# 3. Pre-cache BamiBERT vào Hugging Face cache (bắt buộc cho src/evaluate_asr.py và src/test_pipeline.py)
+python -c "from huggingface_hub import snapshot_download; snapshot_download('Qualcomm-AI-Research/BamiBERT')"
+```
+
+> **Lưu ý:**
+> - Nếu chỉ chạy **Thành phần 1 (`main.py`)** và muốn bỏ qua bước tải model local để test nhanh TTS, có thể truyền thêm `--no-asr-qc --no-mhubert`.
+> - Nếu chạy **Thành phần 3, 4, 5** (RAG, MCP tools, Memory, Harness) thì **không cần** tải các model Speech/ASR trên.
+
 ---
 
 ## 🛠 Hướng Dẫn Chạy Đầy Đủ Cho Từng Thành Phần Con
 
 ### Thành phần 1: Sinh Synthetic Audio In-the-Wild (`main.py`)
+
+> **Model cần có:** `models/parakeet-ctc-0.6b-Vietnamese/parakeet-ctc-0.6b-vi.nemo` (nếu bật ASR QC) và `models/mHuBERT-147/` (nếu bật mHuBERT) từ **Bước 3 ở trên**; **VieNeu-TTS** và **UTMOS** tự tải ở lần chạy đầu. Nếu chạy nhanh không cần 2 model local này, thêm `--no-asr-qc --no-mhubert`.
 
 Kiểm tra danh sách giọng cloning & nhiễu nền:
 ```powershell
