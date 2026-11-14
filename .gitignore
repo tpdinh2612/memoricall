@@ -1,10 +1,20 @@
+# Virtual environment & caches
 .venv/
 .uv-cache/
 __pycache__/
+*.pyc
 .pytest_cache/
 .ruff_cache/
+.cache/
+
+# Environment files
 .env
-*.pyc
+.env.*
+!.env.example
+
+# Runtime logs and reports
+logs/
+results/
 reports/*.xml
 reports/*local*.json
 reports/*.json
@@ -13,10 +23,9 @@ pytest-cache-files-*/
 .pytest-r0-*/
 .pytest-mem003-sanity-*/
 
-# Rules from ASR evaluation branch
+# Heavy models and artifacts
 models/
 reports/rag/
 .cache/rag/
 **/*.parquet
 **/*.tar.gz
-__pycache__/

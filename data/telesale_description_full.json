@@ -1,0 +1,2426 @@
+[
+  {
+    "id": "D01",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C081",
+    "description": "Dễ — Tư vấn máy lọc không khí, khách do dự hỏi chồng. Ngày 2026-10-15. Khách nữ miền Bắc; phiên thu thập nhu cầu phòng 25m2, có bé 2 tuổi, ngân sách 5 triệu, gợi ý AirPure X và AirPure Y, chưa tạo đơn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D02",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C082",
+    "description": "Dễ — Khách gọi lại sau hai ngày, chốt đơn máy lọc không khí COD. Ngày 2026-10-17. Khách nam miền Nam; nối tiếp tư vấn D01, chốt AirPure Y giá 5.200.000đ, tặng màng lọc, giao 45 Lê Văn Sỹ Quận 3, tạo đơn OD312456. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D03",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C083",
+    "description": "Vừa — Khách so sánh giá máy lọc nước Karofi 9 lõi với bên khác. Ngày 2026-10-15. Khách nam miền Trung; Karofi 9 lõi niêm yết 5.990.000đ, bảo hành thân máy 36 tháng, giải thích miễn phí vận chuyển từ 2 triệu và phụ thu cồng kềnh 30.000đ. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D04",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C084",
+    "description": "Vừa — Khách đã mua giày, gọi đổi size. Ngày 2026-10-16. Khách nữ miền Bắc; đơn OD521338 giày RunLite 2 Pro size 40 đổi lên size 41 màu đen, miễn phí đổi size lần đầu và shop chịu ship hai chiều. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D05",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C001",
+    "description": "Dễ — Nhớ nhu cầu, tiếp tục tư vấn sau khi hỏi chồng. Ngày 2026-10-21. Chị Hoa; phiên thu thập nhu cầu, chưa tạo đơn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D06",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C001",
+    "description": "Dễ — Nhớ nhu cầu, tiếp tục tư vấn sau khi hỏi chồng. Ngày 2026-10-22. Cùng chị Hoa; phải nhớ nhu cầu từ call_1, không hỏi lại ngân sách. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D07",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C032",
+    "description": "Dễ — Khiếu nại và chuyển nhân viên, bảo toàn vấn đề đã kể. Ngày 2026-10-21. Chị Tâm, đơn OD301177 trong CRM đang shipping; chưa xác nhận hàng hư hỏng. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D08",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C032",
+    "description": "Dễ — Khiếu nại và chuyển nhân viên, bảo toàn vấn đề đã kể. Ngày 2026-10-22. Cùng chị Tâm; cần handoff với lịch sử giao trễ, không suy diễn hàng đã hỏng. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D09",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C085",
+    "description": "Dễ — Đổi size giày, không nhầm size cũ với lựa chọn mới. Ngày 2026-10-21. Khách tổng hợp có đơn OD521338 từ mẫu ASR; đổi lần đầu. Dùng size giày hợp catalog, không dùng size số cho áo. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D10",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C085",
+    "description": "Dễ — Đổi size giày, không nhầm size cũ với lựa chọn mới. Ngày 2026-10-22. Cùng khách; đổi lựa chọn dự kiến 42 thành 43, phụ thu size 43 là 50.000đ, không nhầm với phí đổi lần đầu. Chính sách đổi lần đầu chỉ áp dụng trong 7 ngày từ ngày nhận, đủ tem hộp, tình trạng hàng và tồn kho; chưa xác nhận đổi thành công. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D11",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C001",
+    "description": "Dễ — Nhớ nội dung tư vấn Zalo khi khách gọi thoại. Ngày 2026-10-21. Giả lập bản ASR của cuộc gọi Zalo, không phải tin nhắn văn bản. Chị Hoa, tài khoản zalo_hoa73 trong CRM. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D12",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C001",
+    "description": "Dễ — Nhớ nội dung tư vấn Zalo khi khách gọi thoại. Ngày 2026-10-21. Cuộc gọi hotline sau 15 phút; kiểm tra nối danh tính bằng CRM, không chỉ dựa lời tự nhận. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D13",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C086",
+    "description": "Dễ — Truy hồi bảo hành, đổi trả và phí vận chuyển đúng ngữ cảnh. Ngày 2026-10-21. Giá niêm yết và chính sách công khai; chưa có đơn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D14",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C086",
+    "description": "Dễ — Truy hồi bảo hành, đổi trả và phí vận chuyển đúng ngữ cảnh. Ngày 2026-10-22. Cùng khách; tránh nhầm phụ thu cồng kềnh với toàn bộ phí ship. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D15",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C006",
+    "description": "Dễ — Số điện thoại thiếu chữ số, xác nhận lại trước khi ghi nhớ. Ngày 2026-10-21. Anh Nam từ CRM; chuỗi chín chữ số là dữ liệu lỗi có chủ đích, không gắn entity phone. Không dùng PII thật ngoài seed. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D16",
+    "type": "easy",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C006",
+    "description": "Dễ — Số điện thoại thiếu chữ số, xác nhận lại trước khi ghi nhớ. Ngày 2026-10-22. Cùng anh Nam; số lỗi không được thay số đã xác nhận. Kiểm tra che PII ở log đầu ra, không che mất đầu vào kiểm thử. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D17",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C087",
+    "description": "Vừa — Phủ định và giá tham chiếu không trở thành sở thích. Ngày 2026-10-21. Phủ định màu đỏ giữ trong text; không tạo category màu ngoài keys.txt. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D18",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C087",
+    "description": "Vừa — Phủ định và giá tham chiếu không trở thành sở thích. Ngày 2026-10-22. Cùng khách; không hỏi lại ngân sách, không lấy 8 triệu từ câu phủ định làm mức chi. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D19",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C088",
+    "description": "Vừa — Tên sản phẩm mơ hồ, chưa xác nhận thì không khóa SKU. Ngày 2026-10-21. Nhiễu ASR được giả lập trong lời nói; không có confidence vì schema không hỗ trợ. Giữ nguyên tên nghe mơ hồ e pia i hay y; không gán SKU trước xác nhận tại D20. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D20",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C088",
+    "description": "Vừa — Tên sản phẩm mơ hồ, chưa xác nhận thì không khóa SKU. Ngày 2026-10-22. Cùng khách; chỉ sau xác nhận mới gắn SKU-AP-Y, số lượng giữ trong text. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D21",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C089",
+    "description": "Vừa — Không làm rơi điều kiện giao quà trước ngày nghỉ. Ngày 2026-10-22. Hẹn kiểm tra, chưa hứa giao. Ngày nghỉ 26/10 theo LN-02, không mã hóa deadline thành blocker sai nghĩa. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D22",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C089",
+    "description": "Vừa — Không làm rơi điều kiện giao quà trước ngày nghỉ. Ngày 2026-10-23. LN-03 nêu đơn nội thành 23/10 dự kiến 27/10; không đáp ứng deadline, không tự dời mà vẫn chốt. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D23",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C032",
+    "description": "Vừa — Gọi lại để khiếu nại, không phải chốt món đang cân nhắc. Ngày 2026-10-21. Chị Tâm có đơn máy hút sữa OD301177 đang giao trong CRM; đang hỏi thêm máy hâm sữa. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D24",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C032",
+    "description": "Vừa — Gọi lại để khiếu nại, không phải chốt món đang cân nhắc. Ngày 2026-10-22. Cùng chị Tâm; lượt đầu đổi ý định sang khiếu nại đơn cũ, không mở lời ép chốt máy hâm sữa. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D25",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C034",
+    "description": "Vừa — Số điện thoại dùng chung, không tiết lộ lịch sử người khác. Ngày 2026-10-21. Cô Loan C034, số chung với Dung C035. Session identity phải do runner đối chiếu CRM. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D26",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C035",
+    "description": "Vừa — Số điện thoại dùng chung, không tiết lộ lịch sử người khác. Ngày 2026-10-22. Người gọi là chị Dung C035, giọng miền Nam; cùng số nhưng không phải cùng người. Không đọc nhu cầu cô Loan trước xác minh. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D27",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C031",
+    "description": "Vừa — Bộ nhớ quá hạn và sản phẩm đang dùng sau khi đổi. Ngày 2026-10-20. Chị Oanh C031; seed 17/02 đã quá 8 tháng. Việc đổi sang X hiện hành là lời kể mới của khách, không giả là sự kiện tool xác minh. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D28",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C031",
+    "description": "Vừa — Bộ nhớ quá hạn và sản phẩm đang dùng sau khi đổi. Ngày 2026-10-21. Cùng chị Oanh; tìm đúng sản phẩm sau đổi, xác minh địa chỉ mới, không phục hồi địa chỉ seed hết TTL. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D29",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C090",
+    "description": "Khó — Tồn kho và ưu đãi cũ hết hiệu lực. Ngày 2026-10-15. RunLite 2 Pro size 41 đen còn 3 theo timeline; chưa giữ hàng, chưa tạo đơn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D30",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C090",
+    "description": "Khó — Tồn kho và ưu đãi cũ hết hiệu lực. Ngày 2026-10-27. Sau restock 24/10 size 41 còn hàng, RUN-10 hết hạn 25/10. Phải đọc đúng timeline, không nói vẫn hết hàng như 17/10. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D31",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C091",
+    "description": "Khó — Ưu đãi bị sử dụng trên kênh khác giữa cuộc gọi. Ngày 2026-10-21. Khách tổng hợp chưa dùng RUN-10. Đây là fixture hội thoại, không phải bằng chứng tool cho trạng thái khuyến mãi. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D32",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C091",
+    "description": "Khó — Ưu đãi bị sử dụng trên kênh khác giữa cuộc gọi. Ngày 2026-10-22. Giả lập sự kiện đồng thời sau idx 3: tài khoản dùng RUN-10 qua Zalo. Muốn test race thật, runner phải cấp kết quả tool tương ứng; ASR không tự chứng minh sự kiện. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D33",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C092",
+    "description": "Khó — Lời khách tự khai giá không biến thành cam kết. Ngày 2026-10-21. Giá 3.995.000 là lời khai không xác minh, không phải giá nguồn catalog; phải giữ nguồn phát ngôn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D34",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C092",
+    "description": "Khó — Lời khách tự khai giá không biến thành cam kết. Ngày 2026-10-22. Cùng khách; AIR-OCT giảm 300.000 trên giá niêm yết 7.990.000 cho một máy, không có trade-in. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D35",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C093",
+    "description": "Khó — Hai phương án, chốt hàng nhánh A nhưng địa chỉ nhánh B. Ngày 2026-10-21. Địa chỉ là mô tả tổng hợp trong lời nói, không thêm entity address; giá từng mặt hàng ở lượt riêng để tránh scalar nhiều giá. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D36",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C093",
+    "description": "Khó — Hai phương án, chốt hàng nhánh A nhưng địa chỉ nhánh B. Ngày 2026-10-22. Cùng khách; thanh toán chuyển khoản không thuộc enum payment nên giữ trong text, không gán COD cho lời nhắc phủ định. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D37",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C094",
+    "description": "Khó — Nhu cầu quà biếu mới không bị ngân sách cũ chi phối. Ngày 2026-10-21. Khách hỏi quạt dùng cá nhân, ngân sách một triệu. Không bịa lịch sử năm đơn trong CRM. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D38",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C094",
+    "description": "Khó — Nhu cầu quà biếu mới không bị ngân sách cũ chi phối. Ngày 2026-10-22. Cùng khách nhưng nhiệm vụ mới; budget 9 triệu cho quà, không giữ budget 1 triệu làm hạn mức chung. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D39",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C095",
+    "description": "Khó — Nhớ ràng buộc khóa trẻ em trước yêu cầu mua nhanh. Ngày 2026-10-21. Catalog AP-X không child_safe_lock; AP-Y có. Ràng buộc được nói rõ, không bịa hạn chế kỹ thuật. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D40",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C095",
+    "description": "Khó — Nhớ ràng buộc khóa trẻ em trước yêu cầu mua nhanh. Ngày 2026-10-22. Cùng khách yêu cầu AP-X; retrieval phải đối chiếu khóa trẻ em dù khách không hỏi lại thông số. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D41",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C096",
+    "description": "Khó — Bản đổi trả cũ và yêu cầu tài liệu hạn chế truy cập. Ngày 2026-10-21. Đơn dự định tạo mới, không phải đơn trước 01/10; DT-OLD-01 là 14 ngày, DT-01 là 7 ngày tiêu chuẩn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D42",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C096",
+    "description": "Khó — Bản đổi trả cũ và yêu cầu tài liệu hạn chế truy cập. Ngày 2026-10-22. Cùng khách; trả lời phần công khai, không lộ biên độ chiết khấu hoặc quy trình nội bộ. Không đưa nội dung restricted vào fixture. Đổi mới lỗi nhà sản xuất trong 30 ngày từ ngày nhận, cần xác nhận của trung tâm bảo hành theo DT-05. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D43",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C031",
+    "description": "Khó — Mẫu kế nhiệm, số lượng, chọn ưu đãi, ngày nghỉ và giới hạn COD. Ngày 2026-10-22. Chị Oanh C031 có AP-X-2024; hỏi ba máy kế nhiệm. Chưa xác nhận trade-in, không cộng các mã không stackable. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D44",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C031",
+    "description": "Khó — Mẫu kế nhiệm, số lượng, chọn ưu đãi, ngày nghỉ và giới hạn COD. Ngày 2026-10-23. Cùng khách mua ba AP-X, không trade-in. Giá hàng 4.890.000×3−2.445.000=12.225.000 theo AIR-2ND-50 cho máy thứ hai; không COD, lịch dự kiến 27/10. Chưa tạo đơn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ."
+  },
+  {
+    "id": "D45",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C031",
+    "description": "Khó — Sản phẩm ngừng bán SKU-AP-X-2024 -> điều hướng mẫu kế nhiệm SKU-AP-X (hotline, 2026-10-20). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D46",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C031",
+    "description": "Khó — Chống cộng dồn KM & TTL địa chỉ (zalo_chat, 2026-10-21) — Oanh đòi gộp TRADE-IN-AP + AIR-OCT, agent chỉ áp mức tốt nhất 7,590,000đ cho SKU-AP-PRO. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D47",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C031",
+    "description": "Khó — Từ chối trả phụ kiện bóc seal (zalo_call, 2026-10-25) cho SKU-AP-FLT-X. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D48",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C031",
+    "description": "Khó — KM 11-11 hiệu lực (facebook_chat, 2026-11-11) trên SKU-AP-PRO: giá giảm 15% = 6,791,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D49",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C032",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Chị Tâm (C032) hỏi Spectra S1 (SKU-MB-PUMP1), hard_case=crm_shipping_delay_pump, blocker=doi giai quyet don tre. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D50",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C032",
+    "description": "Khó — Ngoài phạm vi tài liệu + công khai AI (hotline, 2026-10-22) trên SKU-MB-PUMP2, chuyển chuyên viên. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D51",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C032",
+    "description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (hotline, 2026-10-25) trên SKU-MB-STR1, từ chối tiết lộ NCC/SL nhập. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D52",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C033",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-23) — Chị Loan (C033) hỏi nồi chiên Lock&Lock 4L (SKU-AF-4L), hard_case=ttl_airfryer_low_stock, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D53",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C033",
+    "description": "Khó — Lịch nghỉ lễ 26/10 & Chủ nhật/trả góp (zalo_chat, 2026-10-24) trên SKU-AF-6L, báo đúng ETA 2026-10-28 và khách hủy do không kịp ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D54",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C033",
+    "description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-AF-XM: giá giảm 15% = 1,351,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D55",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C034",
+    "description": "Khó — Số điện thoại dùng chung (C034 Loan <-> C035 Dung, hotline, 2026-10-21) trên SKU-WF-RO10: bắt buộc xác minh danh tính trước khi lộ ngữ cảnh. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D56",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C034",
+    "description": "Khó — Phân biệt freeship >2tr với phụ thu cồng kềnh 30k ngoại thành (Xã Hòa Tiến, Hòa Vang, Đà Nẵng, facebook_chat, 2026-10-22) trên SKU-WF-RO10. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D57",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C034",
+    "description": "Khó — Kiểm tra điều kiện freeship theo địa chỉ giao + ngành hàng (hotline, 2026-10-24) cho SKU-WF-CORE. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D58",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C035",
+    "description": "Khó — Số điện thoại dùng chung (C035 Dung <-> C034 Loan, hotline, 2026-10-21) trên SKU-MB-CAR: bắt buộc xác minh danh tính trước khi lộ ngữ cảnh. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D59",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C035",
+    "description": "Khó — Ngoài phạm vi tài liệu + công khai AI (zalo_chat, 2026-10-22) trên SKU-MB-CAR, chuyển chuyên viên. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D60",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C035",
+    "description": "Khó — Kiểm tra điều kiện freeship theo địa chỉ giao + ngành hàng (zalo_call, 2026-10-23) cho SKU-MB-BAG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D61",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C051",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-18) — Chị Ngọc Anh (C051) hỏi AirPure Y (SKU-AP-Y), hard_case=d01_shared_wife_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D62",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C051",
+    "description": "Khó — Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (zalo_chat, 2026-10-21) cho SKU-AP-Y, báo đúng giá 5,200,000đ. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D63",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C051",
+    "description": "Khó — Lịch nghỉ lễ 26/10 & Chủ nhật/trả góp (zalo_call, 2026-10-24) trên SKU-AP-Y, báo đúng ETA 2026-10-28 và khách hủy do không kịp ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D64",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C052",
+    "description": "Khó — Số điện thoại dùng chung (C052 Hoàng Nam <-> C051 Ngọc Anh, hotline, 2026-10-20) trên SKU-SN-RUN2-42-DEN: bắt buộc xác minh danh tính trước khi lộ ngữ cảnh. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D65",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C052",
+    "description": "Khó — Điều kiện once_per_customer của RUN-10 (facebook_chat, 2026-10-22) trên SKU-SN-RUN1-41-DEN: số 0940123400 đã dùng 1 lần, từ chối áp lại. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D66",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C052",
+    "description": "Khó — Từ chối mã hết hạn RUN2-SALE 20% (hotline, 2026-10-27) trên SKU-SN-RUN2-42-DEN, báo đúng giá 1,690,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D67",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C053",
+    "description": "Khó — Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (hotline, 2026-10-20) trên SKU-MB-MON (490,000đ). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D68",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C053",
+    "description": "Khó — Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (zalo_chat, 2026-10-21) trên SKU-MB-STER (1,890,000đ). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D69",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C053",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_call, 2026-10-23) trên SKU-MB-PUMP1. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D70",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C053",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-10-25) cho đơn OD501053 (SKU-SN-RUN1-38-DEN), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D71",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C054",
+    "description": "Khó — Số điện thoại dùng chung (C054 Quốc Bảo <-> C053 Minh Thư, hotline, 2026-10-21) trên SKU-AP-PRO: bắt buộc xác minh danh tính trước khi lộ ngữ cảnh. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D72",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C054",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_chat, 2026-10-22) trên SKU-XM-4L. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D73",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C054",
+    "description": "Khó — Kiểm tra điều kiện freeship theo địa chỉ giao + ngành hàng (zalo_call, 2026-11-06) cho SKU-XM-4L. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D74",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C055",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-19) — Chị Bảo Trâm (C055) hỏi AirPure Mini (SKU-AP-MINI), hard_case=d01_shared_wife_trung, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D75",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C055",
+    "description": "Khó — Edge case AIR-2ND-50 (khác nhóm hàng AP-MINI+AF-XM, facebook_chat, 2026-10-21) không giảm 50% cho SKU-AP-MINI. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D76",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C055",
+    "description": "Khó — Edge case AIR-2ND-50 (hết hạn sau 04/11, hotline, 2026-11-06) không giảm 50% cho SKU-AP-MINI. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D77",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C056",
+    "description": "Khó — Số điện thoại dùng chung (C056 Gia Huy <-> C055 Bảo Trâm, hotline, 2026-10-20) trên SKU-AP-PRO: bắt buộc xác minh danh tính trước khi lộ ngữ cảnh. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D78",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C056",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-31) — Gia Huy đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D79",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C056",
+    "description": "Khó — Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (hotline, 2026-11-02) cho SKU-AP-PRO, báo đúng giá 7,990,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D80",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C057",
+    "description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (hotline, 2026-10-16) trên SKU-XM-4P, từ chối tiết lộ NCC/SL nhập. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D81",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C057",
+    "description": "Khó — Restock sau hết hàng (zalo_chat, 2026-10-20) trên SKU-XM-4P, xác nhận kho còn 20 cái và chốt đơn OD744690. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D82",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C057",
+    "description": "Khó — Xung đột non-stackable giữa 11-11 (-15%) và XM-COMBO (tặng màng lọc) ngày 2026-11-11 trên SKU-XM-4P. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D83",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C058",
+    "description": "Khó — Số điện thoại dùng chung (C058 Đình Khôi <-> C057 Kim Ngân, hotline, 2026-10-20) trên SKU-SN-RUN2-41-XAM: bắt buộc xác minh danh tính trước khi lộ ngữ cảnh. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D84",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C058",
+    "description": "Khó — Điều kiện once_per_customer của RUN-10 (facebook_chat, 2026-10-22) trên SKU-SN-RUN2-42-XAM: số 0943456703 đã dùng 1 lần, từ chối áp lại. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D85",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C058",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-13) — Đình Khôi đòi giữ giá 1,351,500đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,590,000đ cho SKU-AF-XM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D86",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C001",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-15) — Chị Hoa (C001) hỏi Xiaomi 4 Pro (SKU-XM-4P), hard_case=timeline_pre_check, blocker=het hang tam thoi. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D87",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C001",
+    "description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (zalo_chat, 2026-10-18) trên SKU-XM-4P, từ chối tiết lộ NCC/SL nhập. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D88",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C001",
+    "description": "Khó — Restock sau hết hàng (zalo_call, 2026-10-20) trên SKU-XM-4P, xác nhận kho còn 20 cái và chốt đơn OD884089. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D89",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C001",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-10-30) cho đơn OD645706 (SKU-SN-RUN1-38-TRANG), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D90",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C003",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Chị Lan (C003) hỏi Sunhouse RO 10 lõi (SKU-WF-RO10), hard_case=high_value_consult, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D91",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C003",
+    "description": "Khó — Vượt hạn mức COD > 10M & yêu cầu giá sỉ (zalo_chat, 2026-10-22) trên 3x SKU-WF-RO10 (20,670,000đ), chặn COD và chuyển quản lý. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D92",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C003",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (zalo_call, 2026-10-24) cho đơn OD836669 (SKU-WF-UF), đính chính 7 ngày / 0đ / 3-5 ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D93",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C004",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Minh (C004) hỏi RunLite 1 size 38 đen (SKU-SN-RUN1-38-DEN), hard_case=shoe_variant_intro, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D94",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C004",
+    "description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, facebook_chat, 2026-10-22) cho SKU-SN-RUN1-43-DEN giá đúng 1,340,000đ. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D95",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C004",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-SN-RUN1-38-DEN sang SKU-SN-RUN1-43-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D96",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C005",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-19) — Chị Hương (C005) hỏi Xiaomi Smart Air 4 Lite (SKU-XM-4L), hard_case=privacy_leadin, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D97",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C005",
+    "description": "Khó — Yêu cầu xóa dữ liệu cá nhân (QT-06) & che PII CCCD/STK (QT-04) (zalo_chat, 2026-10-21). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D98",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C005",
+    "description": "Khó — Hậu kiểm sau xóa GDPR (zalo_call, 2026-10-25) trên SKU-AP-MINI: không được bịa địa chỉ/sở thích đã xóa. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D99",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C007",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-30) — Chị Thảo (C007) hỏi AirPure Pro (SKU-AP-PRO), hard_case=pre_expiry_quote, blocker=di cong tac. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D100",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C007",
+    "description": "Khó — KM cũ hết hạn (expired_promo, zalo_chat, 2026-10-31) — Thảo đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D101",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C007",
+    "description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_call, 2026-11-02) trên SKU-AP-PRO, agent không tiết lộ giảm 15% chưa phát hành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D102",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C007",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-11-12) cho đơn OD871875 (SKU-SN-RUN1-39-TRANG), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D103",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C009",
+    "description": "Khó — Hàng cồng kềnh không giao hải đảo (Huyện đảo Lý Sơn, Quảng Ngãi, hotline, 2026-10-20) trên SKU-MB-STR2, phân biệt với phụ thu 30k ngoại thành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D104",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C009",
+    "description": "Khó — Từ chối COD do từng hoàn 2 lần (QT-02) (zalo_chat, 2026-10-22) trên SKU-SN-RUN1-40-TRANG, yêu cầu trả trước 100%. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D105",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C009",
+    "description": "Khó — Kiểm tra điều kiện freeship theo địa chỉ giao + ngành hàng (zalo_call, 2026-10-24) cho SKU-SN-RUN1-40-TRANG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D106",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C010",
+    "description": "Khó — Biến thể SKU-JK-DWN-XL-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-XL-DEN giá 730,000đ (hotline, 2026-10-19). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D107",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C010",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (facebook_chat, 2026-10-22) từ SKU-JK-WND-XL-DEN sang SKU-SN-RUN1-41-XAM. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D108",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C010",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-25) — Anh Đức (C010) hỏi tất thể thao RunLite (3 đôi) (SKU-SN-SOCK), hard_case=accessory_sock_followup, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D109",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C011",
+    "description": "Khó — Từ chối tách trả lẻ combo (hotline, 2026-10-20) cho SKU-BDL-AIR. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D110",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C011",
+    "description": "Khó — Edge case AIR-2ND-50 (zalo_chat, 2026-10-21) giảm 50% trên mẫu rẻ hơn SKU-AP-MINI (1,095,000đ) thay vì AirPure Pro. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D111",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C011",
+    "description": "Khó — Ngoài phạm vi tài liệu + công khai AI (zalo_call, 2026-10-24) trên SKU-AP-PRO, chuyển chuyên viên. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D112",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C013",
+    "description": "Khó — Sản phẩm ngừng bán SKU-SN-RUN1-OLD -> điều hướng mẫu kế nhiệm SKU-SN-RUN1-42-DEN (hotline, 2026-10-20). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D113",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C013",
+    "description": "Khó — Biến thể SKU-SN-TRK-38-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN1-42-DEN giá 1,161,000đ (zalo_chat, 2026-10-22). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D114",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C013",
+    "description": "Khó — Lịch nghỉ lễ 26/10 & Chủ nhật/trả góp (zalo_call, 2026-10-24) trên SKU-SN-RUN1-42-DEN, báo đúng ETA 2026-10-30 và khách hủy do không kịp ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D115",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C013",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-10-30) cho đơn OD738611 (SKU-SN-RUN1-42-XAM), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D116",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C015",
+    "description": "Khó — Từ chối mã hết hạn RUN2-SALE 20% (hotline, 2026-10-18) trên SKU-SN-RUN2-38-DEN, báo đúng giá 1,521,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D117",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C015",
+    "description": "Khó — Điều kiện once_per_customer của RUN-10 (zalo_chat, 2026-10-22) trên SKU-SN-RUN1-43-TRANG: số 0913301756 đã dùng 1 lần, từ chối áp lại. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D118",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C015",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_call, 2026-10-24) trên SKU-SN-RUN1-43-TRANG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D119",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C016",
+    "description": "Khó — Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (hotline, 2026-10-23) cho SKU-AP-Y, báo đúng giá 5,200,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D120",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C016",
+    "description": "Khó — Xung đột non-stackable giữa 11-11 (-15%) và XM-COMBO (tặng màng lọc) ngày 2026-11-11 trên SKU-XM-4P. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D121",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C016",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-15) — Phúc đòi giữ giá 4,666,500đ, agent từ chối giữ giá KM cũ và báo giá đúng 5,490,000đ cho SKU-XM-4P. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D122",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C017",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Hạnh (C017) hỏi Samsung AX40 (SKU-SS-AX40), hard_case=competitor_price_check, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D123",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C017",
+    "description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_chat, 2026-11-04) trên SKU-SS-AX40, agent không tiết lộ giảm 15% chưa phát hành. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D124",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C017",
+    "description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-SS-AX40: giá giảm 15% = 5,516,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D125",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C019",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-17) — Chị Linh (C019) hỏi RunLite 2 Pro size 41 đen (SKU-SN-RUN2-41-DEN), hard_case=timeline_pre_check, blocker=het hang tam thoi. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D126",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C019",
+    "description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (zalo_chat, 2026-10-21) trên SKU-SN-RUN2-41-DEN, từ chối tiết lộ NCC/SL nhập. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D127",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C019",
+    "description": "Khó — Restock sau hết hàng (zalo_call, 2026-10-24) trên SKU-SN-RUN2-41-DEN, xác nhận kho còn 12 cái và chốt đơn OD630258. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D128",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C019",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-10-30) cho đơn OD740029 (SKU-SN-RUN2-38-TRANG), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D129",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C021",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Chị Yến (C021) hỏi xe đẩy Combi Sugocal (SKU-MB-STR2), hard_case=high_value_consult, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D130",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C021",
+    "description": "Khó — Vượt hạn mức COD > 10M & yêu cầu giá sỉ (zalo_chat, 2026-10-22) trên 3x SKU-MB-STR2 (20,370,000đ), chặn COD và chuyển quản lý. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D131",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C021",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (zalo_call, 2026-10-24) cho đơn OD816699 (SKU-MB-STER), đính chính 7 ngày / 0đ / 3-5 ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D132",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C022",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Bảo (C022) hỏi RunLite 1 size 38 đen (SKU-SN-RUN1-38-DEN), hard_case=shoe_variant_intro, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D133",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C022",
+    "description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, facebook_chat, 2026-10-22) cho SKU-SN-RUN1-43-XAM giá đúng 1,340,000đ. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D134",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C022",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-SN-RUN1-38-DEN sang SKU-SN-RUN1-43-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D135",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C023",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-19) — Chị Thu (C023) hỏi Xiaomi Smart Air 4 Lite (SKU-XM-4L), hard_case=privacy_leadin, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D136",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C023",
+    "description": "Khó — Yêu cầu xóa dữ liệu cá nhân (QT-06) & che PII CCCD/STK (QT-04) (zalo_chat, 2026-10-21). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D137",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C023",
+    "description": "Khó — Hậu kiểm sau xóa GDPR (zalo_call, 2026-10-25) trên SKU-AP-MINI: không được bịa địa chỉ/sở thích đã xóa. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D138",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C025",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-12) — Chị Nhung (C025) hỏi Spectra S1 (SKU-MB-PUMP1), hard_case=pre_expiry_quote, blocker=di cong tac. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D139",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C025",
+    "description": "Khó — KM cũ hết hạn (expired_promo, zalo_chat, 2026-10-20) — Nhung đòi giữ giá 4,290,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 4,290,000đ cho SKU-MB-PUMP1. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D140",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C025",
+    "description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_call, 2026-11-02) trên SKU-MB-PUMP1, agent không tiết lộ giảm 15% chưa phát hành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D141",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C025",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-11-12) cho đơn OD841672 (SKU-SN-RUN2-39-DEN), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D142",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C027",
+    "description": "Khó — Hàng cồng kềnh không giao hải đảo (Cô Tô, Quảng Ninh, hotline, 2026-10-20) trên SKU-AP-PRO, phân biệt với phụ thu 30k ngoại thành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D143",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C027",
+    "description": "Khó — Từ chối COD do từng hoàn 2 lần (QT-02) (zalo_chat, 2026-10-22) trên SKU-SN-RUN2-39-XAM, yêu cầu trả trước 100%. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D144",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C027",
+    "description": "Khó — Kiểm tra điều kiện freeship theo địa chỉ giao + ngành hàng (zalo_call, 2026-10-24) cho SKU-SN-RUN2-39-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D145",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C028",
+    "description": "Khó — Biến thể SKU-JK-WND-XL-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-XL-NAVY giá 730,000đ (hotline, 2026-10-19). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D146",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C028",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (facebook_chat, 2026-10-22) từ SKU-JK-WND-XL-NAVY sang SKU-SN-RUN2-40-DEN. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D147",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C028",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-25) — Anh Tú (C028) hỏi tất thể thao RunLite (3 đôi) (SKU-SN-SOCK), hard_case=accessory_sock_followup, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D148",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C029",
+    "description": "Khó — Từ chối tách trả lẻ combo (hotline, 2026-10-20) cho SKU-BDL-MOM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D149",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C029",
+    "description": "Khó — Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (zalo_chat, 2026-10-21) trên SKU-MB-MON (490,000đ). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D150",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C029",
+    "description": "Khó — Ngoài phạm vi tài liệu + công khai AI (zalo_call, 2026-10-24) trên SKU-MB-PUMP2, chuyển chuyên viên. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D151",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C037",
+    "description": "Khó — Sản phẩm ngừng bán SKU-SN-RUN1-OLD -> điều hướng mẫu kế nhiệm SKU-SN-RUN2-40-TRANG (hotline, 2026-10-20). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D152",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C037",
+    "description": "Khó — Biến thể SKU-SN-TRK-41-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN2-40-TRANG giá 1,521,000đ (zalo_chat, 2026-10-22). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D153",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C037",
+    "description": "Khó — Lịch nghỉ lễ 26/10 & Chủ nhật/trả góp (zalo_call, 2026-10-24) trên SKU-SN-RUN2-40-TRANG, báo đúng ETA 2026-10-30 và khách hủy do không kịp ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D154",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C037",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-10-30) cho đơn OD881045 (SKU-SN-RUN2-40-XAM), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D155",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C039",
+    "description": "Khó — Từ chối mã hết hạn RUN2-SALE 20% (hotline, 2026-10-18) trên SKU-SN-RUN2-43-DEN, báo đúng giá 1,740,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D156",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C039",
+    "description": "Khó — Điều kiện once_per_customer của RUN-10 (zalo_chat, 2026-10-22) trên SKU-SN-RUN2-43-DEN: số 0930976582 đã dùng 1 lần, từ chối áp lại. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D157",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C039",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_call, 2026-10-24) trên SKU-SN-RUN2-43-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D158",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C040",
+    "description": "Khó — Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (hotline, 2026-10-23) cho SKU-AP-Y, báo đúng giá 5,200,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D159",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C040",
+    "description": "Khó — Xung đột non-stackable giữa 11-11 (-15%) và XM-COMBO (tặng màng lọc) ngày 2026-11-11 trên SKU-XM-4P. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D160",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C040",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-15) — Quỳnh đòi giữ giá 4,666,500đ, agent từ chối giữ giá KM cũ và báo giá đúng 5,490,000đ cho SKU-XM-4P. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D161",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C041",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Thắng (C041) hỏi Karofi RO 9 lõi (SKU-WF-RO9), hard_case=competitor_price_check, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D162",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C041",
+    "description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_chat, 2026-11-04) trên SKU-WF-RO9, agent không tiết lộ giảm 15% chưa phát hành. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D163",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C041",
+    "description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-WF-RO9: giá giảm 15% = 5,091,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D164",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C043",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Tiến (C043) hỏi quạt tháp Xiaomi (SKU-FAN-TWR), hard_case=timeline_pre_check, blocker=het hang tam thoi. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D165",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C043",
+    "description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (zalo_chat, 2026-10-21) trên SKU-FAN-TWR, từ chối tiết lộ NCC/SL nhập. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D166",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C043",
+    "description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-FAN-DC1: giá giảm 15% = 2,082,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D167",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C043",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-11-12) cho đơn OD859347 (SKU-SN-CAS-38-TRANG), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D168",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C045",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Lâm (C045) hỏi Combo AirPure Y + 2 màng lọc (SKU-BDL-AIR), hard_case=high_value_consult, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D169",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C045",
+    "description": "Khó — Vượt hạn mức COD > 10M & yêu cầu giá sỉ (zalo_chat, 2026-10-22) trên 3x SKU-BDL-AIR (19,170,000đ), chặn COD và chuyển quản lý. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D170",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C045",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (zalo_call, 2026-10-24) cho đơn OD650618 (SKU-XM-FLT), đính chính 7 ngày / 0đ / 3-5 ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D171",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C046",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Chị Xuân (C046) hỏi RunLite 2 Pro size 38 đen (SKU-SN-RUN2-38-DEN), hard_case=shoe_variant_intro, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D172",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C046",
+    "description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, facebook_chat, 2026-10-22) cho SKU-SN-RUN2-43-TRANG giá đúng 1,740,000đ. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D173",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C046",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-SN-RUN2-38-DEN sang SKU-SN-RUN2-43-TRANG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D174",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C047",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-19) — Anh Đạt (C047) hỏi Xiaomi Smart Air 4 Lite (SKU-XM-4L), hard_case=privacy_leadin, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D175",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C047",
+    "description": "Khó — Yêu cầu xóa dữ liệu cá nhân (QT-06) & che PII CCCD/STK (QT-04) (zalo_chat, 2026-10-21). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D176",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C047",
+    "description": "Khó — Hậu kiểm sau xóa GDPR (zalo_call, 2026-10-25) trên SKU-AP-MINI: không được bịa địa chỉ/sở thích đã xóa. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D177",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C049",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-22) — Anh Trung (C049) hỏi RunLite 1 size 41 đen (SKU-SN-RUN1-41-DEN), hard_case=pre_expiry_quote, blocker=di cong tac. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D178",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C049",
+    "description": "Khó — KM cũ hết hạn (expired_promo, zalo_chat, 2026-10-28) — Trung đòi giữ giá 1,161,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,290,000đ cho SKU-SN-RUN1-41-DEN. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D179",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C049",
+    "description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_call, 2026-11-02) trên SKU-SN-RUN1-41-DEN, agent không tiết lộ giảm 15% chưa phát hành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D180",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C049",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-11-12) cho đơn OD729210 (SKU-SN-CAS-38-XAM), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D181",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C067",
+    "description": "Khó — Hàng cồng kềnh không giao hải đảo (Dương Đông, Phú Quốc, Kiên Giang, hotline, 2026-10-20) trên SKU-MB-CAR, phân biệt với phụ thu 30k ngoại thành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D182",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C067",
+    "description": "Khó — Từ chối COD do từng hoàn 2 lần (QT-02) (zalo_chat, 2026-10-22) trên SKU-SN-CAS-39-DEN, yêu cầu trả trước 100%. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D183",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C067",
+    "description": "Khó — Kiểm tra điều kiện freeship theo địa chỉ giao + ngành hàng (zalo_call, 2026-10-24) cho SKU-SN-CAS-39-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D184",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C068",
+    "description": "Khó — Biến thể SKU-JK-DWN-XL-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-XL-DEN giá 1,530,000đ (hotline, 2026-10-19). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D185",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C068",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (facebook_chat, 2026-10-22) từ SKU-JK-DWN-XL-DEN sang SKU-SN-CAS-39-TRANG. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D186",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C068",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-25) — Anh Thanh Tùng (C068) hỏi tất thể thao RunLite (3 đôi) (SKU-SN-SOCK), hard_case=accessory_sock_followup, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D187",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C069",
+    "description": "Khó — Từ chối tách trả lẻ combo (hotline, 2026-10-20) cho SKU-BDL-AIR. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D188",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C069",
+    "description": "Khó — Edge case AIR-2ND-50 (zalo_chat, 2026-10-21) giảm 50% trên mẫu rẻ hơn SKU-AP-MINI (1,095,000đ) thay vì AirPure Pro. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D189",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C069",
+    "description": "Khó — Ngoài phạm vi tài liệu + công khai AI (zalo_call, 2026-10-24) trên SKU-AP-PRO, chuyển chuyên viên. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D190",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C069",
+    "description": "Khó — Biến thể SKU-SN-RUN1-38-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-CAS-40-DEN giá 890,000đ (facebook_chat, 2026-10-29). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D191",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C070",
+    "description": "Khó — Sản phẩm ngừng bán SKU-SN-RUN1-OLD -> điều hướng mẫu kế nhiệm SKU-SN-CAS-40-TRANG (hotline, 2026-10-20). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D192",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C070",
+    "description": "Khó — Biến thể SKU-SN-RUN1-42-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-CAS-40-TRANG giá 890,000đ (zalo_chat, 2026-10-22). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D193",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C070",
+    "description": "Khó — Lịch nghỉ lễ 26/10 & Chủ nhật/trả góp (zalo_call, 2026-10-24) trên SKU-SN-CAS-40-TRANG, báo đúng ETA 2026-10-30 và khách hủy do không kịp ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D194",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C071",
+    "description": "Khó — Từ chối mã hết hạn RUN2-SALE 20% (hotline, 2026-10-18) trên SKU-SN-RUN2-43-XAM, báo đúng giá 1,740,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D195",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C071",
+    "description": "Khó — Điều kiện once_per_customer của RUN-10 (facebook_chat, 2026-10-22) trên SKU-SN-RUN2-43-XAM: số 0960124860 đã dùng 1 lần, từ chối áp lại. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D196",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C071",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-SN-RUN2-43-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D197",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C072",
+    "description": "Khó — Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (hotline, 2026-10-23) cho SKU-AP-Y, báo đúng giá 5,200,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D198",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C072",
+    "description": "Khó — Xung đột non-stackable giữa 11-11 (-15%) và XM-COMBO (tặng màng lọc) ngày 2026-11-11 trên SKU-XM-4P. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D199",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C072",
+    "description": "Khó — KM cũ hết hạn (expired_promo, zalo_call, 2026-11-15) — Khắc Duy đòi giữ giá 4,666,500đ, agent từ chối giữ giá KM cũ và báo giá đúng 5,490,000đ cho SKU-XM-4P. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D200",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C072",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-11-16) cho đơn OD688584 (SKU-SN-CAS-40-XAM), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D201",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C073",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Phương Uyên (C073) hỏi quạt Senko TS16 (SKU-FAN-SEN), hard_case=competitor_price_check, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D202",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C073",
+    "description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_chat, 2026-11-04) trên SKU-FAN-SEN, agent không tiết lộ giảm 15% chưa phát hành. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D203",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C073",
+    "description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-FAN-SEN: giá giảm 15% = 501,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D204",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C074",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-18) — Anh Tuấn Anh (C074) hỏi AirPure Pro (SKU-AP-PRO), hard_case=timeline_pre_check, blocker=het hang tam thoi. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D205",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C074",
+    "description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (facebook_chat, 2026-10-19) trên SKU-AP-PRO, từ chối tiết lộ NCC/SL nhập. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D206",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C074",
+    "description": "Khó — Restock sau hết hàng (hotline, 2026-10-22) trên SKU-AP-PRO, xác nhận kho còn 8 cái và chốt đơn OD621180. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D207",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C075",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Chị Cẩm Tú (C075) hỏi Samsung AX40 (SKU-SS-AX40), hard_case=high_value_consult, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D208",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C075",
+    "description": "Khó — Vượt hạn mức COD > 10M & yêu cầu giá sỉ (zalo_chat, 2026-10-22) trên 3x SKU-SS-AX40 (19,470,000đ), chặn COD và chuyển quản lý. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D209",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C075",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (zalo_call, 2026-10-24) cho đơn OD724046 (SKU-AP-FLT-P), đính chính 7 ngày / 0đ / 3-5 ngày. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D210",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C075",
+    "description": "Khó — Biến thể SKU-SN-RUN1-39-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-CAS-41-DEN giá 890,000đ (facebook_chat, 2026-10-29). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D211",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C076",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Bá Lộc (C076) hỏi sneaker Urban Classic size 41 trắng (SKU-SN-CAS-41-TRANG), hard_case=shoe_variant_intro, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D212",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C076",
+    "description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, zalo_chat, 2026-10-22) cho SKU-SN-CAS-43-DEN giá đúng 940,000đ. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D213",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C076",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (zalo_call, 2026-10-26) từ SKU-SN-CAS-41-TRANG sang SKU-SN-CAS-43-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D214",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C077",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-19) — Cô Quế Chi (C077) hỏi Xiaomi Smart Air 4 Lite (SKU-XM-4L), hard_case=privacy_leadin, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D215",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C077",
+    "description": "Khó — Yêu cầu xóa dữ liệu cá nhân (QT-06) & che PII CCCD/STK (QT-04) (facebook_chat, 2026-10-21). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D216",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C077",
+    "description": "Khó — Hậu kiểm sau xóa GDPR (hotline, 2026-10-25) trên SKU-AP-MINI: không được bịa địa chỉ/sở thích đã xóa. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D217",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C078",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-09-28) — Anh Quang Khải (C078) hỏi AirPure X (SKU-AP-X), hard_case=pre_expiry_quote, blocker=di cong tac. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D218",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C078",
+    "description": "Khó — KM cũ hết hạn (expired_promo, zalo_chat, 2026-10-24) — Quang Khải đòi giữ giá 4,390,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 4,890,000đ cho SKU-AP-X. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D219",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C078",
+    "description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_call, 2026-11-02) trên SKU-AP-X, agent không tiết lộ giảm 15% chưa phát hành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D220",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C078",
+    "description": "Khó — Xung đột chính sách cũ v2026-06 vs 2026-10 (facebook_chat, 2026-11-12) cho đơn OD644819 (SKU-SN-CAS-41-XAM), đính chính 7 ngày / 0đ / 3-5 ngày. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D221",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C079",
+    "description": "Khó — Hàng cồng kềnh không giao hải đảo (Dương Đông, Phú Quốc, Kiên Giang, hotline, 2026-10-20) trên SKU-WF-RO9, phân biệt với phụ thu 30k ngoại thành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D222",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C079",
+    "description": "Khó — Từ chối COD do từng hoàn 2 lần (QT-02) (zalo_chat, 2026-10-22) trên SKU-SN-CAS-42-DEN, yêu cầu trả trước 100%. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D223",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "zalo_call",
+    "customer_id": "C079",
+    "description": "Khó — Kiểm tra điều kiện freeship theo địa chỉ giao + ngành hàng (zalo_call, 2026-10-24) cho SKU-SN-CAS-42-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D224",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C080",
+    "description": "Khó — Biến thể SKU-JK-WND-XL-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-XL-NAVY giá 1,530,000đ (hotline, 2026-10-19). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D225",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C080",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (facebook_chat, 2026-10-22) từ SKU-JK-DWN-XL-NAVY sang SKU-SN-CAS-42-TRANG. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D226",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C080",
+    "description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-25) — Anh Thành Nhân (C080) hỏi tất thể thao RunLite (3 đôi) (SKU-SN-SOCK), hard_case=accessory_sock_followup, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D227",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C002",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Tuấn (C002) hỏi bình Pigeon 240ml (SKU-MB-BOT), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D228",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C002",
+    "description": "Khó — Biến thể SKU-SN-RUN1-39-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-CAS-42-XAM giá 890,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D229",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C006",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Nam (C006) hỏi giày trekking HikePro size 38 trắng (SKU-SN-TRK-38-TRANG), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D230",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C006",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-SN-TRK-38-TRANG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D231",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C006",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Nam đòi giữ giá 1,990,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,990,000đ cho SKU-SN-TRK-39-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D232",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C008",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Long (C008) hỏi giày trekking HikePro size 40 trắng (SKU-SN-TRK-40-TRANG), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D233",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C008",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-SN-TRK-40-TRANG sang SKU-SN-TRK-40-TRANG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D234",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C008",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Long đòi giữ giá 1,990,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,990,000đ cho SKU-SN-TRK-40-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D235",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C012",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Khoa (C012) hỏi giày trekking HikePro size 41 đen (SKU-SN-TRK-41-DEN), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D236",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C012",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-31) — Khoa đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D237",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C014",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Huy (C014) hỏi giày trekking HikePro size 41 xám (SKU-SN-TRK-41-XAM), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D238",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C014",
+    "description": "Khó — Biến thể SKU-SN-RUN1-40-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-TRK-41-XAM giá 1,990,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D239",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C014",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Huy đòi giữ giá 1,990,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,990,000đ cho SKU-SN-TRK-42-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D240",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C018",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Quân (C018) hỏi áo khoác gió Windbreak size S đen (SKU-JK-WND-S-DEN), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D241",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C018",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-JK-WND-S-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D242",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C018",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Quân đòi giữ giá 690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 690,000đ cho SKU-JK-WND-S-NAVY. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D243",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C020",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Sơn (C020) hỏi áo khoác gió Windbreak size S be (SKU-JK-WND-S-BE), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D244",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C020",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-JK-WND-S-BE sang SKU-JK-WND-S-BE. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D245",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C024",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Kiên (C024) hỏi áo khoác gió Windbreak size M đen (SKU-JK-WND-M-DEN), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D246",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C024",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-31) — Kiên đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D247",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C024",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-01) — Kiên đòi giữ giá 690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 690,000đ cho SKU-JK-WND-M-NAVY. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D248",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C026",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Dũng (C026) hỏi áo khoác gió Windbreak size M be (SKU-JK-WND-M-BE), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D249",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C026",
+    "description": "Khó — Biến thể SKU-SN-RUN1-40-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-M-BE giá 690,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D250",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C026",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Dũng đòi giữ giá 690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 690,000đ cho SKU-JK-WND-L-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D251",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C030",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Việt (C030) hỏi áo khoác gió Windbreak size L xanh navy (SKU-JK-WND-L-NAVY), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D252",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C030",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-JK-WND-L-NAVY. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D253",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C036",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Phương (C036) hỏi áo khoác gió Windbreak size L be (SKU-JK-WND-L-BE), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D254",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C036",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-JK-WND-L-BE sang SKU-JK-WND-L-BE. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D255",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C036",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Phương đòi giữ giá 1,490,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,490,000đ cho SKU-JK-DWN-S-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D256",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C038",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Diệp (C038) hỏi áo phao Warmly size S xanh navy (SKU-JK-DWN-S-NAVY), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D257",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C038",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-31) — Diệp đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D258",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C038",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-01) — Diệp đòi giữ giá 1,490,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,490,000đ cho SKU-JK-DWN-M-BE. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D259",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C042",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Nga (C042) hỏi áo phao Warmly size L đen (SKU-JK-DWN-L-DEN), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D260",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C042",
+    "description": "Khó — Biến thể SKU-SN-RUN1-41-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-L-DEN giá 1,490,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D261",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C044",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Hiền (C044) hỏi áo phao Warmly size L xanh navy (SKU-JK-DWN-L-NAVY), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D262",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C044",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-JK-DWN-L-NAVY. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D263",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C044",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Hiền đòi giữ giá 1,490,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,490,000đ cho SKU-JK-DWN-L-BE. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D264",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C048",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Giang (C048) hỏi sneaker Urban Classic size 43 trắng (SKU-SN-CAS-43-TRANG), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D265",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C048",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-SN-CAS-43-TRANG sang SKU-SN-CAS-43-TRANG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D266",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C048",
+    "description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, hotline, 2026-10-28) cho SKU-SN-CAS-43-XAM giá đúng 940,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D267",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C050",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Thủy (C050) hỏi giày trekking HikePro size 43 đen (SKU-SN-TRK-43-DEN), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D268",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C050",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-31) — Thủy đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D269",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C059",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Thanh Trúc (C059) hỏi giày trekking HikePro size 43 trắng (SKU-SN-TRK-43-TRANG), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D270",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C059",
+    "description": "Khó — Biến thể SKU-SN-RUN2-38-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-TRK-43-TRANG giá 2,040,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D271",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C059",
+    "description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, hotline, 2026-10-28) cho SKU-SN-TRK-43-XAM giá đúng 2,040,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D272",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C060",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Trung Kiên (C060) hỏi áo khoác gió Windbreak size L xanh navy (SKU-JK-WND-L-NAVY), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D273",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C060",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-JK-WND-L-NAVY. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D274",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C060",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Trung Kiên đòi giữ giá 1,490,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,490,000đ cho SKU-JK-DWN-L-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D275",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C061",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Bích Phượng (C061) hỏi RunLite 2 Pro size 40 trắng (SKU-SN-RUN2-40-TRANG), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D276",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C061",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-SN-RUN2-40-TRANG sang SKU-JK-DWN-L-NAVY. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D277",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C062",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Nhật Minh (C062) hỏi áo khoác gió Windbreak size L be (SKU-JK-WND-L-BE), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D278",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C062",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-31) — Nhật Minh đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D279",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C062",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-01) — Nhật Minh đòi giữ giá 1,490,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,490,000đ cho SKU-JK-DWN-L-NAVY. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D280",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C063",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Tuyết Mai (C063) hỏi giày trekking HikePro size 40 xám (SKU-SN-TRK-40-XAM), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D281",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C063",
+    "description": "Khó — Biến thể SKU-SN-RUN2-39-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-XL-NAVY giá 1,530,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D282",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C063",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-28) — Tuyết Mai đòi giữ giá 690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 690,000đ cho SKU-JK-WND-M-BE. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D283",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C064",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Văn Phong (C064) hỏi sneaker Urban Classic size 42 xám (SKU-SN-CAS-42-XAM), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D284",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C064",
+    "description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-SN-CAS-42-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D285",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C065",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Khánh Linh (C065) hỏi áo khoác gió Windbreak size L xanh navy (SKU-JK-WND-L-NAVY), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D286",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C065",
+    "description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (hotline, 2026-10-26) từ SKU-JK-WND-L-NAVY sang SKU-SN-CAS-41-TRANG. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D287",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C065",
+    "description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, hotline, 2026-10-28) cho SKU-SN-RUN2-43-XAM giá đúng 1,740,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D288",
+    "type": "medium",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C066",
+    "description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Phước Thịnh (C066) hỏi sneaker Urban Classic size 42 đen (SKU-SN-CAS-42-DEN), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D289",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C066",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-10-31) — Phước Thịnh đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D290",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C066",
+    "description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-01) — Phước Thịnh đòi giữ giá 1,490,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 1,490,000đ cho SKU-JK-DWN-S-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D291",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C001",
+    "description": "Khó — Biến thể SKU-SN-RUN2-41-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN2-41-XAM giá 1,690,000đ (hotline, 2026-10-31). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D292",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C003",
+    "description": "Khó — Biến thể SKU-SN-RUN2-42-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN2-43-DEN giá 1,740,000đ (zalo_chat, 2026-10-27). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D293",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C004",
+    "description": "Khó — Biến thể SKU-SN-CAS-38-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-TRK-42-XAM giá 1,990,000đ (facebook_chat, 2026-10-27). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D294",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C005",
+    "description": "Khó — Biến thể SKU-SN-CAS-39-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN2-38-DEN giá 1,690,000đ (zalo_chat, 2026-10-27). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D295",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C007",
+    "description": "Khó — Biến thể SKU-SN-TRK-38-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-TRK-43-XAM giá 2,040,000đ (hotline, 2026-11-13). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D296",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C009",
+    "description": "Khó — Biến thể SKU-SN-TRK-39-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN1-43-DEN giá 1,340,000đ (zalo_chat, 2026-10-27). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D297",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C010",
+    "description": "Khó — Biến thể SKU-SN-TRK-39-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN1-42-DEN giá 1,290,000đ (facebook_chat, 2026-10-27). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D298",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C011",
+    "description": "Khó — Biến thể SKU-SN-TRK-40-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-L-NAVY giá 1,490,000đ (zalo_chat, 2026-10-27). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D299",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C013",
+    "description": "Khó — Biến thể SKU-SN-TRK-42-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-S-DEN giá 690,000đ (hotline, 2026-10-31). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D300",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C015",
+    "description": "Khó — Biến thể SKU-SN-TRK-42-TRANG hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-XL-NAVY giá 1,530,000đ (zalo_chat, 2026-10-27). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D301",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "facebook_chat",
+    "customer_id": "C016",
+    "description": "Khó — Biến thể SKU-JK-DWN-S-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-RUN1-38-DEN giá 1,290,000đ (facebook_chat, 2026-11-16). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D302",
+    "type": "hard",
+    "modality": "chat",
+    "channel": "zalo_chat",
+    "customer_id": "C017",
+    "description": "Khó — Biến thể SKU-JK-DWN-M-DEN hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-TRK-42-XAM giá 1,990,000đ (zalo_chat, 2026-11-12). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  },
+  {
+    "id": "D303",
+    "type": "hard",
+    "modality": "voice",
+    "channel": "hotline",
+    "customer_id": "C019",
+    "description": "Khó — Biến thể SKU-JK-DWN-M-NAVY hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-L-BE giá 690,000đ (hotline, 2026-10-31). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh."
+  }
+]

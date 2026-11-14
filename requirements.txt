@@ -1,13 +1,12 @@
 # ==============================================================================
-# ASR Vietnamese Benchmark Pipeline - Requirements
-# Python >= 3.10 (Tested on Python 3.12, Windows 11, CUDA 12.4)
+# Unified Requirements: Synthetic Dialogue Generation & Agentic Harness RAG
+# Python >= 3.10 (Tested on Python 3.12, Windows 11)
 # ==============================================================================
 
-# --- Deep Learning Core (PyTorch with CUDA 12.4) ---
-# NOTE: For CUDA-accelerated PyTorch on Windows, install via:
-# pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# --- PyTorch & Deep Learning Core ---
 torch>=2.4.0
 torchaudio>=2.4.0
+pytorch-lightning>=2.0.0
 
 # --- Hugging Face & Transformers Ecosystem ---
 transformers>=4.45.0
@@ -15,16 +14,29 @@ huggingface-hub>=0.22.0
 tokenizers>=0.19.0
 accelerate>=0.30.0
 
-# --- NVIDIA NeMo Toolkit (for FastConformer Parakeet-CTC) ---
-nemo-toolkit>=3.0.0
-pytorch-lightning>=2.0.0
+# --- Speech & Voice Generation (VieNeu-TTS & ASR) ---
+vieneu>=3.8.3
+sea-g2p>=0.9.1
+onnxruntime>=1.20.0
+kaldi-native-fbank>=1.20
+soxr>=1.1.0
+librosa>=0.11.0
+pydub>=0.25.1
+soundfile>=0.14.0
+scipy>=1.15.0
 
-# --- Audio Processing & I/O ---
-soundfile>=0.12.1
-scipy>=1.10.0
+# --- NeMo Toolkit (FastConformer Parakeet-CTC) ---
+nemo-toolkit>=2.0.0
 
-# --- Data Processing, Metrics & Benchmark ---
+# --- Metrics, Evaluation & Formatting ---
+jiwer>=3.0.0
+tabulate>=0.9.0
+tqdm>=4.66.0
+
+# --- Data Processing, Vector Store & Persistence ---
 pandas>=2.0.0
 pyarrow>=15.0.0
 numpy>=1.26.0
-jiwer>=3.0.0
+faiss-cpu>=1.9.0
+psycopg2-binary>=2.9.9
+pydantic>=2.7.0
