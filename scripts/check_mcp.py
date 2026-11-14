@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-async def inspect_server(module: str, tool: str, arguments: dict) -> dict:
+async def inspect_server(module: str, tool: str, arguments: dict,
+                         required: tuple[str, ...] = ()) -> dict:
     from mcp import Client, StdioServerParameters
     from mcp.client.stdio import stdio_client
 
@@ -20,9 +21,16 @@ async def inspect_server(module: str, tool: str, arguments: dict) -> dict:
     async with Client(stdio_client(params)) as client:
         listed = await asyncio.wait_for(client.list_tools(), timeout=10)
         names = [entry.name for entry in listed.tools]
-        if tool not in names:
-            raise RuntimeError(f"{module}: missing {tool}")
+        if any(name not in names for name in (tool, *required)):
+            raise RuntimeError(f"{module}: required tool missing")
         result = await asyncio.wait_for(client.call_tool(tool, arguments), timeout=10)
+        if "memory_write_event" in required:
+            # A malformed event must be rejected by the contract before any DB call.
+            invalid = await asyncio.wait_for(
+                client.call_tool("memory_write_event", {"event": {}}), timeout=10,
+            )
+            if invalid.is_error:
+                raise RuntimeError("memory_write_event did not return a contract rejection")
         return {
             "server": module, "discovered": names,
             "call_ok": not result.is_error,
@@ -35,7 +43,8 @@ async def run() -> list[dict]:
             "src.tools.mcp_catalog_server", "catalog_search",
             {"sku": "SKU-AP-X"},
         ),
-        await inspect_server("src.tools.mcp_memory_server", "memory_ping", {}),
+        await inspect_server("src.tools.mcp_memory_server", "memory_ping", {},
+                             required=("memory_call_brief", "memory_write_event")),
     ]
 
 

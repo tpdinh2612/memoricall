@@ -74,7 +74,7 @@ def main() -> None:
             approvals if isinstance(approvals, list) else [approvals],
         )
         save(args.out, result)
-    print(json.dumps(result, ensure_ascii=False))
+    print(json.dumps(result, ensure_ascii=True))
 
 
 if __name__ == "__main__":

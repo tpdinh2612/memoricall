@@ -36,20 +36,17 @@ class InventoryArgs(ToolArgs):
     on: date | None = None
 
 
-<<<<<<< Updated upstream
 class QuoteArgs(InventoryArgs):
-=======
-class PricingArgs(ToolArgs):
-    sku: str
-    on: date | None = None
->>>>>>> Stashed changes
     qty: int = Field(default=1, ge=1)
     customer_phone: str | None = None
     address: str | None = None
     basket_skus: list[str] | None = None
 
 
-<<<<<<< Updated upstream
+class PricingArgs(QuoteArgs):
+    """Compatibility name used by the scenario runner."""
+
+
 class StatusArgs(ToolArgs):
     order_id: str | None = None
     customer_phone: str | None = None
@@ -64,8 +61,6 @@ class UpdateArgs(ToolArgs):
     on: date | None = None
 
 
-=======
->>>>>>> Stashed changes
 class OrderArgs(ToolArgs):
     customer_phone: str
     sku: str
@@ -128,7 +123,6 @@ class HandoffArgs(ToolArgs):
 
 
 ToolArgsModel = (
-<<<<<<< Updated upstream
     CrmArgs
     | CatalogArgs
     | InventoryArgs
@@ -138,10 +132,9 @@ ToolArgsModel = (
     | QuoteArgs
     | StatusArgs
     | UpdateArgs
-=======
-    CrmArgs | CatalogArgs | InventoryArgs | PricingArgs | OrderArgs |
-    OrderStatusArgs | OrderUpdateArgs | CallbackArgs | HandoffArgs
->>>>>>> Stashed changes
+    | PricingArgs
+    | OrderStatusArgs
+    | OrderUpdateArgs
 )
 
 

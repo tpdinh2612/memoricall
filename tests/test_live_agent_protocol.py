@@ -26,8 +26,9 @@ class ProtocolTests(unittest.TestCase):
         answer, trace = model.run("hi", lambda name, args: {"items": [args]})
         self.assertEqual(answer, "Đã kiểm tra.")
         self.assertEqual(trace[0]["name"], "catalog_search")
-        self.assertEqual(sent[1]["previous_response_id"], "r1")
-        self.assertEqual(sent[1]["input"][0]["call_id"], "c1")
+        self.assertFalse(sent[1]["store"])
+        self.assertEqual(sent[1]["input"][1]["call_id"], "c1")
+        self.assertEqual(sent[1]["input"][2]["call_id"], "c1")
 
     def test_gemini_tool_loop(self):
         self.assertTrue(all("additionalProperties" not in tool["parameters"]

@@ -20,11 +20,9 @@ python -m venv .venv
 .venv\Scripts\python -m pip install -e ".[mcp]"
 ```
 
-Nếu dùng uv, lockfile đã cập nhật:
-
-```powershell
-uv sync --locked --extra mcp --python 3.12 --cache-dir .uv-cache
-```
+`uv.lock` có thể chưa phản ánh các extras mới của hệ live. Cài bằng pip theo
+[report.md](report.md) cho cấu hình tích hợp; cập nhật lock trước khi dùng
+`uv sync --locked`.
 
 File `.env` tại root là tùy chọn; code nạp `DATABASE_URL` từ file này nếu có, hoặc dùng mặc định local từ `scripts/import_crm_seed.py`. Checkout hiện tại có `.env.example` nhưng chưa có `.env`. PostgreSQL local:
 
@@ -64,7 +62,7 @@ Hai stdio servers có thể discovery/call:
 .venv\Scripts\python scripts/check_mcp.py
 ```
 
-`mcp_catalog_server` expose `catalog_search`, `crm_lookup` dạng chỉ đọc; `mcp_memory_server` expose `memory_ping`, `memory_call_brief`. Lệnh check gọi một tool trên mỗi server mà không cần DB. Lệnh đọc Call Brief cần PostgreSQL. Có thể thử đường catalog qua MCP trong runner bằng `--mcp-catalog`; lỗi MCP được map thành tool error và response an toàn.
+`mcp_catalog_server` expose `catalog_search`, `crm_lookup` dạng chỉ đọc; `mcp_memory_server` expose `memory_ping`, `memory_call_brief`, `memory_write_event`. Tool ghi nhận `MemoryEvent` đã kiểm contract; cần PostgreSQL cho read/write thật. Lệnh check gọi một tool trên mỗi server mà không cần DB và kiểm cả tên tool ghi. Có thể thử đường catalog qua MCP trong runner bằng `--mcp-catalog`; lỗi MCP được map thành tool error và response an toàn.
 
 ## NVIDIA Parakeet-CTC 0.6B Vietnamese
 
@@ -105,4 +103,4 @@ Sau khi reviewer quyết định, chạy:
 
 ## Kết quả hiện tại
 
-Xem [báo cáo đo local](results/AGENT_EVAL_REPORT.md). PostgreSQL integration và Parakeet audio chưa được đo trong môi trường hiện tại vì Docker daemon, checkpoint và audio BTC chưa có.
+Xem [report.md](report.md) và [báo cáo đo local](results/AGENT_EVAL_REPORT.md). PostgreSQL integration và Parakeet audio chưa được đo trong môi trường hiện tại vì Docker daemon không chạy và audio BTC chưa có. Checkpoint Parakeet đã có trên đĩa; lần smoke local chưa hoàn tất.

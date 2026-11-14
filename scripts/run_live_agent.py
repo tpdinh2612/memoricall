@@ -35,6 +35,7 @@ def main() -> None:
     source.add_argument("--microphone", type=int, metavar="SECONDS")
     parser.add_argument("--phone", required=True)
     parser.add_argument("--provider", choices=["openai", "gemini"])
+    parser.add_argument("--config", choices=["full", "baseline_no_memory"], default="full")
     parser.add_argument("--call-id", help="Reuse returned UUID for a follow-up turn")
     parser.add_argument("--channel", default="chat")
     parser.add_argument("--confirm-order", action="store_true")
@@ -60,7 +61,8 @@ def main() -> None:
         text = ParakeetTranscriber(model_path).transcribe(audio_path)
         mode = "audio_file" if args.audio else "microphone"
     agent = LiveSystemAgent(dsn, ModelConfig.from_env(args.provider), args.phone,
-                            call_id=args.call_id, channel=args.channel)
+                            call_id=args.call_id, channel=args.channel,
+                            config=args.config)
     try:
         result = agent.run_turn(text, input_mode=mode,
                                 confirm_order=args.confirm_order,

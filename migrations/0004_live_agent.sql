@@ -8,8 +8,6 @@ CREATE TABLE IF NOT EXISTS live_customers (
   stock_as_of date,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE live_products ADD COLUMN IF NOT EXISTS price_as_of date;
-ALTER TABLE live_products ADD COLUMN IF NOT EXISTS stock_as_of date;
 CREATE TABLE IF NOT EXISTS live_products (
   sku text PRIMARY KEY,
   name text NOT NULL,
@@ -20,6 +18,8 @@ CREATE TABLE IF NOT EXISTS live_products (
   source text NOT NULL,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE live_products ADD COLUMN IF NOT EXISTS price_as_of date;
+ALTER TABLE live_products ADD COLUMN IF NOT EXISTS stock_as_of date;
 CREATE TABLE IF NOT EXISTS live_policy_chunks (
   chunk_id text PRIMARY KEY,
   source_path text NOT NULL,
@@ -48,6 +48,15 @@ CREATE TABLE IF NOT EXISTS live_turns (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (call_id, turn_no)
 );
+CREATE TABLE IF NOT EXISTS live_customer_facts (
+  phone text NOT NULL,
+  fact_key text NOT NULL,
+  fact_value text NOT NULL,
+  source_call_id uuid NOT NULL REFERENCES live_calls(call_id),
+  source_turn_no integer NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (phone, fact_key)
+);
 CREATE TABLE IF NOT EXISTS live_orders (
   order_id uuid PRIMARY KEY,
   customer_id text REFERENCES live_customers(customer_id),
@@ -65,5 +74,14 @@ CREATE TABLE IF NOT EXISTS live_handoffs (
   reason text NOT NULL,
   status text NOT NULL DEFAULT 'pending',
   created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS live_feedback (
+  call_id uuid NOT NULL,
+  turn_no integer NOT NULL,
+  rating smallint NOT NULL CHECK (rating IN (-1, 1)),
+  note text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (call_id, turn_no),
+  FOREIGN KEY (call_id, turn_no) REFERENCES live_turns(call_id, turn_no)
 );
 CREATE INDEX IF NOT EXISTS live_turns_phone_idx ON live_calls(phone, started_at DESC);

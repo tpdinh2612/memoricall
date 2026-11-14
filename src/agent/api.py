@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import tempfile
 import asyncio
 from threading import Lock
@@ -12,10 +13,13 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile, WebSocket
+from fastapi.responses import HTMLResponse
+import psycopg
 from pydantic import BaseModel
+from uuid import UUID
 
 from src.agent.asr import ParakeetTranscriber
-from src.agent.live_system import LiveSystemAgent, ModelConfig
+from src.agent.live_system import LiveSystemAgent, ModelConfig, _safe_external_text
 
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
@@ -36,6 +40,75 @@ class TextTurn(BaseModel):
     call_id: str | None = None
     confirm_order: bool = False
     delivery_address: str | None = None
+    config: str = "full"
+
+
+class StaffFeedback(BaseModel):
+    phone: str
+    call_id: str
+    turn: int
+    rating: int
+    note: str = ""
+
+
+@app.get("/", response_class=HTMLResponse)
+def demo_page():
+    return (ROOT / "src/agent/static/index.html").read_text(encoding="utf-8")
+
+
+@app.get("/context")
+def customer_context(phone: str, x_agent_token: str | None = Header(None)):
+    _authorize(x_agent_token)
+    if not re.fullmatch(r"0[0-9]{9}", phone):
+        raise HTTPException(400, "Invalid phone")
+    dsn = os.getenv("DATABASE_URL")
+    if not dsn:
+        raise HTTPException(503, "DATABASE_URL missing")
+    with psycopg.connect(dsn) as conn:
+        facts = dict(conn.execute(
+            "SELECT fact_key,fact_value FROM live_customer_facts WHERE phone=%s", (phone,),
+        ).fetchall())
+        rows = conn.execute("""
+            SELECT c.call_id::text,c.channel,t.created_at,t.customer_text,t.agent_text
+            FROM live_turns t JOIN live_calls c ON c.call_id=t.call_id
+            WHERE c.phone=%s ORDER BY t.created_at DESC LIMIT 12
+        """, (phone,)).fetchall()
+    turns = [{"call_id": r[0], "channel": r[1], "at": r[2].isoformat(),
+              "customer": _safe_external_text(r[3])[:600],
+              "agent": _safe_external_text(r[4])[:600]} for r in rows]
+    return {"is_returning": bool(turns), "profile_facts": facts,
+            "call_brief": {"last_contact": turns[0]["at"] if turns else None,
+                           "last_customer_message": turns[0]["customer"] if turns else None},
+            "timeline": turns}
+
+
+@app.post("/feedback")
+def staff_feedback(item: StaffFeedback, x_agent_token: str | None = Header(None)):
+    _authorize(x_agent_token)
+    if item.rating not in (-1, 1) or item.turn < 1 or len(item.note) > 500:
+        raise HTTPException(400, "Invalid feedback")
+    try:
+        call_id = str(UUID(item.call_id))
+    except ValueError:
+        raise HTTPException(400, "Invalid call_id") from None
+    dsn = os.getenv("DATABASE_URL")
+    if not dsn:
+        raise HTTPException(503, "DATABASE_URL missing")
+    with psycopg.connect(dsn) as conn:
+        row = conn.execute("SELECT 1 FROM live_calls WHERE call_id=%s AND phone=%s",
+                           (call_id, item.phone)).fetchone()
+        if not row:
+            raise HTTPException(404, "Call not found")
+        row = conn.execute("SELECT 1 FROM live_turns WHERE call_id=%s AND turn_no=%s",
+                           (call_id, item.turn)).fetchone()
+        if not row:
+            raise HTTPException(404, "Turn not found")
+        conn.execute("""
+            INSERT INTO live_feedback(call_id,turn_no,rating,note) VALUES(%s,%s,%s,%s)
+            ON CONFLICT(call_id,turn_no) DO UPDATE SET rating=excluded.rating,
+                note=excluded.note,created_at=now()
+        """, (call_id, item.turn, item.rating, item.note))
+    return {"status": "recorded", "call_id": call_id, "turn": item.turn}
 
 
 @lru_cache(maxsize=1)
@@ -52,12 +125,14 @@ def _transcribe(path: Path) -> str:
 
 
 def _run(phone: str, text: str, provider: str | None, call_id: str | None,
-         mode: str, confirmed: bool = False, address: str | None = None):
+         mode: str, confirmed: bool = False, address: str | None = None,
+         config: str = "full"):
     dsn = os.getenv("DATABASE_URL")
     if not dsn:
         raise HTTPException(503, "DATABASE_URL missing")
     try:
-        agent = LiveSystemAgent(dsn, ModelConfig.from_env(provider), phone, call_id=call_id)
+        agent = LiveSystemAgent(dsn, ModelConfig.from_env(provider), phone,
+                                call_id=call_id, config=config)
         return agent.run_turn(text, input_mode=mode, confirm_order=confirmed,
                               delivery_address=address)
     except ValueError as exc:
@@ -70,12 +145,13 @@ def _run(phone: str, text: str, provider: str | None, call_id: str | None,
 def text_turn(request: TextTurn, x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
     return _run(request.phone, request.text, request.provider, request.call_id,
-                "text", request.confirm_order, request.delivery_address)
+                "text", request.confirm_order, request.delivery_address, request.config)
 
 
 @app.post("/turn/audio")
 async def audio_turn(phone: str = Form(...), audio: UploadFile = File(...),
                      provider: str | None = Form(None), call_id: str | None = Form(None),
+                     config: str = Form("full"),
                      x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
     if audio.content_type not in {"audio/wav", "audio/x-wav", "audio/wave", "application/octet-stream"}:
@@ -88,41 +164,39 @@ async def audio_turn(phone: str = Form(...), audio: UploadFile = File(...),
         path = Path(temp.name)
     try:
         transcript = await asyncio.to_thread(_transcribe, path)
-        return await asyncio.to_thread(_run, phone, transcript, provider, call_id, "audio_file")
+        return await asyncio.to_thread(_run, phone, transcript, provider, call_id,
+                                       "audio_file", False, None, config)
     finally:
         path.unlink(missing_ok=True)
 
 
 @app.websocket("/turn/stream")
 async def stream_turn(socket: WebSocket):
-    """Receive 16 kHz mono signed PCM16 chunks; text 'end' finalizes one utterance."""
+    """Receive PCM16 chunks through Pipecat; 'end' finalizes one utterance."""
+    from src.agent.voice_pipeline import run_pcm_stream
+
     await socket.accept()
     try:
         meta = await socket.receive_json()
         _authorize(meta.get("token"))
         phone, provider, call_id = meta["phone"], meta.get("provider"), meta.get("call_id")
-        chunks = bytearray()
-        while True:
-            message = await socket.receive()
-            if message.get("bytes") is not None:
-                chunks.extend(message["bytes"])
-                if len(chunks) > 30 * 1024 * 1024:
-                    raise ValueError("Audio exceeds 30 MB")
-            elif message.get("text") == "end":
-                break
-        import numpy as np
-        import soundfile as sf
+        config = meta.get("config", "full")
+        async def audio_chunks():
+            while True:
+                message = await socket.receive()
+                if message.get("bytes") is not None:
+                    yield message["bytes"]
+                elif message.get("text") == "end":
+                    return
+                else:
+                    raise ValueError("Expected PCM16 bytes or end")
 
-        samples = np.frombuffer(chunks, dtype="<i2").astype("float32") / 32768.0
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temp:
-            path = Path(temp.name)
-        try:
-            sf.write(path, samples, 16000)
-            transcript = await asyncio.to_thread(_transcribe, path)
-            result = await asyncio.to_thread(_run, phone, transcript, provider, call_id, "audio_stream")
-            await socket.send_json(result)
-        finally:
-            path.unlink(missing_ok=True)
+        result = await run_pcm_stream(
+            audio_chunks(), _transcribe,
+            lambda transcript: _run(phone, transcript, provider, call_id,
+                                    "audio_stream", False, None, config),
+        )
+        await socket.send_json(result)
     except Exception as exc:
         await socket.send_json({"error": type(exc).__name__})
     finally:

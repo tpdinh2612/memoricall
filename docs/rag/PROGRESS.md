@@ -1684,3 +1684,44 @@ Commit đề xuất riêng cho lượt này, chưa thực hiện:
 `fix(rag): scope product mentions and prioritize subject evidence`,
 `test(rag): verify multi-product context with live evidence`,
 `docs(rag): record policy9 results and remaining freeze gates`.
+
+## 2026-11-09 — Tích hợp live agent, voice và RAG
+
+Trạng thái: đã nối `src/tools/live_backend.py::policy_search` vào `KnowledgeService`
+với `RAG_BACKEND=verified` mặc định. Tool chỉ xuất `model_view.safe_evidence`
+(`chunk_id`, `source_path`, text đã lọc), lỗi service trả `rag_unavailable` và
+`chunks=[]`. `live_lexical` chỉ là chế độ tường minh cho tài liệu độc lập đã
+duyệt; `scripts/ingest_live_data.py` từ chối trực tiếp thư mục corpus BTC
+`policy/`. `KnowledgeRequest -> KnowledgeResult`, corpus, config RAG và các
+migration 0001–0003 giữ nguyên. `migrations/0004_live_agent.sql` bổ sung bảng
+live fact/feedback và sửa thứ tự CREATE/ALTER; chưa áp dụng trên DB thật lượt này.
+
+File liên quan: `src/agent/live_system.py`, `src/agent/voice_pipeline.py`,
+`src/agent/api.py`, `src/agent/static/index.html`, `src/tools/live_backend.py`,
+`src/tools/mcp_memory_server.py`, `scripts/check_mcp.py`, `pyproject.toml`,
+`tests/test_live_graph.py`, `tests/test_voice_pipeline.py`,
+`tests/test_live_agent_protocol.py`, `report.md`. Repo docs `agent.md`,
+`README-AGENT-EVAL.md`, `README.md` trỏ đến report và phân biệt fixture/live.
+
+Kiểm tra: `git diff --check` exit0; TOML parse exit0; FastAPI TestClient `/`
+200, `/context` và `/turn/text` khi thiếu token đều401. Pytest phạm vi contracts,
+scenario, PM003, live protocol/graph và voice: 124 passed, 1 warning dependency,
+exit0. `scripts/check_mcp.py` discovery/call hai server và reject event sai exit0; memory write
+chưa kiểm với DB. Local paired eval bằng `scripts/run_comparison.py`
+`--memory-backend local` exit0; bằng chứng
+`reports/system_build_20261109/agent_eval_local.json` và traces bên cạnh:
+7 public scenarios,39 turns/config, full RQR0%/CCR19%/TSR85,7%/price HR0%; baseline
+81,8%/0%/57,1%/0%. Đây là evaluator fixture, không là live RAG/LLM acceptance.
+
+Sau khi ghim `datasets>=3.2,<5` trong ASR extra và HF Hub<1, cài RAG extra
+exit0; `pip check` exit0; dry-run cài toàn bộ extras với `--no-index` exit0.
+NeMo import local chưa hoàn tất trong thời gian thử, đã dừng; không tính ASR pass.
+
+Chưa kiểm: Docker daemon không chạy, cổng PostgreSQL local không mở; không có
+DB ingest/pgvector/provider end-to-end. `.nemo` Parakeet có trên đĩa; smoke WAV
+10 giây không hoàn tất trước khi dừng, không có transcript/WER/CER. Dữ liệu BTC
+public chưa đủ ngưỡng M1 (audio/scenario/transcript); feedback round1 có cải
+thiện đo được chưa chạy. RAG ranking/readiness ở mục trên giữ nguyên; tích hợp
+agent không đóng các gate đó. Bước tiếp theo: bật DB riêng và ingest corpus,
+chạy live tool/provider với key hợp lệ, thêm bộ dữ liệu có nhãn và audio, đo
+paired full/baseline cùng một tập, thực hiện feedback round0→1 có review.

@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import re
+import os
+from functools import lru_cache
 from datetime import date
 from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid4
 
 import psycopg
+from src.memory.privacy import redact_text
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = ROOT / "migrations/0004_live_agent.sql"
@@ -21,6 +24,13 @@ def init_live_db(dsn: str) -> None:
 
 def _words(text: str) -> list[str]:
     return [w.lower() for w in re.findall(r"[\wÀ-ỹ]+", text) if len(w) > 1][:20]
+
+
+@lru_cache(maxsize=2)
+def _knowledge_service(dsn: str):
+    from src.rag.service import KnowledgeService
+
+    return KnowledgeService(dsn=dsn)
 
 
 class LiveTools:
@@ -39,6 +49,33 @@ class LiveTools:
             "policy_search", "order_create", "handoff_create",
         }:
             return {"error": "unknown_tool"}
+        rag_backend = os.getenv("RAG_BACKEND", "verified")
+        if name == "policy_search" and rag_backend not in {"verified", "live_lexical"}:
+            return {"error": "invalid_rag_backend", "chunks": []}
+        if name == "policy_search" and rag_backend == "verified":
+            from src.contracts.knowledge import KnowledgeRequest
+
+            query = redact_text(str(args.get("query", ""))).strip()[:4000]
+            if not query:
+                return {"error": "query_required"}
+            try:
+                request = KnowledgeRequest(
+                    knowledge_schema_version="knowledge/1.0",
+                    request_id="live-policy-query", query_redacted=query,
+                    call_date=date.today(), top_k=5,
+                )
+                result = _knowledge_service(self.dsn).search(request)
+                if "OPERATIONAL_ERROR" in result.warnings:
+                    return {"error": "rag_unavailable", "decision": result.decision,
+                            "chunks": []}
+                view = result.model_view()
+                return {"decision": view["decision"], "reason": view["reason"],
+                        "required_tools": view.get("required_tools", []),
+                        "chunks": [{"id": e["chunk_id"], "source": e["source_path"],
+                                    "text": e["text"]} for e in view["safe_evidence"]]
+                        if view["decision"] == "answerable" else []}
+            except Exception:
+                return {"error": "rag_unavailable", "chunks": []}
         with psycopg.connect(self.dsn) as conn:
             if name == "crm_get_customer":
                 row = conn.execute(

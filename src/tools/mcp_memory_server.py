@@ -1,4 +1,4 @@
-"""Read-only Call Brief MCP server backed by the existing PostgreSQL memory service."""
+"""Call Brief and validated event writes through the PostgreSQL memory service."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ def create_server():
     from mcp.server import MCPServer
 
     from src.contracts.context import ContextRead
+    from src.contracts.events import MemoryEvent
     from src.memory.call_brief import CallBriefService
     from src.memory.models import IdentityRequest, Namespace
     from src.memory.repository import MemoryRepository
@@ -43,6 +44,32 @@ def create_server():
         )
         service = CallBriefService(MemoryRepository(os.environ.get("DATABASE_URL", DEFAULT_DSN)))
         return service.model_view(service.build_call_brief(request))
+
+    @server.tool()
+    def memory_write_event(event: dict, identity: dict | None = None) -> dict:
+        """Write one validated session/observation/advice/tool/end event.
+
+        A session_open event requires the identity request. Raw FactCommand is
+        deliberately unavailable: fact promotion belongs to MemoryPolicy.
+        """
+        from dotenv import load_dotenv
+        from pydantic import ValidationError
+
+        from scripts.import_crm_seed import DEFAULT_DSN
+        from src.memory.models import IdentityRequest
+        from src.memory.repository import RepositoryError
+
+        load_dotenv(Path(__file__).resolve().parents[2] / ".env", override=False)
+        try:
+            parsed = MemoryEvent.model_validate(event)
+            binding = IdentityRequest.model_validate(identity) if identity is not None else None
+            service = MemoryRepository(os.environ.get("DATABASE_URL", DEFAULT_DSN))
+            ack = service.write_events([parsed], identity=binding)[0]
+            return ack.model_dump(mode="json")
+        except (ValidationError, RepositoryError) as exc:
+            return {"status": "rejected", "code": (
+                str(exc) if isinstance(exc, RepositoryError) else "INVALID_CONTRACT"
+            )}
 
     return server
 

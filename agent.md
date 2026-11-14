@@ -1,5 +1,7 @@
 # Chạy agent hệ thống với dữ liệu thật
 
+Xem [report.md](report.md) để chạy bản tích hợp Pipecat + LangGraph + RAG và xem trạng thái kiểm thử mới nhất.
+
 Agent live nhận text, file WAV hoặc luồng PCM từ microphone/WebSocket. Một lượt chạy đi qua **Perceive → Retrieve → Plan → Act → Observe → Respond → Remember**. PostgreSQL lưu khách hàng, sản phẩm, tồn kho, tài liệu chính sách, cuộc gọi, lượt thoại và đơn nội bộ. RAG lấy các đoạn chính sách từ PostgreSQL và trả `source`/`id` cho LLM. LLM sử dụng function calling để chọn tool và đọc kết quả trước khi trả lời.
 
 Đường chạy live nằm ở `src/agent/live_system.py`, `src/tools/live_backend.py`, `scripts/run_live_agent.py` và `src/agent/api.py`. Các file `scripts/run_eval.py`, `scripts/run_comparison.py`, `src/agent/system_agent.py` là harness đánh giá BTC cũ, dùng scenario/fixture; **không dùng các lệnh đó để demo dữ liệu live**. File Excel `project_plan_sudo_code_2026.xlsx` mô tả kiến trúc và acceptance; ở đây dùng PostgreSQL theo yêu cầu mới của bạn.
@@ -17,7 +19,7 @@ docker compose up -d --wait
 Với audio, cài riêng PyTorch phù hợp CUDA/CPU của máy theo tài liệu PyTorch, rồi cài:
 
 ```powershell
-.venv\Scripts\python -m pip install -e ".[asr,api]"
+.venv\Scripts\python -m pip install -e ".[rag,asr,api,voice,mcp]"
 .venv\Scripts\python src/download_models.py
 ```
 
@@ -25,20 +27,21 @@ Script download chỉ lấy file `.nemo` của `nvidia/parakeet-ctc-0.6b-Vietnam
 
 ## 2. Cấu hình `.env`
 
-File `.env` đã có sẵn trong workspace, không được commit. Điền **một** API key tương ứng model muốn dùng:
+Tạo `.env` từ `.env.example` nếu chưa có; không ghi đè `.env` đang dùng và không commit. Điền **một** API key tương ứng model muốn dùng:
 
 ```dotenv
 DATABASE_URL=postgresql://telesale:local_mem001_only@127.0.0.1:55432/telesale_memory
 LLM_PROVIDER=openai
 OPENAI_MODEL=gpt-6-luna
 OPENAI_API_KEY=your_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.1-flash-lite
 GEMINI_API_KEY=
 PARAKEET_MODEL_PATH=models/parakeet-ctc-0.6b-Vietnamese/parakeet-ctc-0.6b-vi.nemo
 AGENT_API_TOKEN=choose_a_long_random_token_for_http
+RAG_BACKEND=verified
 ```
 
-Đổi `LLM_PROVIDER=gemini` và điền `GEMINI_API_KEY` để dùng Gemini 2.5 Flash. Có thể đổi từng lượt bằng `--provider gemini` hoặc trường `provider` của API. Tên model OpenAI hợp lệ là **`gpt-6-luna`**; không có model ID “luna 5.6” trong danh mục API được kiểm tra. Key OpenAI API là key của OpenAI Platform, không phải đăng nhập ứng dụng Codex.
+Đổi `LLM_PROVIDER=gemini` và điền `GEMINI_API_KEY` để dùng Gemini 3.1 Flash-Lite. Có thể đổi từng lượt bằng `--provider gemini` hoặc trường `provider` của API. OpenAI dùng model ID `gpt-6-luna` qua Responses API.
 
 Nếu dùng PostgreSQL riêng, thay `DATABASE_URL`. Cấu hình `POSTGRES_*` trong `.env` dành cho Docker Compose và phải khớp `DATABASE_URL`.
 
@@ -56,7 +59,7 @@ Agent **không tự nạp** `catalog/crm_seed.json`, `eval/mock_tools.py` hoặc
 .venv\Scripts\python -m scripts.ingest_live_data --products D:\business\products.csv --customers D:\business\customers.csv --policy-dir D:\business\current_policy
 ```
 
-Có thể nạp từng nguồn riêng bằng một trong ba cờ. Script tạo schema `migrations/0004_live_agent.sql`, ghi nguồn vào từng record và update SKU/khách hàng trùng ID. Mỗi lần dùng `--policy-dir`, chỉ số tài liệu chính sách được thay bằng nội dung thư mục đó; vì vậy file đã xóa sẽ không còn xuất hiện trong RAG. Chỉ đưa tài liệu hiện hành vào thư mục; RAG không tự phân biệt hiệu lực từ nội dung văn bản.
+Có thể nạp từng nguồn riêng bằng một trong ba cờ. `--policy-dir` chỉ dành cho tài liệu nghiệp vụ đã duyệt riêng và chế độ `RAG_BACKEND=live_lexical`. Corpus `policy/` BTC có tài liệu nội bộ và phiên bản chính sách, phải dùng `scripts.rag_cli ingest` cho RAG mặc định `verified`.
 
 CSV sản phẩm có thể thêm cột `as_of` (`YYYY-MM-DD`) để ghi ngày chốt giá/tồn. Nếu thiếu, importer coi ngày nạp là ngày chốt. `order_create` chỉ cho phép ghi đơn khi cả giá và tồn kho có ngày chốt hôm nay.
 
@@ -112,7 +115,7 @@ API chỉ có token chung, chưa có đăng nhập từng khách hàng. Không m
 
 ## 6. Tool, RAG và harness
 
-Model chọn các function `catalog_search`, `inventory_check`, `crm_get_customer`, `order_status`, `policy_search`, `order_create`, `handoff_create`. Backend thực thi trên PostgreSQL, không trả giá/tồn kho/chính sách khi bảng không có dữ liệu. `policy_search` là RAG theo từ khóa trên chunks; kết quả có `id`, `source`, `title`, `text`. Không có embedding model tải về. Chất lượng retrieval tiếng Việt chưa được đo trên bộ `rag/qa_labeled.json` trong đường live.
+Model chọn các function `catalog_search`, `inventory_check`, `crm_get_customer`, `order_status`, `policy_search`, `order_create`, `handoff_create`. Backend thực thi trên PostgreSQL. Mặc định `policy_search` dùng `KnowledgeService` ở `src/rag/`, exact cosine và projection đã kiểm nguồn; cần ingest corpus trước khi dùng. `RAG_BACKEND=live_lexical` chỉ dùng với thư mục chính sách đã duyệt riêng.
 
 Trong một lượt, vòng lặp cho phép tối đa 8 vòng function calling. Toàn bộ turns và tool trace được ghi vào PostgreSQL (`live_calls`, `live_turns`). Output gate chặn claim giá không có giá trong catalog, claim tồn kho/chính sách thiếu nguồn, và thông báo tạo đơn khi tool chưa tạo. Bộ lọc che số điện thoại và địa chỉ có nhãn `địa chỉ:`/`address:` trước khi gửi text lên API LLM; các kiểu PII khác cần được làm sạch ở nguồn trước khi dùng API ngoài. Đầu vào gốc vẫn lưu PostgreSQL để giữ lịch sử giao dịch. Cần hạn chế quyền truy cập DB và bảo vệ file `.env`.
 
@@ -122,7 +125,7 @@ Harness BTC cũ vẫn có thể chạy bằng `scripts/run_comparison.py` cho be
 
 - `DATABASE_URL missing` / DB lỗi: kiểm tra `.env`, Docker và `docker compose ps`.
 - `Missing OPENAI_API_KEY` hoặc `GEMINI_API_KEY`: điền key đúng provider.
-- Gemini trả `404` với `gemini-2.5-flash`: project/key không được cấp model này. Có thể đặt `GEMINI_MODEL=gemini-3.8-flash` nếu muốn dùng model mới; với key đã thử trong workspace, model đó trả `403` vì project chưa bật billing. Cần xử lý quyền truy cập/billing trên Google AI Studio hoặc chọn OpenAI API key.
+- Gemini trả `403`/`404`: kiểm tra model ID, quyền truy cập và hạn mức của chính API key đang dùng. Mặc định thử `gemini-3.1-flash-lite`; chưa có kiểm chứng live với key cho cấu hình mới.
 - Audio lỗi: xác nhận `.nemo` ở đường dẫn cấu hình, NeMo/PyTorch cài tương thích, WAV đọc được.
 - `items: []` hoặc `chunks: []`: kiểm tra dữ liệu đã import và query; agent không tự dùng fixture để lấp chỗ trống.
 - HTTP `401`: thiếu hoặc sai `X-Agent-Token` / token WebSocket.
@@ -130,5 +133,5 @@ Harness BTC cũ vẫn có thể chạy bằng `scripts/run_comparison.py` cho be
 ## Tài liệu API/model
 
 - [OpenAI model IDs](https://developers.openai.com/api/docs/models) và [Responses function calling](https://developers.openai.com/api/docs/guides/function-calling)
-- [Gemini 2.5 Flash](https://ai.google.dev/gemini-api/docs/models/gemini-2.5-flash) và [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling/)
+- [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite) và [Gemini function calling](https://ai.google.dev/gemini-api/docs/function-calling/)
 - [NVIDIA Parakeet CTC 0.6B Vietnamese](https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese) và [NeMo Speech installation](https://github.com/NVIDIA-NeMo/Speech/blob/main/docs/source/starthere/install.rst)

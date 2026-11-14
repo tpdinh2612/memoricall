@@ -50,6 +50,8 @@ def main() -> None:
     args = parser.parse_args()
     if not any((args.products, args.customers, args.policy_dir)):
         parser.error("Supply at least one real data source")
+    if args.policy_dir and args.policy_dir.resolve() == (ROOT / "policy").resolve():
+        parser.error("BTC policy/ contains restricted and dated sections; use scripts.rag_cli ingest")
     load_dotenv(ROOT / ".env")
     dsn = os.getenv("DATABASE_URL")
     if not dsn:
@@ -87,7 +89,7 @@ def main() -> None:
             base = args.policy_dir.resolve()
             conn.execute("DELETE FROM live_policy_chunks")
             for path in sorted(p for p in base.rglob("*") if p.suffix.lower() in {".md", ".txt"}):
-                if "HET-HIEU-LUC" in path.name.upper():
+                if any(tag in path.name.upper() for tag in ("HET-HIEU-LUC", "NOI-BO")):
                     continue
                 relative = path.relative_to(base).as_posix()
                 content = path.read_text(encoding="utf-8-sig")
