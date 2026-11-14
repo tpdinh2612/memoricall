@@ -1,0 +1,25 @@
+{
+  "round": 0,
+  "run_id": "compare-304ec570cc05",
+  "scenario_ids": [
+    "SAMPLE-01",
+    "SAMPLE-02",
+    "SAMPLE-03",
+    "SAMPLE-04",
+    "SAMPLE-05",
+    "SAMPLE-06",
+    "SAMPLE-07"
+  ],
+  "candidates": [
+    {
+      "id": "FB-001",
+      "scenario_id": "SAMPLE-03",
+      "kind": "knowledge_gap",
+      "reason": [
+        "không có tool call order.update khớp args_match"
+      ],
+      "source_scenario": "test_set\\public_sample\\SAMPLE-03.json",
+      "status": "needs_human_approval"
+    }
+  ]
+}

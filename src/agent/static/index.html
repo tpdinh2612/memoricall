@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telesale Agent</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #14233c; background: #f3f6fa; }
+    body { max-width: 1100px; margin: 24px auto; padding: 0 18px; }
+    h1 { margin-bottom: 4px; }
+    .muted { color: #5b6778; font-size: .92rem; }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+    .card { background: white; border: 1px solid #d9e1ec; border-radius: 12px; padding: 18px; margin-top: 16px; }
+    label { display: block; font-weight: 600; margin: 10px 0 4px; }
+    input, textarea, select, button { font: inherit; box-sizing: border-box; }
+    input, textarea, select { width: 100%; border: 1px solid #b5c2d3; border-radius: 7px; padding: 9px; }
+    textarea { min-height: 96px; resize: vertical; }
+    button { border: 0; border-radius: 7px; background: #1559a6; color: white; padding: 10px 14px; cursor: pointer; margin: 8px 5px 0 0; }
+    button.secondary { background: #50637e; }
+    button:disabled { opacity: .55; cursor: wait; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #edf3fa; padding: 12px; border-radius: 7px; }
+    .turn { border-top: 1px solid #e2e8f0; padding: 10px 0; }
+    .turn small { color: #627084; }
+    #status { min-height: 1.4em; }
+    @media (max-width: 750px) { .grid, .row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Telesale Agent</h1>
+  <p class="muted">Demo cục bộ: text, file WAV hoặc microphone PCM streaming. Parakeet trả bản chép lời sau khi dừng nói.</p>
+  <div class="grid">
+    <main>
+      <section class="card">
+        <div class="row">
+          <div><label for="token">API token</label><input id="token" type="password" autocomplete="off"></div>
+          <div><label for="phone">Số điện thoại</label><input id="phone" type="tel" placeholder="0984726714"></div>
+        </div>
+        <div class="row">
+          <div><label for="provider">LLM</label><select id="provider"><option value="gemini">Gemini</option><option value="openai">OpenAI Luna</option></select></div>
+          <div><label for="config">Bộ nhớ</label><select id="config"><option value="full">Full</option><option value="baseline_no_memory">Baseline không nhớ xuyên phiên</option></select></div>
+        </div>
+        <button id="refresh" class="secondary">Nạp Call Brief</button>
+        <button id="newCall" class="secondary">Cuộc gọi mới</button>
+        <p id="callId" class="muted">Cuộc gọi mới</p>
+        <label for="message">Tin nhắn khách hàng</label>
+        <textarea id="message" placeholder="Cho tôi hỏi chính sách đổi trả..."></textarea>
+        <button id="sendText">Gửi text</button>
+        <label for="audio">File ghi âm WAV</label>
+        <input id="audio" type="file" accept=".wav,audio/wav">
+        <button id="sendAudio">Gửi file</button>
+        <div>
+          <button id="startMic">Bắt đầu microphone</button>
+          <button id="stopMic" class="secondary" disabled>Dừng và nhận câu trả lời</button>
+        </div>
+        <p id="status" role="status" class="muted"></p>
+      </section>
+      <section class="card"><h2>Trả lời</h2><pre id="answer">Chưa có lượt thoại.</pre>
+        <button id="thumbUp" class="secondary">👍 Hữu ích</button>
+        <button id="thumbDown" class="secondary">👎 Chưa đúng</button>
+      </section>
+    </main>
+    <aside>
+      <section class="card"><h2>Call Brief</h2><pre id="brief">Nhập số điện thoại và nạp.</pre><h3>Thông tin đã ghi nhớ</h3><pre id="facts">{}</pre></section>
+      <section class="card"><h2>Dòng thời gian</h2><div id="timeline"></div></section>
+    </aside>
+  </div>
+  <script>
+    const $ = id => document.getElementById(id);
+    let callId = null, lastTurn = null, socket = null, media = null, context = null, processor = null, source = null;
+    function auth() { return {'X-Agent-Token': $('token').value.trim()}; }
+    function meta() { return {phone: $('phone').value.trim(), provider: $('provider').value, config: $('config').value, call_id: callId}; }
+    function status(message) { $('status').textContent = message; }
+    async function loadContext() {
+      try {
+        const response = await fetch('/context?phone=' + encodeURIComponent($('phone').value.trim()), {headers: auth()});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || response.status);
+        $('brief').textContent = data.is_returning ? 'Lần liên hệ cuối: ' + data.call_brief.last_contact + '\nKhách: ' + data.call_brief.last_customer_message : 'Khách chưa có lịch sử.';
+        $('facts').textContent = JSON.stringify(data.profile_facts, null, 2);
+        $('timeline').replaceChildren();
+        for (const turn of data.timeline) {
+          const item = document.createElement('div'); item.className = 'turn';
+          const when = document.createElement('small'); when.textContent = turn.at + ' · ' + turn.channel;
+          const customer = document.createElement('p'); customer.textContent = 'Khách: ' + turn.customer;
+          const agent = document.createElement('p'); agent.textContent = 'Agent: ' + turn.agent;
+          item.append(when, customer, agent); $('timeline').append(item);
+        }
+      } catch (error) { status('Không nạp được Call Brief: ' + error.message); }
+    }
+    function showResult(data) {
+      if (data.error) throw new Error(data.error);
+      callId = data.call_id;
+      lastTurn = data.turn;
+      $('callId').textContent = 'Call ID: ' + callId;
+      $('answer').textContent = (data.customer_text ? 'ASR/Text: ' + data.customer_text + '\n\n' : '') + data.agent_text;
+      status('Hoàn tất · ' + data.latency_ms + ' ms · ' + data.provider + '/' + data.model);
+      loadContext();
+    }
+    async function submitText() {
+      try {
+        status('Đang xử lý text...');
+        const response = await fetch('/turn/text', {method:'POST', headers:{...auth(), 'Content-Type':'application/json'}, body:JSON.stringify({...meta(), text:$('message').value})});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || response.status);
+        showResult(data);
+      } catch (error) { status('Lỗi: ' + error.message); }
+    }
+    async function sendFeedback(rating) {
+      try {
+        if (!callId || !lastTurn) throw new Error('Chưa có lượt thoại');
+        const response = await fetch('/feedback', {method:'POST',
+          headers:{...auth(), 'Content-Type':'application/json'},
+          body:JSON.stringify({phone:$('phone').value.trim(), call_id:callId, turn:lastTurn, rating})});
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || response.status);
+        status('Đã ghi feedback cho lượt ' + lastTurn);
+      } catch (error) { status('Không ghi được feedback: ' + error.message); }
+    }
+    async function submitAudio() {
+      try {
+        const file = $('audio').files[0]; if (!file) throw new Error('Chọn file WAV');
+        const data = new FormData();
+        for (const [key, value] of Object.entries(meta())) if (value !== null) data.append(key, value);
+        data.append('audio', file);
+        status('Đang nhận dạng file...');
+        const response = await fetch('/turn/audio', {method:'POST', headers:auth(), body:data});
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.detail || response.status);
+        showResult(result);
+      } catch (error) { status('Lỗi: ' + error.message); }
+    }
+    async function startMic() {
+      try {
+        media = await navigator.mediaDevices.getUserMedia({audio:true});
+        context = new AudioContext();
+        socket = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/turn/stream');
+        await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = () => reject(new Error('WebSocket')); });
+        socket.send(JSON.stringify({token:$('token').value.trim(), ...meta()}));
+        socket.onmessage = event => { try { showResult(JSON.parse(event.data)); } catch (error) { status('Lỗi: ' + error.message); } };
+        source = context.createMediaStreamSource(media);
+        processor = context.createScriptProcessor(4096, 1, 1);
+        processor.onaudioprocess = event => {
+          if (!socket || socket.readyState !== WebSocket.OPEN) return;
+          const input = event.inputBuffer.getChannelData(0), ratio = context.sampleRate / 16000;
+          const output = new Int16Array(Math.floor(input.length / ratio));
+          for (let i = 0; i < output.length; i++) {
+            const value = Math.max(-1, Math.min(1, input[Math.floor(i * ratio)]));
+            output[i] = value < 0 ? value * 32768 : value * 32767;
+          }
+          socket.send(output.buffer);
+        };
+        source.connect(processor); processor.connect(context.destination);
+        $('startMic').disabled = true; $('stopMic').disabled = false;
+        status('Đang gửi PCM16 16 kHz. Dừng để nhận câu trả lời.');
+      } catch (error) { status('Lỗi microphone: ' + error.message); stopMic(false); }
+    }
+    async function stopMic(finalize = true) {
+      if (processor) { processor.disconnect(); processor = null; }
+      if (source) { source.disconnect(); source = null; }
+      if (media) { media.getTracks().forEach(track => track.stop()); media = null; }
+      if (context) { await context.close(); context = null; }
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        if (finalize) { socket.send('end'); status('Đang chạy Parakeet và agent...'); }
+        else socket.close();
+      }
+      $('startMic').disabled = false; $('stopMic').disabled = true;
+    }
+    $('refresh').onclick = loadContext;
+    $('newCall').onclick = () => { callId = null; $('callId').textContent = 'Cuộc gọi mới'; status('Sẵn sàng cho cuộc gọi mới.'); };
+    $('sendText').onclick = submitText; $('sendAudio').onclick = submitAudio;
+    $('startMic').onclick = startMic; $('stopMic').onclick = () => stopMic(true);
+    $('thumbUp').onclick = () => sendFeedback(1);
+    $('thumbDown').onclick = () => sendFeedback(-1);
+  </script>
+</body>
+</html>

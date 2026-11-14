@@ -376,6 +376,10 @@ Hướng dẫn chạy hệ thống đã xây trên gói dữ liệu này: [repor
 
 Hướng dẫn chạy hệ thống đã xây trên gói dữ liệu này: [report.md](report.md). Hướng dẫn agent live chi tiết: [agent.md](agent.md).
 
+Hướng dẫn chạy hệ thống đã xây trên gói dữ liệu này: [report.md](report.md). Hướng dẫn agent live chi tiết: [agent.md](agent.md).
+
+Hướng dẫn chạy hệ thống đã xây trên gói dữ liệu này: [report.md](report.md). Hướng dẫn agent live chi tiết: [agent.md](agent.md).
+
 Ngày quy ước "hôm nay" của toàn bộ dữ liệu: **2026-10-15** (`reference_date`). Mọi kiểm tra "khuyến mãi còn hiệu lực" tính theo ngày này, hoặc theo `call_date` / `days_later` trong kịch bản.
 
 | Đường dẫn | Nội dung | Dùng cho |
@@ -413,4 +417,7 @@ Bộ test ẩn 41 kịch bản (cùng định dạng `test_set/public_sample/`),
 2. BTC thay `<dir>` bằng bộ ẩn, chạy 2 cấu hình, rồi `python eval/reference_eval.py --scenarios <dir> --trace full.jsonl --baseline baseline.jsonl --asr <asr_dir>`.
 3. Bảng A.6 in ra từ script là con số chính thức để so giữa các team. Phần `questions[]`/`claims[]` trong trace do extractor của team sinh — BTC chấm tay ngẫu nhiên 20 lượt để kiểm tra extractor có "ăn gian" không (bỏ sót câu hỏi/claim).
 4. Metric team tự bổ sung, simulator, Recall@k trên tài liệu riêng: chấm ở tiêu chí 4/6 theo chất lượng phân tích, không so số tuyệt đối.
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
