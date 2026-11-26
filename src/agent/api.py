@@ -2,28 +2,42 @@
 
 from __future__ import annotations
 
+import asyncio
+import base64
 import os
 import re
 import tempfile
-import asyncio
-from threading import Lock
-from hmac import compare_digest
+from contextlib import asynccontextmanager
 from functools import lru_cache
+from hmac import compare_digest
 from pathlib import Path
+from threading import Lock
+from time import perf_counter
+from uuid import UUID
 
+import psycopg
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile, WebSocket
-from fastapi.responses import HTMLResponse
-import psycopg
 from pydantic import BaseModel
-from uuid import UUID
 
 from src.agent.asr import ParakeetTranscriber
 from src.agent.live_system import LiveSystemAgent, ModelConfig, _safe_external_text
+from src.agent.remote_asr import RemoteASRError, transcribe_nemo_speech_cpp
+from src.tools.live_backend import init_live_db
 
 ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT / ".env")
-app = FastAPI(title="Live Telesales Agent")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Move the one-time schema check ahead of the first customer turn."""
+    if dsn := os.getenv("DATABASE_URL"):
+        await asyncio.to_thread(init_live_db, dsn)
+    yield
+
+
+app = FastAPI(title="Live Telesales Agent", lifespan=lifespan)
 _ASR_LOCK = Lock()
 
 
@@ -41,6 +55,9 @@ class TextTurn(BaseModel):
     confirm_order: bool = False
     delivery_address: str | None = None
     config: str = "full"
+    tts_enabled: bool = False
+    tts_region: str = "bac"
+    tts_gender: str = "f"
 
 
 class StaffFeedback(BaseModel):
@@ -49,11 +66,6 @@ class StaffFeedback(BaseModel):
     turn: int
     rating: int
     note: str = ""
-
-
-@app.get("/", response_class=HTMLResponse)
-def demo_page():
-    return (ROOT / "src/agent/static/index.html").read_text(encoding="utf-8")
 
 
 @app.get("/context")
@@ -120,21 +132,42 @@ def _asr() -> ParakeetTranscriber:
 
 
 def _transcribe(path: Path) -> str:
+    backend = os.getenv("ASR_BACKEND", "local_nemo").lower()
+    if backend == "nemo_speech_cpp":
+        return transcribe_nemo_speech_cpp(path)
+    if backend != "local_nemo":
+        raise RemoteASRError("ASR_BACKEND must be local_nemo or nemo_speech_cpp")
     with _ASR_LOCK:
         return _asr().transcribe(path)
 
 
 def _run(phone: str, text: str, provider: str | None, call_id: str | None,
          mode: str, confirmed: bool = False, address: str | None = None,
-         config: str = "full"):
+         config: str = "full", tts_enabled: bool = False,
+         tts_region: str = "bac", tts_gender: str = "f"):
+    started_at = perf_counter()
     dsn = os.getenv("DATABASE_URL")
     if not dsn:
         raise HTTPException(503, "DATABASE_URL missing")
     try:
         agent = LiveSystemAgent(dsn, ModelConfig.from_env(provider), phone,
                                 call_id=call_id, config=config)
-        return agent.run_turn(text, input_mode=mode, confirm_order=confirmed,
-                              delivery_address=address)
+        result = agent.run_turn(text, input_mode=mode, confirm_order=confirmed,
+                                delivery_address=address, started_at=started_at)
+        if tts_enabled and os.getenv("TTS_ENABLED", "true").lower() == "true":
+            try:
+                from src.agent.tts import synthesize
+
+                result["tts_wav_base64"] = base64.b64encode(
+                    synthesize(result["agent_text"], region=tts_region, gender=tts_gender)
+                ).decode("ascii")
+                result["tts_voice"] = {"region": tts_region, "gender": tts_gender}
+            except (ImportError, RuntimeError, ValueError, OSError):
+                result["tts_wav_base64"] = None
+                result["tts_error"] = "TTS_UNAVAILABLE"
+        else:
+            result["tts_wav_base64"] = None
+        return result
     except ValueError as exc:
         raise HTTPException(400, str(exc)) from None
     except RuntimeError as exc:
@@ -145,16 +178,20 @@ def _run(phone: str, text: str, provider: str | None, call_id: str | None,
 def text_turn(request: TextTurn, x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
     return _run(request.phone, request.text, request.provider, request.call_id,
-                "text", request.confirm_order, request.delivery_address, request.config)
+                "text", request.confirm_order, request.delivery_address, request.config,
+                request.tts_enabled, request.tts_region, request.tts_gender)
 
 
 @app.post("/turn/audio")
 async def audio_turn(phone: str = Form(...), audio: UploadFile = File(...),
                      provider: str | None = Form(None), call_id: str | None = Form(None),
-                     config: str = Form("full"),
+                     config: str = Form("full"), tts_enabled: bool = Form(False),
+                     tts_region: str = Form("bac"), tts_gender: str = Form("f"),
                      x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
-    if audio.content_type not in {"audio/wav", "audio/x-wav", "audio/wave", "application/octet-stream"}:
+    if audio.content_type not in {
+        "audio/wav", "audio/x-wav", "audio/wave", "application/octet-stream",
+    }:
         raise HTTPException(415, "Upload a WAV file")
     data = await audio.read(30 * 1024 * 1024 + 1)
     if len(data) > 30 * 1024 * 1024:
@@ -164,8 +201,16 @@ async def audio_turn(phone: str = Form(...), audio: UploadFile = File(...),
         path = Path(temp.name)
     try:
         transcript = await asyncio.to_thread(_transcribe, path)
-        return await asyncio.to_thread(_run, phone, transcript, provider, call_id,
-                                       "audio_file", False, None, config)
+        result = await asyncio.to_thread(_run, phone, transcript, provider, call_id,
+                                         "audio_file", False, None, config,
+                                         tts_enabled, tts_region, tts_gender)
+        result["asr"] = {"backend": os.getenv("ASR_BACKEND", "local_nemo"),
+                         "model": os.getenv("NEMO_SPEECH_CPP_MODEL", "")
+                         if os.getenv("ASR_BACKEND") == "nemo_speech_cpp" else _asr().model_id,
+                         "transcript": result["customer_text"]}
+        return result
+    except RemoteASRError as exc:
+        raise HTTPException(502, str(exc)) from None
     finally:
         path.unlink(missing_ok=True)
 

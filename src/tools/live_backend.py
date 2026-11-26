@@ -14,10 +14,12 @@ import psycopg
 from src.memory.privacy import redact_text
 
 ROOT = Path(__file__).resolve().parents[2]
-SCHEMA = ROOT / "migrations/0004_live_agent.sql"
+SCHEMA = ROOT / "migrations/0006_live_agent.sql"
 
 
+@lru_cache(maxsize=4)
 def init_live_db(dsn: str) -> None:
+    """Apply the idempotent live schema once per API process and database."""
     with psycopg.connect(dsn) as conn:
         conn.execute(SCHEMA.read_text(encoding="utf-8"))
 
@@ -73,7 +75,7 @@ class LiveTools:
                         "required_tools": view.get("required_tools", []),
                         "chunks": [{"id": e["chunk_id"], "source": e["source_path"],
                                     "text": e["text"]} for e in view["safe_evidence"]]
-                        if view["decision"] == "answerable" else []}
+                        if view["decision"] in {"answerable", "needs_clarification"} else []}
             except Exception:
                 return {"error": "rag_unavailable", "chunks": []}
         with psycopg.connect(self.dsn) as conn:
@@ -93,11 +95,22 @@ class LiveTools:
                     (sku ILIKE %s OR name ILIKE %s OR description ILIKE %s)
                     ORDER BY name LIMIT 10
                 """, (pattern, pattern, pattern)).fetchall()
-                return {"items": [dict(zip(
-                    ("sku", "name", "description", "price_vnd", "source", "updated_at", "price_as_of"),
-                    (r[0], r[1], r[2], r[3], Path(r[4]).name, r[5].isoformat(),
-                     r[6].isoformat() if r[6] else None),
-                )) for r in rows]}
+                items = []
+                for row in rows:
+                    item = dict(zip(
+                        ("sku", "name", "description", "price_vnd", "source", "updated_at", "price_as_of"),
+                        (row[0], row[1], row[2], row[3], Path(row[4]).name,
+                         row[5].isoformat(), row[6].isoformat() if row[6] else None),
+                    ))
+                    # The BTC demo importer stores room_area_m2 as the first
+                    # description value. Label it for the model without
+                    # changing or guessing attributes of other data sources.
+                    if row[4].startswith("btc_demo:"):
+                        area = re.match(r"^\s*(\d{1,3})\s*,", row[2])
+                        if area:
+                            item["room_area_m2"] = int(area.group(1))
+                    items.append(item)
+                return {"items": items}
             if name == "inventory_check":
                 sku = str(args.get("sku", ""))
                 row = conn.execute(

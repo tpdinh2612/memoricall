@@ -43,6 +43,41 @@ def test_payment_duration_needs_duration_evidence(compiled):
     assert result.decision == "abstain" and not result.safe_evidence
 
 
+def test_colloquial_return_request_uses_public_policy(compiled):
+    query = "xin chào tui muốn hỏi về cách hoàn hàng"
+    assert classify(request(query)).facets == ("return_request",)
+    result, trace = engine(compiled, ("DT-07",)).search(request(query))
+    assert result.decision == "answerable"
+    assert "DT-07" in result.retrieved_chunk_ids
+    assert trace["claim_witnesses"]
+    assert "QT-03" not in result.retrieved_chunk_ids
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "tui mún hỏi về quy trình trả hàng",
+        "tui muốn hỏi về cách hoàn hàng",
+        "cho tui hỏi quy trình đổi hàng",
+    ],
+)
+def test_colloquial_return_request_phrasing(compiled, query):
+    assert classify(request(query)).topic == "returns"
+    result, trace = engine(compiled, ("DT-07",)).search(request(query))
+    assert result.decision == "answerable"
+    assert "DT-07" in result.retrieved_chunk_ids
+    assert trace["claim_witnesses"]
+
+
+def test_cod_return_request_is_not_payment(compiled):
+    query = "COD hoàn hàng thì làm sao?"
+    assert classify(request(query)).topic == "returns"
+    assert classify(request("hoàn hàng")).facets == ("return_request",)
+    result, _ = engine(compiled, ("DT-07",)).search(request("hoàn hàng"))
+    assert result.decision == "answerable"
+    assert "DT-07" in result.retrieved_chunk_ids
+
+
 @pytest.mark.parametrize(
     "query,parent",
     [

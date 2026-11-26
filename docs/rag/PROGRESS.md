@@ -1725,3 +1725,247 @@ thiện đo được chưa chạy. RAG ranking/readiness ở mục trên giữ n
 agent không đóng các gate đó. Bước tiếp theo: bật DB riêng và ingest corpus,
 chạy live tool/provider với key hợp lệ, thêm bộ dữ liệu có nhãn và audio, đo
 paired full/baseline cùng một tập, thực hiện feedback round0→1 có review.
+
+## 2026-11-16 — Sửa trùng số migration khi chạy RAG CLI
+
+Trạng thái: sửa xong lỗi `rag_cli migrate` do cả RAG lexical và live agent cùng
+đánh số `0004`. Đổi tên **nguyên nội dung** `migrations/0004_live_agent.sql`
+thành `migrations/0006_live_agent.sql`; cập nhật đường dẫn tại
+`src/tools/live_backend.py` và `report.md`. Giữ byte/checksum migration
+`0001`–`0005`; không sửa dữ liệu Memory hay corpus. Giai đoạn ingest dense
+**chưa hoàn tất** vì `uv.lock` trong checkout chứa conflict markers.
+
+Kiểm tra thực tế trên DB được cấu hình trong `.env`:
+
+| Lệnh/kiểm tra | Exit code và kết quả |
+|---|---|
+| `rag_cli migrate` sau khi nạp `.env` vào process | 0; runner báo `status=ok` |
+| Đọc ledger/schema PostgreSQL | 0; `0001`–`0006` duy nhất, checksum khớp file; `rag.corpora` và `live_calls` tồn tại |
+| Đọc `rag.active_corpus` và `rag.corpora` sau ingest lỗi | 0; cả hai bằng 0, chưa có corpus active |
+| `pytest tests/test_memory_migrations.py tests/rag/test_r2.py::test_migration_clean_upgrade` trên các DB UUID-owned, basetemp riêng | 0; 4 passed; [pytest.xml](../../reports/rag/migration-20261116/pytest.xml) |
+| `rag_cli ingest --dense` sau khi nạp `.env` | 1; `TOMLDecodeError` từ `src/rag/preflight.py::dependency_check`, không xác nhận corpus active |
+| `uv lock --offline` với cache trong workspace | 1; thiếu metadata `pgvector` trong uv cache; `uv.lock` gốc được giữ nguyên |
+| Test nâng cấp R3 kèm model | Bị dừng sau 4 case migration đã chạy; không tính là test pass |
+
+So byte file live SQL mới với `HEAD:migrations/0004_live_agent.sql`: bằng nhau;
+`git diff --check` exit 0. Các thay đổi egg-info và file WAV bị xóa đã có
+trước lượt này, không được sửa.
+
+Giới hạn và bước tiếp: `uv.lock` tại HEAD có conflict markers bắt đầu ở dòng 59;
+khóa lịch sử hợp lệ pin `torch==2.9.0+cpu`, nhưng `.venv` hiện cài
+`2.6.0+cu124`. Cần giải quyết lock bằng nguồn dependency tin cậy, dùng đúng
+runtime RAG đã pin, rồi chạy lại `dependency_check`, ingest dense và xác minh
+active corpus/query thật. Chưa chạy web microphone, provider hay paired eval.
+Đề xuất commit sau khi xử lý các phần phụ thuộc: `fix(db): give live agent migration a unique version`.
+
+## 2026-11-16 — Sửa conflict Git trong `uv.lock`
+
+Trạng thái: `uv.lock` ở HEAD chứa 15 khối conflict Git còn sót lại, làm
+`src/rag/preflight.py` ném `TOMLDecodeError` trước khi ingest. Đây là lỗi file
+khóa dependency, không phải lỗi dữ liệu BTC hay nội dung `policy/`. Bản
+conflict còn trong `HEAD:uv.lock` để đối chiếu; đã tái tạo `uv.lock` từ
+`pyproject.toml` bằng `uv lock` (222 package), và chuyển kiểm tra phiên bản
+RAG sang `requirements/rag-win-py312.lock` riêng. Các test R0 liên quan dùng
+cùng nguồn pin. Không đổi DB, corpus, giá/tồn kho hoặc contract.
+
+File thay đổi trong bước này: `uv.lock`, `src/rag/preflight.py`,
+`tests/rag/test_r0.py`, `docs/rag/PROGRESS.md`.
+
+| Lệnh/kiểm tra | Exit code và kết quả |
+|---|---|
+| `uv lock` | 0; resolved 222 packages, tạo lại lock từ manifest hiện tại |
+| `uv lock --check --offline` với `UV_CACHE_DIR=.cache/uv` | 0; lock hợp lệ |
+| Tìm `<<<<<<<`, `=======`, `>>>>>>>` trong `uv.lock` | 1; không còn marker |
+| `pytest tests/rag/test_r0.py -q --basetemp artifacts/rag/pytest-lock-20261116-7e06` | 0; 17 passed, unit only |
+| `dependency_check()` | 0; `status=mismatch`, chỉ còn torch: cài `2.6.0+cu124`, RAG pin `2.9.0+cpu` |
+| `rag_cli ingest --dense` sau khi nạp `DATABASE_URL` | 1; `EMBEDDING_DEPENDENCY_LOCK_MISMATCH`; không xác nhận active corpus |
+| `git diff --check` | 0; có cảnh báo line ending ở egg-info đã thay đổi từ trước |
+
+Giới hạn: sửa conflict chỉ giải quyết lỗi parse. Chưa thay PyTorch trong `.venv`
+vì bản CUDA hiện có có thể phục vụ ASR/voice; RAG dense cần runtime tương thích
+với lock và model đã pin trước khi ingest thật. Chưa chạy lại web microphone hay
+paired full/baseline eval. Bước tiếp theo: chuẩn bị môi trường RAG riêng theo
+`requirements/rag-win-py312.lock`, chạy preflight/model smoke, ingest policy,
+kiểm active corpus/query thật, rồi mới chạy đánh giá. Đề xuất commit:
+`fix(rag): resolve uv lock conflict and use dedicated RAG dependency pins`.
+
+## 2026-11-16 — Đồng bộ runtime RAG/voice và thử chạy lại
+
+Trạng thái: `.venv` đã dùng PyTorch/torchaudio `2.9.0+cpu` phù hợp embedding
+space đã pin; `dependency_check()` và `pip check` đều đạt. Đã sửa trạng thái
+cài đặt bị ngắt giữa chừng bằng cách dọn chính xác thư mục torch cũ trong
+`.venv` rồi cài lại từ wheel đã cache. `fsspec==2025.12.0` và
+`packaging==24.2` giữ tương thích các dependency ASR hiện có. Không xóa DB,
+volume, Memory hay dữ liệu khách. `.env` (gitignored) đã có token API ngẫu nhiên
+vì giá trị cũ trống; không ghi token vào report.
+
+File repo thay đổi trong lượt này: `report.md` (lệnh Windows đúng thứ tự,
+đọc `DATABASE_URL` từ `.env`, port 8001, giải thích corpus/fixture/eval),
+`docs/rag/PROGRESS.md`. Thay đổi `.venv` và `.env` là local, không commit.
+
+| Lệnh/kiểm tra | Exit code và kết quả |
+|---|---|
+| Cài hash-locked `requirements/rag-win-py312.lock` với uv CPU; sửa môi trường sau lần cài bị ngắt | 0 cuối cùng; torch `2.9.0+cpu` import được |
+| Cài `torchaudio==2.9.0+cpu`, `fsspec==2025.12.0`, `packaging==24.2`; `pip check` | 0; không còn broken requirements |
+| `dependency_check()` | 0; `status=ok`, không còn mismatch |
+| `rag_cli model-smoke` | 0; E5 cached thật, 3 input/384 chiều, CPU, `duration_ms=17683.19`; không dùng DB/QA |
+| `import nemo.collections.asr` | 0; import đạt, chưa restore `.nemo`/transcribe microphone thật |
+| `rag_cli ingest --dense` với `DATABASE_URL` từ `.env` | 1; `ConnectionTimeout` tới `127.0.0.1:55432`; chưa xác nhận corpus active |
+| `docker info` và cổng 55432 | 1; Docker Desktop process có nhưng Linux engine/pipe chưa chạy; cổng không listen |
+| FastAPI TestClient `/` và `/context` không token | 0; lần lượt 200 và 401; chưa kiểm provider/DB/web microphone |
+| `scripts/run_comparison.py --memory-backend local` | 0; 7 scenarios/39 turns mỗi config; [local report](../../reports/rag/agent_eval_local_20261116.json) |
+
+Local fixture report có input hash `3cc246a88e1537570bb8312d459bf8be7fe03a11dae6a25a75a79da7f203fadb`,
+run ID `compare-f75d33c8223c`; baseline RQR 81.8/CCR 0/TSR 57.1,
+full RQR 0/CCR 19/TSR 85.7. Đây là scenario harness local, không phải
+paired live RAG/provider/audio benchmark và không thay thế gate nghiệm thu.
+Máy có 8 GB RAM, lúc kiểm còn khoảng 2.8 GB trống; file Parakeet `.nemo`
+khoảng 2.44 GB nên chưa thử restore/transcribe để tránh lỗi thiếu RAM.
+
+Bước tiếp theo: bật Docker Linux Engine hoặc PostgreSQL riêng tại DSN `.env`,
+chạy `docker compose up -d --wait`, `rag_cli migrate`, `rag_cli ingest --dense`,
+đọc `rag.active_corpus` và query dense; sau đó thử web microphone/provider và
+paired eval `--memory-backend postgres` trên cùng scenario. Đề xuất commit sau
+khi đối chiếu các thay đổi sẵn có: `docs(rag): give runnable Windows setup and report runtime checks`.
+
+## 2026-11-16 — Docker/DB đã chạy, ingest policy và kiểm tra web
+
+Phần này cập nhật trạng thái Docker/DB ở mục trên: người dùng đã bật Docker Engine. `docker info` nhận Linux server 29.6.2; `docker compose up -d --wait` báo PostgreSQL healthy. Đã nạp `DATABASE_URL` từ `.env`, chạy lại migration bằng runner hiện có (exit 0), rồi ingest dense corpus `policy/` (exit 0). Không reset volume, xóa Memory hoặc đưa `data/telesale_cases_full.json` vào RAG.
+
+| Lệnh/kiểm tra | Exit code và kết quả |
+|---|---|
+| `rag_cli migrate` | 0; migration runner `src.memory.database.migrate` |
+| `rag_cli ingest --dense --output reports/rag/ingest-20261116.json` | 0; 14 documents/97 chunks, `lexical_ready=true`, `dense_ready=true`, corpus `22baa947e51a8bdeda26f36ab49569b40bc2873f56e4799bd92b558db018d72a` |
+| `rag_cli query 'chính sách bảo hành' --mode dense --top-k 3` | 0; trả về corpus/version và hits từ PostgreSQL, không sinh câu trả lời |
+| `rag_cli query 'chính sách bảo hành' --mode bm25 --top-k 3` | 0; 3 hits, cùng corpus version |
+| `scripts/run_comparison.py --scenarios test_set/public_sample --memory-backend postgres --out reports/rag/agent_eval_postgres_20261116.json` | 0; 7 scenario/39 turns mỗi config, input SHA256 `3cc246a88e1537570bb8312d459bf8be7fe03a11dae6a25a75a79da7f203fadb` |
+| Uvicorn `src.agent.api:app` cổng 8001, HTTP `GET /`, token `GET /context` | server khởi động; cả hai HTTP 200; server đã dừng sau smoke test |
+
+Paired report PostgreSQL đầu tiên: baseline `RQR=81.8`, `CCR=0`, `TSR=57.1`, `price_HR=0`; full `RQR=0`, `CCR=19`, `TSR=71.4`, `price_HR=12.5`. Trace `SAMPLE-01/call_2` cho thấy agent chọn Xiaomi `SKU-XM-4L` giá 2.990.000 thay cho AirPure `SKU-AP-Y` giá 5.200.000 đã tư vấn gần nhất. Nguyên nhân: Call Brief PostgreSQL sắp sản phẩm mới nhất trước nhưng `SystemAgent` lấy phần tử cuối; `LocalMemory` lại sắp cũ nhất trước. Đã sửa `src/agent/memory_bridge.py` và `src/agent/system_agent.py` để cùng dùng mới nhất trước và chọn phần tử đầu; không đổi business tools.
+
+Chạy lại cùng 7 scenario/39 turns mỗi config, cùng input SHA256: PostgreSQL và local đều exit 0, baseline `RQR=81.8`, `CCR=0`, `TSR=57.1`, `price_HR=0`; full `RQR=0`, `CCR=19`, `TSR=85.7`, `price_HR=0`. Bằng chứng: [manifest ingest](../../reports/rag/ingest-20261116.json), [PostgreSQL trước sửa](../../reports/rag/agent_eval_postgres_20261116.json), [PostgreSQL sau sửa](../../reports/rag/agent_eval_postgres_fixed_20261116.json), [local sau sửa](../../reports/rag/agent_eval_local_fixed_20261116.json). Đây là scenario harness với fixture tools, không dùng Gemini/OpenAI/RAG live hay microphone; chưa phải nghiệm thu chất lượng live.
+
+Kiểm tra cuối: `pytest tests/test_live_agent_protocol.py tests/rag/test_r0.py -q` với `--basetemp` mới riêng cho lần chạy, exit 0, 20 passed; `git diff --check` exit 0 (chỉ cảnh báo CRLF ở egg-info đã thay đổi trước đó). Các file sửa cho lỗi mới: `src/agent/memory_bridge.py`, `src/agent/system_agent.py`, `docs/rag/PROGRESS.md`. Các thay đổi egg-info và `results/microphone_input.wav` có sẵn trong working tree được giữ nguyên.
+
+Chưa kiểm end-to-end ASR microphone: import NeMo đạt nhưng máy chỉ có khoảng 8 GB RAM và chưa restore/transcribe `.nemo` 2.44 GB. Lượt kiểm text thực qua Gemini trong sandbox bị `WinError 10013`; yêu cầu chạy ngoài sandbox bị auto-review từ chối vì có thể gửi context/policy/customer-derived data tới bên thứ ba bằng khóa `.env` mà chưa có ủy quyền rõ. Không thử lại bằng đường vòng. Do đó chưa xác minh provider và câu trả lời web thật; người dùng có thể tự chạy local, hoặc ủy quyền rõ nếu cần kiểm live. Bước tiếp theo: kiểm microphone trên máy đủ RAM và chạy live paired eval sau khi có ủy quyền/provider khả dụng. Đề xuất commit (người dùng tự thực hiện): `fix(rag): resolve lock and migration conflicts, align memory product order`.
+
+## 2026-11-16 — Kiểm Gemini 2.5 Flash bằng khóa người dùng
+
+Người dùng đã yêu cầu rõ kiểm model và chạy agent. Đã xác nhận `.env` có `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, `LLM_PROVIDER=gemini`, `AGENT_API_TOKEN`; không in khóa/token. Google `listModels` qua chính khóa này trả HTTP 200 và có `models/gemini-2.5-flash` cùng `models/gemini-2.5-flash-lite`. Chỉ biết model khả dụng, chưa xác minh billing tier của project; tài liệu Google công bố free tier cho 2.5 Flash.
+
+Lượt agent đầu (số điện thoại giả `0000000000`, câu hỏi bảo hành tổng hợp) trả HTTP 200 và gọi `policy_search`, nhưng trả lời thiếu tài liệu do RAG cold worker trả `SERVICE_DEADLINE_EXCEEDED` ở deadline 45 giây. Đã đổi `config/rag.toml` `deadline_ms` từ 45000 sang 90000; corpus/config hash thay đổi nên chạy `rag_cli ingest --dense --output reports/rag/ingest-gemini-20261116.json` lại (exit 0, 14 documents/97 chunks, dense/lexical ready, version `60387a7e6825f902f696dfefcf1a0b9e1867d77c3eb617375117b542511ef409`). Không fallback âm thầm sang lexical/live fixture. Lượt tool cold với câu COD hoàn tất trong 78,66 giây, quyết định `needs_clarification` theo policy; các câu hỏi giờ tổng đài và thời hạn đổi trả sau đó trả `answerable` với nguồn policy. Câu hỏi bảo hành theo SKU vẫn `abstain`, chưa dùng làm claim.
+
+Lượt agent thứ hai (số điện thoại giả `0000000001`, hỏi thời hạn đổi trả) qua FastAPI TestClient và Gemini thật trả HTTP 200, `provider=gemini`, `model=gemini-2.5-flash`, tool `policy_search`. Câu trả lời nêu 7 ngày đổi trả, 30 ngày đổi mới với gia dụng/mẹ và bé có lỗi kỹ thuật, dẫn `policy/chinh-sach-doi-tra.md`; đã đối chiếu `DT-01` trong corpus. Đây là một lượt text live, không phải đánh giá 303 hội thoại hay ASR microphone. Provider test dùng dữ liệu tổng hợp và đoạn policy được RAG projection; không gửi hồ sơ khách thật. Tài liệu free tier Google ghi dữ liệu free tier có thể dùng để cải thiện sản phẩm, nên không dùng dữ liệu khách thật khi chưa có chấp thuận phù hợp.
+
+Đối chiếu evaluator: `scripts/run_comparison.py` đọc `test_set/public_sample/*.json` qua `scripts/run_eval.py`, 7 scenario/39 turns mỗi config; `PostgresMemory` seed từ `catalog/crm_seed.json` rồi ghi/đọc lịch sử phát sinh trong các call của scenario. **Không đọc** `data/telesale_cases_full.json`. File này có 303 dialogue, 96 khách, 92 khách có nhiều dialogue; có 10 cặp `(customer_id, session_num)` lặp (16 bản ghi dư), cần chuẩn hóa và phân tách input/nhãn trước khi dùng làm benchmark. Không ingest nguyên file vào policy RAG hay live Memory.
+
+File thay đổi lượt này: `config/rag.toml`, `report.md`, `docs/rag/PROGRESS.md`. Bằng chứng an toàn: [manifest ingest](../../reports/rag/ingest-gemini-20261116.json), API status/model/tool/result đã kiểm trực tiếp; không lưu raw provider response chứa khóa hoặc dữ liệu nhạy cảm. Giới hạn: billing tier của project, tốc độ warm/p95, microphone ASR và paired live agent trên 303 dialogue chưa kiểm. Bước tiếp theo: chuẩn hóa 303 dialogue để xây benchmark nhiều phiên riêng, rồi chạy paired live full/baseline có trace và kiểm guardrail. Đề xuất commit (người dùng tự thực hiện): `fix(rag): allow CPU cold worker and document Gemini live smoke`.
+
+Kiểm tra cuối: `pytest tests/rag/test_r0.py tests/test_live_agent_protocol.py -q` với basetemp mới trong `%TEMP%`, exit 0, 20 passed; `git diff --check` exit 0 (chỉ cảnh báo CRLF ở egg-info có sẵn). Test temp cũ do lượt trước tạo trong `artifacts/rag/` đã được xóa sau khi xác minh đúng đường dẫn trong workspace; không đụng dữ liệu người dùng.
+
+## 2026-11-16 — Câu hỏi “cách hoàn hàng” qua agent live
+
+Người dùng báo web trả “Tôi chưa tìm thấy tài liệu chính sách đã được xác minh...” dù policy có quy trình. Nguồn công khai đúng là `[DT-07]` trong `policy/chinh-sach-doi-tra.md`: gọi hotline hoặc nhắn Zalo OA, cung cấp mã đơn và lý do; shop sắp xếp lấy hàng trong 1–2 ngày làm việc. `[QT-03]` trong `policy/quy-trinh-cod-hoan-hang.md` là quy trình xử lý khác, không dùng thay nguồn hướng dẫn khách. Trước sửa, `src/rag/policy.py` không nhận “hoàn hàng” là returns; Gemini còn rút truy vấn tool thành đúng hai từ “hoàn hàng”. Trên dense thật, `[DT-07]` xếp hạng 62 trong khi giới hạn xét là 60, nên RAG `abstain`. Các lượt cold worker cũng có thể vượt deadline 90/120 giây; một lượt Gemini không tự gọi tool và bị output gate chặn.
+
+Đã thêm facet `return_request` gắn với nội dung quy trình công khai, nhận câu hỏi đầy đủ và cụm ngắn “hoàn hàng”; kiểm tra scope vẫn bắt buộc. Cấu hình dense xét tối đa 100 ứng viên (corpus hiện có 97 chunks), deadline 240 giây trên máy CPU hiện tại. Agent live chủ động gọi `policy_search` bằng câu người dùng đã che PII khi nhận ý định hỏi chính sách đổi trả; chỉ `chunks` đã được `KnowledgeResult.model_view()` kiểm chứng mới đưa vào prompt Gemini. Luồng này nằm trong `act`, dùng chung cho `full` và `baseline_no_memory`; không biến transcript hay nhãn evaluator thành policy RAG. Mã mới: `src/rag/policy.py`, `src/rag/config.py`, `src/agent/live_system.py`, `config/rag.toml`; regression: `tests/rag/test_r4.py`, `tests/test_live_agent_protocol.py`.
+
+Kiểm chứng: `pytest tests/rag/test_r4.py -q` với basetemp riêng, exit 0, 75 passed trước chỉnh giới hạn deadline; `pytest tests/rag/test_r4.py -q -k 'colloquial_return_request or cod_return_request'` với basetemp riêng, exit 0, 2 passed sau khi thêm truy vấn ngắn; `pytest tests/test_live_agent_protocol.py -q` với basetemp riêng, exit 0, 4 passed sau sửa agent. `load_config()` xác nhận dense/240000 ms/100 ứng viên, exit 0. `rag_cli ingest --dense --output reports/rag/ingest-return-20261116.json` lần cuối exit 0, 14 documents/97 chunks, dense+lexical ready, active corpus `3f5828e573077fc71fe273b2c28ea8f2de78000a7be0b40acdcfb7b563900d3e`. Một lần ingest trung gian phát cảnh báo rollback trên máy thiếu RAM và không active; lần chạy lại thành công, không reset/xóa DB.
+
+FastAPI TestClient `/turn/text` với số điện thoại tổng hợp, `provider=gemini`, `model=gemini-2.5-flash`, `config=full` trả HTTP 200. `policy_search` quyết định `answerable`, trả `[DT-07, CL-01]`; câu cuối hướng dẫn gọi hotline/Zalo OA, cung cấp mã đơn và lý do, lấy hàng 1–2 ngày làm việc, dẫn `[DT-07]`. Latency lượt cold là 151837 ms. Bằng chứng: [ingest](../../reports/rag/ingest-return-20261116.json), [smoke agent đã lược PII](../../reports/rag/agent-return-smoke-20261116.json), [trace truy vấn ngắn trước khi tăng budget](../../reports/rag/return-short-search-20261116.json). Đây là một lượt text live với Gemini và PostgreSQL thật, không phải kiểm microphone ASR hay đánh giá chất lượng nhiều phiên. Cần restart tiến trình Uvicorn đang chạy để nạp code/cấu hình mới; cold latency vẫn cao trên máy ít RAM. Bước tiếp theo: đo warm/p95 trên máy mục tiêu và chạy paired evaluation khi có bộ hội thoại đã chuẩn hóa. Đề xuất commit (người dùng tự làm): `fix(rag): answer colloquial return requests with verified policy`.
+
+## 2026-11-17 — Streamlit và adapter NeMo-Speech.cpp cho agent live
+
+Đã thêm giao diện tối `scripts/streamlit_app.py` và `.streamlit/config.toml`: chọn Gemini/GPT bằng model ID từ môi trường, không nhập key trên web; nhập text hoặc ghi WAV 16 kHz; xem agent log gồm ASR, số lượt lịch sử/fact từ live PostgreSQL, model, tên tool/trạng thái và latency. Log không chứa chain-of-thought, raw policy/customer context hay credential. Nút feedback 👍/👎 tiếp tục dùng `/feedback`. `src/agent/api.py` chọn ASR theo `ASR_BACKEND`, và `src/agent/remote_asr.py` gọi NeMo-Speech.cpp `POST /v1/audio/transcriptions`; URL HTTP từ xa bị chặn trừ loopback dùng SSH tunnel. `src/agent/live_system.py` thêm `history_turns` vào kết quả để log ghi số lượt thực nạp. Không đổi policy corpus, RAG contract hay dữ liệu DB. Dependency web tách trong `pyproject.toml`; `.env.example`, `report.md` và `docs/voice/STREAMLIT_ORACLE.md` ghi lệnh chạy và hướng dẫn Oracle Always Free.
+
+Kiểm tra: `.venv/Scripts/python.exe -m pytest tests/test_streamlit_voice.py tests/test_live_agent_protocol.py -q --basetemp <thư mục mới trong %TEMP%>` exit 0, 9 passed; bao gồm adapter HTTP mock, `/turn/audio` mock, log không lộ nội dung riêng và AppTest gửi text qua token phía server. `.venv/Scripts/python.exe -m ruff check src/agent/api.py src/agent/remote_asr.py scripts/streamlit_app.py tests/test_streamlit_voice.py --ignore B008` exit 0 (`B008` là FastAPI `File(...)` mặc định có sẵn). `git diff --check` exit 0, chỉ cảnh báo CRLF ở egg-info đã thay đổi từ trước. Streamlit 1.67.0 và Ruff 0.17.5 đã cài trong `.venv` để kiểm tra; lần pip đầu trong sandbox thiếu mạng, lần cài có quyền mạng thành công.
+
+Chưa có Oracle VM/endpoint nên chưa chuyển checkpoint tiếng Việt `.nemo` sang GGUF, chưa chạy NeMo-Speech.cpp thật, chưa đo transcript/latency microphone, chưa chạy lượt agent/provider/DB live cho giao diện mới. Bước tiếp: tạo VM A1 Always Free, chuyển GGUF và kiểm mẫu WAV tiếng Việt, bật service loopback + SSH tunnel, đặt `ASR_BACKEND=nemo_speech_cpp`/`NEMO_SPEECH_CPP_URL` trong `.env`, rồi chạy smoke microphone → ASR → agent. Đề xuất commit để người dùng tự thực hiện: `feat(agent): add Streamlit voice UI and NeMo-Speech.cpp ASR adapter`.
+
+## 2026-11-22 — Tư vấn sản phẩm theo diện tích phòng trong web live
+
+Người dùng kiểm tra câu hỏi tiếp nối “25m vuông thì nên chọn loại nào nhỉ?” và thấy câu trả lời bị thay bằng thông báo chưa xác minh giá. Log không có `catalog_search` ở lượt này; output gate chỉ chấp nhận giá được kiểm qua catalog trong chính lượt trả lời. Agent trước đó cũng chưa trích được `25m vuông` thành fact `room_area_m2`.
+
+Đã cập nhật `src/agent/live_system.py` để nhận `25m vuông` và chủ động gọi `catalog_search` khi khách hỏi chọn máy lọc không khí theo ngữ cảnh cuộc hội thoại. Kết quả tool được đưa vào prompt và trace cho cả `full` lẫn `baseline_no_memory`; không đổi policy RAG hay nguồn nhãn. `src/tools/live_backend.py` gắn nhãn `room_area_m2` cho sản phẩm BTC demo từ giá trị đầu trong description do importer hiện có tạo, không suy đoán thuộc tính cho nguồn khác. Regression ở `tests/test_live_agent_protocol.py` xác nhận câu hỏi tiếp nối lấy bằng chứng catalog và câu trả lời AirPure X không bị gate giá thay thế.
+
+Kiểm tra: `pytest tests/test_live_agent_protocol.py -q --basetemp <thư mục mới trong %TEMP%>` exit 0, 5 passed. Ruff phạm vi ba file với `--ignore E501,I001,B905` exit 0; các quy tắc này đã báo lỗi định dạng có sẵn ở các file. `git diff --check` trên ba file exit 0. Truy vấn read-only PostgreSQL thật: 3 CRM customers, 16 calls, 16 turns, 0 facts; catalog trả 6 máy lọc, gồm `SKU-AP-X` với `room_area_m2=25`, giá snapshot ngày 2026-10-15. Đây là kiểm chứng code và DB/tool; chưa chạy lại Gemini/Streamlit end-to-end sau sửa. Cần restart Uvicorn để nạp code mới, rồi kiểm câu hỏi trên web. Đề xuất commit (người dùng tự thực hiện): `fix(agent): ground room-size recommendations in catalog`.
+
+## 2026-11-24 — Giao diện chat MemoriCall
+
+Đã đổi Streamlit và trang HTML demo FastAPI sang giao diện chat MemoriCall: logo SVG hình bong bóng thoại và nhịp giọng nói, tin khách căn phải, agent căn trái; model Gemini/GPT, log xử lý và đánh giá 👍/👎 vẫn dùng các API hiện có. Tùy chọn bộ nhớ, ASR và gửi âm thanh được thu gọn. Số điện thoại vẫn bắt buộc để nối Call Brief/lịch sử theo đúng khách, nhưng không còn giá trị demo mặc định trong Streamlit. Trang HTML xóa hội thoại/Call Brief cũ khi đổi khách hoặc chế độ, bỏ qua phản hồi đến muộn của phiên trước và không hiện Call Brief ở chế độ không nhớ xuyên phiên. Không đổi contract RAG, policy corpus, API, database hay business tools.
+
+File thay đổi cho giao diện: `scripts/streamlit_app.py`, `.streamlit/config.toml`, `src/agent/static/index.html`, `src/agent/static/memoricall-mark.svg`, `tests/test_streamlit_voice.py`, `docs/voice/STREAMLIT_ORACLE.md`, `docs/rag/PROGRESS.md`. Kiểm tra: `.venv\Scripts\python.exe -m pytest tests/test_streamlit_voice.py -q --basetemp <thư mục mới trong %TEMP%>` exit 0, 6 passed; `.venv\Scripts\python.exe -m ruff check scripts/streamlit_app.py tests/test_streamlit_voice.py` và `py_compile` exit 0; `node --check -` trên script trích từ HTML exit 0; HTML không có ID trùng; `git diff --check` exit 0 (cảnh báo CRLF ở file đã thay đổi từ trước). Chưa kiểm trình duyệt thật, microphone/ASR, PostgreSQL hoặc provider live trong lượt chỉnh UI này. Bước tiếp: mở cả hai giao diện trên màn desktop/điện thoại và chạy một cuộc gọi thật với số thử nghiệm riêng để xem layout, Call Brief, log và feedback. Đề xuất commit để người dùng tự thực hiện: `feat(ui): give live telesales agent a MemoriCall chat interface`.
+
+## 2026-11-24 — Kiểm kê tĩnh và kế hoạch eval M1/M2
+
+Đã đọc đề bài.md, data/btc/DIEU-CHINH-DE.md, hướng dẫn latency, schema/rubric BTC và đối chiếu với mã/dữ liệu hiện có. Kế hoạch chạy, bảng chỉ số, lệnh có sẵn, cổng nghiệm thu và khoảng thiếu: docs/eval/M1_M2_EVAL_PLAN.md. Không chạy eval hay thay đổi agent/RAG trong lượt này. Branch main; working tree đã có nhiều thay đổi từ trước và được giữ nguyên.
+
+Kiểm kê chính: public sample chỉ 7 scenario/13 call/39 lượt; paired runner hiện dùng SystemAgent quy tắc với fixture tool, không phải luồng Gemini/GPT live. Dữ liệu full có 303 transcript nhưng cần chuẩn hóa khóa phiên và chuyển thành scenario có gold; audio hiện có 23 MP3, tổng metadata khoảng 15,15 phút, chưa đủ M1 40 cuộc/60 phút. ASR script chỉ nhận WAV/FLAC và gold công khai 4/12 BTC. Live agent chưa xuất BTC TraceLog và timestamp TTFT/TTFA/Call Brief đúng định nghĩa; RAG 60 QID chưa có runner answer + coverage; M2 còn thiếu voice/diarization/simulator/judge/cost/tool accuracy. Hai bản reference_eval.py trong repo khác nhau nên cần khóa bản chính thức trước khi chạy. Báo cáo fixture cũ không dùng làm bằng chứng nghiệm thu live.
+
+File thay đổi trong lượt này: docs/eval/M1_M2_EVAL_PLAN.md, docs/rag/PROGRESS.md. Lệnh kiểm tra chỉ đọc: git status --short và branch --show-current (exit 0); rg/Get-Content trên đề, script, dữ liệu và hướng dẫn (exit 0). Không có lệnh eval/test, DB, provider, ASR hay audio được chạy; chưa có artifact đo mới. Bước tiếp: khóa evaluator/gold, xây manifest+validator scenario và adapter live trace, bổ sung audio/ASR, rồi chạy paired M1 trên DB eval riêng trước M2. Đề xuất commit để người dùng tự thực hiện: docs(eval): plan M1 and M2 acceptance runs and evidence.
+
+## 2026-11-24 — Dọn luồng mock và kết quả eval cũ, giữ Streamlit
+
+Theo yêu cầu người dùng, đã gỡ runner agent quy tắc/fixture (scripts/run_agent_turn.py, scripts/run_comparison.py, scripts/run_eval.py, src/agent/system_agent.py, src/agent/memory_bridge.py, src/tools/scenario_backend.py, src/tools/mcp_backend.py), các demo Memory cũ, MCP CLI cũ và trang HTML FastAPI. Streamlit + FastAPI API + LiveSystemAgent/LiveTools là đường chạy chính. ASR entity extraction được tách khỏi SystemAgent để scripts/run_parakeet_asr.py còn chạy. README.md và docs/eval/M1_M2_EVAL_PLAN.md đã cập nhật theo hiện trạng; các tài liệu hướng dẫn mock cũ và report.md được gỡ. Giữ eval/mock_tools.py và BTCMockTools vì đây là logic tham chiếu BTC đang được MCP catalog, Call Brief và kiểm hợp đồng dùng; không dùng nó làm agent demo.
+
+Người dùng xác nhận giữ audio M1. Đã giữ results/Dxx/, results/generation_manifest.json và results/microphone_input.mp3; xóa 22 file báo cáo/trace/checkpoint cũ được chỉ rõ tên trong results/ và reports/, cùng 7 thư mục chỉ chứa trace eval cũ. Không xóa dữ liệu PostgreSQL, policy, catalog, test_set hay gold BTC. Lệnh xóa đệ quy toàn bộ artifacts/, reports/ và eval/runs bị auto-review từ chối vì phạm vi rộng, khó khôi phục và có file phục vụ kiểm tra; không đi đường vòng. Các artifact RAG và báo cáo ingest/smoke còn lại được giữ nguyên, không phải kết quả nghiệm thu agent.
+
+Kiểm tra: compileall phạm vi agent/tools/ASR/Streamlit exit 0; pytest tests/test_streamlit_voice.py tests/test_live_agent_protocol.py tests/test_live_graph.py tests/test_voice_pipeline.py với --basetemp mới riêng exit 0, 15 passed; smoke ASR entity và xác nhận không còn route HTML / exit 0; git diff --check trên file sửa phạm vi chính exit 0. Ruff ban đầu báo E402 của script ASR và B008 FastAPI; E402 được đánh dấu ngoại lệ do script cần thêm repo root trước import, B008 là pattern FastAPI có sẵn. Chưa chạy provider/DB/audio thật hay paired M1/M2. Cần xây runner live xuất BTC TraceLog và đo chỉ số như docs/eval/M1_M2_EVAL_PLAN.md trước khi nộp. Đề xuất commit để người dùng tự thực hiện: chore(agent): remove fixture runners and old eval traces, keep Streamlit live path.
+Kiểm tra bổ sung: pytest tests/test_contracts.py tests/test_pm003_contracts.py với --basetemp mới riêng exit 0, 73 passed; Ruff phạm vi src/agent/api.py, src/agent/__init__.py, src/tools/__init__.py, scripts/run_parakeet_asr.py (bỏ qua B008 FastAPI có sẵn) exit 0; import smoke agent live/ASR exit 0.
+
+## 2026-11-24 — Sửa routing chính sách và câu hội thoại trong agent live
+
+Tái hiện live đã xác định hai nguyên nhân của câu từ chối:
+
+- Luồng `LiveSystemAgent.act` chỉ prefetch `policy_search` cho topic `returns`; câu “bảo hành” có topic `warranty` nên không gọi công cụ này.
+- Tool `live_backend` chỉ xuất `safe_evidence` cho quyết định `answerable`; quyết định `needs_clarification` có evidence BH-01/CL-04 vẫn bị chuyển thành danh sách chunk rỗng.
+- Bộ nhận diện/kiểm phạm vi có từ hội thoại thiếu chuẩn hóa, nên “quy trình trả hàng”/“thời hạn bảo hành” có thể bị trừ chỗ sai và trở thành `EVIDENCE_INSUFFICIENT`.
+
+Thay đổi trong lượt này:
+
+- Mở rộng prefetch policy sang các topic chính sách công khai như `returns`, `warranty`, `payment`, `shipping`, `callback`, `opening`, `maintenance`, `fitting`, `room`, `water_choice`, `privacy`, `specifications`, `price`, `promotion`.
+- Cho `live_backend` xuất evidence đã chiếu cho cả `answerable` và `needs_clarification`; không xuất evidence cho `abstain`/handoff và không thay đổi contract.
+- Chuẩn hóa thêm cụm hội thoại (`tui/mình/mún/muốn/hỏi/về/quy/trình`) khi kiểm phạm vi.
+- Bổ sung nhận diện `đổi hàng` thành yêu cầu quy trình đổi/trả và test regression.
+
+File thay đổi: `src/agent/live_system.py`, `src/tools/live_backend.py`, `src/rag/policy.py`, `tests/test_live_agent_protocol.py`, `tests/rag/test_r4.py`, `docs/rag/PROGRESS.md`.
+
+Kết quả kiểm tra:
+
+- `pytest tests/test_live_agent_protocol.py tests/rag/test_r4.py -q --basetemp <thư mục mới> -p no:cacheprovider`: 80 passed trước khi thêm patch cuối.
+- Test phản hồi mới sau patch: `test_warranty_policy_is_prefetched` và tham số `test_colloquial_return_request_phrasing`: 4 passed.
+- Kiểm chứng phân loại trực tiếp 5 câu: `quy trình trả hàng` → `returns/return_request`; câu bảo hành đúng → `warranty/warranty`; hoàn tiền/điều kiện đổi trả → facet tương ứng.
+- `git diff --check` trên 5 file code/test: exit 0.
+
+Probe trực tiếp sau khi thay đổi code hiện bị guard `SERVICE_REINGEST_REQUIRED` với mọi câu. Đây không phải fallback sang lexical hay đáp án giả: service kiểm corpus/snapshot/code identity và chặn live nếu DB active chưa được reingest cho code mới. Không reset volume, không xóa Memory và không chạy ingest ghi DB trong lượt này.
+
+Còn thiếu: reingest corpus bằng code mới vào database test/sổ DB phù hợp, rồi chạy lại service, provider Gemini và agent live end-to-end để xác nhận câu trả lời thật. Gate integrated/R8 vẫn chưa đạt. Commit đề xuất để người dùng tự thực hiện:
+`fix(rag): prefetch warranty and normalize colloquial policy questions`.
+
+## 2026-11-24 — TTS phản hồi và chuẩn hóa query LLM
+
+Đã thêm adapter TTS tùy chọn ở `src/agent/tts.py`: lazy-load VieNeu, WAV mono
+48 kHz, preset giọng tư vấn viên nam/nữ theo Bắc/Trung/Nam. API text/audio có
+thể trả `tts_wav_base64`; lỗi TTS không làm mất câu trả lời text. Streamlit có
+checkbox bật TTS và lựa chọn giới tính/vùng giọng. Cấu hình `TTS_ENABLED=true`
+ở `.env`.
+
+Trước classify policy, agent gọi provider LLM để chuẩn hóa lỗi gõ/viết tắt.
+Output chỉ nhận JSON `{query: string}`, kiểm tra an toàn, giữ câu gốc trong
+prompt; lỗi provider/JSON/PII thì fallback về câu gốc. Đây là bước hỗ trợ
+retrieval, không được dùng để bịa SKU, giá, ngày hay thay evidence.
+
+Kiểm tra: 15 test TTS/protocol/Streamlit passed; compileall file thay đổi exit 0;
+`git diff --check` exit 0. Chưa chạy TTS model thật/provider thật; cần kiểm tra
+manual một lượt sau khi cài đúng VieNeu/model cache.
+
+## 2026-11-26 — Giao diện ghim log, định tuyến nhanh và cấu hình Render Free
+
+Đã sửa `scripts/streamlit_app.py` để sidebar và cột log có vùng cuộn riêng trên desktop; mobile vẫn xếp dọc. Log hiển thị bốn metric theo đúng tên yêu cầu. API trả `call_brief_loading_ms` ở lượt đầu cuộc gọi `full`, từ đầu xử lý đến khi đọc history/facts xong; `chat_total_latency_ms` đo đến khi lưu câu trả lời text. `chat_ttft_ms` và `voice_ttfa_ms` giữ `null`/`chưa đo`: provider/API chưa stream token, TTS còn trả WAV hoàn chỉnh. Không gán thời gian hoàn tất cho TTFT/TTFA. Log phân biệt fast path với lượt có gọi model.
+
+Cold start/latency: `src/agent/api.py` chuẩn bị schema lúc startup; `src/tools/live_backend.py` cache lần chuẩn bị schema thành công theo DSN trong tiến trình. `src/agent/live_system.py` bỏ lượt gọi LLM normalize khi câu đã rõ, trả trực tiếp câu chào/cảm ơn an toàn, đọc lại slot Memory rõ ràng, và tra giá/tồn kho theo SKU chính xác bằng business tool với ngày snapshot. Yêu cầu đổi ý, mâu thuẫn, ngoại lệ hoặc đa công cụ tiếp tục dùng agent đầy đủ. TTS mặc định tắt cho chat để lượt đầu không chờ tải model tiếng nói; người dùng vẫn bật được.
+
+Host: thêm `render.yaml` cho **Streamlit frontend** trên Render Free, dependency riêng nhẹ, mật khẩu demo `WEB_ACCESS_PASSWORD` và `AVAILABLE_MODELS` để không cần đưa provider key lên frontend. `README.md` và `.env.example` mô tả chạy local/Render và điều kiện phải có FastAPI backend HTTPS + DB/model riêng. Render integration có sẵn để kết nối nhưng chưa được cài/kết nối trong phiên này; môi trường cũng không có Render CLI/API credential, nên chưa thể tạo service hay URL cloud. Chưa push/commit theo quy ước repo. Render Free frontend không phải bản full backend/RAG. Chưa có benchmark live DB/provider, kiểm trình duyệt desktop/mobile, hoặc đo TTFT/TTFA thật; chưa kết luận giảm latency p95 hay đạt gate M1/M2.
+
+File thay đổi trong lượt này: `scripts/streamlit_app.py`, `src/agent/api.py`, `src/agent/live_system.py`, `src/tools/live_backend.py`, `tests/test_streamlit_voice.py`, `tests/test_live_agent_protocol.py`, `tests/test_live_graph.py`, `render.yaml`, `requirements-render-web.txt`, `.env.example`, `README.md`, `docs/rag/PROGRESS.md`. Working tree trước lượt này đã có nhiều thay đổi khác; giữ nguyên.
+
+Kiểm tra: `.venv\Scripts\python.exe -m pytest tests/test_streamlit_voice.py tests/test_live_agent_protocol.py tests/test_live_graph.py -q --basetemp <UUID mới trong %TEMP%> -p no:cacheprovider` exit 0, 22 passed; gồm kiểm HTTPS cho backend từ xa. Ruff full cho frontend/test frontend exit 0; Ruff `--select F` cho code/test shared exit 0 (Ruff full shared còn lỗi style có trước lượt này); `compileall` phạm vi file sửa exit 0; parse `render.yaml` bằng PyYAML exit 0; `git diff --check` trên file sửa exit 0. Bằng chứng: output lệnh kiểm tra trong lượt làm việc này, chưa có artifact benchmark hoặc URL live. Bước tiếp: kết nối backend HTTPS có DB/RAG đã ingest, deploy Blueprint trong tài khoản Render, kiểm một lượt test thật, rồi làm luồng token/audio streaming và đo p50/p95 trên bộ eval riêng. Commit đề xuất để người dùng tự thực hiện: `feat(web): pin logs, expose honest latency metrics, add fast routing and Render frontend`.

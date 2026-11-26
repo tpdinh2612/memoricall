@@ -3,7 +3,6 @@
 import ast
 import copy
 import json
-import tomllib
 from pathlib import Path
 
 import pytest
@@ -172,8 +171,7 @@ def test_cli_model_error_has_no_fake_success(monkeypatch, capsys):
 def test_dependency_version_drift_is_reported(monkeypatch):
     from src.rag import preflight
 
-    with (ROOT / "uv.lock").open("rb") as stream:
-        versions = {p["name"]: p["version"] for p in tomllib.load(stream)["package"]}
+    versions = preflight.rag_locked_versions()
     monkeypatch.setattr(
         preflight.importlib.metadata,
         "version",
@@ -187,8 +185,7 @@ def test_dependency_version_drift_is_reported(monkeypatch):
 def test_missing_optional_package_is_reported(monkeypatch):
     from src.rag import preflight
 
-    with (ROOT / "uv.lock").open("rb") as stream:
-        versions = {p["name"]: p["version"] for p in tomllib.load(stream)["package"]}
+    versions = preflight.rag_locked_versions()
 
     def absent(name):
         if name == "torch":

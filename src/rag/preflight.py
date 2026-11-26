@@ -5,10 +5,10 @@ from __future__ import annotations
 import importlib.metadata
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
 
 from src.rag.config import ROOT, RagConfig
@@ -25,12 +25,29 @@ DEPENDENCIES = (
     "psutil",
 )
 MODEL_FILES = ("config.json", "tokenizer.json", "tokenizer_config.json", "model.safetensors")
+RAG_LOCK = ROOT / "requirements" / "rag-win-py312.lock"
+PINNED_REQUIREMENT = re.compile(r"^([A-Za-z0-9][A-Za-z0-9_.-]*)==([^\s;\\]+)")
+
+
+def rag_locked_versions() -> dict[str, str]:
+    """Read exact RAG pins from its dedicated, hash-locked requirements file."""
+    locked = {}
+    for line in RAG_LOCK.read_text(encoding="utf-8").splitlines():
+        match = PINNED_REQUIREMENT.match(line)
+        if match:
+            name = match.group(1).lower().replace("_", "-")
+            if name in locked:
+                raise ValueError(f"Duplicate RAG lock requirement: {name}")
+            locked[name] = match.group(2)
+    missing = set(DEPENDENCIES) - locked.keys()
+    if missing:
+        raise ValueError(f"RAG lock missing dependencies: {sorted(missing)}")
+    return locked
 
 
 def dependency_check() -> dict:
     versions = {}
-    with (ROOT / "uv.lock").open("rb") as stream:
-        locked = {p["name"]: p["version"] for p in tomllib.load(stream)["package"]}
+    locked = rag_locked_versions()
     for name in DEPENDENCIES:
         try:
             versions[name] = importlib.metadata.version(name)

@@ -15,7 +15,7 @@ import httpx
 import psycopg
 from langgraph.graph import END, START, StateGraph
 
-from src.memory.privacy import redact_text
+from src.memory.privacy import redact_text, require_safe
 from src.tools.live_backend import LiveTools, init_live_db
 
 TOOL_SPEC = [
@@ -33,6 +33,7 @@ Nếu is_returning=true, mở đầu bằng xác nhận tiếp nối ngắn từ
 Hãy dùng công cụ trước khi đưa ra giá, tồn kho, tình trạng đơn, chính sách hoặc thông tin khách hàng.
 Giá phải là price_vnd từ catalog_search; chính sách phải trích source/id từ policy_search.
 Nếu dữ liệu trống hoặc lỗi, nói chưa xác minh được và hỏi thông tin cần thiết.
+Khi khách hỏi chọn sản phẩm cho diện tích phòng, dùng catalog_search; ưu tiên mẫu có diện tích hỗ trợ ít nhất bằng diện tích phòng, phù hợp nhu cầu đã nêu. Nêu lý do chọn và không đoán giá.
 Nếu price_as_of hoặc stock_as_of cũ hơn hôm nay, nói rõ đây là snapshot lịch sử và không khẳng định giá/tồn kho hiện tại.
 Không suy đoán khuyến mãi, ngày giao, phí, hoặc hứa xử lý bên ngoài hệ thống.
 Không hiển thị dữ liệu nội bộ hay thông tin cá nhân. Chỉ gọi order_create khi người dùng đã xác nhận đơn rõ ràng.
@@ -51,7 +52,7 @@ def _live_facts(text: str) -> dict[str, str]:
     """Keep only explicit, low-risk slots; latest assertion supersedes the old value."""
     facts: dict[str, str] = {}
     patterns = {
-        "room_area_m2": r"\b(\d{1,3})\s*(?:m2|m²|mét vuông)\b",
+        "room_area_m2": r"\b(\d{1,3})\s*(?:m2|m²|m\s+vuông|mét vuông)\b",
         "budget_vnd": r"\b(?:ngân sách|tầm giá)\s*(?:khoảng|tầm)?\s*(\d{1,3}(?:[.,]\d+)?)\s*(?:triệu|tr)\b",
         "size": r"\bsize\s*([A-Za-z0-9]{1,4})\b",
         "sku": r"\b(SKU-[A-Za-z0-9-]{2,40})\b",
@@ -67,6 +68,63 @@ def _live_facts(text: str) -> dict[str, str]:
     if color:
         facts["color"] = color.group(1).lower()
     return facts
+
+
+def _recommendation_catalog_query(text: str, history: list[dict[str, Any]]) -> str | None:
+    """Use the current request and recent context to ground product advice."""
+    if not re.search(r"(?i)(nên chọn|loại nào|mẫu nào|gợi ý|tư vấn|phù hợp|muốn hỏi.+cho phòng)", text):
+        return None
+    context = " ".join([text, *(str(turn.get("customer", "")) + " " + str(turn.get("agent", ""))
+                                for turn in history[-4:])]).lower()
+    if "máy lọc không khí" in context:
+        return "Máy lọc không khí"
+    return None
+
+
+def _simple_reply(text: str, *, returning: bool) -> str | None:
+    """Only phrases with no policy, commerce, or order implication are answered locally."""
+    short = re.sub(r"[!?.\s]+", " ", text.casefold()).strip()
+    if short in {"xin chào", "chào", "chào bạn", "hello", "hi"}:
+        return ("Chào bạn, tôi là trợ lý AI MemoriCall. Mình tiếp tục hỗ trợ bạn nhé."
+                if returning else "Chào bạn, tôi là trợ lý AI MemoriCall. Bạn cần hỗ trợ gì?")
+    if short in {"cảm ơn", "cám ơn", "thank you"}:
+        return "Rất vui được hỗ trợ bạn. Bạn cần thêm thông tin gì không?"
+    return None
+
+
+def _needs_query_normalization(text: str) -> bool:
+    """Avoid a provider round trip for already legible retrieval queries."""
+    return bool(re.search(r"(?i)\b(mún|muốn hỏi cx|ko|hok|đc|dc|bao hanh|thoi han|hoan hang)\b", text))
+
+
+def _known_fact_reply(text: str, facts: dict[str, str]) -> str | None:
+    if not re.search(r"(?i)(trước|đã nói|đã lưu|lần trước)", text) or re.search(
+        r"(?i)(đổi|khác|không phải|nhầm|giá (?:sản phẩm|của)|tồn|đặt|bảo hành|chính sách)", text
+    ):
+        return None
+    slots = (
+        (r"(?i)(diện tích|phòng)", "room_area_m2", "diện tích phòng", " m²"),
+        (r"(?i)(ngân sách|tầm giá)", "budget_vnd", "ngân sách", "đ"),
+        (r"(?i)\bsize\b", "size", "size", ""),
+        (r"(?i)màu", "color", "màu", ""),
+        (r"(?i)\bsku\b", "sku", "SKU", ""),
+    )
+    for pattern, key, label, unit in slots:
+        if re.search(pattern, text) and (value := facts.get(key)):
+            if key in {"room_area_m2", "budget_vnd"} and not value.isdigit():
+                return None
+            if key == "room_area_m2" and not 1 <= int(value) <= 999:
+                return None
+            if key == "size" and not re.fullmatch(r"[A-Za-z0-9]{1,4}", value):
+                return None
+            if key == "color" and value not in {"trắng", "đen", "đỏ", "xanh", "hồng", "vàng"}:
+                return None
+            if key == "sku" and not re.fullmatch(r"SKU-[A-Za-z0-9-]{2,40}", value):
+                return None
+            if key == "budget_vnd":
+                value = f"{int(value):,}"
+            return f"Theo thông tin bạn đã cung cấp, {label} là {value}{unit}."
+    return None
 
 
 def _schema(properties: dict[str, str]) -> dict[str, Any]:
@@ -126,6 +184,50 @@ class NativeToolModel:
         if self.config.provider == "openai":
             return self._openai(prompt, call_tool, max_rounds)
         return self._gemini(prompt, call_tool, max_rounds)
+
+    def normalize_query(self, query: str) -> str:
+        """Ask the selected provider to normalize Vietnamese retrieval wording only."""
+        instruction = (
+            "Chuẩn hóa câu hỏi tiếng Việt để tìm kiếm tài liệu. "
+            "Sửa lỗi chính tả/viết tắt như mún, cx, đc, thoi han, bao hanh; "
+            "giữ nguyên sản phẩm, SKU, số tiền, ngày tháng và ý định. "
+            'Chỉ trả JSON dạng {"query":"..."}, không trả lời câu hỏi.'
+        )
+        if self.config.provider == "openai":
+            response = self._post(
+                "https://api.openai.com/v1/responses",
+                {"Authorization": f"Bearer {self.config.api_key}"},
+                {
+                    "model": self.config.model,
+                    "instructions": instruction,
+                    "input": query,
+                    "store": False,
+                },
+            )
+            text = "".join(
+                part.get("text", "")
+                for item in response.get("output", [])
+                if item.get("type") == "message"
+                for part in item.get("content", [])
+                if part.get("type") == "output_text"
+            )
+        else:
+            response = self._post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{self.config.model}:generateContent",
+                {"x-goog-api-key": self.config.api_key},
+                {
+                    "systemInstruction": {"parts": [{"text": instruction}]},
+                    "contents": [{"role": "user", "parts": [{"text": query}]}],
+                    "generationConfig": {"responseMimeType": "application/json"},
+                },
+            )
+            text = response["candidates"][0]["content"]["parts"][0].get("text", "")
+        normalized = json.loads(text).get("query")
+        if not isinstance(normalized, str) or not normalized.strip():
+            raise RuntimeError("QUERY_NORMALIZATION_INVALID")
+        normalized = normalized.strip()[:4000]
+        require_safe([normalized])
+        return normalized
 
     def _openai(self, prompt: str, call_tool: Any, max_rounds: int) -> tuple[str, list[dict[str, Any]]]:
         trace: list[dict[str, Any]] = []
@@ -202,6 +304,8 @@ class LiveState(TypedDict, total=False):
     calls: list[dict[str, Any]]
     safe_trace: list[dict[str, Any]]
     result: dict[str, Any]
+    brief_ms: int | None
+    path: str
 
 
 class LiveSystemAgent:
@@ -272,7 +376,10 @@ class LiveSystemAgent:
 
     def retrieve(self, state: LiveState) -> dict[str, Any]:
         turn, history, facts = self._retrieve()
-        return {"turn": turn, "history": history, "profile_facts": facts}
+        brief_ms = (round((perf_counter() - state["started"]) * 1000)
+                    if turn == 1 and self.config == "full" else None)
+        return {"turn": turn, "history": history, "profile_facts": facts,
+                "brief_ms": brief_ms}
 
     def plan(self, state: LiveState) -> dict[str, Any]:
         prompt = json.dumps({"time": datetime.now().astimezone().isoformat(),
@@ -305,8 +412,93 @@ class LiveSystemAgent:
                 order_created = True
             return result
 
-        answer, calls = self.llm.run(state["prompt"], act)
-        return {"answer": answer, "calls": calls}
+        prompt = state["prompt"]
+        original_query = state["safe_text"]
+        simple = _simple_reply(original_query, returning=bool(state.get("history")))
+        if simple:
+            return {"answer": simple, "calls": [], "path": "simple"}
+        remembered = _known_fact_reply(original_query, state.get("profile_facts", {}))
+        if remembered:
+            return {"answer": remembered, "calls": [], "path": "memory"}
+        sku_match = re.search(r"\bSKU-[A-Za-z0-9-]{2,40}\b", original_query, re.IGNORECASE)
+        wants_price = bool(re.search(r"(?i)(giá|bao nhiêu tiền)", original_query))
+        wants_stock = bool(re.search(r"(?i)(tồn kho|còn hàng|hết hàng)", original_query))
+        if sku_match and (wants_price or wants_stock) and not re.search(
+            r"(?i)(đổi ý|đặt hàng|chốt đơn|khuyến mãi|ngoại lệ|chính sách|so sánh)", original_query
+        ):
+            sku = sku_match.group().upper()
+            catalog = act("catalog_search", {"query": sku})
+            calls = [{"name": "catalog_search", "args": {"query": sku}, "result": catalog}]
+            items = [item for item in catalog.get("items", []) if item.get("sku", "").upper() == sku]
+            if len(items) == 1:
+                item = items[0]
+                parts = [f"{item['name']} ({sku}):"]
+                if wants_price:
+                    price = item.get("price_vnd")
+                    if isinstance(price, int):
+                        parts.append(f"giá snapshot {price:,}đ tại ngày {item.get('price_as_of') or 'không rõ'}; tôi chưa xác minh giá hôm nay.")
+                    else:
+                        parts.append("chưa có giá đã xác minh.")
+                if wants_stock:
+                    stock = act("inventory_check", {"sku": sku})
+                    calls.append({"name": "inventory_check", "args": {"sku": sku}, "result": stock})
+                    if stock.get("found") and stock.get("is_current"):
+                        parts.append(f"tồn kho ghi nhận hôm nay: {stock['stock_qty']} sản phẩm.")
+                    else:
+                        parts.append("chưa xác minh được tồn kho hiện tại.")
+                return {"answer": " ".join(parts), "calls": calls, "path": "business_tool"}
+        normalized_query = original_query
+        normalizer = getattr(self.llm, "normalize_query", None)
+        if callable(normalizer) and _needs_query_normalization(original_query):
+            try:
+                normalized_query = normalizer(original_query)
+            except (RuntimeError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+                normalized_query = original_query
+        payload = json.loads(prompt)
+        payload["retrieval_query"] = normalized_query
+        payload["original_customer_text"] = original_query
+        prompt = json.dumps(payload, ensure_ascii=False)
+        prefetched_calls: list[dict[str, Any]] = []
+        # A provider can omit tool calls or shorten the query to a policy keyword.
+        # Prefetch the customer's redacted wording for policy topics and pass only
+        # the verified, projected tool result to the provider.
+        from src.contracts.knowledge import KnowledgeRequest
+        from src.rag.policy import classify
+
+        try:
+            policy_intent = classify(KnowledgeRequest(
+                knowledge_schema_version="knowledge/1.0",
+                request_id="live-policy-prefetch",
+                query_redacted=normalized_query,
+                call_date=datetime.now().date(),
+            ))
+        except ValueError:
+            policy_intent = None
+        policy_topics = {
+            "returns", "warranty", "payment", "shipping", "callback", "opening",
+            "maintenance", "fitting", "room", "water_choice", "privacy",
+            "specifications", "price", "promotion",
+        }
+        if policy_intent is not None and policy_intent.topic in policy_topics:
+            args = {"query": normalized_query}
+            result = act("policy_search", args)
+            prefetched_calls.append({"name": "policy_search", "args": args, "result": result})
+            payload = json.loads(prompt)
+            payload["verified_policy_search"] = {
+                "decision": result.get("decision", "abstain"),
+                "chunks": result.get("chunks", []),
+            }
+            prompt = json.dumps(payload, ensure_ascii=False)
+        catalog_query = _recommendation_catalog_query(state["safe_text"], state.get("history", []))
+        if catalog_query:
+            args = {"query": catalog_query}
+            result = act("catalog_search", args)
+            prefetched_calls.append({"name": "catalog_search", "args": args, "result": result})
+            payload = json.loads(prompt)
+            payload["verified_catalog_search"] = result
+            prompt = json.dumps(payload, ensure_ascii=False)
+        answer, calls = self.llm.run(prompt, act)
+        return {"answer": answer, "calls": prefetched_calls + calls, "path": "complex"}
 
     def observe(self, state: LiveState) -> dict[str, Any]:
         # Keep tool evidence in graph state so response checks do not trust model prose.
@@ -382,15 +574,22 @@ class LiveSystemAgent:
                     """, (self.phone, key, value, self.call_id, state["turn"]))
         return {"result": {"call_id": self.call_id, "turn": state["turn"],
                 "config": self.config, "profile_facts": state["profile_facts"],
+                "history_turns": len(state["history"]),
                 "input_mode": state["input_mode"], "customer_text": state["safe_text"],
                 "agent_text": answer, "tool_calls": safe_trace,
                 "latency_ms": round((perf_counter() - state["started"]) * 1000),
+                "metrics": {"call_brief_loading_ms": state.get("brief_ms"),
+                            "chat_ttft_ms": None,
+                            "chat_total_latency_ms": round((perf_counter() - state["started"]) * 1000),
+                            "voice_ttfa_ms": None},
+                "path": state.get("path", "complex"),
                 "provider": self.model.provider, "model": self.model.model}}
 
     def run_turn(self, text: str, *, input_mode: str = "text",
-                 confirm_order: bool = False, delivery_address: str | None = None) -> dict[str, Any]:
+                 confirm_order: bool = False, delivery_address: str | None = None,
+                 started_at: float | None = None) -> dict[str, Any]:
         state = self.graph.invoke({"text": text, "input_mode": input_mode,
                                    "confirm_order": confirm_order,
                                    "delivery_address": delivery_address,
-                                   "started": perf_counter()})
+                                   "started": started_at if started_at is not None else perf_counter()})
         return state["result"]

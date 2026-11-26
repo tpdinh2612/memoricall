@@ -86,7 +86,7 @@ class LiveGraphTests(unittest.TestCase):
         self.assertEqual(output["chunks"][0]["id"], "DT-01#c001")
         self.assertEqual(service.request.call_date, date.today())
 
-    def test_verified_rag_does_not_offer_evidence_when_clarification_required(self):
+    def test_verified_rag_offers_projected_evidence_when_clarification_required(self):
         class Result:
             warnings = []
 
@@ -107,7 +107,7 @@ class LiveGraphTests(unittest.TestCase):
             output = LiveTools("fake-dsn", "0984726714", str(uuid4())).execute(
                 "policy_search", {"query": "Đổi trả?"}
             )
-        self.assertEqual(output["chunks"], [])
+        self.assertEqual(output["chunks"][0]["id"], "DT-01#c001")
         self.assertEqual(output["required_tools"], ["catalog.search"])
 
 

@@ -98,7 +98,7 @@ class AnswerConfig(Settings):
 
 class ServiceConfig(Settings):
     mode: Literal["dense", "bm25", "hybrid_rrf"] = "dense"
-    deadline_ms: int = Field(default=45000, ge=1, le=120000)
+    deadline_ms: int = Field(default=45000, ge=1, le=240000)
     expanded_candidate_count: int = Field(default=60, ge=10, le=1000)
     policy_revision: Literal[
         "bound-claims/3",

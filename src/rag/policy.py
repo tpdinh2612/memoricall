@@ -61,6 +61,7 @@ FACETS = {
     "window": r"(?:đổi|trả)[^.\n]*(?:trong vòng|thời hạn)[^.\n]*ngày",
     "payment_window": r"(?:thời hạn thanh toán|thanh toán trong vòng)[^.\n]*(?:ngày|giờ)",
     "refund": r"hoàn tiền",
+    "return_request": r"(?:gọi hotline|nhắn Zalo OA)[^.\n]*mã đơn hàng[^.\n]*lý do",
     "conditions": r"\btem\b|\bnhãn\b|\bseal\b|sử dụng|điều kiện",
     "warranty": r"bảo hành",
     "payment": r"thanh toán|chuyển khoản|ví điện tử|tiền mặt",
@@ -169,7 +170,7 @@ def classify(request: KnowledgeRequest) -> Intent:
     # Refund channels belong to returns, even when COD is mentioned. Otherwise
     # a payment paragraph could mask the missing refund evidence.
     if contains(q, r"thanh toan|tien mat|tra bang|chuyen khoan|\bcod\b|tra gop") and not contains(
-        q, r"hoan tien|tra hang"
+        q, r"hoan tien|tra hang|hoan hang"
     ):
         if contains(q, r"tra gop"):
             return Intent("payment", ("shipping_payment",), ("installments",), specific)
@@ -191,7 +192,7 @@ def classify(request: KnowledgeRequest) -> Intent:
         if contains(q, r"bao lau|may ngay|thoi han|bao nhieu ngay"):
             facets += ("payment_window",)
         return Intent("payment", ("shipping_payment",), facets, specific)
-    if contains(q, r"\bdoi\b|\btra\b|hoan tien|size|gui lai.*(?:co|cuoc)"):
+    if contains(q, r"\bdoi\b|\btra\b|hoan tien|hoan hang|size|gui lai.*(?:co|cuoc)"):
         facets = []
         for name, pattern in (
             ("size", r"size|doi co|co (khac|rong|nho)|doi mau"),
@@ -201,9 +202,15 @@ def classify(request: KnowledgeRequest) -> Intent:
             ("conditions", r"dieu kien|boc seal|da (giat|dung)"),
             ("refund_channel", r"(?:hoan|tra).*(?:kieu gi|kenh|phuong thuc|cod|online)"),
             ("unavailable_size", r"(?:size|co|mau).*het hang"),
+            (
+                "return_request",
+                r"(?:cach|quy trinh|thu tuc|lam sao).*(?:hoan hang|tra hang|doi hang|doi tra)",
+            ),
         ):
             if contains(q, pattern):
                 facets.append(name)
+        if not facets and contains(q, r"\b(?:hoan hang|tra hang|doi hang)\b"):
+            facets.append("return_request")
         if "refund" in facets and contains(q, r"\d+\s*ngay") and "window" not in facets:
             facets.append("window")
         if "refund" in facets and "window" in facets:
@@ -427,7 +434,7 @@ def scope_supported(query: str, body: str, intent: Intent | None = None) -> bool
         text = re.sub(pattern, replacement, text)
     conversational = set(
         (
-            "chinh sach toi minh cua nay cho biet hoi ve muon co khong duoc thi la va hay "
+            "chinh sach toi minh tui chao cua nay cho biet hoi ve muon co khong duoc thi la va hay "
             "khi bao nhieu lau may ngay thoi han con kip qua da vua nhan mua don hang "
             "lan dau tien thu hai gui lai lay khac rong nho ao giay chat bo mac "
             "doi tra size mau phi cuoc mat ton hoan tien dieu kien tem nhan "
@@ -460,6 +467,10 @@ def scope_expression(text: str, intent: Intent, *, question: bool) -> str:
         (r"chan dai", "chieu dai chan"),
         (r"khong nghe may", "khong xac nhan"),
         (r"lam gi", "cach"),
+        (r"\b(?:tui|toi|minh)\b", " "),
+        (r"\b(?:mun|muon)\b", " "),
+        (r"\b(?:hoi|ve)\b", " "),
+        (r"\b(?:quy|trinh)\b", " "),
     ):
         text = re.sub(pattern, replacement, text)
     # Conjunctions are syntactic operators in either question or source.

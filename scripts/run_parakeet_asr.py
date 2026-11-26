@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from time import perf_counter
 
@@ -13,12 +14,34 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from eval.reference_eval import wer_cer
-from src.agent.asr import ParakeetTranscriber
-from src.agent.system_agent import _plain, _product_from_text
+from eval.reference_eval import wer_cer  # noqa: E402
+from src.agent.asr import ParakeetTranscriber  # noqa: E402
 
 MODEL_ID = "nvidia/parakeet-ctc-0.6b-Vietnamese"
 DEFAULT_MODEL = ROOT / "models/parakeet-ctc-0.6b-Vietnamese/parakeet-ctc-0.6b-vi.nemo"
+
+
+def _plain(value: str) -> str:
+    return "".join(
+        char for char in unicodedata.normalize("NFD", value.lower())
+        if unicodedata.category(char) != "Mn"
+    ).replace("đ", "d")
+
+
+def _product_from_text(text: str) -> str | None:
+    normalized = _plain(text)
+    aliases = {
+        "SKU-AP-X": ("airpure x", "air pure x"),
+        "SKU-AP-Y": ("airpure y", "air pure y"),
+        "SKU-XM-4P": ("xiaomi 4 pro", "xiaomi smart 4 pro", "xiao mi bon po ro", "xiao mi 4 pro"),
+        "SKU-XM-4L": ("xiaomi 4 lite", "smart 4 lite"),
+        "SKU-SN-CAS": ("urban classic",),
+        "SKU-SN-RUN2": ("runlite 2 pro", "runlite 2"),
+    }
+    return next(
+        (sku for sku, names in aliases.items() if any(name in normalized for name in names)),
+        None,
+    )
 
 
 def extract_entities(text: str) -> dict:
