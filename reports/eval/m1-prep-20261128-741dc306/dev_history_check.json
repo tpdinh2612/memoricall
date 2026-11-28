@@ -1,0 +1,13 @@
+{
+  "exit_code": 0,
+  "result": {
+    "status": "verified",
+    "dev_profiles": 57,
+    "dev_episodes": 183,
+    "dev_fixture_turns": 543,
+    "test_fixture_turns": 0,
+    "brief_customer_id": "C001",
+    "brief_last_contact": "2026-10-31",
+    "dev_sha256": "9d16eb12e11342b7d45bb294ad7b6f44be351f2a23bc7487437b03738d7ad5d9"
+  }
+}

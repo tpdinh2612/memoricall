@@ -2,6 +2,8 @@
 
 Tài liệu này đối chiếu [`đề bài.md`](../../đề%20bài.md), [`data/btc/DIEU-CHINH-DE.md`](../../data/btc/DIEU-CHINH-DE.md), các schema/rubric BTC và code hiện có. **Chưa chạy eval trong lượt lập kế hoạch này.** M1 là cổng bắt buộc; chỉ báo M2 sau khi M1 có bằng chứng chạy thật. Các số liệu lịch sử trong `reports/` và `results/` không phải kết quả nghiệm thu mới.
 
+**Cập nhật 27/11/2026:** kiểm kê mới và trình tự chạy cụ thể ở [`RUN_M1.md`](RUN_M1.md). Streamlit hiện nhận WAV/MP3 và đường live đã nối hai MCP server; các dòng kiến trúc bên dưới là snapshot 24/11. Runner live xuất BTC TraceLog, frozen scenarios và dữ liệu audio M1 vẫn thiếu.
+
 ## 1. Kết luận kiểm kê
 
 | Hạng mục | Hiện trạng | Việc còn thiếu trước khi tuyên bố đạt |

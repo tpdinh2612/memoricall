@@ -1,0 +1,18 @@
+{
+  "scenario_id": "SAMPLE-01-MIN",
+  "customer_phone": "0984726714",
+  "customer_name": "Hoa",
+  "calls": {
+    "call_1": {
+      "customer_turns": [
+        "Alo, chị muốn hỏi máy lọc không khí cho phòng ngủ khoảng 25 mét vuông."
+      ]
+    },
+    "call_2": {
+      "days_later": 2,
+      "customer_turns": [
+        "Alo, hôm trước chị có gọi hỏi máy lọc không khí đó em."
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "run_id": "public-smoke-gpt5nano-20261128-741dc306",
+  "round": 0,
+  "status": "needs_reconciliation",
+  "started_at": "2026-11-28T15:11:29.856447+00:00",
+  "git_commit": "28677491d7888de3910d01562193a4bd124dadee",
+  "scenario_hashes": {
+    "SAMPLE-01-MIN.json": "17d99a198b38c590cd762ec42576787b356d483b79a1189a4e1204d0498c0b54"
+  },
+  "trace_schema_hash": "312c5d1dad7ac79b51af637ca746a6de94f218d317202cf1448706b384688db3",
+  "evaluator_hash": "cca362cf74bc070a37493af756a2963d02bfca8004c5d964e9e4ca0a67b48807",
+  "test_split_hash": "bc00c94c6dc7a5941014b975a388c226a6471c0387cf8a4f07b07404722de508",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel"
+  },
+  "environments": {
+    "baseline_no_memory": {
+      "database_fingerprint": "531b5168d306974a21c2ec364a7e13625ed27e1ce29a9e410a89a7389baac664",
+      "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+      "catalog_count": 136,
+      "live_call_count": 0,
+      "live_turn_count": 0,
+      "imported_customer_count": 0,
+      "memory_session_count": 0,
+      "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+      "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+      "rag_dense_ready": true,
+      "model_provider": "openai",
+      "model_id": "gpt-5-nano",
+      "business_date_mode": "wall_clock",
+      "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+    },
+    "full": {
+      "database_fingerprint": "90e33a797a5ae50b7725d9e41b84a18d4c70f2987ab52a39a1e764f56478387d",
+      "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+      "catalog_count": 136,
+      "live_call_count": 0,
+      "live_turn_count": 0,
+      "imported_customer_count": 0,
+      "memory_session_count": 0,
+      "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+      "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+      "rag_dense_ready": true,
+      "model_provider": "openai",
+      "model_id": "gpt-5-nano",
+      "business_date_mode": "wall_clock",
+      "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+    }
+  },
+  "endpoints": {
+    "baseline_no_memory": "http://127.0.0.1:8001",
+    "full": "http://127.0.0.1:8002"
+  },
+  "expected_turns_per_config": 2,
+  "expected_scenarios": 1,
+  "historical_call_dates": [
+    "2026-10-15",
+    "2026-10-17"
+  ],
+  "annotation": "pending",
+  "scoring": "blocked",
+  "errors": [
+    {
+      "type": "ReadTimeout",
+      "message": "timed out"
+    }
+  ],
+  "completed_turns": {
+    "baseline_no_memory": 0,
+    "full": 0
+  },
+  "completed_scenarios": {
+    "baseline_no_memory": 0,
+    "full": 0
+  },
+  "timeouts": 1
+}

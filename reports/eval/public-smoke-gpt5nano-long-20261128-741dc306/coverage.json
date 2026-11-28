@@ -1,0 +1,8 @@
+{
+  "expected_turns_per_config": 2,
+  "completed_turns": {
+    "baseline_no_memory": 2,
+    "full": 2
+  },
+  "errors": []
+}

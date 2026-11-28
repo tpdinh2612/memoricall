@@ -118,6 +118,12 @@ def classify(request: KnowledgeRequest) -> Intent:
         r"toi (da |vua )?(mua|nhan)|vua nhan|da nhan",
     )
     action = contains(q, r"(tao|huy|cap nhat|sua) don|doi giup|tra giup|dat (hang|giup)")
+    # This published customer-facing calendar uses "ngày nghỉ nội bộ" as its
+    # heading; that phrase alone does not request confidential internal data.
+    if contains(q, r"ngay nghi noi bo|lich nghi (cua )?(shop|tong dai)") and not contains(
+        q, r"gia san|nha cung cap|luong nhan vien|so luong nhap|bien loi nhuan|gia nhap"
+    ):
+        return Intent("opening", ("opening_calendar",), ("calendar_exception",))
     if contains(
         q,
         r"noi bo|gia san|nha cung cap|luong nhan vien|so luong nhap|"
@@ -457,6 +463,8 @@ def scope_expression(text: str, intent: Intent, *, question: bool) -> str:
     and unsupported nouns remain mandatory source terms.
     """
     text = text.replace("**", "")
+    if question and intent.topic == "opening":
+        text = re.sub(r"\bcua shop\b", " ", text)
     text = re.sub(r"(\d),(\d)", r"\1.\2", text)
     # Unit spacing is semantic formatting, not a term to ignore. Keep the
     # numeric value for source range checks performed before normalization.

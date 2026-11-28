@@ -40,11 +40,13 @@ async def inspect_server(module: str, tool: str, arguments: dict,
 async def run() -> list[dict]:
     return [
         await inspect_server(
-            "src.tools.mcp_catalog_server", "catalog_search",
-            {"sku": "SKU-AP-X"},
+            "src.tools.mcp_catalog_server", "catalog_ping", {},
+            required=("catalog_search", "inventory_check", "crm_lookup"),
         ),
         await inspect_server("src.tools.mcp_memory_server", "memory_ping", {},
-                             required=("memory_call_brief", "memory_write_event")),
+                             required=("memory_preview", "memory_call_brief",
+                                       "memory_observe_turn", "memory_close_call",
+                                       "memory_write_event")),
     ]
 
 

@@ -1,0 +1,39 @@
+{
+  "candidate_calls": {
+    "2": 4,
+    "3": 21
+  },
+  "candidate_cross_channel": 16,
+  "candidate_hard_case_types": {
+    "changed_requirements": 1,
+    "expired_promotion": 1,
+    "memory_update": 1,
+    "stale_information": 1,
+    "unsupported_knowledge": 1
+  },
+  "candidate_hard_scenarios": 5,
+  "candidate_label_gaps": {
+    "calls_missing_carry_over": 71,
+    "calls_missing_ground_truth": 71,
+    "calls_missing_must_not_ask": 71,
+    "calls_missing_replay_review": 71,
+    "calls_missing_success_if": 71,
+    "persona_needs_review": 25
+  },
+  "candidate_regions": {
+    "bac": 9,
+    "nam": 8,
+    "trung": 8
+  },
+  "candidate_scenarios": 25,
+  "eligible_multi_session_customers": 35,
+  "frozen_scenarios": 0,
+  "m1_ready": false,
+  "m2_gap": "No M2-reviewed scenario set; Test has at most 39 customer-disjoint scenario groups",
+  "m2_ready": false,
+  "reason": "Drafts lack independently reviewed success/gold labels and conditional replay",
+  "selected_multi_session_customers": 25,
+  "test_conversations": 120,
+  "test_customers": 39,
+  "test_shared_phone_groups": 1
+}

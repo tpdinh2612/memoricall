@@ -1,0 +1,78 @@
+{
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "candidate_customer_facts": {
+        "blocker": "dia chi hai dao",
+        "bulky_fee_vnd": 30000,
+        "sku": "SKU-AP-PRO"
+      },
+      "channel": "hotline",
+      "customer_turns": [
+        "a lô sóng bên này hơi yếu chị muốn đặt máy lọc không khí e pia pờ rô gửi thẳng ra đặc khu cô tô tỉnh quảng ninh",
+        "thêm phí cồng kềnh ba mươi nghìn cũng không giao ra đảo được à",
+        "để chị hỏi lại đầu nhận trong đất liền đã rồi báo em"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D142",
+      "source_scenario_ref": "SC-B31 call_1"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "candidate_customer_facts": {
+        "payment": "COD",
+        "sku": "SKU-SN-RUN2-39-XAM"
+      },
+      "channel": "zalo_chat",
+      "customer_turns": [
+        "lên đơn RunLite 2 Pro size 39 xám COD nha shop",
+        "cọc trc 100k k đc à bắt ck full v"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D143",
+      "source_scenario_ref": "SC-B31 chat_2"
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "candidate_customer_facts": {
+        "blocker": "phi van chuyen",
+        "sku": "SKU-SN-RUN2-39-XAM"
+      },
+      "channel": "zalo_call",
+      "customer_turns": [
+        "chị đặt giày chạy bộ răn lai hai pờ rô sai ba mươi chín màu xám gửi về số bốn mươi tám minh khai hai bà trưng hà nội ở miền nam thì tự động được miễn phí vận chuyển luôn phải không",
+        "ra thế tưởng cứ địa chỉ miền nam là miễn phí tất để thêm đồ hoặc tính lại đã"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D144",
+      "source_scenario_ref": "SC-B31 call_3"
+    }
+  },
+  "customer_id": "C027",
+  "customer_name": "Chi",
+  "customer_phone": "0992566636",
+  "hard_case": null,
+  "hard_case_category": null,
+  "level": "M1",
+  "persona": "requires_review",
+  "review_status": "needs_gold_and_replay_review",
+  "scenario_id": "M1-DRAFT-C027",
+  "source_dialogue_ids": [
+    "D142",
+    "D143",
+    "D144"
+  ],
+  "source_scenario_id": "SC-B31"
+}

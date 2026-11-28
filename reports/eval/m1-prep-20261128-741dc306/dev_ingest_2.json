@@ -1,0 +1,19 @@
+{
+  "attempt": 2,
+  "exit_code": 0,
+  "result": {
+    "status": "applied",
+    "customers": 57,
+    "dialogues": 183,
+    "episodes": 183,
+    "profile_customers": 57,
+    "profile_facts": 0,
+    "dev_sha256": "9d16eb12e11342b7d45bb294ad7b6f44be351f2a23bc7487437b03738d7ad5d9",
+    "catalog_sources_added": 0,
+    "products_added": 0,
+    "customers_added": 0,
+    "calls_added": 0,
+    "turns_added": 0,
+    "memory_seed": "duplicate"
+  }
+}

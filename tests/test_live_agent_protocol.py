@@ -5,6 +5,8 @@ import unittest
 from copy import deepcopy
 from types import SimpleNamespace
 
+import httpx
+
 from scripts.ingest_live_data import _chunks
 from src.agent.live_system import (
     LiveSystemAgent,
@@ -12,11 +14,96 @@ from src.agent.live_system import (
     NativeToolModel,
     _gemini_tools,
     _live_facts,
+    _needs_query_normalization,
     _safe_external_text,
 )
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_typo_query_uses_llm_normalization_for_policy_search(self):
+        self.assertTrue(_needs_query_normalization("cash trả hnang"))
+        self.assertTrue(_needs_query_normalization("thơi tiet hom nay ntn"))
+        seen = []
+        agent = LiveSystemAgent.__new__(LiveSystemAgent)
+        agent.tools = SimpleNamespace(execute=lambda name, args: seen.append((name, args)) or
+                                      {"decision": "answerable", "chunks": [{"id": "DT-07"}]})
+        agent.llm = SimpleNamespace(
+            normalize_query=lambda text: "cách trả hàng",
+            run=lambda prompt, callback: ("Xem chính sách DT-07.", []),
+        )
+        result = agent.act({"safe_text": "cash trả hnang", "prompt": "{}",
+                            "confirm_order": False})
+        self.assertEqual(seen[0], ("policy_search", {"query": "cách trả hàng"}))
+        self.assertTrue(result["query_normalized"])
+
+    def test_weather_typo_never_invents_live_weather(self):
+        agent = LiveSystemAgent.__new__(LiveSystemAgent)
+        agent.llm = SimpleNamespace(
+            normalize_query=lambda text: "thời tiết hôm nay như thế nào",
+            run=lambda *_: self.fail("weather has no provider tool"),
+        )
+        result = agent.act({"safe_text": "thơi tiet hom nay ntn", "prompt": "{}",
+                            "confirm_order": False})
+        self.assertEqual(result["path"], "unsupported")
+        self.assertIn("chưa có dữ liệu thời tiết", result["answer"])
+
+    def test_weather_typo_without_normalizer_still_avoids_live_weather_claim(self):
+        agent = LiveSystemAgent.__new__(LiveSystemAgent)
+        agent.llm = SimpleNamespace(
+            normalize_query=lambda *_: (_ for _ in ()).throw(httpx.ConnectError("offline")),
+            run=lambda *_: self.fail("weather has no provider tool"),
+        )
+        result = agent.act({"safe_text": "thơi tiet hom nay ntn", "prompt": "{}",
+                            "confirm_order": False})
+        self.assertEqual(result["path"], "unsupported")
+        self.assertIn("chưa có dữ liệu thời tiết", result["answer"])
+
+    def test_gemini_stream_measures_first_answer_text_after_tool(self):
+        model = NativeToolModel(ModelConfig("gemini", "gemini-2.5-flash", "test-key"))
+        replies = iter([
+            {"candidates": [{"content": {"parts": [
+                {"functionCall": {"name": "catalog_search", "args": {"query": "giày"}}}]}}]},
+            {"candidates": [{"content": {"parts": [{"text": "Mẫu "}]}}]},
+            {"candidates": [{"content": {"parts": [{"text": "HikePro."}]}}]},
+        ])
+
+        def handler(request):
+            self.assertIn("streamGenerateContent?alt=sse", str(request.url))
+            first = next(replies)
+            chunks = [first]
+            if "text" in first["candidates"][0]["content"]["parts"][0]:
+                chunks.append(next(replies))
+            return httpx.Response(200, text="".join(
+                "data: " + json.dumps(chunk) + "\n\n" for chunk in chunks
+            ))
+
+        model.client = httpx.Client(transport=httpx.MockTransport(handler))
+        answer, calls = model.run("Hỏi giá đôi giày đó", lambda *_: {"items": []})
+        self.assertEqual(answer, "Mẫu HikePro.")
+        self.assertEqual(calls[0]["name"], "catalog_search")
+        self.assertIsNotNone(model.first_token_at)
+
+    def test_openai_stream_uses_completed_response_and_text_delta(self):
+        model = NativeToolModel(ModelConfig("openai", "gpt-test", "test-key"))
+        completed = {"output": [{"type": "message", "content": [
+            {"type": "output_text", "text": "Đã kiểm tra."}]}]}
+
+        def handler(request):
+            self.assertTrue(json.loads(request.content)["stream"])
+            events = [
+                {"type": "response.output_text.delta", "delta": "Đã"},
+                {"type": "response.completed", "response": completed},
+            ]
+            return httpx.Response(200, text="".join(
+                "data: " + json.dumps(event) + "\n\n" for event in events
+            ))
+
+        model.client = httpx.Client(transport=httpx.MockTransport(handler))
+        answer, calls = model.run("Chào", lambda *_: {})
+        self.assertEqual(answer, "Đã kiểm tra.")
+        self.assertEqual(calls, [])
+        self.assertIsNotNone(model.first_token_at)
+
     def test_simple_and_memory_paths_do_not_call_provider(self):
         agent = LiveSystemAgent.__new__(LiveSystemAgent)
         agent.llm = SimpleNamespace(run=lambda *args: self.fail("provider called"))
@@ -41,6 +128,7 @@ class ProtocolTests(unittest.TestCase):
             return {"found": False}
 
         agent.tools = SimpleNamespace(execute=execute)
+        agent.mcp_catalog = SimpleNamespace(execute=execute)
         result = agent.act({"prompt": "{}", "safe_text": "Giá SKU-AP-X bao nhiêu?",
                             "confirm_order": False})
         self.assertEqual(result["path"], "business_tool")
@@ -58,6 +146,22 @@ class ProtocolTests(unittest.TestCase):
         self.assertEqual(result["path"], "complex")
         self.assertEqual(len(seen), 1)
 
+    def test_human_request_creates_ticket_before_claiming_handoff(self):
+        agent = LiveSystemAgent.__new__(LiveSystemAgent)
+        agent.llm = SimpleNamespace(run=lambda *_: self.fail("provider called"))
+        agent.tools = SimpleNamespace(execute=lambda name, args: {
+            "handoff_id": "ticket-1", "status": "pending",
+        })
+        state = {"prompt": "{}", "safe_text": "Cho tôi gặp nhân viên",
+                 "confirm_order": False}
+        result = agent.act(state)
+        self.assertEqual(result["path"], "handoff")
+        self.assertEqual(result["calls"][0]["name"], "handoff_create")
+        self.assertIn("đã ghi nhận", result["answer"])
+        agent.tools = SimpleNamespace(execute=lambda name, args: {"error": "database_unavailable"})
+        failed = agent.act(state)
+        self.assertIn("chưa tạo được", failed["answer"])
+
     def test_followup_room_recommendation_uses_current_catalog_evidence(self):
         seen = []
         catalog = {"items": [{"sku": "SKU-AP-X", "name": "Máy lọc không khí AirPure X",
@@ -65,6 +169,7 @@ class ProtocolTests(unittest.TestCase):
                               "price_vnd": 4890000, "price_as_of": "2026-10-15"}]}
         agent = LiveSystemAgent.__new__(LiveSystemAgent)
         agent.tools = SimpleNamespace(execute=lambda name, args: seen.append((name, args)) or catalog)
+        agent.mcp_catalog = agent.tools
 
         def respond(prompt, callback):
             payload = json.loads(prompt)
@@ -143,7 +248,7 @@ class ProtocolTests(unittest.TestCase):
             sent.append(deepcopy(body))
             return next(replies)
 
-        model._post = fake_post
+        model._stream_post = fake_post
         answer, trace = model.run("hi", lambda name, args: {"items": [args]})
         self.assertEqual(answer, "Đã kiểm tra.")
         self.assertEqual(trace[0]["name"], "catalog_search")
@@ -166,7 +271,7 @@ class ProtocolTests(unittest.TestCase):
             sent.append(deepcopy(body))
             return next(replies)
 
-        model._post = fake_post
+        model._stream_post = fake_post
         answer, trace = model.run("hi", lambda name, args: {"chunks": []})
         self.assertEqual(answer, "Có nguồn.")
         self.assertEqual(trace[0]["name"], "policy_search")

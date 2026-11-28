@@ -10,6 +10,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from src.agent.live_system import LiveSystemAgent, ModelConfig
+from src.agent.mcp_gateway import LiveMCPGateway
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -40,6 +41,7 @@ def main() -> None:
     parser.add_argument("--channel", default="chat")
     parser.add_argument("--confirm-order", action="store_true")
     parser.add_argument("--delivery-address")
+    parser.add_argument("--request-id", help="Stable UUID for safely retrying an order turn")
     parser.add_argument("--model-path", type=Path)
     parser.add_argument("--out", type=Path, default=ROOT / "results/live_turn.jsonl")
     args = parser.parse_args()
@@ -60,17 +62,19 @@ def main() -> None:
         audio_path = args.audio or microphone_audio(args.microphone, ROOT / "results/microphone_input.wav")
         text = ParakeetTranscriber(model_path).transcribe(audio_path)
         mode = "audio_file" if args.audio else "microphone"
-    agent = LiveSystemAgent(dsn, ModelConfig.from_env(args.provider), args.phone,
-                            call_id=args.call_id, channel=args.channel,
-                            config=args.config)
-    try:
-        result = agent.run_turn(text, input_mode=mode,
-                                confirm_order=args.confirm_order,
-                                delivery_address=args.delivery_address)
-    except RuntimeError as exc:
-        print(json.dumps({"status": "failed", "provider": agent.model.provider,
-                          "model": agent.model.model, "error": str(exc)}, ensure_ascii=False))
-        raise SystemExit(2) from None
+    with LiveMCPGateway(dsn) as gateway:
+        agent = LiveSystemAgent(dsn, ModelConfig.from_env(args.provider), args.phone,
+                                call_id=args.call_id, channel=args.channel,
+                                config=args.config, mcp_gateway=gateway)
+        try:
+            result = agent.run_turn(text, input_mode=mode,
+                                    confirm_order=args.confirm_order,
+                                    delivery_address=args.delivery_address,
+                                    request_id=args.request_id)
+        except RuntimeError as exc:
+            print(json.dumps({"status": "failed", "provider": agent.model.provider,
+                              "model": agent.model.model, "error": str(exc)}, ensure_ascii=False))
+            raise SystemExit(2) from None
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(result, ensure_ascii=False, default=str) + "\n")

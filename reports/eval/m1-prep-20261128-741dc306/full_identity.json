@@ -1,0 +1,6 @@
+{
+  "role": "full",
+  "step": "identity",
+  "exit_code": 0,
+  "stdout": "{\"status\": \"applied\", \"customers\": 7, \"identities\": 7, \"sessions\": 0, \"facts\": 0, \"seed_status\": \"imported\"}"
+}

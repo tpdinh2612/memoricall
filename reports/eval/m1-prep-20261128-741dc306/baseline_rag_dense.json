@@ -1,0 +1,12 @@
+{
+  "role": "baseline",
+  "step": "rag_dense",
+  "exit_code": 0,
+  "elapsed_s": 49.61,
+  "status": "imported",
+  "error_type": null,
+  "code": null,
+  "corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+  "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+  "chunk_count": null
+}

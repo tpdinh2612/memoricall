@@ -1,0 +1,6 @@
+{"event": "call_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "call_id": "f7be3164-918d-508f-88c3-f224170f0d62", "brief_ms": 687, "brief": {"last_contact": null, "summary": null, "next_action": "Xác nhận nhu cầu của khách để bắt đầu tư vấn.", "last_customer_message": null}}
+{"event": "turn_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "turn": 1}
+{"event": "turn_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "turn": 2}
+{"event": "turn_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "turn": 3}

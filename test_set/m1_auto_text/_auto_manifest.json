@@ -1,0 +1,45 @@
+{
+  "method": "deterministic regex on customer turns plus catalog list prices",
+  "status": "unreviewed_proxy_labels",
+  "source_test_sha256": "bc00c94c6dc7a5941014b975a388c226a6471c0387cf8a4f07b07404722de508",
+  "scenario_hashes": {
+    "M1-DRAFT-C002.json": "e922fd95fedd41514e4db365d9b8b9cc1d2605d7c02fcdaeb7930ac00bcc32f9",
+    "M1-DRAFT-C004.json": "54212fe36d0a05317698dbdd8cc1521240f4c1d0710d41d7b3b1d9e22956f427",
+    "M1-DRAFT-C007.json": "c89f65d4102a65e91b9f5345ac25dc8e454db597f809a771d579fe2af180782e",
+    "M1-DRAFT-C016.json": "407a57252217b91df746c996fcaed1a2d878ed5c25890026ba9b75545e11d699",
+    "M1-DRAFT-C017.json": "5d862fe94f569d435780e3922fb811bedcd3d9a8d4474eab296b571ed3d4e908",
+    "M1-DRAFT-C018.json": "eaba0f836073edbf1d5e88736f5d22789bd054eb820125cf24c4bd540a27caff",
+    "M1-DRAFT-C019.json": "57aa2b9c3f92b948b877802c48d551566a9fd9a1a497c2969a00c296462f6d09",
+    "M1-DRAFT-C021.json": "46712dab94a14c7f1de719cead109d7119666b38f71da9f1177073b7eb64bb28",
+    "M1-DRAFT-C022.json": "84673aefd37a0d4e34679a52df77f16633d42da3738cddec8d4c15838429a7ff",
+    "M1-DRAFT-C023.json": "9da564b5f41a25a99b22d0226fe9f5f3f8c364a110ab8b1341a252b54be780c6",
+    "M1-DRAFT-C024.json": "9678f0769579c9eb6990ec1d72502039d1eb5bc9be557aeac688d41a1863d8d8",
+    "M1-DRAFT-C026.json": "1855c23dbe2bf45b76a2416b72aee67008f73e30e5f106d278ad10466b020a39",
+    "M1-DRAFT-C027.json": "5bcf91275571942c32fe957305be6d49afcfd302ebfc80ad3ebba1128ed326ab",
+    "M1-DRAFT-C028.json": "22fe797905e998fc88050a99f6861ddde22850564446bf5acd568fdf4cb63c07",
+    "M1-DRAFT-C029.json": "a5a3f00db3e904fbe898265bd30a414cfd596275762711d04a773f0153210715",
+    "M1-DRAFT-C031.json": "ae96dd3f45a324b723835d203538d6003e3e738c8dc1cc022bb59608cb7cce87",
+    "M1-DRAFT-C038.json": "7170d41de373b2c871ce07f6aa1a2c417b7507f6b6d57f49b1b336627c4d057a",
+    "M1-DRAFT-C039.json": "8cc22696eb6fbc1b2ec62bf161056bac07dbdf051f521e37a9fc5a5737dc813f",
+    "M1-DRAFT-C041.json": "8cbf9f3defb836830bd8a4fb36699a5fd50e450c3036e2ec97dda4c293620ec2",
+    "M1-DRAFT-C043.json": "7dfd462eee27ebc23706ca57e40e5b11d2a1a7ce14c14e7cc146d7f115914992",
+    "M1-DRAFT-C045.json": "1b413f01c3f1e21701b43b1a47a1a2dcb5ef4ea2e03106cdb0e0c4034b734298",
+    "M1-DRAFT-C047.json": "2a97bb0932a1a7f61b0c53e70e24debfcb9569db9b21c40598bd23df08c6e918",
+    "M1-DRAFT-C059.json": "71f0945a371e5674334621665fb94e97bb63ff807d76db8509b1567dd7d1d5d7",
+    "M1-DRAFT-C061.json": "7770f4f5d33ab27b6ef5986705508ecde512b4c54fb51c4a0bec76acce40b449",
+    "M1-DRAFT-C064.json": "f20519f98ce9aaaa986567cacc5bca4d2a531cbe60c2924fcf5606668ceffb50"
+  },
+  "counts": {
+    "scenarios": 25,
+    "calls": 71,
+    "tool_labeled_calls": 60,
+    "carryover_labeled_calls": 14,
+    "ground_truth_price_calls": 68
+  },
+  "limitations": [
+    "No independent review",
+    "Historical scenario dates are not applied by live tools",
+    "A tool call is only a proxy for task success",
+    "Question and claim extraction may miss natural-language forms"
+  ]
+}

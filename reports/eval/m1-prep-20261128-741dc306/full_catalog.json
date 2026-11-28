@@ -1,0 +1,6 @@
+{
+  "role": "full",
+  "step": "catalog",
+  "exit_code": 0,
+  "stdout": "{\"status\": \"applied\", \"sku_count\": 136, \"products_added\": 136}"
+}

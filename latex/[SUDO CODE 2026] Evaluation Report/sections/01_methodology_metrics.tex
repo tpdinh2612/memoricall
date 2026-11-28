@@ -1,0 +1,16 @@
+\section{Evaluation Setup and Metrics}
+\hint{Trình bày cách thức chấm điểm hệ thống một cách khách quan, kết hợp đánh giá tự động bằng code (deterministic checks) và LLM-as-a-Judge.}
+
+\subsection{Evaluation Protocol}
+\hint{Mô tả môi trường chạy thực nghiệm: chạy toàn bộ các phiên hội thoại theo đúng thứ tự thời gian của từng khách hàng trong bộ Dataset. Đánh giá dựa trên 3 khía cạnh: độ chính xác của bộ nhớ lưu trữ, tính đúng đắn của tham số gọi Tool, và chất lượng câu trả lời tự nhiên.}
+
+\subsection{Evaluation Metrics}
+\hint{Định nghĩa rõ công thức hoặc tiêu chí cho từng chỉ số trong bảng đánh giá:
+\begin{itemize}[label=-]
+    \item \textbf{Context Recall (CR):} Tỷ lệ thông tin đã biết từ cuộc gọi trước được Agent nhớ và áp dụng đúng mà không hỏi lại khách.
+    \item \textbf{Conflict Resolution Accuracy (CRA):} Tỷ lệ cập nhật đúng thông tin mới và vô hiệu hóa dữ kiện cũ khi khách đổi ý.
+    \item \textbf{Hallucination / Price Error Rate (HER):} Tỷ lệ cuộc gọi mà Agent tự bịa giá, sai mã SKU hoặc báo nhầm khuyến mãi đã hết hạn (càng thấp càng tốt).
+    \item \textbf{Task Success Rate (TSR):} Tỷ lệ hoàn thành mục tiêu cuộc gọi (gọi đúng \texttt{order.create} hoặc chốt lịch hẹn với đầy đủ tham số chuẩn).
+    \item \textbf{Latency (TTFT / E2E):} Thời gian phản hồi token đầu tiên và tổng độ trễ xử lý một lượt nói.
+\end{itemize}
+}

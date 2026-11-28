@@ -1,0 +1,126 @@
+{
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "candidate_customer_facts": {
+        "blocker": "het hang tam thoi",
+        "phone": "0994157718",
+        "sku": "SKU-FAN-TWR"
+      },
+      "channel": "hotline",
+      "customer_turns": [
+        "anh hỏi thông tin mẫu quạt tháp sao mi bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "vậy chưa có hàng ngay thì anh đợi lịch về hàng rồi chốt sau số của anh là không chín chín bốn một năm bảy bảy một tám"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D164",
+      "source_scenario_ref": "SC-B38 call_1",
+      "facts_established": {
+        "blocker": "het hang tam thoi",
+        "phone": "0994157718",
+        "sku": "SKU-FAN-TWR"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "rag.search_policy"
+      },
+      "auto_success_rule": "rag.search_policy",
+      "ground_truth_facts": {
+        "price_vnd": 1790000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "candidate_customer_facts": {
+        "blocker": "het hang tam thoi",
+        "sku": "SKU-FAN-TWR"
+      },
+      "channel": "zalo_chat",
+      "customer_turns": [
+        "lên đơn quạt tháp Xiaomi cho mình nha, hôm trc hỏi rồi đó",
+        "kho nhập mỗi lần mấy chục cái bên hãng nào mà hết nhanh v",
+        "ok cứ giữ đúng mẫu đó có hàng báo mình, k đổi"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D165",
+      "source_scenario_ref": "SC-B38 chat_2",
+      "facts_established": {
+        "blocker": "het hang tam thoi",
+        "sku": "SKU-FAN-TWR"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "order.create"
+      },
+      "auto_success_rule": "order.create",
+      "ground_truth_facts": {
+        "price_vnd": 1790000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_3": {
+      "call_date": "2026-11-11",
+      "candidate_customer_facts": {
+        "payment": "transfer",
+        "price_vnd": 2082500,
+        "sku": "SKU-FAN-DC1"
+      },
+      "channel": "zalo_call",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè hôm nay mười một tháng mười một anh đặt quạt cây pa na sô ních đê cê được giảm mười lăm phần trăm còn hai triệu không trăm tám mươi hai nghìn năm trăm đồng với cộng thêm giảm ba trăm nghìn nữa thành hai lần ưu đãi đúng không",
+        "chiết khấu hết cỡ tối đa bên em hạ xuống bao nhiêu được nữa",
+        "thôi chốt giá hai triệu không trăm tám mươi hai nghìn năm trăm đồng giao về số ba mươi chín trần phú nha trang khánh hòa thanh toán chuyển khoản nhé"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D166",
+      "source_scenario_ref": "SC-B38 call_3",
+      "facts_established": {
+        "payment": "transfer",
+        "price_vnd": 2082500,
+        "sku": "SKU-FAN-DC1"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "catalog.search"
+      },
+      "auto_success_rule": "catalog.search",
+      "ground_truth_facts": {
+        "price_vnd": 2450000
+      },
+      "label_confidence": "heuristic_low"
+    }
+  },
+  "customer_id": "C043",
+  "customer_name": "Tiến",
+  "customer_phone": "0994157718",
+  "hard_case": "timeline_pre",
+  "hard_case_category": "changed_requirements",
+  "level": "M1",
+  "persona": "requires_review",
+  "review_status": "auto_generated_unreviewed",
+  "scenario_id": "M1-DRAFT-C043",
+  "source_dialogue_ids": [
+    "D164",
+    "D165",
+    "D166"
+  ],
+  "source_scenario_id": "SC-B38",
+  "label_provenance": "automatic_rules_from_test_before_replay"
+}

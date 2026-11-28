@@ -1,0 +1,97 @@
+\section{List of Tools (Tool Integrations)}
+\label{sec:tools}
+
+\subsection{Business Tools}
+
+The scenario runner uses business tools backed by simulated data supplied
+by the competition organizers. For time-dependent operations, such as checking
+stock or applying a promotion, the runner passes the business date of the
+call. Table~\ref{tab:business-tools} lists the tools and their functions.
+
+{\small
+\begin{longtable}{@{}L{4.2cm}L{\dimexpr\textwidth-4.2cm-2\tabcolsep\relax}@{}}
+\caption{Business tools in the scenario runner.}
+\label{tab:business-tools}\\
+\toprule
+\textbf{Tool} & \textbf{Function} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Tool} & \textbf{Function} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\path{crm.get_customer} & Looks up a customer by phone number, Zalo ID, or Facebook ID and indicates when multiple profiles match. \\
+\path{catalog.search} & Finds products or variants by keyword, category, stock keeping unit (SKU), or filter criteria. \\
+\path{inventory.check} & Checks stock availability for a SKU on the business date. \\
+\path{pricing.get_quote} & Quotes a single SKU for the requested quantity and transaction terms. \\
+\path{pricing.quote_order} & Quotes an entire cart from its SKUs and quantities. \\
+\path{order.create} & Creates an order from contact details, a payment method, and priced line items. \\
+\path{order.status} & Retrieves order status by order ID or phone number. \\
+\path{order.update} & Updates an order for an exchange, return, or other adjustment supported by the backend. \\
+\path{schedule.callback} & Schedules a callback for a specified time and contact number. \\
+\path{handoff.transfer} & Accepts the reason for transfer, a conversation summary, confirmed facts, and the next action. \\
+\end{longtable}
+}
+
+The tool interface validates arguments before execution. The orchestrator
+uses session information to verify authorization to read or update an order.
+The agent reports the transaction state indicated by the tool result. For
+example, if an order creation request times out, the outcome remains
+unconfirmed. The agent announces an order ID only after the tool reports
+success.
+
+\subsection{Memory Interface}
+
+The orchestrator uses an internal interface to resolve customer identity,
+retrieve context from previous sessions, submit observations for review
+under the write policy, and save a summary when the session ends. The memory
+service determines which pending facts qualify for inclusion in the customer
+profile.
+
+\subsection{MCP Endpoints}
+\label{subsec:mcp-tools}
+
+{\small
+\begin{longtable}{@{}L{4.35cm}L{\dimexpr\textwidth-4.35cm-2\tabcolsep\relax}@{}}
+\caption{MCP servers and exposed tools.}
+\label{tab:mcp-tools}\\
+\toprule
+\textbf{Server} & \textbf{Exposed Tools} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Server} & \textbf{Exposed Tools} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\path{btc-memory} &
+\path{memory_ping} checks service status, \path{memory_call_brief} returns
+a brief with sensitive identifiers masked, and \path{memory_write_event}
+validates and stores an event. The internal memory service decides which
+facts enter the profile. \\
+\addlinespace
+\path{btc-catalog-crm} &
+\path{catalog_search} searches the catalog, and \path{crm_lookup} matches
+customer profiles by phone number. \\
+\addlinespace
+\path{synthetic-telesale-mcp} &
+\path{rag_search_policy}, \path{catalog_search}, \path{inventory_check},
+\path{pricing_get_quote}, \path{crm_get_customer}, \path{format_asr_text},
+\path{validate_dialogue}, \path{synthesize_audio}.
+Policy lookup on this server uses keyword search over documents.
+The final three tools support data normalization and generation. \\
+\end{longtable}
+}
+
+\paragraph{Live Integration.}
+The live system calls tools directly through the model's tool interface.
+The available tools are \path{catalog_search}, \path{inventory_check},
+\path{crm_get_customer}, \path{order_status}, \path{policy_search},
+\path{order_create}, and \path{handoff_create}. By default, policy lookup
+uses the RAG service described in Section~\ref{subsec:semantic}. The live
+system reads product prices from catalog records that include the time of
+the last update. The reference tools in Table~\ref{tab:business-tools}
+provide quotes based on transaction terms.

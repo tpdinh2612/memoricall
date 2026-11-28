@@ -1969,3 +1969,124 @@ Host: thêm `render.yaml` cho **Streamlit frontend** trên Render Free, dependen
 File thay đổi trong lượt này: `scripts/streamlit_app.py`, `src/agent/api.py`, `src/agent/live_system.py`, `src/tools/live_backend.py`, `tests/test_streamlit_voice.py`, `tests/test_live_agent_protocol.py`, `tests/test_live_graph.py`, `render.yaml`, `requirements-render-web.txt`, `.env.example`, `README.md`, `docs/rag/PROGRESS.md`. Working tree trước lượt này đã có nhiều thay đổi khác; giữ nguyên.
 
 Kiểm tra: `.venv\Scripts\python.exe -m pytest tests/test_streamlit_voice.py tests/test_live_agent_protocol.py tests/test_live_graph.py -q --basetemp <UUID mới trong %TEMP%> -p no:cacheprovider` exit 0, 22 passed; gồm kiểm HTTPS cho backend từ xa. Ruff full cho frontend/test frontend exit 0; Ruff `--select F` cho code/test shared exit 0 (Ruff full shared còn lỗi style có trước lượt này); `compileall` phạm vi file sửa exit 0; parse `render.yaml` bằng PyYAML exit 0; `git diff --check` trên file sửa exit 0. Bằng chứng: output lệnh kiểm tra trong lượt làm việc này, chưa có artifact benchmark hoặc URL live. Bước tiếp: kết nối backend HTTPS có DB/RAG đã ingest, deploy Blueprint trong tài khoản Render, kiểm một lượt test thật, rồi làm luồng token/audio streaming và đo p50/p95 trên bộ eval riêng. Commit đề xuất để người dùng tự thực hiện: `feat(web): pin logs, expose honest latency metrics, add fast routing and Render frontend`.
+
+## 2026-11-26 — C004 live history, typo query và latency theo sự kiện
+
+Working tree trước lượt này sạch trên nhánh `main`. Đối chiếu PostgreSQL: C004 chưa có trong `live_customers`, chỉ có 1 cuộc gọi/3 lượt mới từ web, 0 fact; live catalog không có SKU giày. `data/telesale_cases_full.json` chứa 4 đối thoại D93, D94, D95, D293 nhưng không tự nhập vào live Memory. Vì vậy log `Call Brief · 2 lượt trước, 0 thông tin hồ sơ` chỉ phản ánh web, không phản ánh file.
+
+Thêm `scripts/ingest_btc_history.py` để dry-run hoặc nhập riêng C004: 4 phiên/12 lượt lời thoại đã che số điện thoại/địa chỉ, ghi nguồn và SHA256, không nhập `entities`, note, nhãn scenario hay expected answer. UUID ổn định, `ON CONFLICT DO NOTHING`, từ chối phone/CRM mismatch. DB đã có CRM C004 và 4 phiên/12 lượt fixture; `_retrieve()` full trả 8 lượt gần nhất, có HikePro và không có phone/địa chỉ thô. Dữ liệu demo này không dùng làm benchmark độc lập. Không nhập SKU giày hoặc giả định giá snapshot tháng 10 là giá hiện tại.
+
+`src/agent/live_system.py` mở rộng LLM normalize cho `cash trả hnang`/`thơi tiet hom nay ntn`, giữ identifier và số, không bịa thời tiết khi không có nguồn live; prompt dùng lịch sử theo thứ tự và yêu cầu xác nhận khi có nhiều mẫu giày. NativeToolModel dùng SSE để đo token chữ đầu của GPT/Gemini, có thể tắt bằng `LLM_STREAM_METRICS=false`. `src/agent/api.py` đo lúc WAV TTS hoàn chỉnh sẵn sàng làm Voice TTFA khi bật TTS. Call Brief Loading Time là thời gian đọc DB trên mỗi lượt full. Streamlit log hiển thị số đo hoặc `không áp dụng` cho fast path/TTS tắt. README và `.env.example` cập nhật.
+
+Kiểm tra: dry-run C004 exit 0; `--apply` lần đầu exit 0/12 lượt, lần hai exit 0/0 lượt; DB read-only xác nhận 4 phiên/12 lượt. `pytest tests/test_btc_history_import.py tests/test_live_agent_protocol.py tests/test_streamlit_voice.py tests/test_live_graph.py tests/test_tts.py -q --basetemp <UUID mới trong %TEMP%> -p no:cacheprovider` exit 0, 32 passed, gồm đường dự phòng khi normalizer không kết nối được. Ruff `--select F`, `compileall`, `git diff --check` exit 0. SSE/TTFA chỉ kiểm bằng mock; lượt Gemini thật qua sandbox thất bại `WinError 10013` do quyền socket. Chưa đo TTFT/TTFA live hoặc xác nhận câu trả lời web sau sửa. Bước tiếp: restart FastAPI, kiểm web C004 và ghi metric live; cần giá giày hiện hành trước khi kết luận giá có thay đổi. File đổi: `scripts/ingest_btc_history.py`, `src/agent/live_system.py`, `src/agent/api.py`, `scripts/streamlit_app.py`, `.env.example`, `README.md`, `tests/test_btc_history_import.py`, `tests/test_live_agent_protocol.py`, `tests/test_live_graph.py`, `tests/test_streamlit_voice.py`, `tests/test_tts.py`, `docs/rag/PROGRESS.md`. Commit đề xuất: `feat(agent): import scoped BTC history and measure streamed latency`.
+## 2026-11-26 — Query Processor ba nhánh, BTC full ingest và Working State live
+
+Đã nối `src/agent/query_routing.py` vào `LiveSystemAgent`: một lượt provider Query
+Processor nhận query đã che PII, active intent, slot phiên và các lượt gần đây;
+trả JSON chuẩn hóa/viết lại/phân loại/route. Validator kiểm schema, PII, mã/số
+gốc, mã/số bịa và yêu cầu nghiệp vụ; lỗi provider/JSON dùng câu gốc ở complex
+path. Fast path gồm chào hỏi, slot đã biết, SKU tool trực tiếp và FAQ policy chỉ
+khi có bằng chứng RAG được xác minh; complex path giữ agent/tool/RAG; out of scope
+trả lời cố định. Không đưa nhãn đánh giá vào runtime.
+
+`migrations/0007_live_btc_corpus.sql` thêm snapshot catalog và ID nguồn cho
+history; giữ nguyên migration 0001–0006. `scripts/ingest_btc_all.py` nhập đủ 5
+file `catalog/` vào PostgreSQL, 136 SKU (40 sản phẩm + 96 biến thể), 96 khách,
+303 phiên/892 cặp lượt thoại đã lọc PII và 303 seed episodes trong namespace
+live. 5 số điện thoại trùng mã khách được đánh dấu để không tự nối lịch sử.
+Policy RAG active đã có 14 file/97 chunks/97 vector và hash khớp toàn bộ file
+`policy/*.md`. Đã sửa policy classifier cho tiêu đề công khai "ngày nghỉ nội bộ"
+và kiểm phạm vi "của shop"; giá sàn/nội bộ nhạy cảm vẫn bị chặn. Vì RAG
+manifest gắn hash code, đã ingest dense lại sau sửa (corpus active
+`c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee`).
+`scripts.check_policy_lookup` qua `LiveTools.policy_search` trả `answerable`
+với `LN-02` cho ngày nghỉ và `DT-03`, `CL-01` cho phí đổi hàng.
+`LiveTools.customer_id`, endpoint `/context` và Call Brief cũng từ chối gắn
+lịch sử/hồ sơ của số điện thoại có nhiều mã khách.
+`scripts/check_btc_ingest.py`
+đọc trạng thái DB. Giá, khuyến mãi và tồn kho trong catalog là snapshot lịch sử;
+promotions.json lưu nguyên nguồn nhưng chưa được business tool dùng để tính giá.
+
+`src/agent/live_memory.py` dùng MemoryRepository hiện có để mở/cập nhật
+`memory.working_states` sau mỗi lượt `full`, đọc tối đa 5 episodic summaries đã
+lọc và đóng cuộc gọi thành episode qua API `/call/end`. Streamlit gọi endpoint
+khi bấm **Cuộc gọi mới**, log hiển thị Query Processor, path, tool, revision và
+episode count. Baseline không đọc/ghi Memory xuyên cuộc gọi, vẫn dùng policy RAG.
+Nếu đóng tab mà không bấm **Cuộc gọi mới**, lượt thoại vẫn ở `live_turns` nhưng
+episode mới chưa được finalize. Không chuyển label/gold/entities của bộ đánh giá
+thành profile fact; `memory.facts` của seed này còn trống.
+
+Kiểm tra: `scripts.ingest_btc_all` dry-run exit 0 (5/136/96/303/892);
+`--apply` exit 0 lần đầu (thêm 5 source, 130 SKU mới, 82 khách mới, 299 call,
+880 turn vì dữ liệu sample/C004 đã có), lần hai exit 0 và mọi số added bằng 0.
+`scripts.check_btc_ingest` exit 0: active policy 14/97/97, source hash khớp,
+catalog 5/136, history 303/892, memory customers/episodes 96/303.
+`scripts.probe_live_memory` exit 0 trên database riêng do probe tạo rồi dọn:
+Working State revision 2, C004 đọc 4 episode cũ, sau đóng call thành 5,
+số điện thoại chung đọc 0 episode và không nhận customer_id từ business tool;
+graph fast path chạy với fake provider.
+`pytest tests/test_query_routing.py tests/test_live_graph.py tests/test_live_agent_protocol.py tests/test_streamlit_voice.py tests/test_btc_history_import.py -q --basetemp <UUID riêng> -p no:cacheprovider`
+exit 0, 35 passed trước hai sửa policy cuối; test route riêng sau sửa exit 0,
+7 passed. `pytest tests/test_query_routing.py tests/rag/test_r4.py` trước sửa
+scope cuối exit 0, 85 passed. Ruff `--select F` và `compileall` file thay đổi exit 0.
+Sau sửa cuối: 36 test agent/UI/import/route passed; 20 RAG test chọn theo
+policy scope/injection passed (58 deselected). `scripts.check_policy_lookup`
+exit 0 với cả hai câu `answerable`; `scripts.check_btc_ingest` vẫn 14/97/97
+policy active và 303/892 history. Chưa kiểm provider GPT/Gemini thật,
+browser/microphone thật, hoặc đo p95/TTFT mới;
+không dùng probe giả làm nghiệm thu live. Bước tiếp theo: restart API/Streamlit,
+kiểm câu FAQ và C004 qua provider thật, ghi trace và đánh giá trên DB độc lập.
+Đề xuất commit để người dùng tự thực hiện: `feat(agent): route queries and load full BTC demo memory`.
+## 2026-11-27 — Tích hợp đề xuất sáu module vào live agent
+
+Nhánh `main`; working tree đã có nhiều sửa đổi trước lượt này, gồm migration `0007` và các file ingest/Memory/query routing. Giữ graph LangGraph, FastAPI, PostgreSQL, RAG `src/rag/` và Memory hiện có; bảng trạng thái/giới hạn ở `docs/agent/M1_ARCHITECTURE_STATUS.md`.
+
+Đã thêm `/sessions/start` với profile, Call Brief và lời chào; Streamlit mở session trước lượt đầu và hiển thị profile → brief → log. Query routing xét active intent; context prompt có giới hạn ký tự và chọn lượt/episode gần nhất. PII local che thêm email, địa chỉ có nhãn và số điện thoại đọc bằng chữ. API có lỗi có cấu trúc; handoff có ticket, queue, accept/resolve với `STAFF_API_TOKEN` riêng và `STAFF_UI_PASSWORD` trên Streamlit, chặn agent sau khi nhân viên nhận. Hai MCP server dùng backend live và ràng buộc đọc Memory theo `call_id`; graph vẫn gọi service trực tiếp. Migration `0008` thêm khóa idempotency cho đơn; API nhận `request_id` tùy chọn, Streamlit giữ khóa này để gửi lại cùng input sau lỗi, `LiveTools.order_create` trả lại đơn cũ khi cùng khóa/cùng dữ liệu. `init_live_db` gọi migration runner có checksum hiện có.
+
+File liên quan: `src/agent/api.py`, `live_system.py`, `context_manager.py`, `errors.py`, `query_routing.py`, `src/memory/privacy.py`, `src/tools/live_backend.py`, `mcp_catalog_server.py`, `mcp_memory_server.py`, `scripts/streamlit_app.py`, `scripts/check_mcp.py`, `migrations/0008_live_order_idempotency.sql`, `docs/agent/M1_ARCHITECTURE_STATUS.md` và các test agent/UI liên quan. Các file query routing/live Memory đã có thay đổi từ trước; không quy toàn bộ thay đổi trong đó cho lượt này.
+
+Kiểm tra đã chạy trước sửa cuối: `.venv\Scripts\python.exe -m pytest tests/test_agent_context_manager.py tests/test_query_routing.py tests/test_live_graph.py tests/test_live_agent_protocol.py tests/test_streamlit_voice.py -q --basetemp .pytest_tmp_arch_20261127_03 -p no:cacheprovider` exit 0, 38 passed; `.venv\Scripts\python.exe -m scripts.check_mcp` exit 0 (discovery/ping/contract rejection, không đọc DB live). `py_compile` trên file đã sửa lúc đó exit 0. Các sửa sau kiểm tra gồm migration/order idempotency và `request_id`, Call Brief MCP, lỗi DB có cấu trúc, token nhân viên riêng và Handoff Brief; chưa kiểm nghiệm lại các sửa này bằng DB/provider thật. Bằng chứng là output lệnh trong phiên này; không có benchmark hay browser acceptance mới.
+
+Chưa đạt nghiệm thu M1: chưa có DB/provider/ASR thật cho thay đổi này, chưa có MCP client trong graph, token budget theo tokenizer, running summary, retry budget và bộ đánh giá M1 khóa. Handoff Brief trả đủ trường bắt buộc của schema nhưng tóm tắt mới dựa trên lượt gần nhất, chưa chấm chất lượng. Quyền nhân viên đã tách bằng `STAFF_API_TOKEN` và `STAFF_UI_PASSWORD`, chưa kiểm luồng live. Bước tiếp theo: chạy migration và probe order retry trên DB thử nghiệm riêng, kiểm luồng API/Streamlit/MCP với provider thật, rồi chạy bộ M1 khóa. Đề xuất commit để người dùng tự thực hiện: `feat(agent): add session brief, handoff workflow and order idempotency`.
+
+## 2026-11-27 — Nối MCP vào đường live
+
+Trạng thái: đã triển khai adapter và chuyển các thao tác Memory/catalog/CRM live sang MCP; chưa đạt cổng kiểm PostgreSQL thật. Giữ nguyên graph, service Memory, `LiveTools`, RAG `src/rag/`, migration runner và database người dùng. `baseline_no_memory` chỉ đọc lịch sử trong call hiện tại và không gọi Memory MCP.
+
+File thay đổi trong bước này: `src/agent/mcp_gateway.py` (client stdio có lifecycle, timeout và lỗi disconnect), `src/agent/live_system.py`, `src/agent/api.py`, `src/tools/mcp_memory_server.py`, `src/tools/mcp_catalog_server.py`, `scripts/run_live_agent.py`, `scripts/check_mcp.py`, `scripts/streamlit_app.py`, `scripts/probe_mcp_live.py`, `tests/test_live_mcp.py`, `tests/test_live_graph.py`, `tests/test_live_agent_protocol.py`, `tests/test_streamlit_voice.py`, `tests/test_tts.py`, `README.md`, `docs/agent/M1_ARCHITECTURE_STATUS.md`. Nhiều file này đã có sửa đổi từ giai đoạn trước; không gộp chúng thành bằng chứng mới của MCP.
+
+Kiểm tra: `.venv\Scripts\python.exe -m pytest tests/test_live_mcp.py tests/test_live_graph.py tests/test_live_agent_protocol.py tests/test_streamlit_voice.py tests/test_tts.py tests/test_agent_context_manager.py tests/test_query_routing.py -q --basetemp .pytest_tmp_mcp_20261127_06 -p no:cacheprovider` exit 0, 49 passed. `.venv\Scripts\python.exe -m scripts.check_mcp` exit 0: discovery và ping hai server stdio; không chứng minh DB read/write. `.venv\Scripts\ruff.exe check --select F` trên các file MCP/agent/test đã sửa exit 0; `compileall` exit 0; `git diff --check` exit 0. Bộ test fake kiểm baseline của graph và `/context`, ràng buộc danh tính, projection fact, timeout/disconnect và trace Memory. Không có số liệu latency hoặc nghiệm thu provider/browser/voice mới.
+
+Probe `scripts.probe_mcp_live` tạo database riêng với tiền tố `btc_mcp_probe_`, chạy migration/fixture, kiểm MCP read/write, fact, catalog/inventory/CRM, sai customer, graph full/baseline và `live_turns.tool_trace`, rồi chỉ xóa database do probe tạo. Lần chạy hiện tại exit 1 với `psycopg.errors.ConnectionTimeout` đến `127.0.0.1:55432` trước khi tạo database; Docker daemon không chạy. Không xóa volume hay dữ liệu người dùng. Bước tiếp theo: bật PostgreSQL thử nghiệm và chạy `.venv\Scripts\python.exe -m scripts.probe_mcp_live` với `TEST_DATABASE_URL` chỉ tới server cho phép tạo database riêng, rồi kiểm API/Streamlit/provider thật và trace persisted. Đề xuất commit để người dùng tự thực hiện: `feat(agent): route live memory and catalog through MCP`.
+
+## 2026-11-27 — Tải file âm thanh trên Streamlit và hướng dẫn eval M1
+
+Trạng thái: đã thêm chọn thu âm hoặc tải WAV/MP3 trong khung giọng nói Streamlit; API chuẩn hóa MP3 thành WAV mono PCM16 16 kHz trước ASR, giới hạn 30 MB và MP3 tối đa 5 phút, giữ luồng WAV/thu âm hiện có. Cập nhật `scripts/streamlit_app.py`, `src/agent/api.py`, `README.md`, `docs/agent/M1_ARCHITECTURE_STATUS.md`, `docs/eval/M1_M2_EVAL_PLAN.md`; thêm `docs/eval/RUN_M1.md`. Không thay RAG/runtime Memory hay evaluator BTC.
+
+Kiểm kê read-only trên checkout: `data/telesale_cases_full.json` có 303 dialogue/96 khách, 92 khách nhiều phiên và 54 khách có voice+chat theo nhãn; `catalog/products.json` có 136 SKU cha+biến thể phân biệt; public sample có 7 scenario, 6 ca đa phiên, 3 ca khó, 39 lượt khách. `soundfile.info` đọc được 23 file `Dxx_total.mp3`, tổng 909,2 giây (15,15 phút); `asr/ground_truth.json` có 4 BTC gold và `asr/audio/` không có file. Kiểm kê hoàn tất exit 0; chưa chạy ASR/model/provider, DB, browser hoặc eval live. Không chạy pytest theo phạm vi yêu cầu lượt này. Vì thiếu audio ≥40 cuộc/≥60 phút, frozen ≥20+5, gold/trace live và 100 lượt đo, hướng dẫn giữ các ô nghiệm thu M1 chưa đánh dấu.
+
+Bằng chứng: số đếm đọc từ file/metadata và `soundfile.info` trong phiên này; tài liệu [`docs/eval/RUN_M1.md`](../eval/RUN_M1.md) ghi ngưỡng, trạng thái và lệnh có sẵn. Hướng dẫn không dùng `scripts.ingest_btc_all --apply` trên DB eval vì lệnh này nhập cả lịch sử demo; runner còn cần cơ chế nạp catalog/CRM và seed_history riêng để tránh rò frozen scenario. Bước tiếp theo: chạy Streamlit/API trên môi trường có ASR và kiểm upload WAV/MP3; bổ sung audio/gold, khóa scenarios, dựng runner live xuất BTC TraceLog, chạy paired full/baseline trên DB eval cô lập rồi chấm evaluator BTC. Đề xuất commit để người dùng tự thực hiện: `feat(ui): add audio upload and document M1 evaluation`.
+
+## 2026-11-28 — Kiểm định split, lịch sử Dev và chuẩn bị eval M1
+
+Trạng thái: đã kiểm định split hiện có, không chia lại. Báo cáo `reports/dataset/post_split_validation.{json,md}` ghi Dev 183 hội thoại/57 khách và Test 120/39; hash, phân hoạch, danh tính/số điện thoại/dialogue không giao nhau và thứ tự phiên trong trajectory đều đạt. 23 tệp audio đọc được, tổng 15,15 phút, metadata khớp 23/23 transcript; chưa đối chiếu nội dung bằng nghe. Persona trong transcript chưa có nhãn. Test có 37 khách nhiều phiên nhưng chỉ 39 nhóm khách, chưa đủ 40 scenario độc lập cho M2.
+
+Đã bổ sung `scripts/validate_post_split.py`, `scripts/ingest_history.py`, `scripts/check_dev_history.py`, `eval/build_scenarios.py`, `eval/freeze_scenarios.py`, `eval/seed_identity.py`, `eval/run_eval.py`, `src/agent/api.py`, `tests/test_prepare_m1_dataset.py` và hướng dẫn `docs/eval/RUN_M1.md`. Dev history dry-run dựng 57 hồ sơ CRM/Memory customer và 183 episode theo thời gian, 0 profile fact chưa được xác minh; có kiểm hash nguồn/Dev-only và khóa idempotency. `test_set/m1_candidates/` có 25 scenario theo khách, gồm 5 hard, nhưng 71 call còn thiếu gold/nhãn và replay review nên chưa tạo `m1_frozen`. Runner nhận thư mục BTC tùy chọn, buộc hai DB eval mới cô lập, chỉ seed identity, xây Memory qua lượt agent, hỗ trợ full/baseline và xuất BTC TraceLog sau annotation độc lập. Chặn chấm chính thức khi ngày lịch sử của scenario chưa được áp dụng vào business tools/RAG.
+
+Kiểm tra: `scripts.validate_post_split` exit 0; `scripts.ingest_history --input data/splits/dev.json --dry-run` exit 0; `eval.build_scenarios --input data/splits/test.json --level m1` exit 0; `eval.freeze_scenarios` exit 1 đúng cổng review; pytest phạm vi dataset/history/MCP/API/graph/trace export exit 0, 42 passed (thư mục `--basetemp` riêng). Bằng chứng chi tiết: `reports/dataset/post_split_validation.md`, `reports/dataset/scenario_coverage.md`, `reports/dataset/m1_runner_readiness.md`. Chưa chạy `--apply`, PostgreSQL/MCP Call Brief thật, public smoke hoặc full eval: `DATABASE_URL` chưa đặt và Docker daemon không hoạt động. Bước tiếp theo: reviewer duyệt gold/persona/replay, cấp DB Dev và hai DB eval riêng để kiểm apply/idempotency/Call Brief/smoke; bổ sung xử lý ngày scenario trước khi chấm. Đề xuất commit để người dùng tự thực hiện: `feat(eval): validate split and prepare isolated M1 evaluation`.
+
+## 2026-11-28 - PostgreSQL verification and GPT-5 nano M1 smoke
+
+Status: isolated PostgreSQL Dev ingestion and a paired public smoke are complete; official M1 scoring remains blocked by unreviewed frozen scenarios, missing audio/gold and historical-date support. Existing user database was not reset or modified. Dev DB imported 57 profiles, 183 episodes, 183 calls and 543 turns; second apply added zero. `scripts.check_dev_history` confirmed no Test history and retrieved a real MCP Call Brief. Evidence: `reports/eval/m1-prep-20261128-741dc306/` and `reports/dataset/m1_runner_readiness.md`.
+
+Files changed for model selection/eval: `scripts/streamlit_app.py` (separate gpt-6-luna and gpt-5-nano choices), `src/agent/api.py`, `src/agent/live_system.py` (validated per-turn model_id), `eval/run_eval.py` (recorded 420-second default request timeout), `tests/test_streamlit_voice.py`, `docs/eval/RUN_M1.md`, and the smoke helper/report artifacts. `src/memory/privacy.py` was also corrected during DB preparation so policy terms such as generic delivery-address mentions do not trigger false PII blocking; RAG dense ingest then succeeded in both eval DBs.
+
+Checks: real gpt-5-nano Responses API probe HTTP 200; targeted pytest 26 passed, exit 0; py_compile exit 0; Ruff F exit 0; git diff --check exit 0. Paired smoke `public-smoke-gpt5nano-long-20261128-741dc306` exited 0 with 2/2 turns per arm and no runner errors. Full call 2 had prior-call summary while Baseline did not. See `reports/eval/public-smoke-gpt5nano-long-20261128-741dc306/smoke_summary.md` for real latency: all four turns exceed the M1 TTFT/total targets. Run remains `needs_annotation` and cannot be scored as M1. A prior 120-second timeout run is preserved as `needs_reconciliation`, not resumed.
+
+Next: independent review and freeze of 20 regular plus 5 hard scenarios, scenario-date handling in tools/RAG, missing audio/gold, reviewed BTC trace annotations, and at least 100 measured turns after warm-up. Suggested commit for the user: `feat(eval): add GPT-5 nano selection and record M1 smoke`.
+
+## 2026-11-28 - M1 submission gate recheck
+
+User requested an immediate M1 result. Rechecked the live paired GPT-5 nano smoke and current dataset instead of treating the earlier smoke as official scoring. `scripts.validate_post_split` exited 0 (Dev 183, Test 120, 23 audio files, zero file errors). `eval.freeze_scenarios` exited 1 at unreviewed `M1-DRAFT-C002`; no frozen manifest exists. Existing paired smoke has 2/2 turns in each arm and no runner errors, with Full call 2 showing prior-call summary and Baseline call 2 lacking it. All four observed TTFT and total latencies exceed the M1 per-turn target values; n=2/arm cannot establish p95. No independently reviewed RQR/CCR/TSR/HR or ASR Entity Accuracy can be calculated from these traces.
+
+Added `reports/eval/M1_SUBMISSION_STATUS_20261128.md` and linked it from `docs/eval/RUN_M1.md`. This is a submission-ready status report with real evidence and explicit unscored metrics, not a fabricated M1 score. No DB mutation, training, or expensive full evaluation was performed in this recheck. Next: independent 25-scenario review/freeze, more audio/gold, scenario-date propagation, and measured paired official run. Suggested commit for the user: `docs(eval): report verified M1 smoke and remaining gates`.

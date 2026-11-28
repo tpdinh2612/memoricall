@@ -1,0 +1,6 @@
+{
+  "role": "baseline",
+  "step": "migrate",
+  "exit_code": 0,
+  "stdout": "{\n  \"status\": \"ok\",\n  \"migration_runner\": \"src.memory.database.migrate\"\n}"
+}

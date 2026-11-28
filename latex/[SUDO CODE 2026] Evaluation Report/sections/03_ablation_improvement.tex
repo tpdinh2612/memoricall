@@ -1,0 +1,29 @@
+\section{Iterative Improvements (Before vs. After)}
+\hint{Trình bày quá trình nhóm phát hiện điểm yếu ở phiên bản đầu (v1) và các tinh chỉnh kiến trúc/prompt để đạt được phiên bản tối ưu (v2) mà không cần fine-tune model.}
+
+\subsection{Key Engineering Iterations}
+\hint{Liệt kê các cải tiến cụ thể đã thực hiện:
+\begin{enumerate}
+    \item \textbf{Cơ chế Pre-call Brief:} Thay vì nhồi toàn bộ lịch sử chat thô vào prompt gây loãng ngữ cảnh, hệ thống tóm tắt ngắn gọn trạng thái khách hàng trước khi bắt máy.
+    \item \textbf{Strict Pricing Guardrail:} Bắt buộc LLM gọi \texttt{pricing.get\_quote} trước mọi phát ngôn có chứa con số tiền tệ, chặn triệt để lỗi dùng lại giá khuyến mãi cũ trong Episodic Memory.
+    \item \textbf{Explicit Invalidation Rule:} Bổ sung cơ chế đánh dấu trạng thái \texttt{superseded} cho các sở thích cũ khi phát hiện ý định thay đổi của khách.
+\end{enumerate}
+}
+
+\subsection{Before vs. After Benchmark}
+\hint{So sánh số liệu trước và sau khi áp dụng các cải tiến trên (có thể chèn thêm biểu đồ cột xuất từ Python/Matplotlib để trực quan hóa).}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{l c c X}
+\toprule
+\textbf{Metric} & \textbf{v1 (Initial)} & \textbf{v2 (Improved)} & \textbf{Primary Driver of Gain} \\
+\midrule
+Context Recall (CR) $\uparrow$ & --\% & --\% & Tối ưu cấu trúc Call Brief \\
+Conflict Resolution Acc. $\uparrow$ & --\% & --\% & Thêm quy tắc ghi đè trạng thái \\
+Price / Policy Error Rate $\downarrow$ & --\% & --\% & Ép buộc Guardrail qua Tool \\
+Task Success Rate (TSR) $\uparrow$ & --\% & --\% & Giảm nhiễu ngữ cảnh đa phiên \\
+\bottomrule
+\end{tabularx}
+\caption{Kết quả đánh giá trước và sau khi cải tiến hệ thống}
+\end{table}

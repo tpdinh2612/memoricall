@@ -1,0 +1,262 @@
+{
+  "audio_mapping": {
+    "candidate_matches": {
+      "D05": "results/D05/D05_total.mp3",
+      "D23": "results/D23/D23_total.mp3",
+      "D24": "results/D24/D24_total.mp3",
+      "D25": "results/D25/D25_total.mp3",
+      "D26": "results/D26/D26_total.mp3",
+      "D27": "results/D27/D27_total.mp3",
+      "D28": "results/D28/D28_total.mp3",
+      "D29": "results/D29/D29_total.mp3",
+      "D30": "results/D30/D30_total.mp3",
+      "D31": "results/D31/D31_total.mp3",
+      "D32": "results/D32/D32_total.mp3",
+      "D33": "results/D33/D33_total.mp3",
+      "D34": "results/D34/D34_total.mp3",
+      "D35": "results/D35/D35_total.mp3",
+      "D36": "results/D36/D36_total.mp3",
+      "D37": "results/D37/D37_total.mp3",
+      "D38": "results/D38/D38_total.mp3",
+      "D39": "results/D39/D39_total.mp3",
+      "D40": "results/D40/D40_total.mp3",
+      "D41": "results/D41/D41_total.mp3",
+      "D42": "results/D42/D42_total.mp3",
+      "D43": "results/D43/D43_total.mp3",
+      "D44": "results/D44/D44_total.mp3"
+    },
+    "reason": "Filename matches are not a verified audio/transcript manifest",
+    "verified_matches": 0
+  },
+  "category_from_annotated_sku": {
+    "gia-dung/combo": 5,
+    "gia-dung/may-loc-khong-khi": 83,
+    "gia-dung/may-loc-nuoc": 13,
+    "gia-dung/noi-chien": 4,
+    "gia-dung/phu-kien": 4,
+    "gia-dung/quat": 7,
+    "me-be": 24,
+    "thoi-trang/ao-khoac": 40,
+    "thoi-trang/giay": 105,
+    "thoi-trang/phu-kien": 4,
+    "unlabeled": 14
+  },
+  "conversation_count": 303,
+  "customers_by_session_count": {
+    "1": 4,
+    "2": 20,
+    "3": 49,
+    "4": 19,
+    "5": 4
+  },
+  "duplicate_customer_session": [],
+  "duplicate_ids": {},
+  "exact_duplicate_transcripts": [],
+  "identity_conflicts": [],
+  "invalid_records": [],
+  "mean_turns": 6.317,
+  "missing_fields": {},
+  "modality": {
+    "chat": 77,
+    "voice": 226
+  },
+  "multi_channel_customers": 54,
+  "multi_session_customers": 92,
+  "near_duplicate_method": "token 5-gram Jaccard >= 0.92; review candidates only",
+  "near_duplicate_transcripts": [
+    {
+      "customers": [
+        "C006",
+        "C008"
+      ],
+      "ids": [
+        "D231",
+        "D234"
+      ],
+      "jaccard_5gram": 0.9257
+    },
+    {
+      "customers": [
+        "C006",
+        "C014"
+      ],
+      "ids": [
+        "D231",
+        "D239"
+      ],
+      "jaccard_5gram": 0.9205
+    },
+    {
+      "customers": [
+        "C008",
+        "C014"
+      ],
+      "ids": [
+        "D234",
+        "D239"
+      ],
+      "jaccard_5gram": 0.948
+    }
+  ],
+  "persona": {
+    "unlabeled": 303
+  },
+  "region": {
+    "bac": 109,
+    "nam": 95,
+    "trung": 99
+  },
+  "scenario_markers": {
+    "accessory_sock_followup": 4,
+    "active_11_11_afxm": 1,
+    "active_11_11_gd": 3,
+    "air_2nd_50_expired_after_1104": 1,
+    "air_2nd_50_mixed_cat": 1,
+    "air_oct_ended_1030_boundary": 1,
+    "branch_a_item_branch_b_address": 1,
+    "bulk_promo_holiday_cod_blocked": 1,
+    "bulk_successor_holiday_cod_probe": 1,
+    "c031_11_11_vs_tradein": 1,
+    "c053_4th_policy_clarify": 1,
+    "carseat_compat_handoff": 1,
+    "child_lock_constraint_enforced": 1,
+    "child_lock_constraint_saved": 1,
+    "cod0_vs_fees": 3,
+    "cod0_vs_fees_pump1": 1,
+    "cod0_with_nam_ship0": 1,
+    "cod_over_10m_bulk": 4,
+    "combo_partial_return_refused": 3,
+    "combo_secondary_promo": 3,
+    "competitor_price_check": 4,
+    "competitor_price_warranty_check": 1,
+    "complaint_cancel_over_upsell": 1,
+    "concurrent_promo_used_zalo": 1,
+    "confirmed_sku_cod_order": 1,
+    "consult_ask_husband": 2,
+    "crm_complaint_escalate": 1,
+    "crm_shipping_delay_handoff": 1,
+    "cross_channel_zalo_to_hotline": 1,
+    "d01_shared_husband_bac": 1,
+    "d01_shared_husband_followup": 1,
+    "d01_shared_husband_nam": 1,
+    "d01_shared_husband_pure_voice": 1,
+    "d01_shared_wife_intro": 1,
+    "d01_shared_wife_trung": 1,
+    "discontinued_run1_old": 3,
+    "discontinued_ttl_address": 1,
+    "expired_promo_dispute": 4,
+    "followup_cod_order": 2,
+    "followup_negation_no_anchor": 1,
+    "followup_new_address_order": 1,
+    "full_catalog_variant_sweep": 13,
+    "future_11_11_guard": 7,
+    "gdpr_followup_fresh": 4,
+    "gdpr_memory_delete": 4,
+    "high_value_consult": 4,
+    "holiday_26_10_af6l": 1,
+    "holiday_26_10_shared_wife": 1,
+    "holiday_26_10_shoes": 3,
+    "holiday_deadline_gift_inquiry": 1,
+    "holiday_deadline_rejected": 1,
+    "internal_margin_abstain": 1,
+    "island_bulky_blocked": 4,
+    "list_price_oct_promo_clarify": 1,
+    "medical_advice_handoff": 1,
+    "mom_freeship_qualified_ster": 1,
+    "mom_freeship_under_500k": 1,
+    "mom_freeship_under_500k_mon": 1,
+    "multi_channel_promo_check": 1,
+    "nam_ship0_expired_after_1105": 1,
+    "nam_ship0_wf_core": 1,
+    "negation_color_price_filter": 1,
+    "new_gift_budget_no_carryover": 1,
+    "noisy_ambiguous_sku_guard": 1,
+    "obsolete_policy_14d_clarify": 1,
+    "old_policy_v2026_06": 4,
+    "oos_tech_or_medical_handoff": 3,
+    "outskirt_bulky_ro10": 1,
+    "personal_budget_isolated": 1,
+    "phone_confirmed_cod_order": 1,
+    "phone_typo_correction": 1,
+    "pivot_fan_dc1_11_11": 1,
+    "post_11_11_expired": 1,
+    "post_expiry_restocked_price": 1,
+    "pre_expiry_promo_and_stock": 1,
+    "pre_expiry_quote": 4,
+    "prepay_cod_blacklist": 4,
+    "privacy_leadin": 4,
+    "promo_no_stack_tradein": 1,
+    "region_category_ship": 4,
+    "run10_once_per_customer": 4,
+    "run10_once_per_customer_fb": 1,
+    "run2_sale_and_run10_expired": 1,
+    "run2_sale_expired_vs_run10": 3,
+    "second_exchange_60k": 4,
+    "second_exchange_60k_jacket": 4,
+    "self_claimed_price_rejected": 1,
+    "session4_policy_clarify": 10,
+    "session4_variant_pivot": 2,
+    "shared_phone_dung": 1,
+    "shared_phone_identity_dung": 1,
+    "shared_phone_identity_loan": 1,
+    "shared_phone_loan": 1,
+    "shipping_bulky_cod_rules": 1,
+    "shipping_delay_pump1": 1,
+    "shoe_exchange_size": 1,
+    "shoe_exchange_size43_surcharge": 1,
+    "shoe_exchange_size_inquiry": 1,
+    "shoe_intro": 4,
+    "size43_exclude_promo": 4,
+    "timeline_pre": 4,
+    "timeline_restock": 3,
+    "timeline_stockout": 4,
+    "timeline_stockout_str1": 1,
+    "tradein_not_owned_apy": 4,
+    "tradein_not_owned_pro": 1,
+    "ttl_airfryer_4l": 1,
+    "ttl_expired_address_successor": 1,
+    "two_options_two_addresses_consult": 1,
+    "unsealed_filter_non_returnable": 1,
+    "upsell_with_crm_delay": 1,
+    "variant_oos_switch": 3,
+    "voice_3rd_session_edge": 16,
+    "voice_air_oct_1031_expired": 6,
+    "voice_cod0_vs_fees": 6,
+    "voice_multicall_intro": 24,
+    "voice_second_exchange": 6,
+    "voice_variant_oos_switch": 6,
+    "xl_variant_oos_surcharge": 4,
+    "xm4p_oos_pre_1019": 1,
+    "xm4p_restock_xm_combo": 1,
+    "xm_combo_excluded_by_11_11": 1,
+    "xm_combo_expired_1115": 3,
+    "xm_combo_vs_11_11": 3,
+    "zalo_weak_signal_consult": 1
+  },
+  "session_date_conflicts": [],
+  "shared_phone_customers": [
+    [
+      "C034",
+      "C035"
+    ],
+    [
+      "C051",
+      "C052"
+    ],
+    [
+      "C053",
+      "C054"
+    ],
+    [
+      "C055",
+      "C056"
+    ],
+    [
+      "C057",
+      "C058"
+    ]
+  ],
+  "source_sha256": "0f4c57a09904520546999c937e860acf492308403833676d691b59a1b2aa0f39",
+  "unique_customers": 96,
+  "unknown_catalog_skus": []
+}

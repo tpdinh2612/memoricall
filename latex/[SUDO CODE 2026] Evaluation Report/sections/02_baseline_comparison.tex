@@ -1,0 +1,25 @@
+\section{Comparison with Stateless Baseline}
+\hint{Chứng minh giá trị cốt lõi của kiến trúc bộ nhớ liên tục bằng cách so sánh trực tiếp với mô hình Baseline không có bộ nhớ xuyên phiên.}
+
+\subsection{Baseline Definition}
+\hint{Mô tả cấu hình Baseline: sử dụng cùng một Core LLM, cùng hệ thống Prompt và danh sách Tools, nhưng \textbf{loại bỏ hoàn toàn} tầng \textit{Episodic Memory}, \textit{Profile Memory} và bước \textit{Resolve Identity / Call Brief} (mỗi cuộc gọi mới đều bắt đầu như một khách hàng hoàn toàn xa lạ).}
+
+\subsection{Quantitative Results}
+\hint{Điền kết quả thực nghiệm của nhóm vào bảng dưới đây và phân tích ngắn gọn mức độ cải thiện ở các chỉ số quan trọng nhất.}
+
+\begin{table}[h!]
+\centering
+\begin{tabularx}{\textwidth}{l c c c}
+\toprule
+\textbf{Metric} & \textbf{Stateless Baseline} & \textbf{MemoriCall (Ours)} & \textbf{Improvement} \\
+\midrule
+Context Recall (CR) $\uparrow$ & --\% & --\% & +--\% \\
+Conflict Resolution Acc. (CRA) $\uparrow$ & --\% & --\% & +--\% \\
+Task Success Rate (TSR) $\uparrow$ & --\% & --\% & +--\% \\
+Price / Policy Error Rate (HER) $\downarrow$ & --\% & --\% & --\% \\
+Avg. Turns to Close $\downarrow$ & -- & -- & -- \\
+End-to-End Latency (s) $\downarrow$ & --s & --s & +--s \\
+\bottomrule
+\end{tabularx}
+\caption{So sánh hiệu năng giữa Stateless Baseline và MemoriCall}
+\end{table}

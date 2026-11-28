@@ -7,6 +7,20 @@ from typing import Any
 SENSITIVE = re.compile(
     r"(?<!\w)(?:\+?84|0)(?:[ .-]?\d){9,10}(?!\w)|(?<!\w)\d(?:[ .-]?\d){8,18}(?!\w)"
 )
+EMAIL = re.compile(r"(?<!\w)[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}(?!\w)")
+ADDRESS = re.compile(
+    r"(?i)\b(?:địa chỉ|address|giao tới|giao đến|ship tới)"
+    r"(?:\s+(?:giao hàng|nhận hàng|của tôi|nhà tôi|là|ở))*"
+    r"\s*(?:[:：]\s*|(?=(?:nhà\s+)?(?:số\s+)?\d))"
+    r"[^\n.;]+"
+)
+_SPOKEN_DIGITS = {
+    "không": "0", "một": "1", "mốt": "1", "hai": "2", "ba": "3", "bốn": "4",
+    "tư": "4", "năm": "5", "lăm": "5", "sáu": "6", "bảy": "7", "tám": "8", "chín": "9",
+}
+SPOKEN_PHONE = re.compile(
+    r"(?<!\w)không(?:\s+(?:" + "|".join(_SPOKEN_DIGITS) + r")){9}(?!\w)", re.IGNORECASE
+)
 UUID_TOKEN = re.compile(
     r"(\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b)"
 )
@@ -42,6 +56,9 @@ PUBLIC_TOOL_NAMES = {
 def redact_text(value: str) -> str:
     # Harness UUIDs can contain long all-digit groups separated by hyphens.
     # Split on complete UUIDs rather than weakening checks on formatted PII text.
+    value = SPOKEN_PHONE.sub("[REDACTED]", value)
+    value = EMAIL.sub("[REDACTED]", value)
+    value = ADDRESS.sub("[REDACTED]", value)
     return "".join(
         part if index % 2 else SENSITIVE.sub("[REDACTED]", part)
         for index, part in enumerate(UUID_TOKEN.split(value))

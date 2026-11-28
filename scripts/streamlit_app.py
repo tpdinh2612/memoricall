@@ -5,11 +5,13 @@ from __future__ import annotations
 import base64
 import os
 import re
+from hashlib import sha256
 from base64 import b64encode
 from hmac import compare_digest
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
+from uuid import uuid4
 
 import httpx
 import streamlit as st
@@ -24,11 +26,12 @@ LOGO = ROOT / "src/agent/static/memoricall-mark.svg"
 def model_options() -> dict[str, tuple[str, bool]]:
     """Show deployed model IDs without exposing provider credentials."""
     gemini = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
-    gpt = os.getenv("OPENAI_MODEL", "gpt-6-luna")
     remote_available = {p.strip() for p in os.getenv("AVAILABLE_MODELS", "").split(",")}
+    openai_ready = "openai" in remote_available or bool(os.getenv("OPENAI_API_KEY"))
     return {
         "gemini": (gemini, "gemini" in remote_available or bool(os.getenv("GEMINI_API_KEY"))),
-        "openai": (gpt, "openai" in remote_available or bool(os.getenv("OPENAI_API_KEY"))),
+        "openai": ("gpt-6-luna", openai_ready),
+        "openai_nano": ("gpt-5-nano", openai_ready),
     }
 
 
@@ -51,10 +54,26 @@ def visible_log(result: dict) -> list[str]:
     else:
         lines.append(f"Lịch sử phiên này · {result.get('history_turns', 0)} lượt")
     path = result.get("path")
-    if path in {"simple", "memory", "business_tool"}:
+    route = result.get("route") or {}
+    if route:
+        lines.append(f"Query Processor · {route.get('intent', 'other')} → {route.get('path', 'complex')}")
+    if result.get("query_normalized"):
+        lines.append("Query · LLM đã chuẩn hóa để tìm kiếm")
+    if path in {"simple", "memory", "business_tool", "unsupported", "fast_policy"}:
         lines.append(f"Fast Path · {path} · xong")
+    elif path == "out_of_scope":
+        lines.append("Ngoài phạm vi · phản hồi mặc định")
     else:
         lines.append(f"Model · {result.get('provider', '?')}/{result.get('model', '?')} · đã xử lý")
+    working = result.get("working_state") or {}
+    if result.get("config") == "full":
+        if result.get("memory_error"):
+            lines.append(f"Working State · lỗi {result['memory_error']}")
+        elif working.get("revision"):
+            lines.append(f"Working State · revision {working['revision']} · "
+                         f"intent {working.get('current_intent') or 'chưa rõ'}")
+        if result.get("memory_episodes"):
+            lines.append(f"Episodic Memory · {result['memory_episodes']} phiên trước")
     for call in result.get("tool_calls") or []:
         name = call.get("name", "unknown")
         tool_result = call.get("result") or {}
@@ -68,7 +87,8 @@ def visible_log(result: dict) -> list[str]:
             detail += f" · {len(chunks)} đoạn chính sách"
         else:
             detail = "lỗi" if tool_result.get("error") else "xong"
-        lines.append(f"Tool · {name} · {detail}")
+        source = "MCP" if call.get("transport") == "mcp" else "Tool"
+        lines.append(f"{source} · {name} · {detail}")
     metrics = result.get("metrics") or {}
     for label, key in (
         ("Call Brief Loading Time", "call_brief_loading_ms"),
@@ -77,21 +97,31 @@ def visible_log(result: dict) -> list[str]:
         ("Voice TTFA", "voice_ttfa_ms"),
     ):
         value = metrics.get(key)
-        lines.append(f"{label} · {value} ms" if isinstance(value, (int, float))
-                     else f"{label} · chưa đo")
+        if isinstance(value, (int, float)):
+            lines.append(f"{label} · {value} ms")
+        elif key == "voice_ttfa_ms" and result.get("tts_error"):
+            lines.append(f"{label} · chưa đo (TTS lỗi)")
+        elif key == "voice_ttfa_ms" and not result.get("tts_wav_base64"):
+            lines.append(f"{label} · không áp dụng (chưa bật giọng đọc)")
+        elif key == "chat_ttft_ms" and path in {"simple", "memory", "business_tool", "unsupported", "fast_policy", "out_of_scope"}:
+            lines.append(f"{label} · không áp dụng (không stream câu trả lời)")
+        else:
+            lines.append(f"{label} · chưa đo")
     return lines
 
 
-def _post_turn(path: str, *, payload: dict | None = None, wav: bytes | None = None) -> dict:
+def _post_turn(path: str, *, payload: dict | None = None, wav: bytes | None = None,
+               audio_filename: str = "microphone.wav", audio_mime: str = "audio/wav",
+               staff: bool = False) -> dict:
     parsed = urlsplit(API_URL)
     if parsed.scheme != "https" and not (
         parsed.scheme == "http" and parsed.hostname in {"127.0.0.1", "localhost", "::1"}
     ):
         raise RuntimeError("AGENT_API_BASE_URL từ xa phải dùng HTTPS")
-    token = os.getenv("AGENT_API_TOKEN", "")
+    token = os.getenv("STAFF_API_TOKEN" if staff else "AGENT_API_TOKEN", "")
     if not token:
-        raise RuntimeError("Thiếu AGENT_API_TOKEN trong .env của máy chạy Streamlit")
-    headers = {"X-Agent-Token": token}
+        raise RuntimeError("Thiếu token API trong .env của máy chạy Streamlit")
+    headers = {"X-Staff-Token" if staff else "X-Agent-Token": token}
     try:
         with httpx.Client(timeout=httpx.Timeout(420.0, connect=10.0)) as client:
             if wav is None:
@@ -99,7 +129,7 @@ def _post_turn(path: str, *, payload: dict | None = None, wav: bytes | None = No
             else:
                 response = client.post(
                     f"{API_URL}{path}", headers=headers, data=payload,
-                    files={"audio": ("microphone.wav", wav, "audio/wav")},
+                    files={"audio": (audio_filename, wav, audio_mime)},
                 )
             response.raise_for_status()
             return response.json()
@@ -108,14 +138,78 @@ def _post_turn(path: str, *, payload: dict | None = None, wav: bytes | None = No
             detail = exc.response.json().get("detail", "Lỗi từ agent API")
         except ValueError:
             detail = "Lỗi từ agent API"
+        if isinstance(detail, dict):
+            detail = detail.get("message", "Lỗi từ agent API")
         raise RuntimeError(f"Agent API HTTP {exc.response.status_code}: {detail}") from None
     except (httpx.HTTPError, ValueError) as exc:
         raise RuntimeError(f"Không kết nối được agent API: {type(exc).__name__}") from None
 
 
+def _get_api(path: str, params: dict, *, staff: bool = False) -> dict:
+    parsed = urlsplit(API_URL)
+    if parsed.scheme != "https" and not (
+        parsed.scheme == "http" and parsed.hostname in {"127.0.0.1", "localhost", "::1"}
+    ):
+        raise RuntimeError("AGENT_API_BASE_URL từ xa phải dùng HTTPS")
+    token = os.getenv("STAFF_API_TOKEN" if staff else "AGENT_API_TOKEN", "")
+    if not token:
+        raise RuntimeError("Thiếu token API trong .env của máy chạy Streamlit")
+    try:
+        with httpx.Client(timeout=httpx.Timeout(8.0, connect=3.0)) as client:
+            response = client.get(f"{API_URL}{path}",
+                                  headers={"X-Staff-Token" if staff else "X-Agent-Token": token},
+                                  params=params)
+            response.raise_for_status()
+            return response.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        raise RuntimeError(f"Không tải được dữ liệu từ agent API: {type(exc).__name__}") from None
+
+
+def _get_context(phone: str, config: str, call_id: str | None) -> dict:
+    return _get_api("/context", {"phone": phone, "config": config,
+                                 "call_id": call_id or ""})
+
+
+def _render_customer_profile(profile: dict | None, *, pending: bool = False) -> None:
+    if profile:
+        rows = "".join(
+            f'<div class="mc-side-row"><code>{key}</code><strong>{escape(str(profile.get(key) or "Chưa có"))}</strong></div>'
+            for key in ("customer_id", "name", "honorific")
+        )
+        body = rows
+    else:
+        message = ("Nhập số điện thoại khách để tìm hồ sơ." if pending
+                   else "Chưa xác định được hồ sơ khách cho số này.")
+        body = f'<p class="mc-side-empty">{message}</p>'
+    st.markdown('<div class="mc-side-title">Customer Profile</div>'
+                f'<div class="mc-side-card">{body}</div>', unsafe_allow_html=True)
+
+
+def _render_call_brief(brief: dict | None, *, pending: bool = False,
+                       config: str = "full") -> None:
+    if pending:
+        body = '<p class="mc-side-empty">Call Brief xuất hiện sau khi xác định khách.</p>'
+    else:
+        summary = brief.get("summary") if brief else None
+        last_contact = brief.get("last_contact") if brief else None
+        next_action = brief.get("next_action") if brief else None
+        if summary and last_contact:
+            history = (f'<div class="mc-side-date">Phiên trước · {escape(str(last_contact))}</div>'
+                       f'<p>{escape(str(summary))}</p>')
+        elif config == "baseline_no_memory":
+            history = '<p class="mc-side-empty">Chế độ này không nạp lịch sử xuyên phiên.</p>'
+        else:
+            history = '<p class="mc-side-empty">Chưa có hội thoại trước được ghi nhận.</p>'
+        body = (history + '<div class="mc-side-label">Next action</div>'
+                f'<p>{escape(str(next_action or "Xác nhận nhu cầu hiện tại của khách."))}</p>')
+    st.markdown('<div class="mc-side-title">Call Brief</div>'
+                f'<div class="mc-side-card">{body}</div>', unsafe_allow_html=True)
+
+
 def _init_state() -> None:
     for key, default in {
         "messages": [], "call_id": None, "last_turn": None, "logs": [], "audio_seq": 0,
+        "pending_request": None, "session_mcp_trace": [],
     }.items():
         if key not in st.session_state:
             st.session_state[key] = default
@@ -182,6 +276,19 @@ def main() -> None:
                 border-radius: 18px 18px 5px 18px; color: #fff;}
     .mc-log-title {font-weight: 700; font-size: 1.02rem; margin: 4px 0 0;}
     .mc-log-hint {color: #9eb8b4; font-size: .8rem; margin: 2px 0 14px;}
+    .mc-side-title {font-weight: 700; font-size: 1.02rem; margin: 4px 0 9px;}
+    .mc-side-card {border: 1px solid #2b4a4e; border-radius: 12px;
+                   background: #102329; padding: 12px 14px; margin-bottom: 19px;
+                   color: #e9f3f0; overflow-wrap: anywhere;}
+    .mc-side-card p {margin: 7px 0 0; line-height: 1.5; font-size: .87rem;}
+    .mc-side-row {display: flex; justify-content: space-between; gap: 10px;
+                  padding: 6px 0; border-bottom: 1px solid #244046;}
+    .mc-side-row:last-child {border-bottom: 0;}
+    .mc-side-row code {color: #9eb8b4; font-size: .77rem;}
+    .mc-side-row strong {font-size: .86rem; text-align: right;}
+    .mc-side-empty, .mc-side-date {color: #9eb8b4;}
+    .mc-side-label {font-size: .75rem; font-weight: 700; color: #6bd0bd;
+                    margin-top: 12px; text-transform: uppercase; letter-spacing: .08em;}
     .stButton > button[kind="primary"] {background: #38bda9; border-color: #38bda9;
                 color: #071e20; font-weight: 700;}
     .stButton > button {border-radius: 10px; min-height: 42px;}
@@ -236,13 +343,15 @@ def main() -> None:
                               format_func=lambda c: "Có bộ nhớ xuyên phiên" if c == "full"
                               else "Không nhớ xuyên phiên")
             st.caption("Cả hai chế độ vẫn dùng RAG; chỉ lịch sử xuyên phiên thay đổi.")
-        session_key = (phone, config)
+        session_key = (phone, config, selected)
         if st.session_state.get("session_key") != session_key:
             st.session_state.session_key = session_key
             st.session_state.call_id = None
             st.session_state.last_turn = None
             st.session_state.messages = []
             st.session_state.logs = []
+            st.session_state.pending_request = None
+            st.session_state.session_mcp_trace = []
         if not choices[selected][1]:
             st.warning(
                 f"Chưa cấu hình key cho {selected}. Chọn mô hình khác hoặc thêm key vào .env."
@@ -254,23 +363,78 @@ def main() -> None:
                                   format_func=lambda value: {"bac": "Bắc", "trung": "Trung",
                                                              "nam": "Nam"}[value])
         if st.button("Cuộc gọi mới", use_container_width=True):
-            st.session_state.call_id = None
-            st.session_state.last_turn = None
-            st.session_state.messages = []
-            st.session_state.logs = []
-            st.rerun()
+            try:
+                if st.session_state.call_id:
+                    _post_turn("/call/end", payload={"phone": phone,
+                                                  "call_id": st.session_state.call_id,
+                                                  "config": config})
+            except RuntimeError as exc:
+                st.warning(str(exc))
+            else:
+                st.session_state.call_id = None
+                st.session_state.last_turn = None
+                st.session_state.messages = []
+                st.session_state.logs = []
+                st.session_state.pending_request = None
+                st.session_state.session_mcp_trace = []
+                st.rerun()
         with st.expander("Thông tin kỹ thuật", expanded=False):
             st.caption("API key được đọc từ .env trên máy chủ.")
             asr_backend = os.getenv("ASR_BACKEND", "local_nemo")
             st.caption(f"ASR: {asr_backend}")
             if asr_backend == "nemo_speech_cpp" and not os.getenv("NEMO_SPEECH_CPP_URL"):
                 st.warning("Thiếu NEMO_SPEECH_CPP_URL trên máy chạy agent API.")
+        with st.expander("Human Support Queue", expanded=False):
+            staff_password = os.getenv("STAFF_UI_PASSWORD", "")
+            staff_token = os.getenv("STAFF_API_TOKEN", "")
+            if (not staff_password or not staff_token or
+                    staff_token == os.getenv("AGENT_API_TOKEN", "")):
+                st.caption("Hàng đợi nhân viên chưa được cấu hình.")
+            elif compare_digest(
+                st.text_input("Mật khẩu nhân viên", type="password", key="staff_password"),
+                staff_password,
+            ) and st.checkbox("Xem yêu cầu chuyển nhân viên", value=False):
+                queue_status = st.selectbox("Trạng thái", ["pending", "accepted", "resolved"])
+                try:
+                    tickets = _get_api("/handoffs", {"status": queue_status},
+                                       staff=True).get("tickets", [])
+                except RuntimeError as exc:
+                    st.warning(str(exc))
+                    tickets = []
+                if not tickets:
+                    st.caption("Chưa có yêu cầu ở trạng thái này.")
+                for ticket in tickets:
+                    with st.container(border=True):
+                        st.markdown(f"**Ticket {ticket['ticket_id'][:8]}**")
+                        st.caption(f"Khách {ticket.get('customer_id') or 'chưa xác định'}")
+                        st.write(ticket.get("reason") or "Chưa rõ lý do")
+                        st.caption(ticket.get("conversation_summary") or "")
+                        st.write("Next action: " + (ticket.get("next_action") or "Xem yêu cầu"))
+                        action = ("accept" if queue_status == "pending" else
+                                  "resolve" if queue_status == "accepted" else None)
+                        if action and st.button("Tiếp nhận" if action == "accept" else "Hoàn tất",
+                                                key=f"handoff-{action}-{ticket['ticket_id']}"):
+                            try:
+                                _post_turn(f"/handoffs/{ticket['ticket_id']}/{action}",
+                                           payload={}, staff=True)
+                                st.rerun()
+                            except RuntimeError as exc:
+                                st.error(str(exc))
+
+    context = None
+    context_error = False
+    valid_phone = bool(re.fullmatch(r"0[0-9]{9}", phone))
+    if valid_phone:
+        try:
+            context = _get_context(phone, config, st.session_state.call_id)
+        except RuntimeError:
+            context_error = True
 
     main_col, log_col = st.columns([3.3, 1.2], gap="large")
     with main_col:
         st.markdown('<div class="mc-eyebrow">TƯ VẤN TRỰC TIẾP</div>'
                     '<div class="mc-heading">Trò chuyện với MemoriCall</div>'
-                    '<div class="mc-subtle">Nhắn tin hoặc ghi âm để bắt đầu cuộc tư vấn.</div>',
+                    '<div class="mc-subtle">Nhắn tin, ghi âm hoặc tải tệp âm thanh để bắt đầu tư vấn.</div>',
                     unsafe_allow_html=True)
         if not st.session_state.messages:
             st.markdown(
@@ -298,13 +462,29 @@ def main() -> None:
                 except RuntimeError as exc:
                     st.error(str(exc))
         with st.expander("Gửi câu hỏi bằng giọng nói", expanded=False):
-            recording = st.audio_input("Ghi âm câu hỏi", sample_rate=16000,
-                                       key=f"mic_{st.session_state.audio_seq}")
-            send_audio = st.button("Gửi ghi âm", disabled=recording is None,
+            audio_source = st.radio("Nguồn âm thanh", ("Thu âm", "Tải tệp WAV/MP3"),
+                                    horizontal=True, label_visibility="collapsed")
+            if audio_source == "Thu âm":
+                selected_audio = st.audio_input("Ghi âm câu hỏi", sample_rate=16000,
+                                                key=f"mic_{st.session_state.audio_seq}")
+            else:
+                selected_audio = st.file_uploader("Chọn tệp âm thanh", type=["wav", "mp3"],
+                                                  key=f"upload_{st.session_state.audio_seq}")
+                st.caption("WAV hoặc MP3, tối đa 30 MB; MP3 dài tối đa 5 phút. "
+                           "Mỗi tệp được nhận dạng như một lượt khách.")
+            send_audio = st.button("Gửi ghi âm" if audio_source == "Thu âm" else
+                                   "Gửi tệp để nhận dạng", disabled=selected_audio is None,
                                    type="primary", use_container_width=True)
         typed = st.chat_input("Nhập tin nhắn cho MemoriCall…")
 
     with log_col:
+        if context_error:
+            st.caption("Chưa tải được hồ sơ và Call Brief từ agent API.")
+        _render_customer_profile((context or {}).get("customer_profile"),
+                                 pending=not valid_phone or context_error)
+        _render_call_brief((context or {}).get("call_brief"),
+                           pending=not valid_phone or context_error or
+                           not (context or {}).get("customer_profile"), config=config)
         st.markdown('<div class="mc-log-title">Nhật ký xử lý</div>'
                     '<div class="mc-log-hint">Các bước quan sát được trong lượt gần nhất</div>',
                     unsafe_allow_html=True)
@@ -317,6 +497,10 @@ def main() -> None:
 
     if not (typed or send_audio):
         return
+    audio_bytes = selected_audio.getvalue() if send_audio and selected_audio else None
+    if audio_bytes is not None and len(audio_bytes) > 30 * 1024 * 1024:
+        st.error("Tệp âm thanh vượt quá 30 MB.")
+        return
     if not re.fullmatch(r"0[0-9]{9}", phone):
         st.error("Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.")
         return
@@ -324,15 +508,51 @@ def main() -> None:
         st.error("Model đã chọn chưa có API key trong .env của máy chủ.")
         return
 
-    payload = {"phone": phone, "provider": selected, "config": config,
+    input_bytes = audio_bytes if audio_bytes is not None else (typed or "").encode("utf-8")
+    uploaded_mp3 = bool(send_audio and audio_source != "Thu âm" and selected_audio and
+                        selected_audio.name.lower().endswith(".mp3"))
+    fingerprint = sha256(
+        f"{phone}:{config}:{selected}:{'audio' if send_audio else 'text'}:".encode("utf-8")
+        + input_bytes
+    ).hexdigest()
+    pending = st.session_state.pending_request
+    if not pending or pending["fingerprint"] != fingerprint:
+        pending = {"fingerprint": fingerprint, "request_id": str(uuid4())}
+        st.session_state.pending_request = pending
+    payload = {"phone": phone,
+               "provider": "gemini" if selected == "gemini" else "openai",
+               "config": config,
                "call_id": st.session_state.call_id, "tts_enabled": tts_enabled,
-               "tts_region": tts_region, "tts_gender": tts_gender}
+               "tts_region": tts_region, "tts_gender": tts_gender,
+               "request_id": pending["request_id"]}
+    if selected != "gemini":
+        payload["model_id"] = choices[selected][0]
     if typed:
         payload["text"] = typed
     with main_col:
         with st.status("Đang xử lý câu hỏi…", expanded=True) as status:
+            if not st.session_state.call_id:
+                try:
+                    started = _post_turn("/sessions/start", payload={
+                        "phone": phone, "config": config,
+                        "channel": "voice" if send_audio else "chat",
+                    })
+                except RuntimeError as exc:
+                    status.update(label="Không mở được cuộc gọi", state="error")
+                    st.error(str(exc))
+                    return
+                st.session_state.call_id = started["call_id"]
+                payload["call_id"] = started["call_id"]
+                if opening := started.get("opening_message"):
+                    st.session_state.messages.append({"role": "assistant", "content": opening})
+                st.session_state.session_mcp_trace = [
+                    f"MCP · {event.get('name', 'unknown')} · {event.get('status', 'unknown')}"
+                    for event in started.get("execution_trace", [])
+                    if event.get("transport") == "mcp"
+                ]
+                st.write("Session · đã nạp Call Brief và mở cuộc gọi")
             if send_audio:
-                st.write("ASR · gửi WAV 16 kHz tới agent API")
+                st.write("ASR · gửi âm thanh tới agent API")
             else:
                 st.write("Input · nhận văn bản")
             st.write("Call Brief · nạp lịch sử theo chế độ bộ nhớ")
@@ -340,7 +560,11 @@ def main() -> None:
             try:
                 result = _post_turn(
                     "/turn/audio" if send_audio else "/turn/text", payload=payload,
-                    wav=recording.getvalue() if send_audio and recording else None,
+                    wav=audio_bytes,
+                    audio_filename=("uploaded.mp3" if uploaded_mp3 else
+                                    "uploaded.wav" if audio_source != "Thu âm" else
+                                    "microphone.wav"),
+                    audio_mime="audio/mpeg" if uploaded_mp3 else "audio/wav",
                 )
             except RuntimeError as exc:
                 status.update(label="Lượt xử lý thất bại", state="error")
@@ -348,14 +572,15 @@ def main() -> None:
                 return
             status.update(label="Đã trả lời", state="complete", expanded=False)
 
-    user_text = result.get("customer_text", typed or "[Ghi âm]")
+    user_text = result.get("customer_text", typed or "[Âm thanh]")
     st.session_state.messages.extend([
         {"role": "user", "content": user_text},
         {"role": "assistant", "content": result.get("agent_text", "")},
     ])
     st.session_state.call_id = result.get("call_id")
     st.session_state.last_turn = result.get("turn")
-    st.session_state.logs = visible_log(result)
+    st.session_state.logs = st.session_state.session_mcp_trace + visible_log(result)
+    st.session_state.pending_request = None
     audio_b64 = result.get("tts_wav_base64")
     if audio_b64:
         st.audio(base64.b64decode(audio_b64), format="audio/wav", autoplay=True)

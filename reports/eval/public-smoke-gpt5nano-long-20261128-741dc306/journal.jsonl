@@ -1,0 +1,16 @@
+{"event": "call_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_1", "call_id": "90b65763-5fa4-54c0-bd3f-6cccb834c7a9", "brief_ms": 1027, "brief": {"last_contact": null, "summary": null, "next_action": "Xác nhận nhu cầu của khách để bắt đầu tư vấn.", "last_customer_message": null}}
+{"event": "turn_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_1", "turn": 1}
+{"event": "call_ended", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_1"}
+{"event": "call_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_2", "call_id": "0bd0c729-3195-5c3d-8cce-7123ee7a9ce6", "brief_ms": 968, "brief": {"last_contact": null, "summary": null, "next_action": "Xác nhận nhu cầu của khách để bắt đầu tư vấn.", "last_customer_message": null}}
+{"event": "turn_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_2", "turn": 1}
+{"event": "call_ended", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01-MIN", "call": "call_2"}
+{"event": "call_started", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_1", "call_id": "b9a623e8-e6c1-5668-a0a0-8a1eaa8365c4", "brief_ms": 2287, "brief": {"last_contact": null, "summary": null, "next_action": "Xác nhận nhu cầu của khách để bắt đầu tư vấn.", "last_customer_message": null}}
+{"event": "turn_started", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_1", "turn": 1}
+{"event": "call_ended", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_1"}
+{"event": "call_started", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_2", "call_id": "ea49684c-e302-50ef-a680-035b9870f423", "brief_ms": 570, "brief": {"last_contact": "2026-11-28", "summary": "Khách hỏi: Alo, chị muốn hỏi máy lọc không khí cho phòng ngủ khoảng 25 mét vuông.; ý định cuối: other", "next_action": "Xác nhận nhu cầu hiện tại và tiếp nối nội dung đã trao đổi.", "last_customer_message": "Alo, chị muốn hỏi máy lọc không khí cho phòng ngủ khoảng 25 mét vuông."}}
+{"event": "turn_started", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_2", "turn": 1}
+{"event": "call_ended", "config": "full", "scenario_id": "SAMPLE-01-MIN", "call": "call_2"}

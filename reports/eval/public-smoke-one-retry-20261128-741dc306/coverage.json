@@ -1,0 +1,13 @@
+{
+  "expected_turns_per_config": 7,
+  "completed_turns": {
+    "baseline_no_memory": 2,
+    "full": 0
+  },
+  "errors": [
+    {
+      "type": "ReadTimeout",
+      "message": "timed out"
+    }
+  ]
+}

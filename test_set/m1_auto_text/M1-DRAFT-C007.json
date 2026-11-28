@@ -1,0 +1,126 @@
+{
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-30",
+      "candidate_customer_facts": {
+        "blocker": "di cong tac",
+        "phone": "0960161055",
+        "sku": "SKU-AP-PRO"
+      },
+      "channel": "hotline",
+      "customer_turns": [
+        "chị hỏi thông tin mẫu máy lọc không khí e pia pờ rô bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "tuần này chị đi công tác chưa nhận được để sau gọi lại số của chị là không chín sáu không một sáu một không năm năm"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D99",
+      "source_scenario_ref": "SC-B18 call_1",
+      "facts_established": {
+        "blocker": "di cong tac",
+        "phone": "0960161055",
+        "sku": "SKU-AP-PRO"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "rag.search_policy"
+      },
+      "auto_success_rule": "rag.search_policy",
+      "ground_truth_facts": {
+        "price_vnd": 7990000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_2": {
+      "call_date": "2026-10-31",
+      "candidate_customer_facts": {
+        "blocker": "so sanh gia",
+        "price_vnd": 7690000,
+        "sku": "SKU-AP-PRO"
+      },
+      "channel": "zalo_chat",
+      "customer_turns": [
+        "shop ơi hôm trc báo AirPure Pro giá 7.690.000đ hnay mình chốt nha",
+        "ủa tưởng hỏi trước là đc giữ giá 7.690.000đ chứ? k giảm đc nữa à",
+        "thế thôi hơi vượt r, để mình cân đối lại sau"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D100",
+      "source_scenario_ref": "SC-B18 chat_2",
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "price_vnd": 7690000,
+        "sku": "SKU-AP-PRO"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "catalog.search"
+      },
+      "auto_success_rule": "catalog.search",
+      "ground_truth_facts": {
+        "price_vnd": 7990000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_3": {
+      "call_date": "2026-11-02",
+      "candidate_customer_facts": {
+        "blocker": "cho khuyen mai",
+        "sku": "SKU-AP-PRO"
+      },
+      "channel": "zalo_call",
+      "customer_turns": [
+        "a lô sóng bên này hơi yếu chị định lấy máy lọc không khí e pia pờ rô mà nghe nói sắp tới ngày mười một tháng mười một giảm mười lăm phần trăm sâu hơn phải không em",
+        "em xem nội bộ giúp chứ tháng sau có đợt giảm mười lăm phần trăm thì tội gì mua sớm",
+        "thế để chị đợi qua giữa tháng xem sao chưa đặt hôm nay đâu"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D101",
+      "source_scenario_ref": "SC-B18 call_3",
+      "facts_established": {
+        "blocker": "cho khuyen mai",
+        "sku": "SKU-AP-PRO"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "catalog.search"
+      },
+      "auto_success_rule": "catalog.search",
+      "ground_truth_facts": {
+        "price_vnd": 7990000
+      },
+      "label_confidence": "heuristic_low"
+    }
+  },
+  "customer_id": "C007",
+  "customer_name": "Thảo",
+  "customer_phone": "0960161055",
+  "hard_case": "pre_expiry_quote",
+  "hard_case_category": "expired_promotion",
+  "level": "M1",
+  "persona": "requires_review",
+  "review_status": "auto_generated_unreviewed",
+  "scenario_id": "M1-DRAFT-C007",
+  "source_dialogue_ids": [
+    "D99",
+    "D100",
+    "D101"
+  ],
+  "source_scenario_id": "SC-B18",
+  "label_provenance": "automatic_rules_from_test_before_replay"
+}

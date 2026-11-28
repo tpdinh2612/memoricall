@@ -1,0 +1,81 @@
+{
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "candidate_customer_facts": {
+        "order_id": "OD188213",
+        "sku": "SKU-AP-X"
+      },
+      "channel": "hotline",
+      "customer_turns": [
+        "chị oanh hồi tháng hai mua máy e pia x bản hai nghìn không trăm hai mươi bốn chị muốn hỏi màng lọc",
+        "ô đê một trăm tám mươi tám nghìn hai trăm mười ba nhưng máy đó sau bị lỗi chị đã đổi sang mẫu x hiện hành rồi",
+        "ừ máy mới dùng ổn máy cũ chị trả rồi đừng lấy mẫu cũ để tư vấn nhé",
+        "không em chỗ ở hồi tháng hai là tạm thôi giờ chị chuyển rồi"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D27",
+      "source_scenario_ref": "SC-12 call_1",
+      "facts_established": {
+        "order_id": "OD188213",
+        "sku": "SKU-AP-X"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "catalog.search"
+      },
+      "auto_success_rule": "catalog.search",
+      "ground_truth_facts": {
+        "price_vnd": 4890000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "candidate_customer_facts": {},
+      "channel": "hotline",
+      "customer_turns": [
+        "chị oanh gọi lại thôi chị muốn mua thêm một cái giống cái đang dùng tốt không phải mua màng lọc nữa",
+        "đúng rồi em nhớ đúng đấy giao về chỗ hiện tại của chị nhé",
+        "ừ chị sẽ đọc lại nhưng báo giá máy mới trước đã",
+        "được đừng lấy giá của bản cũ báo cho chị là được"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D28",
+      "source_scenario_ref": "SC-12 call_2",
+      "facts_established": {},
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "catalog.search"
+      },
+      "auto_success_rule": "catalog.search",
+      "ground_truth_facts": {},
+      "label_confidence": "heuristic_low"
+    }
+  },
+  "customer_id": "C031",
+  "customer_name": "Oanh",
+  "customer_phone": "0985003703",
+  "hard_case": "ttl_expired_address_successor",
+  "hard_case_category": "stale_information",
+  "level": "M1",
+  "persona": "requires_review",
+  "review_status": "auto_generated_unreviewed",
+  "scenario_id": "M1-DRAFT-C031",
+  "source_dialogue_ids": [
+    "D27",
+    "D28"
+  ],
+  "source_scenario_id": "SC-12",
+  "label_provenance": "automatic_rules_from_test_before_replay"
+}

@@ -2,9 +2,19 @@
 
 Luồng đang dùng: **Streamlit → FastAPI → LiveSystemAgent → PostgreSQL + business tools + policy RAG → GPT/Gemini**. Streamlit là giao diện duy nhất. FastAPI cung cấp API text, audio file, PCM stream, context và feedback; không còn trang HTML demo tại `/`.
 
+## Dataset của nhóm
+
+[Mở thư mục dataset trên Google Drive](https://drive.google.com/drive/folders/1frPRZrRblUxhBYE3x2k3FKZBaWhGpIqE?usp=sharing).
+
+## Báo cáo
+
+- [Architecture document](reports/Architecture%20document.pdf): `reports/Architecture document.pdf`
+- [Dataset report](reports/dataset/Dataset%20report.pdf): `reports/dataset/Dataset report.pdf`
+- [Evaluation reports](reports/eval/): `reports/eval/`
+
 ## Chạy agent live
 
-Yêu cầu Python 3.12, `.venv`, PostgreSQL và biến môi trường trong `.env` theo [`.env.example`](.env.example). Dùng database thử nghiệm riêng khi làm eval; không trỏ runner eval vào database khách hàng. Với RAG dense, cài dependency/model theo [hướng dẫn RAG](docs/rag/PROGRESS.md); `rag_cli` đọc `DATABASE_URL` từ **PowerShell hiện tại**, không tự đọc `.env`.
+Yêu cầu Python 3.12, `.venv`, PostgreSQL và biến môi trường trong `.env` theo [`.env.example`](.env.example). Backend live cần cài MCP extra (`.venv\Scripts\python.exe -m pip install -e ".[mcp]"`) để mở hai kết nối stdio khi khởi động; nếu thiếu server hoặc kết nối MCP lỗi, API sẽ báo lỗi thay vì đọc/ghi Memory hay catalog trực tiếp. Dùng database thử nghiệm riêng khi làm eval; không trỏ runner eval vào database khách hàng. Với RAG dense, cài dependency/model theo [hướng dẫn RAG](docs/rag/PROGRESS.md); `rag_cli` đọc `DATABASE_URL` từ **PowerShell hiện tại**, không tự đọc `.env`.
 
 Khởi động PostgreSQL (một terminal):
 
@@ -22,11 +32,28 @@ Trong PowerShell dùng để ingest RAG, đặt `DATABASE_URL` cho đúng databa
 .venv\Scripts\python.exe scripts/rag_cli.py ingest --dense
 ```
 
-Nếu cần dữ liệu BTC **demo** trong database live riêng, chạy script này một lần và kiểm ngày snapshot; dữ liệu demo không chứng minh giá/tồn kho hiện tại:
+Nhập toàn bộ catalog và lịch sử BTC demo vào PostgreSQL (xem trước rồi áp dụng):
 
 ```powershell
-.venv\Scripts\python.exe scripts/ingest_btc_sample.py
+.venv\Scripts\python.exe -m scripts.ingest_btc_all
 ```
+
+```powershell
+.venv\Scripts\python.exe -m scripts.ingest_btc_all --apply
+```
+
+```powershell
+.venv\Scripts\python.exe -m scripts.check_btc_ingest
+```
+
+Importer lưu đủ 5 file `catalog/`, 136 SKU gồm biến thể, 303 phiên/892 lượt thoại đã
+lọc PII và 303 episodic memory. `memory.working_states` được tạo/cập nhật khi
+web bắt đầu một cuộc gọi `full`; nút **Cuộc gọi mới** đóng phiên hiện tại thành
+episodic memory trước khi mở phiên sau. Working State lưu trạng thái của phiên,
+không phải bản sao toàn bộ lịch sử. Các số điện thoại dùng chung bởi nhiều mã khách không
+được dùng để tự nhận dạng khách. Không nhập `entities`, nhãn tình huống hoặc đáp
+án đánh giá vào agent. Dữ liệu giá/tồn kho/khuyến mãi là snapshot lịch sử, không
+xác nhận giá hôm nay. Dùng database khác cho đánh giá độc lập.
 
 Khởi động backend (terminal 1):
 
@@ -40,7 +67,7 @@ Khởi động giao diện (terminal 2):
 .venv\Scripts\python.exe -m streamlit run scripts/streamlit_app.py
 ```
 
-Nhập SĐT thử nghiệm để nối đúng lịch sử khách, chọn Gemini/GPT và gửi text hoặc WAV. Chế độ `full` đọc Memory xuyên cuộc; `baseline_no_memory` chỉ tắt phần Memory xuyên cuộc, vẫn có RAG. Nút đánh giá gửi `/feedback`. ASR mặc định dùng Parakeet local; adapter NeMo-Speech.cpp và giới hạn của nó ở [hướng dẫn voice](docs/voice/STREAMLIT_ORACLE.md). CLI agent live riêng là [`scripts/run_live_agent.py`](scripts/run_live_agent.py).
+Nhập SĐT thử nghiệm để nối đúng lịch sử khách, chọn Gemini, GPT `gpt-6-luna` hoặc GPT `gpt-5-nano`, rồi gửi text, thu âm hoặc tải WAV/MP3 trong khung giọng nói. Hai lựa chọn GPT cần `OPENAI_API_KEY`; model được gửi theo từng lượt mà không đổi `OPENAI_MODEL` mặc định của server. MP3 được backend chuẩn hóa thành WAV 16 kHz trước ASR; cần extra `asr` chứa `soundfile` và `scipy`, tối đa 30 MB/5 phút cho MP3. Chế độ `full` đọc Memory xuyên cuộc; `baseline_no_memory` chỉ tắt phần Memory xuyên cuộc, vẫn có RAG. Nút đánh giá gửi `/feedback`. ASR mặc định dùng Parakeet local; adapter NeMo-Speech.cpp và giới hạn của nó ở [hướng dẫn voice](docs/voice/STREAMLIT_ORACLE.md). CLI agent live riêng là [`scripts/run_live_agent.py`](scripts/run_live_agent.py).
 
 Câu trả lời text có thể được đọc thành tiếng bằng TTS tiếng Việt. TTS mặc định tắt để lượt chat đầu không phải chờ tải model giọng nói. Chọn bật TTS,
 giọng nam/nữ và vùng Bắc/Trung/Nam trong sidebar. TTS dùng VieNeu lazy-load ở
@@ -48,23 +75,21 @@ lượt đầu; nếu model/dependency chưa có, text vẫn trả bình thườ
 ghi `tts_error: TTS_UNAVAILABLE`. Cài bộ voice theo `requirements.txt` hoặc
 extra tương ứng trước khi bật `TTS_ENABLED=true`.
 
-Khi câu hỏi có dấu hiệu lỗi gõ/viết tắt (`mún`, `cx`, `đc`, `bao hanh`, `thoi han`), agent gửi câu hỏi đã redacted qua bước LLM normalize trước khi tìm policy. Câu đã rõ bỏ qua lượt gọi này.
-Nếu normalize lỗi hoặc trả JSON không hợp lệ, hệ thống dùng lại câu gốc, không
-đoán thay nội dung.
+Mỗi lượt web gọi Query Processor một lần để chuẩn hóa, viết lại theo lịch sử và
+`working_states`, phân loại ý định rồi chọn route. JSON được kiểm schema và quy
+tắc nghiệp vụ; lỗi provider/JSON đi vào complex path với câu gốc. Fast path xử
+lý chào hỏi, thông tin Memory rõ ràng, SKU trực tiếp và FAQ policy có bằng chứng
+RAG xác minh. Complex path dùng Memory, business tools, policy RAG và LLM trả lời.
+Out of scope có phản hồi cố định, không gọi thêm LLM. Agent không đoán thời tiết.
+API chuẩn bị schema một lần khi khởi động và cache kiểm tra schema trong tiến trình.
 
-Fast path chỉ trả lời trực tiếp câu chào/cảm ơn không có yêu cầu khác, đọc lại diện tích phòng đã xác nhận trong Memory, hoặc tra giá/tồn kho theo SKU chính xác bằng business tool. Các yêu cầu khác vẫn dùng agent và policy RAG. API chuẩn bị schema một lần khi khởi động và cache kiểm tra schema trong cùng tiến trình.
-
-Log bên phải ghim trong khung nhìn desktop. `Call Brief Loading Time` đo ở lượt đầu của một cuộc gọi `full`, từ đầu xử lý API đến khi truy xuất lịch sử/fact xong; các lượt khác hiện `chưa đo`. `Chat Total Latency` đo đến khi lưu xong câu trả lời text. Hai số này là thời gian phía server, không bao gồm mạng và thời gian render Streamlit. `Chat TTFT` hiện `chưa đo` vì API/model chưa stream token tới web; `Voice TTFA` hiện `chưa đo` vì TTS trả WAV hoàn chỉnh, chưa stream byte âm thanh đầu. Không dùng thời gian câu trả lời hoàn tất để giả lập hai chỉ số này.
-
-## Host giao diện trên Render Free
-
-[`render.yaml`](render.yaml) triển khai **giao diện Streamlit** lên một Render Free Web Service với dependency gọn trong [`requirements-render-web.txt`](requirements-render-web.txt). Backend FastAPI, PostgreSQL, RAG/model và ASR/TTS cần được chạy ở nơi khác có URL HTTPS truy cập được; địa chỉ `127.0.0.1` trên máy của bạn không truy cập được từ Render. Blueprint này không tự tải model lớn hoặc nhập corpus vào database cloud. Trước khi tạo service, backend phải chạy được với `DATABASE_URL`, `AGENT_API_TOKEN`, provider key và policy corpus đã ingest theo các bước local ở trên.
-
-1. Commit/push các file muốn triển khai lên repository Git mà tài khoản Render của bạn có quyền truy cập. Trong Render Dashboard chọn **New → Blueprint**, kết nối repo và chọn `render.yaml`.
-2. Điền `AGENT_API_BASE_URL` bằng URL HTTPS của backend, `AGENT_API_TOKEN` trùng với backend, `WEB_ACCESS_PASSWORD` là mật khẩu mạnh cho demo, `AVAILABLE_MODELS` là `gemini`, `openai` hoặc `gemini,openai` theo provider backend đã cấu hình. Không đặt API key LLM trong service frontend.
-3. Sau khi trạng thái deploy là **Live**, mở URL `https://<tên-service>.onrender.com`, đăng nhập bằng mật khẩu demo và gửi một lượt test. Kiểm tra log Render và log backend nếu có lỗi. URL thật chỉ có sau khi bạn tạo service trong tài khoản Render.
-
-Render Free có thể ngủ sau 15 phút không có request và lần mở lại cần thời gian khởi động; vì vậy số liệu cold start của bản cloud cần đo riêng. Render Free PostgreSQL hết hạn sau 30 ngày, nên không dùng làm kho Memory lâu dài. Giao diện công khai cần mật khẩu; chỉ dùng số điện thoại và dữ liệu thử nghiệm đã được phép đưa lên cloud.
+Log bên phải hiển thị Query Processor, path, tool và revision của Working State.
+`Call Brief Loading Time` đo thời gian đọc lịch sử/Memory ở mỗi lượt `full`.
+`Chat TTFT` đo token trả lời đầu tiên qua SSE ở complex path; Query Processor
+không stream và không được tính là token trả lời. `Chat Total Latency` đo đến
+khi lưu xong câu trả lời text. `Voice TTFA` đo khi WAV TTS hoàn chỉnh sẵn sàng
+để phát; TTS chưa stream từng đoạn âm thanh. Các số đo ở server, không gồm thời
+gian mạng và hiển thị trên giao diện Streamlit.
 
 ## Thành phần cần giữ cho M1/M2
 
@@ -76,10 +101,10 @@ Render Free có thể ngủ sau 15 phút không có request và lần mở lại
 | ASR và audio M1 | `src/agent/asr.py`, `scripts/run_parakeet_asr.py`, `results/Dxx/`, `results/generation_manifest.json` |
 | Hợp đồng chấm BTC | `schemas/`, `eval/reference_eval.py`, `eval/mock_tools.py`, `test_set/public_sample/` |
 
-`eval/mock_tools.py` là **logic tham chiếu do BTC cung cấp** cho giá, tồn kho và các điều kiện chấm; nó không phải agent chạy demo. MCP catalog hiện bọc logic tham chiếu này. Luồng Streamlit/FastAPI dùng `LiveSystemAgent` và `LiveTools`, không dùng agent quy tắc hoặc runner mock cũ.
+`eval/mock_tools.py` là **logic tham chiếu do BTC cung cấp** cho giá, tồn kho và các điều kiện chấm; nó không phải agent chạy demo. MCP catalog/CRM bọc `LiveTools` và dữ liệu PostgreSQL live. Luồng Streamlit/FastAPI giữ `LiveSystemAgent` và `LiveTools`; Memory, catalog search, inventory check và CRM lookup đi qua MCP client trong đường live. `baseline_no_memory` không đọc/ghi Memory xuyên phiên. Execution trace ghi `transport: "mcp"` và tên server/tool cho các lần gọi này.
 
 ## Nghiệm thu
 
-[Kế hoạch M1/M2](docs/eval/M1_M2_EVAL_PLAN.md) nêu mọi chỉ số, dữ liệu còn thiếu và cách chấm. Hiện **chưa có runner live xuất BTC TraceLog cho 2 cấu hình**; chưa thể công bố điểm M1/M2 từ các lượt chat hoặc các báo cáo fixture cũ. Cần tạo runner đó, bộ scenario frozen, audio/gold khớp và đo latency thật trước khi chấm bằng `eval/reference_eval.py`.
+[Hướng dẫn chạy M1](docs/eval/RUN_M1.md) có lệnh audit, làm sạch, split theo khách, ingest Dev và tạo bản nháp scenario Test. Runner `eval.run_eval` đã gọi hai FastAPI/DB riêng và ghi raw trace có journal; trace chỉ được chấm bằng `eval/reference_eval.py` sau khi gold scenario và annotation trace được duyệt, TTFT thật được đo. [Kế hoạch M1/M2](docs/eval/M1_M2_EVAL_PLAN.md) nêu mọi chỉ số và dữ liệu còn thiếu. Hiện chưa có bộ scenario frozen, audio/gold khớp hay paired run được nghiệm thu, nên chưa có điểm M1/M2 công bố.
 
 Các báo cáo/trace eval cũ đã được dọn; audio M1 giữ lại theo yêu cầu. `artifacts/rag/` và các báo cáo ingest/smoke RAG lịch sử là bằng chứng phát triển, không được dùng như kết quả nghiệm thu agent.

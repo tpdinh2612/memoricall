@@ -8,6 +8,20 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.agent import api, remote_asr
+from src.agent.live_system import ModelConfig
+
+
+def test_openai_model_choices_keep_luna_and_add_nano(monkeypatch: pytest.MonkeyPatch) -> None:
+    from scripts.streamlit_app import model_options
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    options = model_options()
+    assert options["openai"] == ("gpt-6-luna", True)
+    assert options["openai_nano"] == ("gpt-5-nano", True)
+    assert ModelConfig.from_env("openai", "gpt-5-nano").model == "gpt-5-nano"
+    assert ModelConfig.from_env("openai", "gpt-6-luna").model == "gpt-6-luna"
+    with pytest.raises(ValueError, match="Unsupported OpenAI model_id"):
+        ModelConfig.from_env("openai", "unknown-model")
 
 
 def test_remote_asr_posts_wav_to_nemo_speech_cpp(
@@ -43,9 +57,20 @@ def test_api_prepares_schema_before_first_request(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setenv("DATABASE_URL", "postgresql://startup-test.invalid/db")
     seen: list[str] = []
     monkeypatch.setattr(api, "init_live_db", seen.append)
+    class FakeGateway:
+        def __init__(self, dsn):
+            self.dsn = dsn
+
+        def start(self):
+            seen.append("mcp_start")
+
+        def close(self):
+            seen.append("mcp_close")
+
+    monkeypatch.setattr(api, "LiveMCPGateway", FakeGateway)
     with TestClient(api.app) as client:
         assert client.get("/openapi.json").status_code == 200
-    assert seen == ["postgresql://startup-test.invalid/db"]
+    assert seen == ["postgresql://startup-test.invalid/db", "mcp_start", "mcp_close"]
 
 
 def test_remote_asr_refuses_plain_http_over_internet(monkeypatch: pytest.MonkeyPatch,
@@ -92,7 +117,7 @@ def test_visible_log_shows_observed_stages_only() -> None:
     assert any("Call Brief" in line for line in log)
     assert any("policy_search" in line for line in log)
     assert any("Chat TTFT · chưa đo" in line for line in log)
-    assert any("Voice TTFA · chưa đo" in line for line in log)
+    assert any("Voice TTFA · không áp dụng" in line for line in log)
     assert "private" not in "\n".join(log)
 
 
@@ -145,11 +170,14 @@ def test_streamlit_chat_submission_uses_server_key(
     requests: list[dict] = []
 
     class FakeResponse:
+        def __init__(self, data: dict | None = None) -> None:
+            self.data = data
+
         def raise_for_status(self) -> None:
             pass
 
         def json(self) -> dict:
-            return {
+            return self.data or {
                 "call_id": "00000000-0000-0000-0000-000000000001",
                 "turn": 1,
                 "customer_text": "xin chào", "agent_text": "Chào bạn!",
@@ -170,26 +198,48 @@ def test_streamlit_chat_submission_uses_server_key(
 
         def post(self, url: str, **kwargs: object) -> FakeResponse:
             requests.append({"url": url, **kwargs})
+            if url.endswith("/sessions/start"):
+                return FakeResponse({
+                    "call_id": "00000000-0000-0000-0000-000000000001",
+                    "opening_message": "Chào anh Minh, tôi là trợ lý AI MemoriCall.",
+                })
             return FakeResponse()
+
+        def get(self, url: str, **kwargs: object) -> FakeResponse:
+            return FakeResponse({
+                "customer_profile": {"customer_id": "C004", "name": "Minh",
+                                     "honorific": "anh"},
+                "call_brief": {"last_contact": "2026-10-26",
+                               "summary": "Khách hỏi về sản phẩm AirPure X.",
+                               "next_action": "Xác nhận nhu cầu hiện tại."},
+            })
 
     monkeypatch.setattr(httpx, "Client", FakeClient)
     app = AppTest.from_file(Path(__file__).resolve().parents[1] / "scripts/streamlit_app.py")
     app.run(timeout=30)
     assert not app.exception
-    app.text_input[0].set_value("0984726714").run(timeout=30)
+    app.text_input[0].set_value("0952059972").run(timeout=30)
     app.chat_input[0].set_value("xin chào").run(timeout=30)
     assert not app.exception
-    assert len(requests) == 1
-    assert requests[0]["json"]["phone"] == "0984726714"
-    assert requests[0]["json"]["provider"] == "gemini"
-    assert requests[0]["headers"] == {"X-Agent-Token": "test-agent-token"}
+    assert len(requests) == 2
+    assert requests[0]["url"].endswith("/sessions/start")
+    assert requests[0]["json"]["phone"] == "0952059972"
+    assert requests[1]["json"]["call_id"] == "00000000-0000-0000-0000-000000000001"
+    assert requests[1]["json"]["provider"] == "gemini"
+    assert requests[1]["headers"] == {"X-Agent-Token": "test-agent-token"}
     rendered = "\n".join(element.value for element in app.markdown)
     assert 'mc-message--user' in rendered
     assert 'mc-message--agent' in rendered
     assert 'Trò chuyện với MemoriCall' in rendered
+    assert rendered.index('Customer Profile') < rendered.index('Call Brief</div>')
+    assert rendered.index('Call Brief</div>') < rendered.index('Nhật ký xử lý')
+    assert 'C004' in rendered and 'Minh' in rendered and 'anh' in rendered
+    assert 'Khách hỏi về sản phẩm AirPure X.' in rendered
+    assert 'Xác nhận nhu cầu hiện tại.' in rendered
+    assert 'Chào anh Minh, tôi là trợ lý AI MemoriCall.' in rendered
     next(button for button in app.button if button.label == "👍 Hữu ích").click().run(timeout=30)
     assert requests[-1]["url"].endswith("/feedback")
     assert requests[-1]["json"] == {
-        "phone": "0984726714", "call_id": "00000000-0000-0000-0000-000000000001",
+        "phone": "0952059972", "call_id": "00000000-0000-0000-0000-000000000001",
         "turn": 1, "rating": 1,
     }

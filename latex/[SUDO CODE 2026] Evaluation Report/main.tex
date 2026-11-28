@@ -1,0 +1,79 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{cite}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
+
+% Define custom color for Vietnamese hints
+\definecolor{hintcolor}{rgb}{0.1, 0.4, 0.1}
+\newcommand{\hint}[1]{\textcolor{hintcolor}{\textit{Gợi ý: #1}}}
+
+\begin{document}
+
+% --- TRANG BÌA ---
+\begin{titlepage}
+    \centering
+    \definecolor{primary}{RGB}{24, 90, 185}
+    \definecolor{subtext}{RGB}{90, 95, 105}
+
+    \vspace*{0.5cm}
+    \includegraphics[width=0.2\textwidth]{imgs/logo.png} \\[0.5cm]
+    {\small\bfseries\textcolor{primary}{SUDO CODE 2026 -- ROUND 1}}
+    
+    \vfill
+
+    \rule{\textwidth}{1pt} \\[0.5cm]
+    {\Huge\bfseries\textcolor{primary}{MemoriCall}} \\[0.35cm]
+    {\Large\bfseries\textcolor{primary}{Continuous Context Telesale Agent}} \\[0.5cm]
+    {\large\itshape Evaluation Report} \\[0.3cm]
+    \rule{\textwidth}{1pt}
+
+    \vfill
+
+    {\large\bfseries Team 12} \\[0.45cm]
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabular}{rl}
+        \textbf{Mentor:}  & Lương Như Ý \\
+        \textbf{Mentees:} & Trần Phụng Đình \\
+                          & Thiều Quang Vinh \\
+                          & Phan Minh Anh \\
+    \end{tabular}
+
+    \vfill
+
+    {\normalsize\textcolor{subtext}{\today}}
+    \vspace*{0.5cm}
+\end{titlepage}
+
+% --- CẤU HÌNH HEADER / FOOTER & MỤC LỤC ---
+\newpage
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{Evaluation Report}
+\fancyhead[R]{Team 12}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\thepage}
+
+\tableofcontents
+\newpage
+
+% --- NHÚNG NỘI DUNG TỪNG SECTION ---
+\input{sections/01_methodology_metrics}
+\input{sections/02_baseline_comparison}
+\input{sections/03_ablation_improvement}
+\input{sections/04_error_analysis}
+
+% --- TÀI LIỆU THAM KHẢO ---
+\bibliographystyle{ieeetr}
+\bibliography{ref}
+
+\end{document}

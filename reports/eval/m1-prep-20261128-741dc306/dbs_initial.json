@@ -1,0 +1,14 @@
+{
+  "run_id": "m1-prep-20261128-741dc306",
+  "databases": {
+    "dev": "btc_m1_dev_741dc306",
+    "full": "btc_m1_full_741dc306",
+    "baseline": "btc_m1_base_741dc306"
+  },
+  "created": [
+    "dev",
+    "full",
+    "baseline"
+  ],
+  "status": "created"
+}

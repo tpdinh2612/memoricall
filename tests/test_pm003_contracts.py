@@ -166,6 +166,20 @@ def test_uuid_with_numeric_groups_is_not_pii_but_adjacent_phone_is():
             require_safe(text)
 
 
+def test_address_redaction_distinguishes_policy_terms_from_customer_addresses():
+    for text in (
+        "Vùng được xác định theo địa chỉ giao hàng, không theo đầu số.",
+        "Xác nhận sản phẩm, số lượng, địa chỉ, phương thức thanh toán.",
+    ):
+        require_safe(text)
+        assert redact(text) == text
+    for text in ("địa chỉ: 123 Main St.", "địa chỉ 123 Main St.",
+                 "giao tới số 12 Nguyễn Trãi"):
+        with pytest.raises(ValueError, match="PII_UNMASKED"):
+            require_safe(text)
+        assert "123 Main" not in redact(text)
+
+
 @pytest.mark.parametrize("day", [date(2026, 10, 15), date(2026, 10, 30)])
 def test_real_quote_inventory_and_mock_state_isolation(day):
     tools = BTCMockTools()

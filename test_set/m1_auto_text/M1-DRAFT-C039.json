@@ -1,0 +1,122 @@
+{
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-18",
+      "candidate_customer_facts": {
+        "blocker": "so sanh gia",
+        "price_vnd": 1392000,
+        "sku": "SKU-SN-RUN2-43-DEN"
+      },
+      "channel": "hotline",
+      "customer_turns": [
+        "à ơi ngoài đường hơi ồn anh thấy đợt khuyến mãi răn lai hai giảm hai mươi phần trăm còn một triệu ba trăm chín mươi hai nghìn cho đôi giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu đen áp cho anh luôn nhé",
+        "tiếc nhỉ hụt mất hai mươi phần trăm thế để anh cân nhắc thêm rồi báo lại sau"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D155",
+      "source_scenario_ref": "SC-B35 call_1",
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "price_vnd": 1392000,
+        "sku": "SKU-SN-RUN2-43-DEN"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "rag.search_policy"
+      },
+      "auto_success_rule": "rag.search_policy",
+      "ground_truth_facts": {
+        "price_vnd": 1740000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "candidate_customer_facts": {
+        "phone": "0930976582",
+        "sku": "SKU-SN-RUN2-43-DEN"
+      },
+      "channel": "zalo_chat",
+      "customer_turns": [
+        "shop ơi (acc zalo_cường76) mình đặt thêm 1 đôi RunLite 2 Pro sz 43 đen về số 0930976582, áp lại mã RUN-10 giảm 10% nha",
+        "ủa còn hạn tới 25/10 mà k đc dùng lần 2 luôn hả"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D156",
+      "source_scenario_ref": "SC-B35 chat_2",
+      "facts_established": {
+        "phone": "0930976582",
+        "sku": "SKU-SN-RUN2-43-DEN"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": null,
+      "auto_success_rule": "unscorable_no_explicit_action",
+      "ground_truth_facts": {
+        "price_vnd": 1740000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "candidate_customer_facts": {
+        "blocker": "xac nhan phi cod",
+        "payment": "COD",
+        "sku": "SKU-SN-RUN2-43-DEN"
+      },
+      "channel": "zalo_call",
+      "customer_turns": [
+        "anh đặt giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu đen thanh toán khi nhận hàng về thị trấn đông anh huyện đông anh hà nội có mất phí thu hộ cê ô đê hay miễn phí vận chuyển luôn không",
+        "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+        "à hiểu rồi để anh xem lại tổng chi phí rồi chốt sau nhé"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D157",
+      "source_scenario_ref": "SC-B35 call_3",
+      "facts_established": {
+        "blocker": "xac nhan phi cod",
+        "payment": "COD",
+        "sku": "SKU-SN-RUN2-43-DEN"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": {
+        "tool_called": "catalog.search"
+      },
+      "auto_success_rule": "catalog.search",
+      "ground_truth_facts": {
+        "price_vnd": 1740000
+      },
+      "label_confidence": "heuristic_low"
+    }
+  },
+  "customer_id": "C039",
+  "customer_name": "Cường",
+  "customer_phone": "0930976582",
+  "hard_case": null,
+  "hard_case_category": null,
+  "level": "M1",
+  "persona": "requires_review",
+  "review_status": "auto_generated_unreviewed",
+  "scenario_id": "M1-DRAFT-C039",
+  "source_dialogue_ids": [
+    "D155",
+    "D156",
+    "D157"
+  ],
+  "source_scenario_id": "SC-B35",
+  "label_provenance": "automatic_rules_from_test_before_replay"
+}

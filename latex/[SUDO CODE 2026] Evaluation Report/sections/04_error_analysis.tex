@@ -1,0 +1,39 @@
+\section{Qualitative Error Analysis ($\ge 10$ Failure Cases)}
+\hint{Phân tích sâu ít nhất 10 trường hợp hệ thống xử lý sai. Cần chỉ rõ: ngữ cảnh, lỗi sai cụ thể, nguyên nhân gốc rễ (ASR, Retrieval, Reasoning hay Tool) và hướng khắc phục.}
+
+\subsection{Error Taxonomy}
+\hint{Tóm tắt phân nhóm các lỗi gặp phải trong toàn bộ tập kiểm thử (VD: 30\% lỗi ghi đè bộ nhớ, 30\% lỗi nhận diện ASR số/mã SKU, 20\% lỗi suy luận điều kiện khuyến mãi, 20\% lỗi gọi sai tham số Tool).}
+
+\subsection{Detailed Failure Case Studies}
+\hint{Trình bày chi tiết tối thiểu 10 trường hợp (Case 01 đến Case 10+). Bạn có thể dùng bảng tổng hợp dưới đây hoặc tách thành các khối mô tả chi tiết cho từng case.}
+
+\begin{table}[h!]
+\centering
+\small
+\begin{tabularx}{\textwidth}{c l X X}
+\toprule
+\textbf{ID} & \textbf{Error Type} & \textbf{Input \& Bot Failure Behavior} & \textbf{Root Cause \& Proposed Fix} \\
+\midrule
+01 & Memory Conflict & \hint{VD: Khách đổi từ màu đen sang trắng ở cuộc 2 nhưng bot vẫn chốt đơn màu đen.} & \hint{Nguyên nhân: Similarity search trả về cả 2 fact với điểm ngang nhau. Fix: Thêm timestamp ưu tiên fact mới nhất.} \\
+\midrule
+02 & Stale Promo (TTL) & \hint{VD: Bot lặp lại giá giảm 20\% của tuần trước mà không kiểm tra lại.} & \hint{Nguyên nhân: Bot tin vào tóm tắt Episodic Memory thay vì gọi tool. Fix: Siết Guardrail bắt buộc gọi \texttt{pricing.get\_quote}.} \\
+\midrule
+03 & ASR Mishearing & \hint{VD: Khách đọc SĐT hoặc mã SP có số ``bốn/tư'', ``một/mốt'' bị nhận diện sai.} & \hint{Nguyên nhân: Nhiễu ASR tiếng Việt. Fix: Thêm bước NLU chuẩn hóa số + yêu cầu bot xác nhận lại số.} \\
+\midrule
+04 & Premature Commit & \hint{...} & \hint{...} \\
+\midrule
+05 & Multi-Intent Drop & \hint{...} & \hint{...} \\
+\midrule
+06 & Wrong Tool Args & \hint{...} & \hint{...} \\
+\midrule
+07 & Over-Retention & \hint{...} & \hint{...} \\
+\midrule
+08 & Cross-Session Drift & \hint{...} & \hint{...} \\
+\midrule
+09 & Policy Hallucination & \hint{...} & \hint{...} \\
+\midrule
+10 & Latency Timeout & \hint{...} & \hint{...} \\
+\bottomrule
+\end{tabularx}
+\caption{Phân tích chi tiết 10 trường hợp hệ thống xử lý sai}
+\end{table}

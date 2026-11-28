@@ -1,0 +1,91 @@
+\section{Design Decisions and Rationales}
+\label{sec:decisions}
+
+\subsection{Architecture Choice: MCP vs Multi-Agent (A2A)}
+
+Identity resolution, profile retrieval, and fact updates all require access
+to the same session state. MemoriCall uses a single orchestrator to coordinate
+these operations and exposes selected services through the Model Context
+Protocol (MCP). MCP provides a common interface for applications to discover
+and invoke tools \cite{anthropic2024mcp}. A single orchestrator limits the
+number of state transfers between components. Each service retains its
+business rules when its integration interface changes.
+
+In evaluations that use RAG, the orchestrator accesses the retrieval service
+independently of conversation memory. Configurations with and without
+cross-session memory can therefore use the same knowledge base while the
+evaluation examines whether the agent reuses customer context across sessions.
+
+\subsection{Component Selection}
+
+\subsubsection{Relational Storage}
+
+MemoriCall uses PostgreSQL to represent the relationships among customer
+profiles, sessions, and facts. The system checks these relationships at
+write time to prevent a fact from being associated with the wrong customer
+or purchase need. Transactions and database constraints preserve a consistent
+history as profiles change. A lock scoped to each run serializes writes
+within that run, a concurrency trade-off suited to the current workload.
+
+\subsubsection{Knowledge Retrieval}
+
+The policy retrieval service uses \texttt{multilingual-e5-small}, a multilingual
+text encoder from the E5 family \cite{wang2024e5}. This variant produces
+384-dimensional vectors and runs on the deployment host's CPU. The pgvector
+extension stores these vectors alongside document metadata in PostgreSQL and
+supports retrieval by cosine similarity. At the current collection size, exact
+search can rank the entire collection without an approximate index.
+
+BM25 provides a keyword-based baseline \cite{robertson2009bm25}. The
+experimental hybrid configuration combines the dense and BM25 rankings
+using Reciprocal Rank Fusion (RRF) \cite{cormack2009rrf}. All three
+configurations were evaluated on the same 60 questions supplied by the
+competition organizers. Table~\ref{tab:retrieval-choice} reports mean
+Recall@5 over the 59 questions with reference source labels. For each
+question, Recall@5 is the fraction of its reference sources found among
+the first five results, or among all returned results if fewer than five
+are available. Recall is measured both at the ranking stage and after
+evidence selection.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Source recall at the ranking and evidence stages.}
+\label{tab:retrieval-choice}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{Ranking Recall@5} & \textbf{Evidence Recall@5} \\
+\midrule
+BM25 & 77.12\% & 72.03\% \\
+Dense (default) & 77.97\% & 72.03\% \\
+Hybrid RRF & 85.59\% & 72.03\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+RRF recovered the largest share of reference sources at the ranking stage.
+After evidence selection, all three configurations achieved the same recall
+on this question set. MemoriCall therefore retains dense retrieval as the
+default because adding a second ranker did not improve the coverage of the
+evidence passed to response generation. Answer correctness requires a
+separate evaluation.
+
+\subsection{Continuous Improvement Mechanism (Feedback Loop)}
+
+Observed errors guide changes to query processing and evidence selection.
+Model weights remain fixed throughout this process.
+
+\begin{enumerate}[leftmargin=2em,itemsep=2pt,topsep=4pt]
+    \item \textbf{Locate the error.} Determine whether the failure occurred
+    during product identification, document ranking, or selection of eligible
+    sources.
+    \item \textbf{Adjust the affected step.} Use catalog names to normalize
+    variations in product wording. For questions with multiple conditions,
+    check whether the selected sources together cover those conditions.
+    \item \textbf{Reassess the change.} Use the same questions and reference
+    labels to identify which errors were resolved and which were introduced.
+\end{enumerate}
+
+The maintainer reviews failure cases before adding them to the regression
+suite. If a monitored metric declines on the same inputs, the tool flags
+the previous configuration as a rollback candidate for review.

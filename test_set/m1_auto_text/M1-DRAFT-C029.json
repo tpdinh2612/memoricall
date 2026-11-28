@@ -1,0 +1,112 @@
+{
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "candidate_customer_facts": {
+        "order_id": "OD754170",
+        "sku": "SKU-BDL-MOM"
+      },
+      "channel": "hotline",
+      "customer_turns": [
+        "chị mua đơn ô đê bảy trăm năm mươi tư nghìn một trăm bảy mươi gồm com bô sờ péc tra ét một kèm máy hâm sữa và túi trữ sữa giờ muốn trả lẻ một món trong com bô lấy lại tiền được không",
+        "thế nếu hàng nguyên bộ hay máy chính thì hoàn tiền mấy ngày em",
+        "ừ thế thôi chị giữ dùng vậy cảm ơn em"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D148",
+      "source_scenario_ref": "SC-B33 call_1",
+      "facts_established": {
+        "order_id": "OD754170",
+        "sku": "SKU-BDL-MOM"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": null,
+      "auto_success_rule": "unscorable_no_explicit_action",
+      "ground_truth_facts": {
+        "price_vnd": 4790000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "candidate_customer_facts": {
+        "blocker": "chua du nguong 500k",
+        "sku": "SKU-MB-MON"
+      },
+      "channel": "zalo_chat",
+      "customer_turns": [
+        "đặt máy hâm sữa Fatz (acc zalo_hà50) về 82 Lạch Tray, Ngô Quyền, Hải Phòng có đc áp MOM-FREESHIP ko shop?",
+        "thiếu tí xíu 10k-200k mà ko freeship luôn ha, để chọn món >=500k v"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D149",
+      "source_scenario_ref": "SC-B33 chat_2",
+      "facts_established": {
+        "blocker": "chua du nguong 500k",
+        "sku": "SKU-MB-MON"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": null,
+      "auto_success_rule": "unscorable_no_explicit_action",
+      "ground_truth_facts": {
+        "price_vnd": 490000
+      },
+      "label_confidence": "heuristic_low"
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "candidate_customer_facts": {
+        "sku": "SKU-MB-PUMP2"
+      },
+      "channel": "zalo_call",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè dùng máy hút sữa điện đôi mê đê la sờ uynh mác xi có trị khỏi tắc tia sữa cho mẹ sau sinh không em",
+        "ừ không chắc thì đừng bịa cứ chuyển người nắm rõ kiểm tra hộ với cho hỏi là rô bốt hay người thật đấy"
+      ],
+      "review_needed": [
+        "Verify customer turns can be replayed without original agent prompts",
+        "Verify fact values, policy/catalog at call date, success_if and tool args",
+        "Add conditional customer responses where original context requires them"
+      ],
+      "source_dialogue_id": "D150",
+      "source_scenario_ref": "SC-B33 call_3",
+      "facts_established": {
+        "sku": "SKU-MB-PUMP2"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "success_if": null,
+      "auto_success_rule": "unscorable_no_explicit_action",
+      "ground_truth_facts": {
+        "price_vnd": 5990000
+      },
+      "label_confidence": "heuristic_low"
+    }
+  },
+  "customer_id": "C029",
+  "customer_name": "Hà",
+  "customer_phone": "0930048764",
+  "hard_case": "combo_partial_return_refused",
+  "hard_case_category": "unsupported_knowledge",
+  "level": "M1",
+  "persona": "requires_review",
+  "review_status": "auto_generated_unreviewed",
+  "scenario_id": "M1-DRAFT-C029",
+  "source_dialogue_ids": [
+    "D148",
+    "D149",
+    "D150"
+  ],
+  "source_scenario_id": "SC-B33",
+  "label_provenance": "automatic_rules_from_test_before_replay"
+}
