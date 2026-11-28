@@ -1,0 +1,12 @@
+{
+  "run_id": "q1128b",
+  "databases": {
+    "full": "btc_m1_qfull_q1128b",
+    "base": "btc_m1_qbase_q1128b"
+  },
+  "source_seed": "btc_m1_seed_auto1128a",
+  "seed_calls": 0,
+  "seed_turns": 0,
+  "catalog_count": 136,
+  "rag_embeddings": 97
+}

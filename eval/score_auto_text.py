@@ -119,10 +119,16 @@ def score(arm: str, scenarios: list[dict], rows: list[dict]) -> dict:
                                                   r"(?!\w)", entity_material)))
             for row in current:
                 memory_mcp += sum(e.get("transport") == "mcp" for e in row.get("memory_events", []))
-                for question in re.findall(r"[^.!?\n]*\?", row.get("agent_text", "")):
+                segments = re.split(r"(?<=[.!?])\s+|\n+", row.get("agent_text", ""))
+                for question in segments:
+                    normalized_question = norm(question)
+                    if "?" not in question and not re.search(
+                            r"\b(vui long.*(?:cho|cung cap)|cho em biet|cho toi biet|"
+                            r"anh chi cho|ban cho)\b", normalized_question):
+                        continue
                     questions += 1
-                    qnorm = norm(question)
-                    if any(slot in spec.get("must_not_ask", []) and re.search(pattern, qnorm)
+                    if any(slot in spec.get("must_not_ask", [])
+                           and re.search(pattern, normalized_question)
                            for slot, pattern in SLOT_RULES.items()):
                         redundant += 1
                 price = (spec.get("ground_truth_facts") or {}).get("price_vnd")
@@ -169,7 +175,7 @@ def score(arm: str, scenarios: list[dict], rows: list[dict]) -> dict:
                                     "value_pct": pct(passed_scenarios, comparable_scenarios),
                                     "hard_passed": passed_hard,
                                     "hard_fully_labeled": comparable_hard},
-            "rqr_question_mark_proxy": {"redundant": redundant, "questions_with_question_mark": questions,
+            "rqr_explicit_request_proxy": {"redundant": redundant, "explicit_questions": questions,
                                         "value_pct": pct(redundant, questions)},
             "ccr_exact_value_proxy": {"used": carry_used, "required": carry_required,
                                       "value_pct": pct(carry_used, carry_required)},

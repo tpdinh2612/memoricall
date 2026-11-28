@@ -1,0 +1,53 @@
+{
+  "run_id": "m1quick1128b",
+  "status": "running",
+  "started_at": "2026-11-28T16:21:19.643593+00:00",
+  "label_source": "automatic_rules_from_test_before_replay",
+  "review_status": "unreviewed_proxy_only",
+  "modality": "text",
+  "scenarios": 3,
+  "hard_scenarios": 1,
+  "expected_turns_per_arm": 23,
+  "preexisting_unrelated_snapshot": false,
+  "scenario_hashes": {
+    "M1-DRAFT-C004.json": "54212fe36d0a05317698dbdd8cc1521240f4c1d0710d41d7b3b1d9e22956f427",
+    "M1-DRAFT-C031.json": "ae96dd3f45a324b723835d203538d6003e3e738c8dc1cc022bb59608cb7cce87",
+    "M1-DRAFT-C061.json": "7770f4f5d33ab27b6ef5986705508ecde512b4c54fb51c4a0bec76acce40b449",
+    "_auto_manifest.json": "c3fe3de9592d485ecc594bb852cad383ca1c95ed30d12b3cdfdfb097be897e76"
+  },
+  "environments": {
+    "baseline_no_memory": {
+      "database_fingerprint": "eff9b7cee1d6f6cca0f9889aee2e0eb98174fac7de2e4a908bd4eb6e7d254b92",
+      "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+      "catalog_count": 136,
+      "live_call_count": 0,
+      "live_turn_count": 0,
+      "imported_customer_count": 0,
+      "memory_session_count": 0,
+      "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+      "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+      "rag_dense_ready": true,
+      "model_provider": "openai",
+      "model_id": "gpt-5-nano",
+      "business_date_mode": "wall_clock",
+      "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+    },
+    "full": {
+      "database_fingerprint": "ac8547dd4fa89973e3abbfa2b0de4d30ef8458c5efe48050b2001efd658d954a",
+      "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+      "catalog_count": 136,
+      "live_call_count": 0,
+      "live_turn_count": 0,
+      "imported_customer_count": 0,
+      "memory_session_count": 0,
+      "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+      "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+      "rag_dense_ready": true,
+      "model_provider": "openai",
+      "model_id": "gpt-5-nano",
+      "business_date_mode": "wall_clock",
+      "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+    }
+  },
+  "max_workers": 2
+}

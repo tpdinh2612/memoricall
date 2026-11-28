@@ -1,16 +1,18 @@
 \section{Evaluation Setup and Metrics}
-\hint{Trình bày cách thức chấm điểm hệ thống một cách khách quan, kết hợp đánh giá tự động bằng code (deterministic checks) và LLM-as-a-Judge.}
 
-\subsection{Evaluation Protocol}
-\hint{Mô tả môi trường chạy thực nghiệm: chạy toàn bộ các phiên hội thoại theo đúng thứ tự thời gian của từng khách hàng trong bộ Dataset. Đánh giá dựa trên 3 khía cạnh: độ chính xác của bộ nhớ lưu trữ, tính đúng đắn của tham số gọi Tool, và chất lượng câu trả lời tự nhiên.}
+\subsection{Giao thức chạy nhanh}
+Ngày 28/11/2026, nhóm chạy một phép thử \textbf{text-only} trên ba kịch bản từ Test split: C004, C031 (ca khó) và C061. Bộ này có bảy cuộc gọi, 23 lượt khách cho mỗi cấu hình. Các cuộc gọi của từng khách được phát lại theo thứ tự. Hai cấu hình dùng cùng \texttt{gpt-5-nano}, catalog 136 SKU, policy RAG dense và hai bản sao PostgreSQL riêng từ cùng một seed sạch. \texttt{full} sử dụng Memory xuyên cuộc gọi qua MCP; \texttt{baseline\_no\_memory} tắt đọc/ghi Memory xuyên cuộc gọi, còn RAG và business tools vẫn hoạt động.
 
-\subsection{Evaluation Metrics}
-\hint{Định nghĩa rõ công thức hoặc tiêu chí cho từng chỉ số trong bảng đánh giá:
-\begin{itemize}[label=-]
-    \item \textbf{Context Recall (CR):} Tỷ lệ thông tin đã biết từ cuộc gọi trước được Agent nhớ và áp dụng đúng mà không hỏi lại khách.
-    \item \textbf{Conflict Resolution Accuracy (CRA):} Tỷ lệ cập nhật đúng thông tin mới và vô hiệu hóa dữ kiện cũ khi khách đổi ý.
-    \item \textbf{Hallucination / Price Error Rate (HER):} Tỷ lệ cuộc gọi mà Agent tự bịa giá, sai mã SKU hoặc báo nhầm khuyến mãi đã hết hạn (càng thấp càng tốt).
-    \item \textbf{Task Success Rate (TSR):} Tỷ lệ hoàn thành mục tiêu cuộc gọi (gọi đúng \texttt{order.create} hoặc chốt lịch hẹn với đầy đủ tham số chuẩn).
-    \item \textbf{Latency (TTFT / E2E):} Thời gian phản hồi token đầu tiên và tổng độ trễ xử lý một lượt nói.
+Nhãn được sinh \emph{trước khi chạy} bằng quy tắc cố định trên lượt khách và giá niêm yết trong catalog. Chỉ lượt khách được gửi tới agent; nhãn không đi vào prompt, RAG hoặc Memory. Đây là \textbf{đánh giá thăm dò với nhãn tự động}, không phải bộ gold được duyệt và không đại diện cho toàn bộ M1. Trace và manifest nằm trong \texttt{reports/eval/m1quick1128b/}.
+
+\subsection{Cách tính chỉ số thăm dò}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{RQR proxy}: câu hỏi thừa chia cho số câu hỏi có dấu hỏi hoặc yêu cầu cung cấp thông tin rõ ràng trong lời agent. Việc nhận diện slot bằng từ khóa có thể bỏ sót cách hỏi khác.
+    \item \textbf{CCR proxy}: giá trị fact của cuộc gọi trước được dùng lại khớp chính xác trong lời đáp, Call Brief hoặc tham số tool, chia cho số fact phải mang sang theo nhãn tự động. Không tính số điện thoại và dữ liệu nhạy cảm.
+    \item \textbf{TSR proxy}: cuộc gọi đạt khi công cụ suy ra từ yêu cầu rõ ràng của khách được gọi thành công. Kịch bản chỉ vào mẫu số khi mọi cuộc gọi đều có nhãn hành động. Chỉ số này đo chọn tool, chưa chứng minh mục tiêu kinh doanh hoàn tất.
+    \item \textbf{HR giá proxy}: giá viết bằng chữ số sai chia cho số giá có thể đối chiếu với catalog. Giá nói bằng chữ, khuyến mãi và chính sách ngoài nguồn kiểm không vào mẫu số; mẫu số bằng 0 được ghi N/A.
+    \item \textbf{Entity Accuracy text proxy}: tỷ lệ giá trị SKU/size/màu/phương thức thanh toán do khách cung cấp xuất hiện đúng trong lời agent hoặc tham số tool. Đây không phải Entity Accuracy của ASR.
+    \item \textbf{Latency}: Call Brief từ yêu cầu mở call đến brief trả về; TTFT và tổng thời gian chat từ API. Lượt đầu quan sát của mỗi nhánh được ghi riêng như mẫu khởi động lạnh, không xóa khỏi dữ liệu gốc.
 \end{itemize}
-}
+
+Không chạy audio, WER/CER hoặc chấm ASR theo phạm vi text-only. Ngày lịch sử của kịch bản chưa được truyền vào business tools; không thể suy ra độ đúng của giá hoặc khuyến mãi theo ngày lịch sử từ các số proxy.

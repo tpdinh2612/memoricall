@@ -1,25 +1,25 @@
 \section{Comparison with Stateless Baseline}
-\hint{Chứng minh giá trị cốt lõi của kiến trúc bộ nhớ liên tục bằng cách so sánh trực tiếp với mô hình Baseline không có bộ nhớ xuyên phiên.}
 
-\subsection{Baseline Definition}
-\hint{Mô tả cấu hình Baseline: sử dụng cùng một Core LLM, cùng hệ thống Prompt và danh sách Tools, nhưng \textbf{loại bỏ hoàn toàn} tầng \textit{Episodic Memory}, \textit{Profile Memory} và bước \textit{Resolve Identity / Call Brief} (mỗi cuộc gọi mới đều bắt đầu như một khách hàng hoàn toàn xa lạ).}
+\subsection{Định nghĩa Baseline}
+\texttt{baseline\_no\_memory} dùng cùng agent, model, policy RAG và công cụ nghiệp vụ như Full. Nó vẫn mở phiên và nhận diện khách; điểm khác biệt là không đọc/ghi Memory xuyên cuộc gọi. Vì vậy, so sánh này kiểm tra tác dụng của Memory, không phải sự có mặt của RAG hay CRM.
 
-\subsection{Quantitative Results}
-\hint{Điền kết quả thực nghiệm của nhóm vào bảng dưới đây và phân tích ngắn gọn mức độ cải thiện ở các chỉ số quan trọng nhất.}
+\subsection{Số đo live đã xác minh trước phép thử mới}
+Run smoke công khai \texttt{public-smoke-gpt5nano-long-20261128-741dc306} hoàn thành một kịch bản hai cuộc gọi, một lượt mỗi cuộc cho từng cấu hình. Bảng dưới đây ghi số quan sát thật, không phải điểm M1 chính thức.
 
 \begin{table}[h!]
 \centering
-\begin{tabularx}{\textwidth}{l c c c}
+\begin{tabular}{lrr}
 \toprule
-\textbf{Metric} & \textbf{Stateless Baseline} & \textbf{MemoriCall (Ours)} & \textbf{Improvement} \\
+\textbf{Quan sát} & \textbf{Baseline} & \textbf{Full} \\
 \midrule
-Context Recall (CR) $\uparrow$ & --\% & --\% & +--\% \\
-Conflict Resolution Acc. (CRA) $\uparrow$ & --\% & --\% & +--\% \\
-Task Success Rate (TSR) $\uparrow$ & --\% & --\% & +--\% \\
-Price / Policy Error Rate (HER) $\downarrow$ & --\% & --\% & --\% \\
-Avg. Turns to Close $\downarrow$ & -- & -- & -- \\
-End-to-End Latency (s) $\downarrow$ & --s & --s & +--s \\
+Call Brief cuộc 2 (ms) & 968 & 570 \\
+TTFT lượt cuộc 2 (ms) & 15\,760 & 19\,590 \\
+Tổng thời gian lượt cuộc 2 (ms) & 18\,755 & 21\,474 \\
+Call Brief cuộc 2 có tóm tắt cuộc trước & 0/1 & 1/1 \\
+Memory MCP events (cả hai lượt) & 0 & 4 \\
 \bottomrule
-\end{tabularx}
-\caption{So sánh hiệu năng giữa Stateless Baseline và MemoriCall}
+\end{tabular}
+\caption{Smoke live trước run Test; mỗi nhánh chỉ có hai lượt.}
 \end{table}
+
+Lượt đầu của Baseline mất 192\,695 ms TTFT và 197\,658 ms tổng thời gian; lượt đầu Full lần lượt 23\,178 và 24\,613 ms. Đây là các mẫu quan sát, chưa chứng minh nguyên nhân chậm là cold start. Các chỉ số RQR, CCR, TSR và HR không được điền bằng số giả từ smoke này vì trace chưa có nhãn đủ kiểm chứng. Kết quả của ba kịch bản Test sẽ được báo riêng khi replay hoàn tất.
