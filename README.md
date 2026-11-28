@@ -10,7 +10,7 @@ Luồng đang dùng: **Streamlit → FastAPI → LiveSystemAgent → PostgreSQL 
 
 - [Architecture document](reports/Architecture%20document.pdf): `reports/Architecture document.pdf`
 - [Dataset report](reports/dataset/Dataset%20report.pdf): `reports/dataset/Dataset report.pdf`
-- [Evaluation reports](reports/eval/): `reports/eval/`
+- [Evaluation reports](reports/eval/Evaluation report.pdf): `reports/eval/Evaluation report.pdf`
 
 ## Chạy agent live
 

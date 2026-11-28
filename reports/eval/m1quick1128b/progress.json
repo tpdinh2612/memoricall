@@ -1,0 +1,46 @@
+{
+  "finished_tasks": 4,
+  "total_tasks": 6,
+  "completed_turns": {
+    "baseline_no_memory": 2,
+    "full": 3
+  },
+  "errors": [
+    {
+      "config": "baseline_no_memory",
+      "scenario_id": "M1-DRAFT-C004",
+      "turns": 1,
+      "calls": 0,
+      "status": "error",
+      "error_type": "ReadTimeout",
+      "error": "timed out"
+    },
+    {
+      "config": "full",
+      "scenario_id": "M1-DRAFT-C004",
+      "turns": 1,
+      "calls": 0,
+      "status": "error",
+      "error_type": "ReadTimeout",
+      "error": "timed out"
+    },
+    {
+      "config": "baseline_no_memory",
+      "scenario_id": "M1-DRAFT-C031",
+      "turns": 1,
+      "calls": 0,
+      "status": "error",
+      "error_type": "ReadTimeout",
+      "error": "timed out"
+    },
+    {
+      "config": "full",
+      "scenario_id": "M1-DRAFT-C031",
+      "turns": 2,
+      "calls": 0,
+      "status": "error",
+      "error_type": "ReadTimeout",
+      "error": "timed out"
+    }
+  ]
+}
