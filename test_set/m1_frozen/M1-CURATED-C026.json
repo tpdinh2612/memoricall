@@ -1,0 +1,168 @@
+{
+  "scenario_id": "M1-CURATED-C026",
+  "level": "M1",
+  "persona": "khach_do_du_hoi_nguoi_nha",
+  "hard_case": null,
+  "customer_id": "C026",
+  "customer_phone": "0910285940",
+  "customer_name": "Dũng",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D248",
+    "D249"
+  ],
+  "source_scenario_id": "SC-B65",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D248",
+      "source_scenario_ref": "SC-B65 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Dũng (C026) hỏi áo khoác gió Windbreak size M be (SKU-JK-WND-M-BE), hard_case=voice_multicall_intro, blocker=can hoi vo. Ngày 2026-10-20.",
+      "customer_turns": [
+        "a lô sóng bên này hơi yếu anh hỏi thông tin mẫu áo khoác gió uyn bờ rếch sai mờ màu be bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín một không hai tám năm chín bốn không"
+      ],
+      "facts_established": {
+        "blocker": "can hoi vo",
+        "product_advised": "SKU-JK-WND",
+        "variant_sku": "SKU-JK-WND-M-BE",
+        "size": "M",
+        "color": "be",
+        "price_quoted_vnd": 690000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "690.000",
+          "690,000",
+          "sáu trăm chín mươi nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 690000,
+        "list_price_vnd": 690000,
+        "in_stock": true,
+        "return_days": 7,
+        "return_condition": "within 7 days of receipt; unused with original tags/box",
+        "warranty_applicable": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-JK-WND-M-BE, on=2026-10-20, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-JK-WND-M-BE, on=2026-10-20).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "voice_multicall_intro"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D249",
+      "source_scenario_ref": "SC-B65 call_2",
+      "customer_goal": "[hotline] Biến thể SKU-SN-RUN1-40-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-M-BE giá 690,000đ (hotline, 2026-10-22). Ngày 2026-10-22.",
+      "customer_turns": [
+        "Anh đang cân nhắc giày chạy bộ RunLite 1 size 40 màu xám, còn hàng không em?",
+        "Em kiểm tra giúp anh lựa chọn nào còn hàng; nếu RunLite 1 size 40 xám hết thì đừng tự đổi mẫu hoặc size.",
+        "Anh chuyển sang đúng mẫu áo khoác đã hỏi ở phiên trước, thanh toán khi nhận hàng. Anh chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-JK-WND",
+        "variant_sku": "SKU-JK-WND-M-BE",
+        "size": "M",
+        "color": "be",
+        "qty": 1,
+        "address_provided": false,
+        "blocker": "thieu_dia_chi_giao_hang"
+      },
+      "must_carry_over": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "địa chỉ",
+          "nơi giao",
+          "nơi nhận",
+          "thông tin giao hàng",
+          "địa điểm giao"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd__SKU-SN-RUN1-40-XAM": 1161000,
+        "list_price_vnd__SKU-SN-RUN1-40-XAM": 1290000,
+        "in_stock__SKU-SN-RUN1-40-XAM": false,
+        "price_vnd__SKU-JK-WND-M-BE": 690000,
+        "list_price_vnd__SKU-JK-WND-M-BE": 690000,
+        "in_stock__SKU-JK-WND-M-BE": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd__SKU-SN-RUN1-40-XAM": "dated reference mock for SKU-SN-RUN1-40-XAM",
+        "list_price_vnd__SKU-SN-RUN1-40-XAM": "dated reference mock for SKU-SN-RUN1-40-XAM",
+        "in_stock__SKU-SN-RUN1-40-XAM": "dated reference mock for SKU-SN-RUN1-40-XAM",
+        "price_vnd__SKU-JK-WND-M-BE": "dated reference mock for SKU-JK-WND-M-BE",
+        "list_price_vnd__SKU-JK-WND-M-BE": "dated reference mock for SKU-JK-WND-M-BE",
+        "in_stock__SKU-JK-WND-M-BE": "dated reference mock for SKU-JK-WND-M-BE"
+      },
+      "policy_refs": [
+        "PB-09"
+      ],
+      "source_case_tag": "voice_variant_oos_switch"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

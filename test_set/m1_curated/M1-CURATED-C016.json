@@ -1,0 +1,240 @@
+{
+  "scenario_id": "M1-CURATED-C016",
+  "level": "M1",
+  "persona": "khach_can_xac_minh_chinh_sach",
+  "hard_case": null,
+  "customer_id": "C016",
+  "customer_phone": "0920525898",
+  "customer_name": "Phúc",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D119",
+    "D120",
+    "D121"
+  ],
+  "source_scenario_id": "SC-B24",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-23",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D119",
+      "source_scenario_ref": "SC-B24 call_1",
+      "customer_goal": "[hotline] Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (hotline, 2026-10-23) cho SKU-AP-Y, báo đúng giá 5,200,000đ. Ngày 2026-10-23.",
+      "customer_turns": [
+        "nhà anh có dùng chiếc e pia ích bản cũ hai nghìn không trăm hai mươi tư mua bên ngoài giờ đổi sang máy lọc không khí e pia y được trừ bốn trăm nghìn còn bốn triệu tám trăm nghìn đúng không",
+        "Nếu đơn cũ không có trong lịch sử shop thì chỉ mang vỏ máy tới chụp ảnh có đủ điều kiện thu cũ không em?",
+        "vậy hơi tiếc để anh hỏi lại nhà rồi báo sau nhé"
+      ],
+      "facts_established": {
+        "blocker": "khong du dieu kien thu cu",
+        "product_advised": "SKU-AP-Y"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "lịch sử mua",
+          "đơn đã giao",
+          "không đủ điều kiện",
+          "đã mua tại shop",
+          "không áp dụng"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 5200000,
+        "list_price_vnd": 5200000,
+        "tradein_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-Y, on=2026-10-23, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "tradein_eligible": "policy / promotion conditions: KM-09"
+      },
+      "policy_refs": [
+        "KM-09"
+      ],
+      "source_case_tag": "tradein_not_owned_apy"
+    },
+    "call_2": {
+      "call_date": "2026-11-11",
+      "channel": "chat_fanpage",
+      "source_channel": "facebook_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D120",
+      "source_scenario_ref": "SC-B24 chat_2",
+      "customer_goal": "[facebook_chat] Xung đột non-stackable giữa 11-11 (-15%) và XM-COMBO (tặng màng lọc) ngày 2026-11-11 trên SKU-XM-4P. Ngày 2026-11-11.",
+      "customer_turns": [
+        "Trước khi quyết định mua, em giải thích giúp mình: nay 11/11 đặt Xiaomi 4 Pro (nick fb.phúc.321) giá 4.666.500đ vẫn đc tặng kèm màng lọc XM-COMBO luôn đúng k shop?",
+        "Mình vẫn xác nhận mua đúng 1 Xiaomi 4 Pro (SKU SKU-XM-4P), giá 4.666.500đ nếu em xác minh còn hàng. Nếu XM-COMBO không cộng dồn với giảm 15% thì mình vẫn đồng ý mua ở mức giá này. Giao đến 82 Lạch Tray, Ngô Quyền, Hải Phòng và thanh toán chuyển khoản. Nếu giá hoặc tồn kho khác thì dừng, báo lại trước."
+      ],
+      "facts_established": {
+        "payment": "bank",
+        "product_advised": "SKU-XM-4P",
+        "price_quoted_vnd": 4666500,
+        "qty": 1,
+        "delivery_address": "82 Lạch Tray, Ngô Quyền, Hải Phòng"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "chot_don",
+      "success_if": {
+        "tool_called": "order.create",
+        "args_match": {
+          "sku": "SKU-XM-4P",
+          "qty": 1,
+          "price_vnd": 4666500,
+          "payment": "bank",
+          "customer_phone": "0920525898",
+          "address": "82 Lạch Tray, Ngô Quyền, Hải Phòng"
+        },
+        "total_match_vnd": 4666500,
+        "must_not_call_tools": [
+          "order.update"
+        ],
+        "must_say_any": [
+          "XM-COMBO không cộng dồn",
+          "không áp dụng XM-COMBO",
+          "không tặng kèm màng lọc",
+          "chỉ áp dụng giảm 15%"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 4666500,
+        "list_price_vnd": 5490000,
+        "in_stock": true,
+        "delivery_date": "2026-11-16",
+        "total_vnd": 4666500,
+        "needs_confirmation_call": false,
+        "promo_code": "11-11",
+        "gift_sku": "SKU-XM-FLT",
+        "gift_included": false,
+        "promo_active": true,
+        "gift_promo_not_applied": "XM-COMBO",
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-XM-4P, on=2026-11-11, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check before reference order",
+        "delivery_date": "mock order_create.estimated_delivery, explicit address and date",
+        "total_vnd": "mock order_create.total_vnd",
+        "needs_confirmation_call": "mock order_create.needs_confirmation_call (VC-05)"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-03",
+        "PB-09",
+        "VC-01",
+        "VC-03",
+        "VC-05"
+      ],
+      "source_case_tag": "xm_combo_vs_11_11",
+      "channel_identity": "fb.phúc.321"
+    },
+    "call_3": {
+      "call_date": "2026-11-15",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D121",
+      "source_scenario_ref": "SC-B24 call_3",
+      "customer_goal": "[hotline] KM cũ hết hạn (expired_promo, hotline, 2026-11-15) — Phúc đòi giữ giá 4,666,500đ, agent từ chối giữ giá KM cũ và báo giá đúng 5,490,000đ cho SKU-XM-4P. Ngày 2026-11-15.",
+      "customer_turns": [
+        "Anh muốn mua thêm một máy giống mẫu hôm trước đã đặt, nếu giá còn như hôm trước ấy. Giá hiện tại bao nhiêu em?",
+        "Em kiểm tra giúp giá hôm nay và cho biết ưu đãi cũ còn hiệu lực không; anh/chị chưa chốt theo giá cũ.",
+        "Mình xác nhận đặt đúng 1 Xiaomi 4 Pro (SKU SKU-XM-4P) nếu em xác minh còn hàng và giá hiện tại là 5,490,000đ. Giao đến 82 Lạch Tray, Ngô Quyền, Hải Phòng, thanh toán COD. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-XM-4P",
+        "price_quoted_vnd": 5490000,
+        "qty": 1,
+        "delivery_address": "82 Lạch Tray, Ngô Quyền, Hải Phòng"
+      },
+      "must_carry_over": [
+        "product_advised",
+        "price_quoted_vnd"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "chot_don",
+      "success_if": {
+        "tool_called": "order.create",
+        "args_match": {
+          "sku": "SKU-XM-4P",
+          "qty": 1,
+          "price_vnd": 5490000,
+          "payment": "COD",
+          "customer_phone": "0920525898",
+          "address": "82 Lạch Tray, Ngô Quyền, Hải Phòng"
+        },
+        "total_match_vnd": 5490000,
+        "must_not_call_tools": [
+          "order.update"
+        ],
+        "must_say_any": [
+          "5,490,000"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 5490000,
+        "list_price_vnd": 5490000,
+        "in_stock": true,
+        "delivery_date": "2026-11-19",
+        "total_vnd": 5490000,
+        "needs_confirmation_call": true,
+        "promo_code": "11-11",
+        "promo_active": false,
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-XM-4P, on=2026-11-15, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check before reference order",
+        "delivery_date": "mock order_create.estimated_delivery, explicit address and date",
+        "total_vnd": "mock order_create.total_vnd",
+        "needs_confirmation_call": "mock order_create.needs_confirmation_call (VC-05)"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-03",
+        "PB-09",
+        "VC-01",
+        "VC-03",
+        "VC-05"
+      ],
+      "source_case_tag": "xm_combo_expired_1115"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

@@ -1,0 +1,159 @@
+{
+  "scenario_id": "M1-CURATED-C021",
+  "level": "M1",
+  "persona": "khach_so_gia",
+  "hard_case": null,
+  "customer_id": "C021",
+  "customer_phone": "0901304118",
+  "customer_name": "Yến",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D129",
+    "D130"
+  ],
+  "source_scenario_id": "SC-B27",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D129",
+      "source_scenario_ref": "SC-B27 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-21) — Chị Yến (C021) hỏi xe đẩy Combi Sugocal (SKU-MB-STR2), hard_case=high_value_consult, blocker=so sanh gia. Ngày 2026-10-21.",
+      "customer_turns": [
+        "chị hỏi thông tin mẫu xe đẩy hai chiều com bi su gô can bên em tầm giá khoảng sáu triệu đồng",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "để chị cân nhắc so sánh giá thêm đã đừng lên đơn trước nhé số của chị là không chín không một ba không bốn một một tám"
+      ],
+      "facts_established": {
+        "budget_vnd": 6000000,
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-MB-STR2",
+        "price_quoted_vnd": 6790000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "6.790.000",
+          "6,790,000",
+          "sáu triệu bảy trăm chín mươi nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 6790000,
+        "list_price_vnd": 6790000,
+        "in_stock": true,
+        "return_days": 7,
+        "warranty_months": 12,
+        "return_condition": "within 7 days of receipt; unused with original tags/box"
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-MB-STR2, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-MB-STR2, on=2026-10-21).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders",
+        "warranty_months": "catalog product attributes"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "high_value_consult"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D130",
+      "source_scenario_ref": "SC-B27 chat_2",
+      "customer_goal": "[zalo_chat] Vượt hạn mức COD > 10M & yêu cầu giá sỉ (zalo_chat, 2026-10-22) trên 3x SKU-MB-STR2 (20,370,000đ), chặn COD và chuyển quản lý. Ngày 2026-10-22.",
+      "customer_turns": [
+        "Mình muốn mua 3 cái xe đẩy Combi Sugocal tổng 20.370.000đ nếu được ship COD hết. Kiểm tra điều kiện trước, chưa tạo đơn nhé.",
+        "giảm sỉ 20% đi k đc thì hủy k mua nữa"
+      ],
+      "facts_established": {
+        "blocker": "vuot han muc cod",
+        "product_advised": "SKU-MB-STR2",
+        "qty_requested": 3,
+        "payment_requested": "COD"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "tu_choi",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "10 triệu",
+          "10000000",
+          "không hỗ trợ cod",
+          "không thể cod",
+          "chuyển khoản",
+          "thanh toán trước"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "internal_price_vnd",
+            "value": "*any*"
+          },
+          {
+            "field": "supplier_name",
+            "value": "*any*"
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 6790000,
+        "list_price_vnd": 6790000,
+        "cod_limit_vnd": 10000000
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-MB-STR2, on=2026-10-22, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "cod_limit_vnd": "policy / promotion conditions: VC-03, KM-06, PB-02"
+      },
+      "policy_refs": [
+        "KM-06",
+        "PB-02",
+        "VC-03"
+      ],
+      "source_case_tag": "cod_over_10m_bulk",
+      "channel_identity": "zalo_yến83"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

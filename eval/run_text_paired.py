@@ -31,12 +31,20 @@ def replay(scenario: dict, config: str, endpoint: str, token: str,
     calls = 0
     try:
         for call_name, call in sorted(scenario["calls"].items()):
+            modality = call.get("modality", "chat")
+            if modality not in {"chat", "voice"}:
+                raise ValueError(f"{call_name}: unsupported modality {modality!r}")
+            call_date = call.get("call_date")
+            if not call_date:
+                raise ValueError(f"{call_name}: call_date is required for paired replay")
+            input_mode = "asr_transcript" if modality == "voice" else "chat_teencode"
             call_id = str(uuid5(NAMESPACE_URL, f"{run_id}:{config}:{sid}:{call_name}"))
             from time import perf_counter
             began = perf_counter()
             session = _call(endpoint, "/sessions/start",
                             {"phone": scenario["customer_phone"], "config": config,
-                             "call_id": call_id, "channel": "chat"}, token)
+                             "call_id": call_id, "channel": modality,
+                             "call_date": call_date}, token)
             brief_ms = round((perf_counter() - began) * 1000)
             brief = session.get("call_brief")
             previous_agent = ""
@@ -50,11 +58,14 @@ def replay(scenario: dict, config: str, endpoint: str, token: str,
                 result = _call(endpoint, "/turn/text",
                                {"phone": scenario["customer_phone"], "call_id": call_id,
                                 "config": config, "text": utterance,
-                                "request_id": request_id, "tts_enabled": False}, token)
+                                "request_id": request_id, "input_mode": input_mode,
+                                "tts_enabled": False}, token)
                 previous_agent = result.get("agent_text", "")
                 trace = _trace(result, run_id=run_id, scenario_id=sid,
                                call=call_name, turn=index, brief_ms=brief_ms,
-                               brief=brief, customer_name=scenario.get("customer_name"))
+                               brief=brief, customer_name=scenario.get("customer_name"),
+                               call_date=call_date, channel=modality,
+                               customer_input_mode=input_mode)
                 trace["request_started_at_utc"] = request_started_at
                 _append(raw, trace)
                 completed += 1

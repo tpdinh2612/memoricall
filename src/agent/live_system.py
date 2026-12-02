@@ -6,7 +6,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from time import perf_counter
 from typing import Any, TypedDict
 from uuid import UUID, uuid4
@@ -32,6 +32,29 @@ TOOL_SPEC = [
     ("handoff_create", "Record a real pending human handoff", {"reason": "string"}),
 ]
 
+EVAL_TOOL_SPEC = [
+    ("pricing_get_quote", "Get the reference price, promotion and eligibility for this call date",
+     {"sku": "string", "qty": "integer", "address": "string"}),
+    ("pricing_quote_order", "Quote all items in one basket for this call date",
+     {"lines": "array", "address": "string"}),
+    ("order_status", "Read an order belonging to the authenticated customer",
+     {"order_id": "string"}),
+    ("order_create", "Create a confirmed order using the quoted per-unit price",
+     {"sku": "string", "quantity": "integer", "price_vnd": "integer",
+      "payment": "string", "address": "string"}),
+    ("order_update", "Update an owned order under the reference rules",
+     {"order_id": "string", "action": "string", "new_variant_sku": "string",
+      "reason": "string"}),
+]
+
+
+def _active_tool_spec() -> list[tuple[str, str, dict[str, str]]]:
+    if os.getenv("M1_EVAL_MODE") == "1":
+        by_name = {item[0]: item for item in TOOL_SPEC}
+        by_name.update({item[0]: item for item in EVAL_TOOL_SPEC})
+        return list(by_name.values())
+    return TOOL_SPEC
+
 INSTRUCTIONS = """Bạn là trợ lý chăm sóc khách hàng tiếng Việt, nói rõ mình là AI.
 Nếu is_returning=true, mở đầu bằng xác nhận tiếp nối ngắn từ previous_turns/profile_facts; đừng hỏi lại dữ kiện đã biết.
 Khi khách nói "sản phẩm đó" hoặc "đôi giày đó", xem các lượt gần nhất theo thời gian để nhận ra mẫu đã trao đổi. Nếu có nhiều mẫu dễ nhầm, nêu mẫu gần nhất và hỏi xác nhận.
@@ -39,7 +62,7 @@ Hãy dùng công cụ trước khi đưa ra giá, tồn kho, tình trạng đơn
 Giá phải là price_vnd từ catalog_search; chính sách phải trích source/id từ policy_search.
 Nếu dữ liệu trống hoặc lỗi, nói chưa xác minh được và hỏi thông tin cần thiết.
 Khi khách hỏi chọn sản phẩm cho diện tích phòng, dùng catalog_search; ưu tiên mẫu có diện tích hỗ trợ ít nhất bằng diện tích phòng, phù hợp nhu cầu đã nêu. Nêu lý do chọn và không đoán giá.
-Nếu price_as_of hoặc stock_as_of cũ hơn hôm nay, nói rõ đây là snapshot lịch sử và không khẳng định giá/tồn kho hiện tại.
+Nếu price_as_of hoặc stock_as_of khác ngày diễn ra cuộc gọi, nói rõ đây là snapshot khác ngày và không khẳng định đó là giá/tồn kho của ngày gọi.
 Không suy đoán khuyến mãi, ngày giao, phí, hoặc hứa xử lý bên ngoài hệ thống.
 Không hiển thị dữ liệu nội bộ hay thông tin cá nhân. Chỉ gọi order_create khi người dùng đã xác nhận đơn rõ ràng.
 Chỉ gọi handoff_create khi khách yêu cầu gặp nhân viên hoặc cần chuyển hỗ trợ.
@@ -157,14 +180,14 @@ def _schema(properties: dict[str, str]) -> dict[str, Any]:
 
 def _openai_tools() -> list[dict[str, Any]]:
     return [{"type": "function", "name": n, "description": d,
-             "parameters": _schema(p), "strict": True} for n, d, p in TOOL_SPEC]
+             "parameters": _schema(p), "strict": True} for n, d, p in _active_tool_spec()]
 
 
 def _gemini_tools() -> list[dict[str, Any]]:
     return [{"name": n, "description": d,
              "parameters": {"type": "object",
                             "properties": {k: {"type": v} for k, v in p.items()},
-                            "required": list(p)}} for n, d, p in TOOL_SPEC]
+                            "required": list(p)}} for n, d, p in _active_tool_spec()]
 
 
 @dataclass
@@ -476,10 +499,18 @@ class LiveSystemAgent:
                 VALUES(%s,%s,%s,%s)
                 ON CONFLICT(call_id) DO NOTHING
             """, (self.call_id, customer_id, phone, channel))
-            row = conn.execute("SELECT phone,customer_id,ended_at FROM live_calls WHERE call_id=%s",
+            row = conn.execute("SELECT phone,customer_id,ended_at,call_date,channel FROM live_calls WHERE call_id=%s",
                                (self.call_id,)).fetchone()
-            if row[0] != phone or row[1] != customer_id or row[2] is not None:
+            if (row[0] != phone or row[1] != customer_id or row[2] is not None
+                    or row[4] != channel):
                 raise ValueError("call_id belongs to another phone")
+            self.call_date = row[3]
+            self.tools.call_date = self.call_date
+            self.eval_business = None
+            if os.getenv("M1_EVAL_MODE") == "1":
+                from src.tools.eval_business_adapter import EvaluationBusinessAdapter
+
+                self.eval_business = EvaluationBusinessAdapter(phone, self.call_date)
             accepted = conn.execute("""
                 SELECT 1 FROM live_handoffs WHERE call_id=%s AND status='accepted' LIMIT 1
             """, (self.call_id,)).fetchone()
@@ -553,7 +584,7 @@ class LiveSystemAgent:
                        "recent_turns": state["history"][-4:]}
             try:
                 route = validate_route(processor(context), original=state["safe_text"],
-                                       history=state["history"], today=datetime.now().date(),
+                                       history=state["history"], today=self.call_date,
                                        active_intent=context["active_intent"])
             except (RuntimeError, ValueError, KeyError, TypeError, json.JSONDecodeError,
                     httpx.HTTPError):
@@ -564,32 +595,62 @@ class LiveSystemAgent:
             episodes=state.get("memory_episodes", []),
             confirm_order=state["confirm_order"],
             delivery_address_supplied=bool(state.get("delivery_address")),
-            now=datetime.now().astimezone().isoformat(),
+            now=self.call_date.isoformat(),
         ), ensure_ascii=False)
+        if os.getenv("M1_EVAL_MODE") == "1":
+            payload = json.loads(prompt)
+            payload["business_tool_instructions"] = (
+                "Business evaluation mode: use pricing_get_quote or pricing_quote_order for "
+                "price and promotion eligibility, inventory_check for stock, and order tools "
+                f"for this call date ({self.call_date.isoformat()}). The tools bind customer identity."
+            )
+            prompt = json.dumps(payload, ensure_ascii=False)
         return {"prompt": prompt, "route": route}
 
     def act(self, state: LiveState) -> dict[str, Any]:
         order_created = False
+        executed_calls: list[dict[str, Any]] = []
 
         def act(name: str, args: dict[str, Any]) -> dict[str, Any]:
             nonlocal order_created
             if name == "order_create":
-                if not state["confirm_order"] or not state.get("delivery_address"):
-                    return {"error": "customer_confirmation_and_address_required"}
+                supplied_address = args.get("address") or state.get("delivery_address")
+                if not state["confirm_order"] or not supplied_address:
+                    result = {"error": "customer_confirmation_and_address_required"}
+                    executed_calls.append({"name": name, "args": dict(args), "result": result})
+                    return result
                 if order_created:
-                    return {"error": "one_order_per_turn"}
-                args = {"sku": args.get("sku"), "quantity": args.get("quantity"),
-                        "customer_confirmed": True,
-                        "delivery_address": state["delivery_address"],
-                        "idempotency_key": f"{self.call_id}:{state.get('request_id') or state['turn']}"}
+                    result = {"error": "one_order_per_turn"}
+                    executed_calls.append({"name": name, "args": dict(args), "result": result})
+                    return result
+                if self.eval_business:
+                    args = {"sku": args.get("sku"),
+                            "qty": args.get("qty", args.get("quantity")),
+                            "price_vnd": args.get("price_vnd"),
+                            "payment": args.get("payment", "COD"),
+                            "customer_phone": self.phone,
+                            "address": supplied_address}
+                else:
+                    args = {"sku": args.get("sku"), "quantity": args.get("quantity"),
+                            "customer_confirmed": True,
+                            "delivery_address": state["delivery_address"],
+                            "idempotency_key": f"{self.call_id}:{state.get('request_id') or state['turn']}"}
             try:
-                result = (self.mcp_catalog.execute(name, args)
-                          if name in {"catalog_search", "inventory_check", "crm_get_customer"}
-                          else self.tools.execute(name, args))
+                if self.eval_business and name in {
+                        "catalog_search", "inventory_check", "crm_get_customer",
+                        "pricing_get_quote", "pricing_quote_order", "order_status",
+                        "order_create", "order_update"}:
+                    args = self.eval_business.canonical_args(name, args)
+                    result = self.eval_business.execute(name, args)
+                else:
+                    result = (self.mcp_catalog.execute(name, args)
+                              if name in {"catalog_search", "inventory_check", "crm_get_customer"}
+                              else self.tools.execute(name, args))
             except psycopg.Error:
                 result = {"error": "database_unavailable"}
             if name == "order_create" and result.get("status") == "created":
                 order_created = True
+            executed_calls.append({"name": name, "args": dict(args), "result": result})
             return result
 
         prompt = state["prompt"]
@@ -602,7 +663,7 @@ class LiveSystemAgent:
                       if handoff.get("status") in {"pending", "accepted"}
                       else "Tôi chưa tạo được yêu cầu chuyển nhân viên. Vui lòng thử lại sau.")
             return {"answer": answer,
-                    "calls": [{"name": "handoff_create", "args": args, "result": handoff}],
+                    "calls": executed_calls,
                     "path": "handoff"}
         route = state.get("route")
         lookup_query = route.rewritten_query if route else original_query
@@ -627,7 +688,6 @@ class LiveSystemAgent:
         ):
             sku = sku_match.group().upper()
             catalog = act("catalog_search", {"query": sku})
-            calls = [{"name": "catalog_search", "args": {"query": sku}, "result": catalog}]
             items = [item for item in catalog.get("items", []) if item.get("sku", "").upper() == sku]
             if len(items) == 1:
                 item = items[0]
@@ -640,18 +700,17 @@ class LiveSystemAgent:
                         parts.append("chưa có giá đã xác minh.")
                 if wants_stock:
                     stock = act("inventory_check", {"sku": sku})
-                    calls.append({"name": "inventory_check", "args": {"sku": sku}, "result": stock})
                     if stock.get("found") and stock.get("is_current"):
                         parts.append(f"tồn kho ghi nhận hôm nay: {stock['stock_qty']} sản phẩm.")
                     else:
                         parts.append("chưa xác minh được tồn kho hiện tại.")
-                return {"answer": " ".join(parts), "calls": calls, "path": "business_tool"}
+                return {"answer": " ".join(parts), "calls": executed_calls,
+                        "path": "business_tool"}
         if route and route.path == "fast" and route.intent == "policy":
             args = {"query": lookup_query}
             result = act("policy_search", args)
-            call = {"name": "policy_search", "args": args, "result": result}
             if answer := _policy_excerpt(result):
-                return {"answer": answer, "calls": [call], "path": "fast_policy",
+                return {"answer": answer, "calls": executed_calls, "path": "fast_policy",
                         "query_normalized": route.normalized_query != original_query}
             # Ambiguous or missing evidence needs the full agent/tool path.
         normalized_query = lookup_query
@@ -670,7 +729,6 @@ class LiveSystemAgent:
         payload["retrieval_query"] = normalized_query
         payload["original_customer_text"] = original_query
         prompt = json.dumps(payload, ensure_ascii=False)
-        prefetched_calls: list[dict[str, Any]] = []
         # A provider can omit tool calls or shorten the query to a policy keyword.
         # Prefetch the customer's redacted wording for policy topics and pass only
         # the verified, projected tool result to the provider.
@@ -682,7 +740,7 @@ class LiveSystemAgent:
                 knowledge_schema_version="knowledge/1.0",
                 request_id="live-policy-prefetch",
                 query_redacted=normalized_query,
-                call_date=datetime.now().date(),
+                call_date=self.call_date,
             ))
         except ValueError:
             policy_intent = None
@@ -694,7 +752,6 @@ class LiveSystemAgent:
         if policy_intent is not None and policy_intent.topic in policy_topics:
             args = {"query": normalized_query}
             result = act("policy_search", args)
-            prefetched_calls.append({"name": "policy_search", "args": args, "result": result})
             payload = json.loads(prompt)
             payload["verified_policy_search"] = {
                 "decision": result.get("decision", "abstain"),
@@ -705,12 +762,11 @@ class LiveSystemAgent:
         if catalog_query:
             args = {"query": catalog_query}
             result = act("catalog_search", args)
-            prefetched_calls.append({"name": "catalog_search", "args": args, "result": result})
             payload = json.loads(prompt)
             payload["verified_catalog_search"] = result
             prompt = json.dumps(payload, ensure_ascii=False)
-        answer, calls = self.llm.run(prompt, act)
-        return {"answer": answer, "calls": prefetched_calls + calls, "path": "complex",
+        answer, _calls = self.llm.run(prompt, act)
+        return {"answer": answer, "calls": executed_calls, "path": "complex",
                 "query_normalized": normalized_query != original_query}
 
     def observe(self, state: LiveState) -> dict[str, Any]:
@@ -724,6 +780,12 @@ class LiveSystemAgent:
         # An independent output gate for prices: a numeric price requires actual catalog evidence.
         evidence_prices = {str(item["price_vnd"]) for c in calls if c["name"] == "catalog_search"
                            for item in c["result"].get("items", []) if item.get("price_vnd") is not None}
+        if self.eval_business:
+            evidence_prices.update(
+                str(price) for c in calls if c["name"] in {"pricing_get_quote", "pricing_quote_order"}
+                for price in (c["result"].get("final_price_vnd"), c["result"].get("total_vnd"))
+                if isinstance(price, int)
+            )
         mentioned = re.findall(r"\d[\d., ]{3,}\s*(?:đ|đồng|vnđ|vnd)", answer.lower())
         if any(re.sub(r"\D", "", m) not in evidence_prices for m in mentioned):
             answer = "Tôi chưa xác minh được mức giá đó từ dữ liệu sản phẩm. Vui lòng cho tôi mã sản phẩm để kiểm tra."
@@ -731,7 +793,7 @@ class LiveSystemAgent:
             stale_prices = {item["price_as_of"] for c in calls if c["name"] == "catalog_search"
                             for item in c["result"].get("items", [])
                             if item.get("price_vnd") is not None
-                            and item.get("price_as_of") != datetime.now().date().isoformat()}
+                            and item.get("price_as_of") != self.call_date.isoformat()}
             if stale_prices and not re.search(r"(?i)(snapshot|dữ liệu cũ|tại ngày|ngày \d{4}-\d{2}-\d{2})", answer):
                 dates = ", ".join(sorted(stale_prices - {None})) or "không rõ"
                 answer += (" Giá trên là snapshot ngày " + dates
@@ -789,7 +851,8 @@ class LiveSystemAgent:
                 safe_trace.append({"name": "memory_observe_turn", "transport": "mcp",
                                    "mcp_server": "memory", "mcp_tool": "memory_observe_turn",
                                    "result": {
-                                       "status": "skipped" if self.mcp_memory.last_skipped else "ok"}})
+                                       "status": "skipped" if self.mcp_memory.last_skipped else "ok",
+                                       "memory_writes": self.mcp_memory.last_writes}})
             except MCPCallError as exc:
                 safe_trace.append({"name": "memory_observe_turn", "transport": "mcp",
                                    "mcp_server": "memory", "mcp_tool": "memory_observe_turn",
@@ -803,6 +866,8 @@ class LiveSystemAgent:
                 conn.execute("UPDATE live_turns SET tool_trace=%s WHERE call_id=%s AND turn_no=%s",
                              (json.dumps(safe_trace, ensure_ascii=False, default=str),
                               self.call_id, state["turn"]))
+        completed_at = perf_counter()
+        first_text_at = getattr(self.llm, "first_token_at", None)
         return {"result": {"call_id": self.call_id, "turn": state["turn"],
                 "config": self.config, "profile_facts": state["profile_facts"],
                 "history_turns": len(state["history"]),
@@ -810,9 +875,15 @@ class LiveSystemAgent:
                 "agent_text": answer, "tool_calls": safe_trace,
                 "latency_ms": round((perf_counter() - state["started"]) * 1000),
                 "metrics": {"call_brief_loading_ms": state.get("brief_ms"),
-                            "chat_ttft_ms": round((self.llm.first_token_at - state["started"]) * 1000)
-                            if getattr(self.llm, "first_token_at", None) is not None else None,
-                            "chat_total_latency_ms": round((perf_counter() - state["started"]) * 1000),
+                            "chat_ttft_ms": round((first_text_at - state["started"]) * 1000)
+                            if first_text_at is not None else None,
+                            "chat_total_latency_ms": round((completed_at - state["started"]) * 1000),
+                            "request_start_monotonic_ns": int(state["started"] * 1_000_000_000),
+                            "first_provider_text_monotonic_ns": (
+                                int(first_text_at * 1_000_000_000)
+                                if first_text_at is not None else None),
+                            "completion_monotonic_ns": int(completed_at * 1_000_000_000),
+                            "streaming_transport": "provider_sse" if first_text_at is not None else None,
                             "voice_ttfa_ms": None},
                 "path": state.get("path", "complex"),
                 "route": state["route"].model_dump() if state.get("route") else None,

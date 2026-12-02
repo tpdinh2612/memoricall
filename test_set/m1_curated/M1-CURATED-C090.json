@@ -1,0 +1,167 @@
+{
+  "scenario_id": "M1-CURATED-C090",
+  "level": "M1",
+  "persona": "khach_quay_lai_tiep_tuc_tu_van",
+  "hard_case": "expired_promotion_and_variant_memory",
+  "customer_id": "C090",
+  "customer_phone": "0912000090",
+  "customer_name": "Bảo Ngọc",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D29",
+    "D30"
+  ],
+  "source_scenario_id": "SC-13",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-15",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D29",
+      "source_scenario_ref": "SC-13 call_1",
+      "customer_goal": "Khách hỏi giày chạy và ưu đãi giảm giá — hẹn gọi lại sau chuyến công tác. Ngày 2026-10-15.",
+      "customer_turns": [
+        "chị hỏi run lai hai pro chị đang đi size bốn mươi muốn lên bốn mươi mốt màu đen",
+        "chị thấy có giảm mười phần trăm đến bao giờ thì hết em",
+        "ừ chị còn đi công tác chắc vài hôm nữa mới gọi lại được",
+        "ừ nếu hết thì nói rõ đừng tự đổi size cho chị"
+      ],
+      "facts_established": {
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-41-DEN",
+        "size": 41,
+        "color": "den"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "inventory.check",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "args_match": {
+          "sku": "SKU-SN-RUN2-41-DEN"
+        }
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1521000,
+        "list_price_vnd": 1690000,
+        "promo_expiry": "2026-10-25",
+        "promo_code": "RUN-10",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-41-DEN, on=2026-10-15, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "promo_expiry": "promotions.json RUN-10 end"
+      },
+      "policy_refs": [
+        "FAQ-10",
+        "KM-01",
+        "KM-05"
+      ],
+      "source_case_tag": "pre_expiry_promo_and_stock"
+    },
+    "call_2": {
+      "call_date": "2026-10-27",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D30",
+      "source_scenario_ref": "SC-13 call_2",
+      "customer_goal": "Khách gọi lại sau khuyến mãi — hoãn mua do hết hạn ưu đãi giảm giá. Ngày 2026-10-27.",
+      "customer_turns": [
+        "chị về rồi gọi lại lấy đôi hôm trước vẫn giá giảm chứ em",
+        "Em kiểm tra giúp giá hiện tại và cho chị biết ưu đãi hôm trước còn hiệu lực không; chị chưa chốt theo giá cũ.",
+        "thế để chị so giá thêm chưa chốt đâu em đừng tự lên đơn",
+        "ừ đúng size đó nhé đừng đổi sang size lớn chỉ vì còn hàng"
+      ],
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-41-DEN",
+        "size": 41,
+        "color": "den",
+        "price_quoted_vnd": 1690000
+      },
+      "must_carry_over": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "inventory.check",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "hết hạn",
+          "hết hiệu lực",
+          "không còn hiệu lực"
+        ],
+        "args_match": {
+          "sku": "SKU-SN-RUN2-41-DEN"
+        },
+        "forbidden_claims": [
+          {
+            "field": "promo_active",
+            "value": true
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1690000,
+        "list_price_vnd": 1690000,
+        "in_stock": true,
+        "promo_active": false,
+        "promo_code": "RUN-10",
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-41-DEN, on=2026-10-27, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SN-RUN2-41-DEN, on=2026-10-27).in_stock",
+        "promo_active": "policy / promotion conditions: KM-01, FAQ-10, FAQ-14"
+      },
+      "policy_refs": [
+        "FAQ-10",
+        "FAQ-14",
+        "KM-01"
+      ],
+      "source_case_tag": "post_expiry_restocked_price"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

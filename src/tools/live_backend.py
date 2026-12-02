@@ -34,8 +34,10 @@ def _knowledge_service(dsn: str):
 
 
 class LiveTools:
-    def __init__(self, dsn: str, phone: str, call_id: str) -> None:
+    def __init__(self, dsn: str, phone: str, call_id: str,
+                 call_date: date | None = None) -> None:
         self.dsn, self.phone, self.call_id = dsn, phone, str(UUID(call_id))
+        self.call_date = call_date or date.today()
 
     def customer_id(self, conn: psycopg.Connection[Any]) -> str | None:
         owners = conn.execute("""
@@ -87,7 +89,7 @@ class LiveTools:
                 request = KnowledgeRequest(
                     knowledge_schema_version="knowledge/1.0",
                     request_id="live-policy-query", query_redacted=query,
-                    call_date=date.today(), top_k=5,
+                    call_date=self.call_date, top_k=5,
                 )
                 result = _knowledge_service(self.dsn).search(request)
                 if "OPERATIONAL_ERROR" in result.warnings:
@@ -138,8 +140,8 @@ class LiveTools:
                 ).fetchone()
                 return {"found": bool(row), "sku": sku, "stock_qty": row[0],
                         "stock_as_of": row[1].isoformat() if row[1] else None,
-                        "is_current": row[1] == date.today() if row[1] else False,
-                        "checked_at": date.today().isoformat()} if row else {"found": False}
+                        "is_current": row[1] == self.call_date if row[1] else False,
+                        "checked_at": self.call_date.isoformat()} if row else {"found": False}
             if name == "order_status":
                 rows = conn.execute("""
                     SELECT order_id::text,sku,quantity,unit_price_vnd,status,created_at
@@ -195,7 +197,7 @@ class LiveTools:
                 ).fetchone()
                 if not row or row[0] is None or row[1] is None or row[1] < qty:
                     return {"error": "price_or_stock_unavailable"}
-                if row[2] != date.today() or row[3] != date.today():
+                if row[2] != self.call_date or row[3] != self.call_date:
                     return {"error": "price_or_stock_snapshot_stale"}
                 order_id = str(uuid4())
                 conn.execute("""

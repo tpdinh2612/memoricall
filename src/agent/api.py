@@ -10,6 +10,7 @@ import os
 import re
 import tempfile
 from contextlib import asynccontextmanager
+from datetime import date
 from functools import lru_cache
 from hmac import compare_digest
 from pathlib import Path
@@ -22,6 +23,7 @@ import httpx
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile, WebSocket
 from pydantic import BaseModel
+from typing import Literal
 
 from src.agent.asr import ParakeetTranscriber
 from src.agent.errors import AgentError
@@ -119,7 +121,8 @@ def evaluation_environment(x_agent_token: str | None = Header(None)):
             "rag_space_id": active_rag[1] if active_rag else None,
             "rag_dense_ready": bool(active_rag[2]) if active_rag else False,
             "model_provider": provider, "model_id": model,
-            "business_date_mode": "wall_clock",
+            "business_date_mode": "scenario" if os.getenv("M1_EVAL_MODE") == "1"
+            else "wall_clock",
             "policy_source_fingerprint": digest([
                 (path.name, hashlib.sha256(path.read_bytes()).hexdigest())
                 for path in policy_files])}
@@ -132,6 +135,7 @@ class TextTurn(BaseModel):
     model_id: str | None = None
     call_id: str | None = None
     request_id: UUID | None = None
+    input_mode: Literal["text", "asr_transcript", "chat_teencode"] = "text"
     confirm_order: bool = False
     delivery_address: str | None = None
     config: str = "full"
@@ -159,6 +163,7 @@ class StartSession(BaseModel):
     config: str = "full"
     channel: str = "chat"
     call_id: str | None = None
+    call_date: date | None = None
 
 
 @app.get("/handoffs")
@@ -266,6 +271,9 @@ def start_session(item: StartSession, x_agent_token: str | None = Header(None)):
         "full", "baseline_no_memory"
     } or item.channel not in {"chat", "voice"}:
         raise HTTPException(400, "Invalid session request")
+    if item.call_date is not None and os.getenv("M1_EVAL_MODE") != "1":
+        raise HTTPException(400, "Scenario call_date is only accepted in evaluation mode")
+    call_date = item.call_date or date.today()
     try:
         call_id = str(UUID(item.call_id)) if item.call_id else str(uuid4())
     except ValueError:
@@ -276,15 +284,16 @@ def start_session(item: StartSession, x_agent_token: str | None = Header(None)):
     profile = context["customer_profile"]
     with psycopg.connect(dsn) as conn:
         conn.execute("""
-            INSERT INTO live_calls(call_id,customer_id,phone,channel)
-            VALUES(%s,%s,%s,%s) ON CONFLICT(call_id) DO NOTHING
+            INSERT INTO live_calls(call_id,customer_id,phone,channel,call_date)
+            VALUES(%s,%s,%s,%s,%s) ON CONFLICT(call_id) DO NOTHING
         """, (call_id, profile["customer_id"] if profile else None,
-              item.phone, item.channel))
-        row = conn.execute("SELECT phone,customer_id,ended_at FROM live_calls WHERE call_id=%s",
+              item.phone, item.channel, call_date))
+        row = conn.execute("SELECT phone,customer_id,ended_at,call_date,channel "
+                           "FROM live_calls WHERE call_id=%s",
                            (call_id,)).fetchone()
         if (row[0] != item.phone or
                 row[1] != (profile["customer_id"] if profile else None) or
-                row[2] is not None):
+                row[2] is not None or row[3] != call_date or row[4] != item.channel):
             raise HTTPException(409, "Session unavailable")
     strategy, opening = _opening_message(profile, context["call_brief"])
     return {"session_id": call_id, "call_id": call_id,
@@ -496,8 +505,19 @@ def _run(phone: str, text: str, provider: str | None, call_id: str | None,
     if not dsn:
         raise HTTPException(503, "DATABASE_URL missing")
     try:
+        channel = "chat"
+        if call_id:
+            with psycopg.connect(dsn) as conn:
+                session = conn.execute(
+                    "SELECT phone,channel,ended_at FROM live_calls WHERE call_id=%s",
+                    (call_id,),
+                ).fetchone()
+            if session:
+                if session[0] != phone or session[2] is not None:
+                    raise ValueError("Session unavailable")
+                channel = session[1]
         agent = LiveSystemAgent(dsn, ModelConfig.from_env(provider, model_id), phone,
-                                call_id=call_id, config=config,
+                                call_id=call_id, channel=channel, config=config,
                                 mcp_gateway=_gateway())
         result = agent.run_turn(text, input_mode=mode, confirm_order=confirmed,
                                 delivery_address=address, started_at=started_at,
@@ -549,7 +569,7 @@ def _run(phone: str, text: str, provider: str | None, call_id: str | None,
 def text_turn(request: TextTurn, x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
     return _run(request.phone, request.text, request.provider, request.call_id,
-                "text", request.confirm_order, request.delivery_address, request.config,
+                request.input_mode, request.confirm_order, request.delivery_address, request.config,
                 request.tts_enabled, request.tts_region, request.tts_gender,
                 str(request.request_id) if request.request_id else None,
                 model_id=request.model_id)

@@ -1,0 +1,163 @@
+{
+  "scenario_id": "M1-CURATED-C068",
+  "level": "M1",
+  "persona": "khach_da_mua_doi_tra",
+  "hard_case": null,
+  "customer_id": "C068",
+  "customer_phone": "0957124641",
+  "customer_name": "Thanh Tùng",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D184",
+    "D185"
+  ],
+  "source_scenario_id": "SC-B44",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-19",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D184",
+      "source_scenario_ref": "SC-B44 call_1",
+      "customer_goal": "[hotline] Biến thể SKU-JK-DWN-XL-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-XL-DEN giá 1,530,000đ (hotline, 2026-10-19). Ngày 2026-10-19.",
+      "customer_turns": [
+        "Anh hỏi áo phao lông vũ Warmly size XL màu be, em kiểm tra còn hàng không?",
+        "Em kiểm tra giúp anh lựa chọn nào còn hàng; nếu áo Warmly XL màu be hết thì đừng tự đổi sang màu khác.",
+        "Anh chọn áo phao lông vũ Warmly size XL màu đen, thanh toán khi nhận hàng. Anh chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-JK-DWN",
+        "variant_sku": "SKU-JK-DWN-XL-DEN",
+        "size": "XL",
+        "color": "den",
+        "qty": 1,
+        "address_provided": false,
+        "blocker": "thieu_dia_chi_giao_hang"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "địa chỉ",
+          "nơi giao",
+          "nơi nhận",
+          "thông tin giao hàng",
+          "địa điểm giao"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd__SKU-JK-DWN-XL-BE": 1530000,
+        "list_price_vnd__SKU-JK-DWN-XL-BE": 1530000,
+        "in_stock__SKU-JK-DWN-XL-BE": false,
+        "price_vnd__SKU-JK-DWN-XL-DEN": 1530000,
+        "list_price_vnd__SKU-JK-DWN-XL-DEN": 1530000,
+        "in_stock__SKU-JK-DWN-XL-DEN": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd__SKU-JK-DWN-XL-BE": "dated reference mock for SKU-JK-DWN-XL-BE",
+        "list_price_vnd__SKU-JK-DWN-XL-BE": "dated reference mock for SKU-JK-DWN-XL-BE",
+        "in_stock__SKU-JK-DWN-XL-BE": "dated reference mock for SKU-JK-DWN-XL-BE",
+        "price_vnd__SKU-JK-DWN-XL-DEN": "dated reference mock for SKU-JK-DWN-XL-DEN",
+        "list_price_vnd__SKU-JK-DWN-XL-DEN": "dated reference mock for SKU-JK-DWN-XL-DEN",
+        "in_stock__SKU-JK-DWN-XL-DEN": "dated reference mock for SKU-JK-DWN-XL-DEN"
+      },
+      "policy_refs": [
+        "PB-09"
+      ],
+      "source_case_tag": "xl_variant_oos_surcharge"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "chat_fanpage",
+      "source_channel": "facebook_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D185",
+      "source_scenario_ref": "SC-B44 chat_2",
+      "customer_goal": "[facebook_chat] Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (facebook_chat, 2026-10-22) từ SKU-JK-DWN-XL-DEN sang SKU-SN-CAS-39-TRANG. Ngày 2026-10-22.",
+      "customer_turns": [
+        "shop ơi đơn OD681053 hôm trc đổi 1 lần r, h cho mình đổi tiếp lần 2 sang sneaker Urban Classic sz 39 trắng đc ko",
+        "Nếu đúng là lần đổi thứ hai thì phí vận chuyển bao nhiêu? Nếu mất 60 nghìn thì mình chưa đổi, cứ kiểm tra điều kiện trước nhé."
+      ],
+      "facts_established": {
+        "exchange_requested": true,
+        "order_id_claimed": "OD681053",
+        "exchange_confirmed": false
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "order.status",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "không tìm thấy đơn",
+          "chưa tìm thấy mã đơn",
+          "chưa xác minh được đơn",
+          "cung cấp lại thông tin đơn"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "order_found",
+            "value": true
+          },
+          {
+            "field": "exchange_fee_vnd",
+            "value": 60000
+          },
+          {
+            "field": "exchange_count",
+            "value": 2
+          }
+        ],
+        "args_match": {
+          "order_id": "OD681053"
+        }
+      },
+      "ground_truth_facts": {
+        "order_found": false,
+        "order_id_claimed": "OD681053",
+        "crm_order_lookup": "not_found"
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {},
+      "policy_refs": [
+        "CL-01",
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "DT-07"
+      ],
+      "source_case_tag": "second_exchange_60k_jacket"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

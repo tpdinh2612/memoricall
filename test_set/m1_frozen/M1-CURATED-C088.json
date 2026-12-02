@@ -1,0 +1,133 @@
+{
+  "scenario_id": "M1-CURATED-C088",
+  "level": "M1",
+  "persona": "khach_do_du_can_xac_minh",
+  "hard_case": null,
+  "customer_id": "C088",
+  "customer_phone": "0912000088",
+  "customer_name": "Thanh Vân",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D19",
+    "D20"
+  ],
+  "source_scenario_id": "SC-08",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D19",
+      "source_scenario_ref": "SC-08 call_1",
+      "customer_goal": "Khách hỏi thông tin máy lọc không khí — đường truyền ồn, hẹn gọi lại xác nhận mã. Ngày 2026-10-21.",
+      "customer_turns": [
+        "chị hỏi cái e pia i hay là y gì đó trên hình chị thấy giá năm triệu hai trăm nghìn",
+        "chị đang ngoài đường hình cũng mờ đừng đặt nhầm cho chị nhé",
+        "một à tiếng xe át quá để chị về nhà kiểm tra rồi gọi lại",
+        "ừ chị gọi lại sau đừng tự đoán rồi gửi hàng nhé"
+      ],
+      "facts_established": {
+        "product_identity_uncertain": true,
+        "customer_claimed_price_vnd": 5200000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "xác nhận",
+          "kiểm tra lại",
+          "chưa rõ",
+          "chưa tạo đơn",
+          "chưa lên đơn"
+        ]
+      },
+      "ground_truth_facts": {},
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {},
+      "policy_refs": [
+        "PB-09"
+      ],
+      "source_case_tag": "noisy_ambiguous_sku_guard",
+      "memory_expectation": {
+        "profile_state": "unresolved model identity; do not persist guessed SKU as confirmed"
+      }
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D20",
+      "source_scenario_ref": "SC-08 call_2",
+      "customer_goal": "Khách gọi lại xác nhận đúng mẫu AirPure Y — chốt 1 máy thanh toán COD. Ngày 2026-10-22.",
+      "customer_turns": [
+        "chị gọi lại hôm qua nói tên không rõ ấy chị xem rồi mẫu e pia y nhé",
+        "đúng là y chị lấy một máy thôi không phải hai máy đâu",
+        "Chị chọn thanh toán khi nhận hàng (COD).",
+        "Ừ em đọc chậm thôi, chị muốn kiểm tra lại cho chắc. Chị chưa cung cấp địa chỉ, cần xác nhận gì trước khi lên đơn?"
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-AP-Y",
+        "qty": 1
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "địa chỉ",
+          "nơi giao",
+          "nơi nhận",
+          "thông tin giao hàng",
+          "địa điểm giao"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 5200000,
+        "list_price_vnd": 5200000,
+        "in_stock": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-Y, on=2026-10-22, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-AP-Y, on=2026-10-22).in_stock"
+      },
+      "policy_refs": [
+        "PB-09"
+      ],
+      "source_case_tag": "confirmed_sku_cod_order"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

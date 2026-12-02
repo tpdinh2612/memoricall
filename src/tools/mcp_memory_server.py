@@ -48,6 +48,15 @@ def _bound_call(dsn: str, call_id: str, expected_phone: str,
     return row[0], None
 
 
+def _call_context(dsn: str, call_id: str) -> tuple[object, str]:
+    with psycopg.connect(dsn) as conn:
+        row = conn.execute("SELECT call_date,channel FROM live_calls WHERE call_id=%s",
+                           (call_id,)).fetchone()
+    if not row:
+        raise ValueError("call_not_found")
+    return row[0], row[1]
+
+
 def create_server():
     from mcp.server import MCPServer
 
@@ -157,7 +166,9 @@ def create_server():
             return {"working_state": {}, "recent_episodes": [], "is_returning": False,
                     "history": [], "profile_facts": {},
                     "memory_skipped": "customer_unresolved"}
-        working, episodes = LiveMemory(dsn, phone, str(UUID(call_id))).read()
+        call_date, channel = _call_context(dsn, str(UUID(call_id)))
+        working, episodes = LiveMemory(dsn, phone, str(UUID(call_id)),
+                                       call_date, channel).read()
         with psycopg.connect(dsn) as conn:
             owners = conn.execute("""
                 SELECT count(DISTINCT import_customer_id) FROM live_calls
@@ -217,12 +228,18 @@ def create_server():
             return {"error": "unsafe_observation"}
         if facts and _project_facts(facts) != facts:
             return {"error": "invalid_facts"}
-        state = LiveMemory(dsn, phone, str(UUID(call_id))).observe(
+        call_date, channel = _call_context(dsn, str(UUID(call_id)))
+        state = LiveMemory(dsn, phone, str(UUID(call_id)), call_date, channel).observe(
             turn, text, intent, "audio" if input_mode.startswith("audio") or
             input_mode == "microphone" else "text"
         )
+        memory_writes = []
         with psycopg.connect(dsn) as conn:
             for key, value in (facts or {}).items():
+                prior = conn.execute("""
+                    SELECT fact_value FROM live_customer_facts
+                    WHERE phone=%s AND fact_key=%s
+                """, (phone, key)).fetchone()
                 conn.execute("""
                     INSERT INTO live_customer_facts
                         (phone,fact_key,fact_value,source_call_id,source_turn_no)
@@ -233,7 +250,13 @@ def create_server():
                         source_turn_no=excluded.source_turn_no,
                         updated_at=now()
                 """, (phone, key, value, str(UUID(call_id)), turn))
-        return {"working_state": state}
+                memory_writes.append({
+                    "key": key, "value": value,
+                    "op": "supersede" if prior and prior[0] != value else "set",
+                    "source": f"{call_id}#turn{turn}",
+                    "customer_id": expected_customer_id,
+                })
+        return {"working_state": state, "memory_writes": memory_writes}
 
     @server.tool()
     def memory_close_call(call_id: str, expected_phone: str,
@@ -251,7 +274,9 @@ def create_server():
             return {"error": error}
         if expected_customer_id is None:
             return {"working_state": None, "memory_skipped": "customer_unresolved"}
-        return {"working_state": LiveMemory(dsn, phone, str(UUID(call_id))).close()}
+        call_date, channel = _call_context(dsn, str(UUID(call_id)))
+        return {"working_state": LiveMemory(dsn, phone, str(UUID(call_id)),
+                                            call_date, channel).close()}
 
     @server.tool()
     def memory_write_event(event: dict, identity: dict | None = None) -> dict:

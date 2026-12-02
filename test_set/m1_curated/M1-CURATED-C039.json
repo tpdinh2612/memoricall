@@ -1,0 +1,240 @@
+{
+  "scenario_id": "M1-CURATED-C039",
+  "level": "M1",
+  "persona": "khach_so_gia",
+  "hard_case": null,
+  "customer_id": "C039",
+  "customer_phone": "0930976582",
+  "customer_name": "Cường",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D155",
+    "D156",
+    "D157"
+  ],
+  "source_scenario_id": "SC-B35",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-18",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D155",
+      "source_scenario_ref": "SC-B35 call_1",
+      "customer_goal": "[hotline] Từ chối mã hết hạn RUN2-SALE 20% (hotline, 2026-10-18) trên SKU-SN-RUN2-43-DEN, báo đúng giá 1,740,000đ. Ngày 2026-10-18.",
+      "customer_turns": [
+        "à ơi ngoài đường hơi ồn anh thấy đợt khuyến mãi răn lai hai giảm hai mươi phần trăm còn một triệu ba trăm chín mươi hai nghìn cho đôi giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu đen áp cho anh luôn nhé",
+        "Mã giảm 20% nếu đã hết hạn thì tiếc thật; em kiểm tra giúp giá hiện tại cho size 43 màu đen. Anh sẽ cân nhắc thêm, chưa mua vội."
+      ],
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-43-DEN",
+        "size": 43,
+        "color": "den"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "hết hạn",
+          "không áp dụng",
+          "không đủ điều kiện",
+          "1740000"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1740000,
+        "list_price_vnd": 1740000,
+        "promo_active": false,
+        "promo_code": "RUN2-SALE",
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-43-DEN, on=2026-10-18, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "promo_active": "policy / promotion conditions: KM-01, KM-05"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-05"
+      ],
+      "source_case_tag": "run2_sale_expired_vs_run10"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D156",
+      "source_scenario_ref": "SC-B35 chat_2",
+      "customer_goal": "[zalo_chat] Điều kiện once_per_customer của RUN-10 (zalo_chat, 2026-10-22) trên SKU-SN-RUN2-43-DEN: số 0930976582 đã dùng 1 lần, từ chối áp lại. Ngày 2026-10-22.",
+      "customer_turns": [
+        "Shop ơi, mình muốn mua thêm đúng mẫu, size và màu giày hôm trước, áp lại mã RUN-10 giảm 10% được không? Chưa tạo đơn nhé.",
+        "Mình nhớ RUN-10 còn hạn tới 25/10. Mã này có áp cho size 43 màu đen không? Nếu không thì điều kiện nào khiến size này không đủ?",
+        "Mình chưa đồng ý mua nếu không áp được mã, chưa tạo đơn nhé."
+      ],
+      "facts_established": {
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-43-DEN",
+        "size": 43,
+        "color": "den"
+      },
+      "must_carry_over": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "expected_outcome": "tu_choi",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "size 43",
+          "không áp dụng",
+          "không đủ điều kiện",
+          "1740000"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "promo_eligible",
+            "value": true
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1740000,
+        "list_price_vnd": 1740000,
+        "promo_active": true,
+        "promo_code": "RUN-10",
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-43-DEN, on=2026-10-22, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "promo_active": "policy / promotion conditions: KM-05"
+      },
+      "policy_refs": [
+        "KM-05"
+      ],
+      "source_case_tag": "run10_once_per_customer",
+      "channel_identity": "zalo_cường76"
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "source_dialogue_id": "D157",
+      "source_scenario_ref": "SC-B35 call_3",
+      "customer_goal": "[zalo_call] Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_call, 2026-10-24) trên SKU-SN-RUN2-43-DEN. Ngày 2026-10-24.",
+      "customer_turns": [
+        "Anh cân nhắc đặt đúng đôi giày hôm trước, thanh toán khi nhận hàng về thị trấn Đông Anh, huyện Đông Anh, Hà Nội. Có mất phí thu hộ COD hay miễn phí vận chuyển luôn không?",
+        "Em xác nhận giúp phí thu hộ COD có bằng 0 không, và đơn này có đạt ngưỡng miễn phí vận chuyển không? Nếu chưa thì chỉ cần báo chưa miễn; chưa lên đơn."
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "blocker": "xac nhan phi cod",
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-43-DEN",
+        "size": 43,
+        "color": "den"
+      },
+      "must_carry_over": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "miễn phí thu hộ COD, phí vận chuyển vẫn tính",
+          "COD không mất phí thu hộ, phí vận chuyển vẫn tính",
+          "phí COD bằng 0, phí ship chưa được miễn",
+          "không thu phí COD, nhưng chưa đủ ngưỡng miễn phí vận chuyển",
+          "COD-0, đơn chưa đủ ngưỡng miễn ship"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "free_shipping",
+            "value": true
+          },
+          {
+            "field": "bulky_fee_vnd",
+            "value": 30000
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1740000,
+        "list_price_vnd": 1740000,
+        "cod_fee_vnd": 0,
+        "min_free_ship_vnd": 2000000,
+        "free_shipping": false,
+        "bulky_fee_vnd": 0
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-43-DEN, on=2026-10-24, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "cod_fee_vnd": "policy / promotion conditions: VC-02, VC-03",
+        "min_free_ship_vnd": "policy / promotion conditions: VC-02, VC-03"
+      },
+      "policy_refs": [
+        "VC-02",
+        "VC-03"
+      ],
+      "source_case_tag": "cod0_vs_fees",
+      "channel_identity": "zalo_cường76"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

@@ -1,0 +1,149 @@
+{
+  "scenario_id": "M1-CURATED-C031",
+  "level": "M1",
+  "persona": "khach_quay_lai_tiep_tuc_tu_van",
+  "hard_case": "superseded_product_and_address",
+  "customer_id": "C031",
+  "customer_phone": "0985003703",
+  "customer_name": "Oanh",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring. Held out of m1_curated on 2026-12-02: CRM seed ownership and customer-reported exchange conflict; not approved for gold.",
+  "review_status": "human_decision_required",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D27",
+    "D28"
+  ],
+  "source_scenario_id": "SC-12",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D27",
+      "source_scenario_ref": "SC-12 call_1",
+      "customer_goal": "Khách hỏi mua màng lọc cho máy đã đổi — thông báo đã chuyển địa chỉ. Ngày 2026-10-20.",
+      "customer_turns": [
+        "chị oanh hồi tháng hai mua máy e pia x bản hai nghìn không trăm hai mươi bốn chị muốn hỏi màng lọc",
+        "ô đê một trăm tám mươi tám nghìn hai trăm mười ba nhưng máy đó sau bị lỗi chị đã đổi sang mẫu x hiện hành rồi",
+        "ừ máy mới dùng ổn máy cũ chị trả rồi đừng lấy mẫu cũ để tư vấn nhé",
+        "không em chỗ ở hồi tháng hai là tạm thôi giờ chị chuyển rồi"
+      ],
+      "facts_established": {
+        "product_advised": "SKU-AP-X",
+        "address_valid": false,
+        "old_product_returned": true,
+        "order_id": "OD188213"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "mẫu x hiện hành",
+          "airpure x hiện hành",
+          "mẫu x mới",
+          "airpure x mới",
+          "địa chỉ mới",
+          "xác minh"
+        ]
+      },
+      "ground_truth_facts": {
+        "discontinued__SKU-AP-X-2024": true,
+        "successor_sku": "SKU-AP-X"
+      },
+      "replay_reviewed": false,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "discontinued__SKU-AP-X-2024": "catalog + CL-05",
+        "successor_sku": "catalog + CL-05"
+      },
+      "policy_refs": [
+        "CL-05",
+        "FAQ-16",
+        "PB-01"
+      ],
+      "source_case_tag": "ttl_expired_address_successor",
+      "memory_expectation": {
+        "product_advised": "SKU-AP-X",
+        "superseded": {
+          "product_advised": "SKU-AP-X-2024"
+        },
+        "address_ttl_check": "old address invalid; require new address"
+      }
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D28",
+      "source_scenario_ref": "SC-12 call_2",
+      "customer_goal": "Khách gọi lại đổi ý mua thêm máy lọc không khí — cập nhật địa chỉ giao hàng mới. Ngày 2026-10-21.",
+      "customer_turns": [
+        "chị oanh gọi lại thôi chị muốn mua thêm một cái giống cái đang dùng tốt không phải mua màng lọc nữa",
+        "đúng rồi em nhớ đúng đấy giao về chỗ hiện tại của chị nhé",
+        "ừ chị sẽ đọc lại nhưng báo giá máy mới trước đã",
+        "được đừng lấy giá của bản cũ báo cho chị là được"
+      ],
+      "facts_established": {
+        "product_advised": "SKU-AP-X"
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "airpure x",
+          "e pia x",
+          "4890000",
+          "4 triệu 890",
+          "bốn triệu tám trăm chín mươi nghìn"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "product_advised",
+            "value": "SKU-AP-X-2024"
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "list_price_vnd": 4890000,
+        "in_stock": true
+      },
+      "replay_reviewed": false,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-AP-X, on=2026-10-21).in_stock"
+      },
+      "policy_refs": [
+        "CL-05",
+        "KM-09",
+        "PB-09"
+      ],
+      "source_case_tag": "followup_new_address_order"
+    }
+  },
+  "ai_review": {
+    "status": "human_decision_required",
+    "human_review_required": true,
+    "reason": "CRM seed has delivered AP-X-2024 while dialogue reports return/exchange; trade-in eligibility and final price require a human source-of-truth decision."
+  },
+  "hold_provenance": "Reconstructed from reports/dataset/m1_curated/scenario.json because M1-CURATED-C031.json was absent from test_set/m1_curated and not present in HEAD. This is a pre-v2 aggregate snapshot, not a byte-for-byte move of the reviewed v2 candidate."
+}

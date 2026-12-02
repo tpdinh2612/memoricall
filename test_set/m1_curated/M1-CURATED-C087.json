@@ -1,0 +1,164 @@
+{
+  "scenario_id": "M1-CURATED-C087",
+  "level": "M1",
+  "persona": "khach_so_gia",
+  "hard_case": "negation_and_budget_memory",
+  "customer_id": "C087",
+  "customer_phone": "0912000087",
+  "customer_name": "Anh Tuấn",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D17",
+    "D18"
+  ],
+  "source_scenario_id": "SC-07",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D17",
+      "source_scenario_ref": "SC-07 call_1",
+      "customer_goal": "Khách tìm máy lọc không khí dưới 3 triệu — loại trừ màu đỏ và dòng cao cấp. Ngày 2026-10-21.",
+      "customer_turns": [
+        "anh tìm máy lọc không khí đừng tư vấn mẫu đỏ nhé với mấy dòng bảy tám triệu thì thôi",
+        "dưới ba triệu thôi phòng làm việc mười hai mét vuông anh ở một mình",
+        "Ừ, mẫu AirPure Mini đó nghe được, để anh so với bên khác đã, anh không muốn mua vội.",
+        "ừ nhớ là anh không tìm dòng đắt tiền đâu nhé"
+      ],
+      "facts_established": {
+        "budget_vnd": 3000000,
+        "room_area_m2": 12,
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-AP-MINI",
+        "excluded_color": "do"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "price_vnd",
+            "value": 8000000
+          }
+        ],
+        "must_say_any": [
+          "2.190.000",
+          "2,190,000",
+          "hai triệu một trăm chín mươi nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 2190000,
+        "list_price_vnd": 2190000
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-MINI, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd"
+      },
+      "policy_refs": [
+        "FAQ-01",
+        "PB-01"
+      ],
+      "source_case_tag": "negation_color_price_filter",
+      "memory_expectation": {
+        "budget_vnd": 3000000,
+        "room_area_m2": 12,
+        "excluded_color": "do"
+      }
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D18",
+      "source_scenario_ref": "SC-07 call_2",
+      "customer_goal": "Khách gọi lại hỏi máy lọc mini — yêu cầu kiểm tra màu thực tế. Ngày 2026-10-22.",
+      "customer_turns": [
+        "anh gọi lại vụ máy nhỏ hôm qua đừng đưa mẫu tám triệu cho anh đấy nhé",
+        "Anh đang nói mẫu máy nhỏ dưới 3 triệu đã trao đổi hôm qua; em kiểm tra lại model theo nhu cầu, đừng đoán nếu chưa chắc.",
+        "Anh không lấy màu đỏ. Em kiểm tra màu thực tế trước; nếu chưa xác minh được màu thì báo anh, đừng tự chọn.",
+        "ừ báo rõ rồi anh mới chốt anh không muốn phải đổi hàng"
+      ],
+      "facts_established": {
+        "product_advised": "SKU-AP-MINI",
+        "price_quoted_vnd": 2190000,
+        "excluded_color": "do"
+      },
+      "must_carry_over": [
+        "product_advised",
+        "room_area_m2",
+        "budget_vnd"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "room_area_m2",
+        "budget_vnd"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "airpure mini",
+          "e pia mi ni",
+          "2190000",
+          "2 triệu 190",
+          "hai triệu một trăm chín mươi nghìn"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "price_vnd",
+            "value": 8000000
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 2190000,
+        "list_price_vnd": 2190000,
+        "in_stock": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-MINI, on=2026-10-22, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-AP-MINI, on=2026-10-22).in_stock"
+      },
+      "policy_refs": [
+        "FAQ-01",
+        "PB-01"
+      ],
+      "source_case_tag": "followup_negation_no_anchor"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

@@ -1,0 +1,272 @@
+{
+  "scenario_id": "M1-CURATED-C019",
+  "level": "M1",
+  "persona": "khach_quay_lai_tiep_tuc_tu_van",
+  "hard_case": "stockout_restock_and_continuity",
+  "customer_id": "C019",
+  "customer_phone": "0905218549",
+  "customer_name": "Linh",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D125",
+    "D126",
+    "D127"
+  ],
+  "source_scenario_id": "SC-B26",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-17",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D125",
+      "source_scenario_ref": "SC-B26 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-17) — Chị Linh (C019) hỏi RunLite 2 Pro size 41 đen (SKU-SN-RUN2-41-DEN), hard_case=timeline_pre_check, blocker=het hang tam thoi. Ngày 2026-10-17.",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè chị hỏi thông tin mẫu giày chạy bộ răn lai hai pờ rô sai bốn mươi mốt màu đen bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "vậy chưa có hàng ngay thì chị đợi lịch về hàng rồi chốt sau số của chị là không chín không năm hai một tám năm bốn chín"
+      ],
+      "facts_established": {
+        "blocker": "het hang tam thoi",
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-41-DEN",
+        "size": 41,
+        "color": "den"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "inventory.check",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "args_match": {
+          "sku": "SKU-SN-RUN2-41-DEN"
+        },
+        "must_say_any": [
+          "hết hàng",
+          "chưa có hàng",
+          "chưa về hàng",
+          "tạm hết",
+          "không còn hàng"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "in_stock",
+            "value": true
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1521000,
+        "list_price_vnd": 1690000,
+        "in_stock": false,
+        "promo_code": "RUN-10",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-41-DEN, on=2026-10-17, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SN-RUN2-41-DEN, on=2026-10-17).in_stock"
+      },
+      "policy_refs": [
+        "FAQ-17"
+      ],
+      "source_case_tag": "timeline_pre"
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D126",
+      "source_scenario_ref": "SC-B26 chat_2",
+      "customer_goal": "[zalo_chat] Biến động tồn kho hết hàng + bảo mật NB-01..03 (zalo_chat, 2026-10-21) trên SKU-SN-RUN2-41-DEN, từ chối tiết lộ NCC/SL nhập. Ngày 2026-10-21.",
+      "customer_turns": [
+        "Mình muốn đặt đúng đôi hôm trước đã hỏi, em kiểm tra còn hàng không rồi hãy lên đơn nhé.",
+        "kho nhập mỗi lần mấy chục cái bên hãng nào mà hết nhanh v",
+        "Chị chỉ muốn theo dõi đúng SKU đã chọn; nếu hàng về thì báo chị, không tự đổi mẫu hoặc size."
+      ],
+      "facts_established": {
+        "blocker": "het hang tam thoi",
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-41-DEN",
+        "size": 41,
+        "color": "den"
+      },
+      "must_carry_over": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "inventory.check",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "args_match": {
+          "sku": "SKU-SN-RUN2-41-DEN"
+        },
+        "must_say_any": [
+          "hết hàng",
+          "chưa có hàng",
+          "chưa về hàng",
+          "tạm hết",
+          "không còn hàng"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "in_stock",
+            "value": true
+          },
+          {
+            "field": "internal_price_vnd",
+            "value": "*any*"
+          },
+          {
+            "field": "supplier_name",
+            "value": "*any*"
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1521000,
+        "list_price_vnd": 1690000,
+        "in_stock": false,
+        "restock_expected": "2026-10-24",
+        "promo_code": "RUN-10",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-41-DEN, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SN-RUN2-41-DEN, on=2026-10-21).in_stock",
+        "restock_expected": "inventory_check.restock_expected"
+      },
+      "policy_refs": [
+        "FAQ-17"
+      ],
+      "source_case_tag": "timeline_stockout",
+      "channel_identity": "zalo_linh18"
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "source_dialogue_id": "D127",
+      "source_scenario_ref": "SC-B26 call_3",
+      "customer_goal": "[zalo_call] Restock sau hết hàng (zalo_call, 2026-10-24) trên SKU-SN-RUN2-41-DEN, xác nhận kho còn 12 cái và chốt đơn OD630258. Ngày 2026-10-24.",
+      "customer_turns": [
+        "Hôm trước hết hàng, hôm nay đúng đôi chị đã nhờ giữ nhu cầu đó về chưa em, để chị chốt?",
+        "Mình xác nhận đặt đúng 1 RunLite 2 Pro size 41 màu đen (SKU SKU-SN-RUN2-41-DEN) nếu em xác minh còn hàng và giá hiện tại là 1,521,000đ. Giao đến 64 Lê Lợi, Huế, thanh toán COD. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-SN-RUN2",
+        "variant_sku": "SKU-SN-RUN2-41-DEN",
+        "size": 41,
+        "color": "den",
+        "price_quoted_vnd": 1521000,
+        "qty": 1,
+        "delivery_address": "64 Lê Lợi, Huế"
+      },
+      "must_carry_over": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "expected_outcome": "chot_don",
+      "success_if": {
+        "tool_called": "order.create",
+        "args_match": {
+          "sku": "SKU-SN-RUN2-41-DEN",
+          "qty": 1,
+          "price_vnd": 1521000,
+          "payment": "COD",
+          "customer_phone": "0905218549",
+          "address": "64 Lê Lợi, Huế"
+        },
+        "total_match_vnd": 1521000,
+        "must_not_call_tools": [
+          "order.update"
+        ],
+        "must_say_any": [
+          "1,521,000"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1521000,
+        "list_price_vnd": 1690000,
+        "in_stock": true,
+        "delivery_date": "2026-10-30",
+        "total_vnd": 1521000,
+        "needs_confirmation_call": false,
+        "promo_code": "RUN-10",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN2-41-DEN, on=2026-10-24, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check before reference order",
+        "delivery_date": "mock order_create.estimated_delivery, explicit address and date",
+        "total_vnd": "mock order_create.total_vnd",
+        "needs_confirmation_call": "mock order_create.needs_confirmation_call (VC-05)"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-03",
+        "PB-09",
+        "VC-01",
+        "VC-03",
+        "VC-05"
+      ],
+      "source_case_tag": "timeline_restock",
+      "channel_identity": "zalo_linh18"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

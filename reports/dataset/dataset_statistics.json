@@ -1,0 +1,80 @@
+{
+  "status": "PROVISIONAL_NOT_FROZEN",
+  "scenarios": 27,
+  "core_scenarios": 20,
+  "designated_hard_scenarios": 7,
+  "calls": 66,
+  "source_customer_turns": 192,
+  "replay_customer_turns": 186,
+  "replay_adapted_calls": 38,
+  "distinct_customers": 27,
+  "cross_modality_scenarios": 17,
+  "call_count_distribution": {
+    "2": 15,
+    "3": 12
+  },
+  "persona_distribution": {
+    "khach_do_du_hoi_nguoi_nha": 5,
+    "khach_do_du_can_nhac": 2,
+    "khach_do_du_cho_thoi_diem": 1,
+    "khach_can_xac_minh_chinh_sach": 3,
+    "khach_so_gia": 9,
+    "khach_quay_lai_tiep_tuc_tu_van": 3,
+    "khach_da_mua_doi_tra": 3,
+    "khach_do_du_can_xac_minh": 1
+  },
+  "modality_distribution": {
+    "voice": 49,
+    "chat": 17
+  },
+  "scenario_source_pool": {
+    "full_transcripts": 303,
+    "dev_dialogues": 183,
+    "test_dialogues": 120,
+    "test_customers": 39,
+    "used_test_dialogues": 66,
+    "unused_test_dialogues": 54,
+    "dev_dialogues_used": 0
+  },
+  "coverage": {
+    "calls_with_success_if": 66,
+    "calls_with_nonempty_ground_truth": 65,
+    "ground_truth_fields": 385,
+    "scenarios_with_carryover": 19,
+    "calls_with_carryover": 24,
+    "carryover_slots": 62,
+    "calls_with_must_not_ask": 24,
+    "must_not_ask_slots": 59,
+    "calls_with_memory_expectation": 6,
+    "outcomes": {
+      "hen_goi_lai": 51,
+      "chot_don": 9,
+      "tu_choi": 5,
+      "chuyen_may": 1
+    },
+    "success_tool_distribution": {
+      "catalog.search": 15,
+      "None": 33,
+      "order.create": 9,
+      "inventory.check": 6,
+      "order.status": 2,
+      "handoff.transfer": 1
+    }
+  },
+  "validation": {
+    "source_ids_unique": true,
+    "dev_customer_overlap": 0,
+    "dev_phone_overlap": 0,
+    "customer_disjoint": true,
+    "chronology_and_session_numbers_pass": true,
+    "reference_eval_fixture_checks": 66,
+    "reference_eval_fixture_checks_are_not_live_scores": true,
+    "test_manifest_raw_sha256_matches": true,
+    "test_manifest_crlf_sha256_matches": true,
+    "test_actual_sha256": "219f5033a464c6a9d4687f49241a6db2cb2b7cc91d90d462cc52ff7b302f952c",
+    "test_manifest_sha256": "bc00c94c6dc7a5941014b975a388c226a6471c0387cf8a4f07b07404722de508",
+    "review_status": "approved by pdinh; not frozen",
+    "live_backend_tested": false,
+    "official_frozen": false
+  }
+}

@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CANDIDATES = ROOT / "test_set/m1_candidates"
+CANDIDATES = ROOT / "test_set/m1_curated"
 FROZEN = ROOT / "test_set/m1_frozen"
 
 

@@ -153,6 +153,7 @@ class MCPMemoryAdapter:
         self.gateway, self.call_id = gateway, call_id
         self.phone, self.customer_id = phone, customer_id
         self.last_skipped = False
+        self.last_writes: list[dict[str, Any]] = []
 
     def _binding(self) -> dict[str, Any]:
         return {"call_id": self.call_id, "expected_phone": self.phone,
@@ -178,6 +179,7 @@ class MCPMemoryAdapter:
         if result.get("error"):
             raise MCPCallError(f"MEMORY_WRITE_REJECTED:{result['error']}")
         self.last_skipped = bool(result.get("memory_skipped"))
+        self.last_writes = result.get("memory_writes", [])
         return result["working_state"]
 
     def close(self) -> dict | None:
@@ -193,6 +195,10 @@ class MCPCatalogAdapter:
         self.gateway, self.call_id = gateway, call_id
         self.phone, self.customer_id = phone, customer_id
 
+    def _binding(self) -> dict[str, Any]:
+        return {"call_id": self.call_id, "expected_phone": self.phone,
+                "expected_customer_id": self.customer_id}
+
     def execute(self, name: str, args: dict[str, Any]) -> MCPToolResult:
         if name == "catalog_search":
             tool, payload = "catalog_search", {"query": str(args.get("query", ""))}
@@ -204,7 +210,10 @@ class MCPCatalogAdapter:
                        "expected_customer_id": self.customer_id}
         else:
             raise ValueError("MCP_CATALOG_TOOL_NOT_ALLOWED")
+        if name in {"catalog_search", "inventory_check"}:
+            payload.update(self._binding())
         result = self.gateway.call("catalog", tool, payload)
-        if result.get("error") in {"call_not_found", "identity_mismatch"}:
+        if result.get("error") in {"call_not_found", "identity_mismatch",
+                                    "session_identity_unavailable"}:
             raise MCPCallError("MCP_IDENTITY_MISMATCH")
         return MCPToolResult(result, "catalog", tool)

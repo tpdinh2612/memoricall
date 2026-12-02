@@ -1,0 +1,812 @@
+{
+  "summary": {
+    "status": "PROVISIONAL_NOT_FROZEN",
+    "scenarios": 27,
+    "core_scenarios": 20,
+    "designated_hard_scenarios": 7,
+    "calls": 66,
+    "source_customer_turns": 192,
+    "replay_customer_turns": 186,
+    "replay_adapted_calls": 38,
+    "distinct_customers": 27,
+    "cross_modality_scenarios": 17,
+    "call_count_distribution": {
+      "2": 15,
+      "3": 12
+    },
+    "persona_distribution": {
+      "khach_do_du_hoi_nguoi_nha": 5,
+      "khach_do_du_can_nhac": 2,
+      "khach_do_du_cho_thoi_diem": 1,
+      "khach_can_xac_minh_chinh_sach": 3,
+      "khach_so_gia": 9,
+      "khach_quay_lai_tiep_tuc_tu_van": 3,
+      "khach_da_mua_doi_tra": 3,
+      "khach_do_du_can_xac_minh": 1
+    },
+    "modality_distribution": {
+      "voice": 49,
+      "chat": 17
+    },
+    "scenario_source_pool": {
+      "full_transcripts": 303,
+      "dev_dialogues": 183,
+      "test_dialogues": 120,
+      "test_customers": 39,
+      "used_test_dialogues": 66,
+      "unused_test_dialogues": 54,
+      "dev_dialogues_used": 0
+    },
+    "coverage": {
+      "calls_with_success_if": 66,
+      "calls_with_nonempty_ground_truth": 65,
+      "ground_truth_fields": 385,
+      "scenarios_with_carryover": 19,
+      "calls_with_carryover": 24,
+      "carryover_slots": 62,
+      "calls_with_must_not_ask": 24,
+      "must_not_ask_slots": 59,
+      "calls_with_memory_expectation": 6,
+      "outcomes": {
+        "hen_goi_lai": 51,
+        "chot_don": 9,
+        "tu_choi": 5,
+        "chuyen_may": 1
+      },
+      "success_tool_distribution": {
+        "catalog.search": 15,
+        "None": 33,
+        "order.create": 9,
+        "inventory.check": 6,
+        "order.status": 2,
+        "handoff.transfer": 1
+      }
+    },
+    "validation": {
+      "source_ids_unique": true,
+      "dev_customer_overlap": 0,
+      "dev_phone_overlap": 0,
+      "customer_disjoint": true,
+      "chronology_and_session_numbers_pass": true,
+      "reference_eval_fixture_checks": 66,
+      "reference_eval_fixture_checks_are_not_live_scores": true,
+      "test_manifest_raw_sha256_matches": true,
+      "test_manifest_crlf_sha256_matches": true,
+      "test_actual_sha256": "219f5033a464c6a9d4687f49241a6db2cb2b7cc91d90d462cc52ff7b302f952c",
+      "test_manifest_sha256": "bc00c94c6dc7a5941014b975a388c226a6471c0387cf8a4f07b07404722de508",
+      "review_status": "approved by pdinh; not frozen",
+      "live_backend_tested": false,
+      "official_frozen": false
+    }
+  },
+  "checks": [
+    {
+      "scenario_id": "M1-CURATED-C002",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C002",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C004",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C004",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C007",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C007",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C007",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C016",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C016",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C016",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C017",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C017",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C017",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C018",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C018",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C019",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C019",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C019",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C021",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C021",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C022",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C022",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C026",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C026",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C028",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C028",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C029",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C029",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C029",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C039",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C039",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C039",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C041",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C041",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C041",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C043",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C043",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C043",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C045",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C045",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C053",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C053",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C053",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C059",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C059",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C059",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C064",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C064",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C068",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C068",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C071",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C071",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C071",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C072",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C072",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C072",
+      "call": "call_3",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C086",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C086",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C087",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C087",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C088",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C088",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C090",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C090",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C092",
+      "call": "call_1",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    },
+    {
+      "scenario_id": "M1-CURATED-C092",
+      "call": "call_2",
+      "source_link": "pass",
+      "freeze_required_fields": "pass",
+      "persona_and_replay": "pass",
+      "reference_eval_positive_fixture": "pass",
+      "reference_eval_negative_fixture": "pass"
+    }
+  ],
+  "final_validation": {
+    "candidate_count": 27,
+    "normal_count": 20,
+    "hard_count": 7,
+    "calls": 66,
+    "test_split_source_dialogues": 66,
+    "test_manifest_sha256_matches": true,
+    "persona_fields_valid": true,
+    "all_calls_replay_reviewed": true,
+    "required_call_fields_present": true,
+    "sequential_mock_order_creates": 9,
+    "sequential_mock_order_status_lookups": 2,
+    "sequential_order_results": [
+      {
+        "scenario_id": "M1-CURATED-C016",
+        "call": "call_2",
+        "operation": "order.create",
+        "order_id": "OD600001",
+        "total_vnd": 4666500,
+        "delivery_date": "2026-11-16",
+        "needs_confirmation_call": false
+      },
+      {
+        "scenario_id": "M1-CURATED-C016",
+        "call": "call_3",
+        "operation": "order.create",
+        "order_id": "OD600002",
+        "total_vnd": 5490000,
+        "delivery_date": "2026-11-19",
+        "needs_confirmation_call": true
+      },
+      {
+        "scenario_id": "M1-CURATED-C017",
+        "call": "call_3",
+        "operation": "order.create",
+        "order_id": "OD600001",
+        "total_vnd": 5516500,
+        "delivery_date": "2026-11-13",
+        "needs_confirmation_call": false
+      },
+      {
+        "scenario_id": "M1-CURATED-C019",
+        "call": "call_3",
+        "operation": "order.create",
+        "order_id": "OD600001",
+        "total_vnd": 1521000,
+        "delivery_date": "2026-10-30",
+        "needs_confirmation_call": false
+      },
+      {
+        "scenario_id": "M1-CURATED-C028",
+        "call": "call_2",
+        "operation": "order.status",
+        "order_found": false,
+        "orders": 0
+      },
+      {
+        "scenario_id": "M1-CURATED-C041",
+        "call": "call_3",
+        "operation": "order.create",
+        "order_id": "OD600001",
+        "total_vnd": 5091500,
+        "delivery_date": "2026-11-16",
+        "needs_confirmation_call": false
+      },
+      {
+        "scenario_id": "M1-CURATED-C043",
+        "call": "call_3",
+        "operation": "order.create",
+        "order_id": "OD600001",
+        "total_vnd": 2082500,
+        "delivery_date": "2026-11-16",
+        "needs_confirmation_call": false
+      },
+      {
+        "scenario_id": "M1-CURATED-C053",
+        "call": "call_2",
+        "operation": "order.create",
+        "order_id": "OD600001",
+        "total_vnd": 1890000,
+        "delivery_date": "2026-10-27",
+        "needs_confirmation_call": false
+      },
+      {
+        "scenario_id": "M1-CURATED-C068",
+        "call": "call_2",
+        "operation": "order.status",
+        "order_found": false,
+        "orders": 0
+      },
+      {
+        "scenario_id": "M1-CURATED-C072",
+        "call": "call_2",
+        "operation": "order.create",
+        "order_id": "OD600001",
+        "total_vnd": 4666500,
+        "delivery_date": "2026-11-13",
+        "needs_confirmation_call": false
+      },
+      {
+        "scenario_id": "M1-CURATED-C072",
+        "call": "call_3",
+        "operation": "order.create",
+        "order_id": "OD600002",
+        "total_vnd": 5490000,
+        "delivery_date": "2026-11-17",
+        "needs_confirmation_call": true
+      }
+    ],
+    "mom_freeship_c029": {
+      "call_1": {
+        "price_vnd": 4790000,
+        "promo_eligible": true,
+        "freeship": true,
+        "applied_promos": [
+          "MOM-FREESHIP",
+          "COD-0"
+        ]
+      },
+      "call_2": {
+        "price_vnd": 490000,
+        "promo_eligible": false,
+        "reason": "min_order",
+        "freeship": false
+      }
+    },
+    "c031_hold_file": "test_set/m1_hold/M1-CURATED-C031.json",
+    "human_approval": "approved by pdinh per user instruction",
+    "freeze_script_run": false,
+    "frozen": false,
+    "reference_eval_positive_fixtures": 66,
+    "reference_eval_negative_fixtures": 66
+  },
+  "approval_blockers": []
+}

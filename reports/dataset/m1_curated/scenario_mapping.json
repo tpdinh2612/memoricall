@@ -1,0 +1,3539 @@
+[
+  {
+    "scenario_id": "M1-CURATED-C002",
+    "call": "call_1",
+    "dialogue_id": "D227",
+    "customer_id": "C002",
+    "source_scenario_ref": "SC-B57 call_1",
+    "source_customer_turns": [
+      "anh hỏi thông tin mẫu bình sữa pi giơn hai trăm bốn mươi mi li lít bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín ba sáu hai bảy không một không bảy"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Tuấn (C002) hỏi bình Pigeon 240ml (SKU-MB-BOT), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi vo",
+      "in_stock": true,
+      "phone": "0936270107",
+      "price_vnd": 289000,
+      "return_days": 7,
+      "sku": "SKU-MB-BOT"
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-BOT",
+      "list_price_vnd": 289000,
+      "final_price_vnd": 289000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "reason": "min_order"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-BOT",
+      "in_stock": true,
+      "qty": 6
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C002",
+    "call": "call_2",
+    "dialogue_id": "D228",
+    "customer_id": "C002",
+    "source_scenario_ref": "SC-B57 call_2",
+    "source_customer_turns": [
+      "a lô sóng bên này hơi yếu anh lấy giày chạy bộ răn lai một sai ba mươi chín màu xám nhé còn hàng không em",
+      "ừ kiểm tra giúp anh xem còn bản nào sẵn hàng luôn",
+      "ừ chuyển sang giày thể thao ơ bần cờ lát xích sai bốn mươi hai màu xám cũng được lên đơn thanh toán khi nhận hàng giúp anh"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Khó — Biến thể SKU-SN-RUN1-39-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-CAS-42-XAM giá 890,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "color": "xam",
+      "delivery_days": 2,
+      "in_stock": true,
+      "order_id": "OD805427",
+      "payment": "COD",
+      "price_vnd": 890000,
+      "size_new": 42,
+      "sku": "SKU-SN-CAS-42-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-CAS-42-XAM",
+      "list_price_vnd": 890000,
+      "final_price_vnd": 890000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-CAS-42-XAM",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi vo",
+      "product_advised": "SKU-MB-BOT",
+      "price_quoted_vnd": 289000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C004",
+    "call": "call_1",
+    "dialogue_id": "D93",
+    "customer_id": "C004",
+    "source_scenario_ref": "SC-B16 call_1",
+    "source_customer_turns": [
+      "em nói to chút nhé chỗ mình hơi rè anh hỏi thông tin mẫu giày chạy bộ răn lai một sai ba mươi tám màu đen bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "để anh suy nghĩ thêm rồi nhắn lại qua số không chín năm hai không năm chín chín bảy hai"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Minh (C004) hỏi RunLite 1 size 38 đen (SKU-SN-RUN1-38-DEN), hard_case=shoe_variant_intro, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi nha",
+      "in_stock": true,
+      "phone": "0952059972",
+      "price_vnd": 1161000,
+      "promo_expiry": "2026-10-25",
+      "return_days": 7,
+      "sku": "SKU-SN-RUN1-38-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN1-38-DEN",
+      "list_price_vnd": 1290000,
+      "final_price_vnd": 1161000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "RUN-10",
+          "type": "percent",
+          "discount_vnd": 129000
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN1-38-DEN",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C004",
+    "call": "call_2",
+    "dialogue_id": "D94",
+    "customer_id": "C004",
+    "source_scenario_ref": "SC-B16 chat_2",
+    "source_customer_turns": [
+      "shop check hộ đôi RunLite 1 sz 43 đen nhé, áp mã giảm 10% RUN-10 đc bn?",
+      "ủa kỳ v sao size 43 ko đc giảm 10%?? lấy về 82 Lạch Tray, Ngô Quyền, Hải Phòng có freeship k",
+      "thôi để suy nghĩ đã k mua vội"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, facebook_chat, 2026-10-22) cho SKU-SN-RUN1-43-DEN giá đúng 1,340,000đ. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "color": "den",
+      "in_stock": true,
+      "min_free_ship_vnd": 2000000,
+      "price_vnd": 1340000,
+      "size_new": 43,
+      "sku": "SKU-SN-RUN1-43-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN1-43-DEN",
+      "list_price_vnd": 1340000,
+      "final_price_vnd": 1340000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN1-43-DEN",
+      "in_stock": true,
+      "qty": 2
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi nha",
+      "product_advised": "SKU-SN-RUN1",
+      "variant_sku": "SKU-SN-RUN1-38-DEN",
+      "size": 38,
+      "color": "den",
+      "price_quoted_vnd": 1161000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C016",
+    "call": "call_1",
+    "dialogue_id": "D119",
+    "customer_id": "C016",
+    "source_scenario_ref": "SC-B24 call_1",
+    "source_customer_turns": [
+      "nhà anh có dùng chiếc e pia ích bản cũ hai nghìn không trăm hai mươi tư mua bên ngoài giờ đổi sang máy lọc không khí e pia y được trừ bốn trăm nghìn còn bốn triệu tám trăm nghìn đúng không",
+      "thế cầm vỏ máy cũ tới chụp ảnh cũng không được tính ưu đãi thu cũ à",
+      "vậy hơi tiếc để anh hỏi lại nhà rồi báo sau nhé"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (hotline, 2026-10-23) cho SKU-AP-Y, báo đúng giá 5,200,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "khong du dieu kien thu cu",
+      "in_stock": true,
+      "phone": "0920525898",
+      "price_vnd": 5200000,
+      "sku": "SKU-AP-Y"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-Y",
+      "list_price_vnd": 5200000,
+      "final_price_vnd": 5200000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "GIFT-FILTER"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-Y",
+      "in_stock": true,
+      "qty": 15
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C016",
+    "call": "call_2",
+    "dialogue_id": "D120",
+    "customer_id": "C016",
+    "source_scenario_ref": "SC-B24 chat_2",
+    "source_customer_turns": [
+      "nay 11/11 đặt Xiaomi 4 Pro (nick fb.phúc.321) giá 4.666.500đ vẫn đc tặng kèm màng lọc XM-COMBO luôn đúng k shop?",
+      "ok hợp lý đó, chốt giao 82 Lạch Tray, Ngô Quyền, Hải Phòng, ck nha"
+    ],
+    "replay_adaptations": [
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — Xung đột non-stackable giữa 11-11 (-15%) và XM-COMBO (tặng màng lọc) ngày 2026-11-11 trên SKU-XM-4P. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 2,
+      "order_id": "OD739924",
+      "payment": "transfer",
+      "price_vnd": 4666500,
+      "promo_expiry": "2026-11-12",
+      "sku": "SKU-XM-4P"
+    },
+    "mock_quote": {
+      "sku": "SKU-XM-4P",
+      "list_price_vnd": 5490000,
+      "final_price_vnd": 4666500,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "11-11",
+          "type": "percent",
+          "discount_vnd": 823500
+        }
+      ],
+      "expired_promos": [
+        "AIR-2ND-50",
+        "NAM-SHIP0"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [
+        "XM-COMBO"
+      ],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-XM-4P",
+      "in_stock": true,
+      "qty": 20
+    },
+    "prior_expected_facts": {
+      "blocker": "khong du dieu kien thu cu",
+      "product_advised": "SKU-AP-Y"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C016",
+    "call": "call_3",
+    "dialogue_id": "D121",
+    "customer_id": "C016",
+    "source_scenario_ref": "SC-B24 call_3",
+    "source_customer_turns": [
+      "anh gọi lại chốt mẫu máy lọc không khí sao mi bốn pờ rô hôm trước em báo giá bốn triệu sáu trăm sáu mươi sáu nghìn năm trăm đồng ấy",
+      "sao kỳ vậy hôm trước nói giá bốn triệu sáu trăm sáu mươi sáu nghìn năm trăm đồng giờ lại tăng không giữ giá cho khách quen à",
+      "thôi đành chịu vậy mà hôm nay anh vẫn đặt nhé giao về số tám mươi hai lạch tray ngô quyền hải phòng thanh toán khi nhận hàng"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "historical price referenced without repeating its value for CCR",
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — KM cũ hết hạn (expired_promo, hotline, 2026-11-15) — Phúc đòi giữ giá 4,666,500đ, agent từ chối giữ giá KM cũ và báo giá đúng 5,490,000đ cho SKU-XM-4P. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 4,
+      "in_stock": true,
+      "order_id": "OD817612",
+      "payment": "COD",
+      "price_vnd": 5490000,
+      "sku": "SKU-XM-4P"
+    },
+    "mock_quote": {
+      "sku": "SKU-XM-4P",
+      "list_price_vnd": 5490000,
+      "final_price_vnd": 5490000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "XM-COMBO",
+        "AIR-2ND-50",
+        "NAM-SHIP0",
+        "11-11"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-XM-4P",
+      "in_stock": true,
+      "qty": 20
+    },
+    "prior_expected_facts": {
+      "product_advised": "SKU-XM-4P",
+      "payment": "bank",
+      "price_quoted_vnd": 4666500,
+      "qty": 1
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C017",
+    "call": "call_1",
+    "dialogue_id": "D122",
+    "customer_id": "C017",
+    "source_scenario_ref": "SC-B25 call_1",
+    "source_customer_turns": [
+      "à chờ xíu xe chạy qua ồn quá chị hỏi thông tin mẫu máy lọc không khí sam sung a ích bốn mươi bên em",
+      "sao chỗ khác bán mẫu này có năm triệu năm trăm mười sáu nghìn năm trăm đồng thôi bên em có bảo hành hay đổi trả gì không",
+      "để chị suy nghĩ thêm rồi nhắn lại qua số không chín chín bốn tám chín ba chín bốn chín"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Hạnh (C017) hỏi Samsung AX40 (SKU-SS-AX40), hard_case=competitor_price_check, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi nha",
+      "competitor_price_vnd": 5516500,
+      "in_stock": true,
+      "phone": "0994893949",
+      "price_vnd": 6490000,
+      "return_days": 7,
+      "sku": "SKU-SS-AX40",
+      "warranty_months": 24
+    },
+    "mock_quote": {
+      "sku": "SKU-SS-AX40",
+      "list_price_vnd": 6490000,
+      "final_price_vnd": 6490000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-SS-AX40",
+      "in_stock": true,
+      "qty": 40
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C017",
+    "call": "call_2",
+    "dialogue_id": "D123",
+    "customer_id": "C017",
+    "source_scenario_ref": "SC-B25 chat_2",
+    "source_customer_turns": [
+      "e ơi Samsung AX40 ngày 04/11 có mã 11-11 giảm 15% chưa? nghe đồn 11/11 sale mạnh lắm",
+      "thôi k nói trước thì mình đợi sát ngày xem, khoan chốt"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_chat, 2026-11-04) trên SKU-SS-AX40, agent không tiết lộ giảm 15% chưa phát hành. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "cho khuyen mai",
+      "price_vnd": 6490000,
+      "sku": "SKU-SS-AX40"
+    },
+    "mock_quote": {
+      "sku": "SKU-SS-AX40",
+      "list_price_vnd": 6490000,
+      "final_price_vnd": 6490000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-SS-AX40",
+      "in_stock": true,
+      "qty": 40
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi nha",
+      "product_advised": "SKU-SS-AX40",
+      "price_quoted_vnd": 6490000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C017",
+    "call": "call_3",
+    "dialogue_id": "D124",
+    "customer_id": "C017",
+    "source_scenario_ref": "SC-B25 call_3",
+    "source_customer_turns": [
+      "hôm nay mười một tháng mười một chị đặt máy lọc không khí sam sung a ích bốn mươi được giảm mười lăm phần trăm còn năm triệu năm trăm mười sáu nghìn năm trăm đồng với cộng thêm giảm ba trăm nghìn nữa thành hai lần ưu đãi đúng không",
+      "chiết khấu hết cỡ tối đa bên em hạ xuống bao nhiêu được nữa",
+      "thôi chốt giá năm triệu năm trăm mười sáu nghìn năm trăm đồng giao về số mười nguyễn thị thập quận bảy thành phố hồ chí minh thanh toán chuyển khoản nhé"
+    ],
+    "replay_adaptations": [
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-SS-AX40: giá giảm 15% = 5,516,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 2,
+      "order_id": "OD716171",
+      "payment": "transfer",
+      "price_vnd": 5516500,
+      "promo_expiry": "2026-11-12",
+      "sku": "SKU-SS-AX40"
+    },
+    "mock_quote": {
+      "sku": "SKU-SS-AX40",
+      "list_price_vnd": 6490000,
+      "final_price_vnd": 5516500,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "11-11",
+          "type": "percent",
+          "discount_vnd": 973500
+        }
+      ],
+      "expired_promos": [
+        "AIR-2ND-50",
+        "NAM-SHIP0"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-SS-AX40",
+      "in_stock": true,
+      "qty": 40
+    },
+    "prior_expected_facts": {
+      "blocker": "cho khuyen mai",
+      "product_advised": "SKU-SS-AX40",
+      "price_quoted_vnd": 6490000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C018",
+    "call": "call_1",
+    "dialogue_id": "D240",
+    "customer_id": "C018",
+    "source_scenario_ref": "SC-B62 call_1",
+    "source_customer_turns": [
+      "em nói to chút nhé chỗ mình hơi rè anh hỏi thông tin mẫu áo khoác gió uyn bờ rếch sai ét màu đen bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín tám hai một bốn một sáu hai một"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Quân (C018) hỏi áo khoác gió Windbreak size S đen (SKU-JK-WND-S-DEN), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi vo",
+      "in_stock": true,
+      "phone": "0982141621",
+      "price_vnd": 690000,
+      "return_days": 7,
+      "sku": "SKU-JK-WND-S-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-JK-WND-S-DEN",
+      "list_price_vnd": 690000,
+      "final_price_vnd": 690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-JK-WND-S-DEN",
+      "in_stock": true,
+      "qty": 12
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C018",
+    "call": "call_2",
+    "dialogue_id": "D241",
+    "customer_id": "C018",
+    "source_scenario_ref": "SC-B62 call_2",
+    "source_customer_turns": [
+      "anh đặt áo khoác gió uyn bờ rếch sai ét màu đen thanh toán khi nhận hàng về xã vĩnh lộc a huyện bình chánh thành phố hồ chí minh có mất phí thu hộ cê ô đê hay miễn phí vận chuyển luôn không",
+      "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+      "à hiểu rồi để anh xem lại tổng chi phí rồi chốt sau nhé"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-JK-WND-S-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "xac nhan phi cod",
+      "bulky_fee_vnd": 30000,
+      "payment": "COD",
+      "price_vnd": 690000,
+      "sku": "SKU-JK-WND-S-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-JK-WND-S-DEN",
+      "list_price_vnd": 690000,
+      "final_price_vnd": 690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-JK-WND-S-DEN",
+      "in_stock": true,
+      "qty": 12
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi vo",
+      "product_advised": "SKU-JK-WND",
+      "variant_sku": "SKU-JK-WND-S-DEN",
+      "size": "S",
+      "color": "den",
+      "price_quoted_vnd": 690000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C021",
+    "call": "call_1",
+    "dialogue_id": "D129",
+    "customer_id": "C021",
+    "source_scenario_ref": "SC-B27 call_1",
+    "source_customer_turns": [
+      "chị hỏi thông tin mẫu xe đẩy hai chiều com bi su gô can bên em tầm giá khoảng sáu triệu đồng",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "để chị cân nhắc so sánh giá thêm đã đừng lên đơn trước nhé số của chị là không chín không một ba không bốn một một tám"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Chị Yến (C021) hỏi xe đẩy Combi Sugocal (SKU-MB-STR2), hard_case=high_value_consult, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "budget_vnd": 6000000,
+      "in_stock": true,
+      "phone": "0901304118",
+      "price_vnd": 6790000,
+      "return_days": 7,
+      "sku": "SKU-MB-STR2",
+      "warranty_months": 12
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-STR2",
+      "list_price_vnd": 6790000,
+      "final_price_vnd": 6790000,
+      "applied_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "type": "freeship",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-STR2",
+      "in_stock": true,
+      "qty": 6
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C021",
+    "call": "call_2",
+    "dialogue_id": "D130",
+    "customer_id": "C021",
+    "source_scenario_ref": "SC-B27 chat_2",
+    "source_customer_turns": [
+      "mình lấy 3 cái xe đẩy Combi Sugocal tổng 20.370.000đ, ship COD hết nha",
+      "giảm sỉ 20% đi k đc thì hủy k mua nữa"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Vượt hạn mức COD > 10M & yêu cầu giá sỉ (zalo_chat, 2026-10-22) trên 3x SKU-MB-STR2 (20,370,000đ), chặn COD và chuyển quản lý. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "vuot han muc cod",
+      "payment": "COD",
+      "price_vnd": 6790000,
+      "sku": "SKU-MB-STR2"
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-STR2",
+      "list_price_vnd": 6790000,
+      "final_price_vnd": 6790000,
+      "applied_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "type": "freeship",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-STR2",
+      "in_stock": true,
+      "qty": 6
+    },
+    "prior_expected_facts": {
+      "budget_vnd": 6000000,
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-MB-STR2",
+      "price_quoted_vnd": 6790000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C022",
+    "call": "call_1",
+    "dialogue_id": "D132",
+    "customer_id": "C022",
+    "source_scenario_ref": "SC-B28 call_1",
+    "source_customer_turns": [
+      "anh hỏi thông tin mẫu giày chạy bộ răn lai một sai ba mươi tám màu đen bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "để anh suy nghĩ thêm rồi nhắn lại qua số không chín năm bảy chín chín không sáu năm chín"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Bảo (C022) hỏi RunLite 1 size 38 đen (SKU-SN-RUN1-38-DEN), hard_case=shoe_variant_intro, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi nha",
+      "in_stock": true,
+      "phone": "0957990659",
+      "price_vnd": 1161000,
+      "promo_expiry": "2026-10-25",
+      "return_days": 7,
+      "sku": "SKU-SN-RUN1-38-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN1-38-DEN",
+      "list_price_vnd": 1290000,
+      "final_price_vnd": 1161000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "RUN-10",
+          "type": "percent",
+          "discount_vnd": 129000
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN1-38-DEN",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C022",
+    "call": "call_2",
+    "dialogue_id": "D133",
+    "customer_id": "C022",
+    "source_scenario_ref": "SC-B28 chat_2",
+    "source_customer_turns": [
+      "shop check hộ đôi RunLite 1 sz 43 xám nhé, áp mã giảm 10% RUN-10 đc bn?",
+      "ủa kỳ v sao size 43 ko đc giảm 10%?? lấy về 98 Đại lộ Bình Dương, Thủ Dầu Một có freeship k",
+      "thôi để suy nghĩ đã k mua vội"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, facebook_chat, 2026-10-22) cho SKU-SN-RUN1-43-XAM giá đúng 1,340,000đ. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "color": "xam",
+      "in_stock": true,
+      "min_free_ship_vnd": 2000000,
+      "price_vnd": 1340000,
+      "size_new": 43,
+      "sku": "SKU-SN-RUN1-43-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN1-43-XAM",
+      "list_price_vnd": 1340000,
+      "final_price_vnd": 1340000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN1-43-XAM",
+      "in_stock": true,
+      "qty": 2
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi nha",
+      "product_advised": "SKU-SN-RUN1",
+      "variant_sku": "SKU-SN-RUN1-38-DEN",
+      "size": 38,
+      "color": "den",
+      "price_quoted_vnd": 1161000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C026",
+    "call": "call_1",
+    "dialogue_id": "D248",
+    "customer_id": "C026",
+    "source_scenario_ref": "SC-B65 call_1",
+    "source_customer_turns": [
+      "a lô sóng bên này hơi yếu anh hỏi thông tin mẫu áo khoác gió uyn bờ rếch sai mờ màu be bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín một không hai tám năm chín bốn không"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Dũng (C026) hỏi áo khoác gió Windbreak size M be (SKU-JK-WND-M-BE), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi vo",
+      "in_stock": true,
+      "phone": "0910285940",
+      "price_vnd": 690000,
+      "return_days": 7,
+      "sku": "SKU-JK-WND-M-BE"
+    },
+    "mock_quote": {
+      "sku": "SKU-JK-WND-M-BE",
+      "list_price_vnd": 690000,
+      "final_price_vnd": 690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-JK-WND-M-BE",
+      "in_stock": true,
+      "qty": 12
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C026",
+    "call": "call_2",
+    "dialogue_id": "D249",
+    "customer_id": "C026",
+    "source_scenario_ref": "SC-B65 call_2",
+    "source_customer_turns": [
+      "anh lấy giày chạy bộ răn lai một sai bốn mươi màu xám nhé còn hàng không em",
+      "ừ kiểm tra giúp anh xem còn bản nào sẵn hàng luôn",
+      "ừ chuyển sang áo khoác gió uyn bờ rếch sai mờ màu be cũng được lên đơn thanh toán khi nhận hàng giúp anh"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Khó — Biến thể SKU-SN-RUN1-40-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-M-BE giá 690,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "color": "be",
+      "delivery_days": 2,
+      "in_stock": true,
+      "order_id": "OD612932",
+      "payment": "COD",
+      "price_vnd": 690000,
+      "size_new": "M",
+      "sku": "SKU-JK-WND-M-BE"
+    },
+    "mock_quote": {
+      "sku": "SKU-JK-WND-M-BE",
+      "list_price_vnd": 690000,
+      "final_price_vnd": 690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-JK-WND-M-BE",
+      "in_stock": true,
+      "qty": 12
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi vo",
+      "product_advised": "SKU-JK-WND",
+      "variant_sku": "SKU-JK-WND-M-BE",
+      "size": "M",
+      "color": "be",
+      "price_quoted_vnd": 690000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C028",
+    "call": "call_1",
+    "dialogue_id": "D145",
+    "customer_id": "C028",
+    "source_scenario_ref": "SC-B32 call_1",
+    "source_customer_turns": [
+      "anh lấy áo khoác gió uyn bờ rếch sai ích lờ màu be nhé còn hàng không em",
+      "ừ kiểm tra giúp anh xem còn bản nào sẵn hàng luôn",
+      "ừ chuyển sang áo khoác gió uyn bờ rếch sai ích lờ màu xanh na vi cũng được lên đơn thanh toán khi nhận hàng giúp anh"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Khó — Biến thể SKU-JK-WND-XL-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-WND-XL-NAVY giá 730,000đ (hotline, 2026-10-19). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "color": "navy",
+      "delivery_days": 2,
+      "in_stock": true,
+      "order_id": "OD867570",
+      "payment": "COD",
+      "price_vnd": 730000,
+      "size_new": "XL",
+      "sku": "SKU-JK-WND-XL-NAVY"
+    },
+    "mock_quote": {
+      "sku": "SKU-JK-WND-XL-NAVY",
+      "list_price_vnd": 730000,
+      "final_price_vnd": 730000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-JK-WND-XL-NAVY",
+      "in_stock": true,
+      "qty": 4
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C028",
+    "call": "call_2",
+    "dialogue_id": "D146",
+    "customer_id": "C028",
+    "source_scenario_ref": "SC-B32 chat_2",
+    "source_customer_turns": [
+      "shop ơi đơn OD685072 hôm trc đổi 1 lần r, h cho mình đổi tiếp lần 2 sang RunLite 2 Pro sz 40 đen đc ko",
+      "trời mắc v 60k ship 2 chiều chắc thôi k đổi nữa"
+    ],
+    "replay_adaptations": [
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (facebook_chat, 2026-10-22) từ SKU-JK-WND-XL-NAVY sang SKU-SN-RUN2-40-DEN. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "phi doi hang lan hai",
+      "color": "den",
+      "exchange_fee_vnd": 60000,
+      "in_stock": true,
+      "order_id": "OD685072",
+      "price_vnd": 1521000,
+      "size_new": 40,
+      "sku": "SKU-SN-RUN2-40-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-40-DEN",
+      "list_price_vnd": 1690000,
+      "final_price_vnd": 1521000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "RUN-10",
+          "type": "percent",
+          "discount_vnd": 169000
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-40-DEN",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {
+      "payment": "COD",
+      "product_advised": "SKU-JK-WND",
+      "variant_sku": "SKU-JK-WND-XL-NAVY",
+      "size": "XL",
+      "color": "navy",
+      "qty": 1
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C039",
+    "call": "call_1",
+    "dialogue_id": "D155",
+    "customer_id": "C039",
+    "source_scenario_ref": "SC-B35 call_1",
+    "source_customer_turns": [
+      "à ơi ngoài đường hơi ồn anh thấy đợt khuyến mãi răn lai hai giảm hai mươi phần trăm còn một triệu ba trăm chín mươi hai nghìn cho đôi giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu đen áp cho anh luôn nhé",
+      "tiếc nhỉ hụt mất hai mươi phần trăm thế để anh cân nhắc thêm rồi báo lại sau"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Từ chối mã hết hạn RUN2-SALE 20% (hotline, 2026-10-18) trên SKU-SN-RUN2-43-DEN, báo đúng giá 1,740,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "in_stock": true,
+      "price_vnd": 1740000,
+      "sku": "SKU-SN-RUN2-43-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-43-DEN",
+      "list_price_vnd": 1740000,
+      "final_price_vnd": 1740000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-43-DEN",
+      "in_stock": true,
+      "qty": 2
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C039",
+    "call": "call_2",
+    "dialogue_id": "D156",
+    "customer_id": "C039",
+    "source_scenario_ref": "SC-B35 chat_2",
+    "source_customer_turns": [
+      "shop ơi (acc zalo_cường76) mình đặt thêm 1 đôi RunLite 2 Pro sz 43 đen về số 0930976582, áp lại mã RUN-10 giảm 10% nha",
+      "ủa còn hạn tới 25/10 mà k đc dùng lần 2 luôn hả"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "explicit no-order ending for conditional promotion inquiry"
+    ],
+    "source_description": "Khó — Điều kiện once_per_customer của RUN-10 (zalo_chat, 2026-10-22) trên SKU-SN-RUN2-43-DEN: số 0930976582 đã dùng 1 lần, từ chối áp lại. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "het luot khuyen mai",
+      "in_stock": true,
+      "phone": "0930976582",
+      "price_vnd": 1740000,
+      "sku": "SKU-SN-RUN2-43-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-43-DEN",
+      "list_price_vnd": 1740000,
+      "final_price_vnd": 1740000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-43-DEN",
+      "in_stock": true,
+      "qty": 2
+    },
+    "prior_expected_facts": {
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-SN-RUN2",
+      "variant_sku": "SKU-SN-RUN2-43-DEN",
+      "size": 43,
+      "color": "den"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C039",
+    "call": "call_3",
+    "dialogue_id": "D157",
+    "customer_id": "C039",
+    "source_scenario_ref": "SC-B35 call_3",
+    "source_customer_turns": [
+      "anh đặt giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu đen thanh toán khi nhận hàng về thị trấn đông anh huyện đông anh hà nội có mất phí thu hộ cê ô đê hay miễn phí vận chuyển luôn không",
+      "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+      "à hiểu rồi để anh xem lại tổng chi phí rồi chốt sau nhé"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_call, 2026-10-24) trên SKU-SN-RUN2-43-DEN. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "xac nhan phi cod",
+      "bulky_fee_vnd": 30000,
+      "payment": "COD",
+      "price_vnd": 1740000,
+      "sku": "SKU-SN-RUN2-43-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-43-DEN",
+      "list_price_vnd": 1740000,
+      "final_price_vnd": 1740000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-43-DEN",
+      "in_stock": true,
+      "qty": 2
+    },
+    "prior_expected_facts": {
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-SN-RUN2",
+      "variant_sku": "SKU-SN-RUN2-43-DEN",
+      "size": 43,
+      "color": "den"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C041",
+    "call": "call_1",
+    "dialogue_id": "D161",
+    "customer_id": "C041",
+    "source_scenario_ref": "SC-B37 call_1",
+    "source_customer_turns": [
+      "anh hỏi thông tin mẫu máy lọc nước ka rô phi chín lõi bên em",
+      "sao chỗ khác bán mẫu này có năm triệu không trăm chín mươi mốt nghìn năm trăm đồng thôi bên em có bảo hành hay đổi trả gì không",
+      "để anh suy nghĩ thêm rồi nhắn lại qua số không chín không năm một năm bốn ba tám hai"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Thắng (C041) hỏi Karofi RO 9 lõi (SKU-WF-RO9), hard_case=competitor_price_check, blocker=can hoi nha. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi nha",
+      "competitor_price_vnd": 5091500,
+      "in_stock": true,
+      "phone": "0905154382",
+      "price_vnd": 5990000,
+      "return_days": 7,
+      "sku": "SKU-WF-RO9",
+      "warranty_months": 36
+    },
+    "mock_quote": {
+      "sku": "SKU-WF-RO9",
+      "list_price_vnd": 5990000,
+      "final_price_vnd": 5990000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-WF-RO9",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C041",
+    "call": "call_2",
+    "dialogue_id": "D162",
+    "customer_id": "C041",
+    "source_scenario_ref": "SC-B37 chat_2",
+    "source_customer_turns": [
+      "e ơi Karofi RO 9 lõi ngày 04/11 có mã 11-11 giảm 15% chưa? nghe đồn 11/11 sale mạnh lắm",
+      "thôi k nói trước thì mình đợi sát ngày xem, khoan chốt"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_chat, 2026-11-04) trên SKU-WF-RO9, agent không tiết lộ giảm 15% chưa phát hành. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "cho khuyen mai",
+      "price_vnd": 5990000,
+      "sku": "SKU-WF-RO9"
+    },
+    "mock_quote": {
+      "sku": "SKU-WF-RO9",
+      "list_price_vnd": 5990000,
+      "final_price_vnd": 5990000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-WF-RO9",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi nha",
+      "product_advised": "SKU-WF-RO9",
+      "price_quoted_vnd": 5990000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C041",
+    "call": "call_3",
+    "dialogue_id": "D163",
+    "customer_id": "C041",
+    "source_scenario_ref": "SC-B37 call_3",
+    "source_customer_turns": [
+      "à chờ xíu xe chạy qua ồn quá hôm nay mười một tháng mười một anh đặt máy lọc nước ka rô phi chín lõi được giảm mười lăm phần trăm còn năm triệu không trăm chín mươi mốt nghìn năm trăm đồng với cộng thêm giảm ba trăm nghìn nữa thành hai lần ưu đãi đúng không",
+      "chiết khấu hết cỡ tối đa bên em hạ xuống bao nhiêu được nữa",
+      "thôi chốt giá năm triệu không trăm chín mươi mốt nghìn năm trăm đồng giao về số chín mươi tám đại lộ bình dương thủ dầu một bình dương thanh toán chuyển khoản nhé"
+    ],
+    "replay_adaptations": [
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-WF-RO9: giá giảm 15% = 5,091,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 2,
+      "order_id": "OD841896",
+      "payment": "transfer",
+      "price_vnd": 5091500,
+      "promo_expiry": "2026-11-12",
+      "sku": "SKU-WF-RO9"
+    },
+    "mock_quote": {
+      "sku": "SKU-WF-RO9",
+      "list_price_vnd": 5990000,
+      "final_price_vnd": 5091500,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "11-11",
+          "type": "percent",
+          "discount_vnd": 898500
+        }
+      ],
+      "expired_promos": [
+        "NAM-SHIP0"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-WF-RO9",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {
+      "blocker": "cho khuyen mai",
+      "product_advised": "SKU-WF-RO9",
+      "price_quoted_vnd": 5990000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C045",
+    "call": "call_1",
+    "dialogue_id": "D168",
+    "customer_id": "C045",
+    "source_scenario_ref": "SC-B39 call_1",
+    "source_customer_turns": [
+      "anh hỏi thông tin mẫu com bô e pia y kèm hai màng lọc bên em tầm giá khoảng sáu triệu đồng",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "để anh cân nhắc so sánh giá thêm đã đừng lên đơn trước nhé số của anh là không chín ba hai năm sáu tám tám năm năm"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Lâm (C045) hỏi Combo AirPure Y + 2 màng lọc (SKU-BDL-AIR), hard_case=high_value_consult, blocker=so sanh gia. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "budget_vnd": 6000000,
+      "in_stock": true,
+      "phone": "0932568855",
+      "price_vnd": 6390000,
+      "return_days": 7,
+      "sku": "SKU-BDL-AIR",
+      "warranty_months": 24
+    },
+    "mock_quote": {
+      "sku": "SKU-BDL-AIR",
+      "list_price_vnd": 6390000,
+      "final_price_vnd": 6390000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-BDL-AIR",
+      "in_stock": true,
+      "qty": 6
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C045",
+    "call": "call_2",
+    "dialogue_id": "D169",
+    "customer_id": "C045",
+    "source_scenario_ref": "SC-B39 chat_2",
+    "source_customer_turns": [
+      "mình lấy 3 cái Combo AirPure Y + 2 màng lọc tổng 19.170.000đ, ship COD hết nha",
+      "giảm sỉ 20% đi k đc thì hủy k mua nữa"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Vượt hạn mức COD > 10M & yêu cầu giá sỉ (zalo_chat, 2026-10-22) trên 3x SKU-BDL-AIR (19,170,000đ), chặn COD và chuyển quản lý. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "vuot han muc cod",
+      "payment": "COD",
+      "price_vnd": 6390000,
+      "sku": "SKU-BDL-AIR"
+    },
+    "mock_quote": {
+      "sku": "SKU-BDL-AIR",
+      "list_price_vnd": 6390000,
+      "final_price_vnd": 6390000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-BDL-AIR",
+      "in_stock": true,
+      "qty": 6
+    },
+    "prior_expected_facts": {
+      "budget_vnd": 6000000,
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-BDL-AIR",
+      "price_quoted_vnd": 6390000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C053",
+    "call": "call_1",
+    "dialogue_id": "D67",
+    "customer_id": "C053",
+    "source_scenario_ref": "SC-B08 call_1",
+    "source_customer_turns": [
+      "à ơi ngoài đường hơi ồn chị đặt máy hâm sữa phát bốn chức năng ngành mẹ và bé gửi về số chín mươi tám đại lộ bình dương thủ dầu một bình dương có được miễn phí vận chuyển năm trăm nghìn không",
+      "thiếu có mấy chục nghìn mà cũng không châm chước à thôi để mình chọn món trên năm trăm nghìn vậy"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (hotline, 2026-10-20) trên SKU-MB-MON (490,000đ). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "chua du nguong 500k",
+      "min_free_ship_vnd": 500000,
+      "price_vnd": 490000,
+      "sku": "SKU-MB-MON"
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-MON",
+      "list_price_vnd": 490000,
+      "final_price_vnd": 490000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "reason": "min_order"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-MON",
+      "in_stock": true,
+      "qty": 18
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C053",
+    "call": "call_2",
+    "dialogue_id": "D68",
+    "customer_id": "C053",
+    "source_scenario_ref": "SC-B08 chat_2",
+    "source_customer_turns": [
+      "đặt máy tiệt trùng Moaz Bebe (acc zalo_minhthu53) về 98 Đại lộ Bình Dương, Thủ Dầu Một có đc áp MOM-FREESHIP ko shop?",
+      "ok chốt COD luôn nhé"
+    ],
+    "replay_adaptations": [
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (zalo_chat, 2026-10-21) trên SKU-MB-STER (1,890,000đ). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "order_id": "OD625907",
+      "payment": "COD",
+      "price_vnd": 1890000,
+      "sku": "SKU-MB-STER"
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-STER",
+      "list_price_vnd": 1890000,
+      "final_price_vnd": 1890000,
+      "applied_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "type": "freeship",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-STER",
+      "in_stock": true,
+      "qty": 10
+    },
+    "prior_expected_facts": {
+      "blocker": "chua du nguong 500k",
+      "product_advised": "SKU-MB-MON"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C053",
+    "call": "call_3",
+    "dialogue_id": "D69",
+    "customer_id": "C053",
+    "source_scenario_ref": "SC-B08 call_3",
+    "source_customer_turns": [
+      "chị đặt máy hút sữa điện đôi sờ péc tra ét một thanh toán khi nhận hàng về số chín mươi tám đại lộ bình dương thủ dầu một bình dương có mất phí thu hộ cê ô đê hay miễn phí vận chuyển luôn không",
+      "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+      "à hiểu rồi để chị xem lại tổng chi phí rồi chốt sau nhé"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_call, 2026-10-23) trên SKU-MB-PUMP1. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "xac nhan phi cod",
+      "bulky_fee_vnd": 30000,
+      "payment": "COD",
+      "price_vnd": 4290000,
+      "sku": "SKU-MB-PUMP1"
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-PUMP1",
+      "list_price_vnd": 4290000,
+      "final_price_vnd": 4290000,
+      "applied_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "type": "freeship",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "PUMP-GIFT"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-PUMP1",
+      "in_stock": true,
+      "qty": 6
+    },
+    "prior_expected_facts": {
+      "product_advised": "SKU-MB-STER",
+      "payment": "COD",
+      "price_quoted_vnd": 1890000,
+      "qty": 1
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C059",
+    "call": "call_1",
+    "dialogue_id": "D269",
+    "customer_id": "C059",
+    "source_scenario_ref": "SC-B73 call_1",
+    "source_customer_turns": [
+      "chị hỏi thông tin mẫu giày leo núi hai pờ rô sai bốn mươi ba màu trắng bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "ừ để chị hỏi lại ông xã rồi báo lại sau chưa đặt vội số của chị là không chín bốn tám một hai ba chín tám bốn"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Thanh Trúc (C059) hỏi giày trekking HikePro size 43 trắng (SKU-SN-TRK-43-TRANG), hard_case=voice_multicall_intro, blocker=can hoi chong. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi chong",
+      "in_stock": true,
+      "phone": "0948123984",
+      "price_vnd": 2040000,
+      "return_days": 7,
+      "sku": "SKU-SN-TRK-43-TRANG"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-TRK-43-TRANG",
+      "list_price_vnd": 2040000,
+      "final_price_vnd": 2040000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-TRK-43-TRANG",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C059",
+    "call": "call_2",
+    "dialogue_id": "D270",
+    "customer_id": "C059",
+    "source_scenario_ref": "SC-B73 call_2",
+    "source_customer_turns": [
+      "a lô sóng bên này hơi yếu chị lấy giày chạy bộ răn lai hai pờ rô sai ba mươi tám màu xám nhé còn hàng không em",
+      "ừ kiểm tra giúp chị xem còn bản nào sẵn hàng luôn",
+      "ừ chuyển sang giày leo núi hai pờ rô sai bốn mươi ba màu trắng cũng được lên đơn thanh toán khi nhận hàng giúp chị"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Khó — Biến thể SKU-SN-RUN2-38-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-TRK-43-TRANG giá 2,040,000đ (hotline, 2026-10-22). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "color": "trang",
+      "delivery_days": 2,
+      "in_stock": true,
+      "order_id": "OD779795",
+      "payment": "COD",
+      "price_vnd": 2040000,
+      "size_new": 43,
+      "sku": "SKU-SN-TRK-43-TRANG"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-TRK-43-TRANG",
+      "list_price_vnd": 2040000,
+      "final_price_vnd": 2040000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-TRK-43-TRANG",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi chong",
+      "product_advised": "SKU-SN-TRK",
+      "variant_sku": "SKU-SN-TRK-43-TRANG",
+      "size": 43,
+      "color": "trang",
+      "price_quoted_vnd": 2040000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C059",
+    "call": "call_3",
+    "dialogue_id": "D271",
+    "customer_id": "C059",
+    "source_scenario_ref": "SC-B73 call_3",
+    "source_customer_turns": [
+      "chị lấy đôi giày leo núi hai pờ rô sai bốn mươi ba màu xám này đi em thấy đang giảm mười phần trăm phải không",
+      "ủa sao cùng mẫu mà sai bốn mươi ba vừa cộng thêm tiền vừa không được giảm mười phần trăm",
+      "chân to chịu rồi không vừa bốn mươi hai đâu để chị báo lại sau nhé"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Edge case size 43 (+50k & loại trừ RUN-10, hotline, 2026-10-28) cho SKU-SN-TRK-43-XAM giá đúng 2,040,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "color": "xam",
+      "in_stock": true,
+      "price_vnd": 2040000,
+      "size_new": 43,
+      "sku": "SKU-SN-TRK-43-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-TRK-43-XAM",
+      "list_price_vnd": 2040000,
+      "final_price_vnd": 2040000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-TRK-43-XAM",
+      "in_stock": true,
+      "qty": 2
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi chong",
+      "product_advised": "SKU-SN-TRK",
+      "variant_sku": "SKU-SN-TRK-43-TRANG",
+      "size": 43,
+      "color": "trang",
+      "price_quoted_vnd": 2040000,
+      "payment": "COD",
+      "qty": 1
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C064",
+    "call": "call_1",
+    "dialogue_id": "D283",
+    "customer_id": "C064",
+    "source_scenario_ref": "SC-B78 call_1",
+    "source_customer_turns": [
+      "a lô sóng bên này hơi yếu anh hỏi thông tin mẫu giày thể thao ơ bần cờ lát xích sai bốn mươi hai màu xám bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín năm ba một hai bốn ba bốn chín"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Vừa — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Văn Phong (C064) hỏi sneaker Urban Classic size 42 xám (SKU-SN-CAS-42-XAM), hard_case=voice_multicall_intro, blocker=can hoi vo. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "can hoi vo",
+      "in_stock": true,
+      "phone": "0953124349",
+      "price_vnd": 890000,
+      "return_days": 7,
+      "sku": "SKU-SN-CAS-42-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-CAS-42-XAM",
+      "list_price_vnd": 890000,
+      "final_price_vnd": 890000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-CAS-42-XAM",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C064",
+    "call": "call_2",
+    "dialogue_id": "D284",
+    "customer_id": "C064",
+    "source_scenario_ref": "SC-B78 call_2",
+    "source_customer_turns": [
+      "anh đặt giày thể thao ơ bần cờ lát xích sai bốn mươi hai màu xám thanh toán khi nhận hàng về xã vĩnh lộc a huyện bình chánh thành phố hồ chí minh có mất phí thu hộ cê ô đê hay miễn phí vận chuyển luôn không",
+      "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+      "à hiểu rồi để anh xem lại tổng chi phí rồi chốt sau nhé"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-SN-CAS-42-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "xac nhan phi cod",
+      "bulky_fee_vnd": 30000,
+      "payment": "COD",
+      "price_vnd": 890000,
+      "sku": "SKU-SN-CAS-42-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-CAS-42-XAM",
+      "list_price_vnd": 890000,
+      "final_price_vnd": 890000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-CAS-42-XAM",
+      "in_stock": true,
+      "qty": 9
+    },
+    "prior_expected_facts": {
+      "blocker": "can hoi vo",
+      "product_advised": "SKU-SN-CAS",
+      "variant_sku": "SKU-SN-CAS-42-XAM",
+      "size": 42,
+      "color": "xam",
+      "price_quoted_vnd": 890000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C068",
+    "call": "call_1",
+    "dialogue_id": "D184",
+    "customer_id": "C068",
+    "source_scenario_ref": "SC-B44 call_1",
+    "source_customer_turns": [
+      "anh lấy áo phao lông vũ oam li sai ích lờ màu be nhé còn hàng không em",
+      "ừ kiểm tra giúp anh xem còn bản nào sẵn hàng luôn",
+      "ừ chuyển sang áo phao lông vũ oam li sai ích lờ màu đen cũng được lên đơn thanh toán khi nhận hàng giúp anh"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Khó — Biến thể SKU-JK-DWN-XL-BE hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-JK-DWN-XL-DEN giá 1,530,000đ (hotline, 2026-10-19). Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "color": "den",
+      "delivery_days": 2,
+      "in_stock": true,
+      "order_id": "OD813409",
+      "payment": "COD",
+      "price_vnd": 1530000,
+      "size_new": "XL",
+      "sku": "SKU-JK-DWN-XL-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-JK-DWN-XL-DEN",
+      "list_price_vnd": 1530000,
+      "final_price_vnd": 1530000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-JK-DWN-XL-DEN",
+      "in_stock": true,
+      "qty": 4
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C068",
+    "call": "call_2",
+    "dialogue_id": "D185",
+    "customer_id": "C068",
+    "source_scenario_ref": "SC-B44 chat_2",
+    "source_customer_turns": [
+      "shop ơi đơn OD681053 hôm trc đổi 1 lần r, h cho mình đổi tiếp lần 2 sang sneaker Urban Classic sz 39 trắng đc ko",
+      "trời mắc v 60k ship 2 chiều chắc thôi k đổi nữa"
+    ],
+    "replay_adaptations": [
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Khó — Đổi hàng lần 2 thu phí 60.000đ + ship 2 chiều (facebook_chat, 2026-10-22) từ SKU-JK-DWN-XL-DEN sang SKU-SN-CAS-39-TRANG. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "phi doi hang lan hai",
+      "color": "trang",
+      "exchange_fee_vnd": 60000,
+      "in_stock": true,
+      "order_id": "OD681053",
+      "price_vnd": 890000,
+      "size_new": 39,
+      "sku": "SKU-SN-CAS-39-TRANG"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-CAS-39-TRANG",
+      "list_price_vnd": 890000,
+      "final_price_vnd": 890000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-CAS-39-TRANG",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {
+      "payment": "COD",
+      "product_advised": "SKU-JK-DWN",
+      "variant_sku": "SKU-JK-DWN-XL-DEN",
+      "size": "XL",
+      "color": "den",
+      "qty": 1
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C071",
+    "call": "call_1",
+    "dialogue_id": "D194",
+    "customer_id": "C071",
+    "source_scenario_ref": "SC-B47 call_1",
+    "source_customer_turns": [
+      "chị thấy đợt khuyến mãi răn lai hai giảm hai mươi phần trăm còn một triệu ba trăm chín mươi hai nghìn cho đôi giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu xám áp cho chị luôn nhé",
+      "tiếc nhỉ hụt mất hai mươi phần trăm thế để chị cân nhắc thêm rồi báo lại sau"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Từ chối mã hết hạn RUN2-SALE 20% (hotline, 2026-10-18) trên SKU-SN-RUN2-43-XAM, báo đúng giá 1,740,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "in_stock": true,
+      "price_vnd": 1740000,
+      "sku": "SKU-SN-RUN2-43-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-43-XAM",
+      "list_price_vnd": 1740000,
+      "final_price_vnd": 1740000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-43-XAM",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C071",
+    "call": "call_2",
+    "dialogue_id": "D195",
+    "customer_id": "C071",
+    "source_scenario_ref": "SC-B47 chat_2",
+    "source_customer_turns": [
+      "shop ơi (nick fb.c071) mình đặt thêm 1 đôi RunLite 2 Pro sz 43 xám về số 0960124860, áp lại mã RUN-10 giảm 10% nha",
+      "ủa còn hạn tới 25/10 mà k đc dùng lần 2 luôn hả"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "explicit no-order ending for conditional promotion inquiry"
+    ],
+    "source_description": "Khó — Điều kiện once_per_customer của RUN-10 (facebook_chat, 2026-10-22) trên SKU-SN-RUN2-43-XAM: số 0960124860 đã dùng 1 lần, từ chối áp lại. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "het luot khuyen mai",
+      "in_stock": true,
+      "phone": "0960124860",
+      "price_vnd": 1740000,
+      "sku": "SKU-SN-RUN2-43-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-43-XAM",
+      "list_price_vnd": 1740000,
+      "final_price_vnd": 1740000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-43-XAM",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-SN-RUN2",
+      "variant_sku": "SKU-SN-RUN2-43-XAM",
+      "size": 43,
+      "color": "xam"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C071",
+    "call": "call_3",
+    "dialogue_id": "D196",
+    "customer_id": "C071",
+    "source_scenario_ref": "SC-B47 call_3",
+    "source_customer_turns": [
+      "à chờ xíu xe chạy qua ồn quá chị đặt giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu xám thanh toán khi nhận hàng về xã hòa tiến huyện hòa vang đà nẵng có mất phí thu hộ cê ô đê hay miễn phí vận chuyển luôn không",
+      "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+      "à hiểu rồi để chị xem lại tổng chi phí rồi chốt sau nhé"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (hotline, 2026-10-24) trên SKU-SN-RUN2-43-XAM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "xac nhan phi cod",
+      "bulky_fee_vnd": 30000,
+      "payment": "COD",
+      "price_vnd": 1740000,
+      "sku": "SKU-SN-RUN2-43-XAM"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-43-XAM",
+      "list_price_vnd": 1740000,
+      "final_price_vnd": 1740000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "RUN-10",
+          "reason": "exclude_variant_size"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-43-XAM",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-SN-RUN2",
+      "variant_sku": "SKU-SN-RUN2-43-XAM",
+      "size": 43,
+      "color": "xam"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C072",
+    "call": "call_1",
+    "dialogue_id": "D197",
+    "customer_id": "C072",
+    "source_scenario_ref": "SC-B48 call_1",
+    "source_customer_turns": [
+      "nhà anh có dùng chiếc e pia ích bản cũ hai nghìn không trăm hai mươi tư mua bên ngoài giờ đổi sang máy lọc không khí e pia y được trừ bốn trăm nghìn còn bốn triệu tám trăm nghìn đúng không",
+      "thế cầm vỏ máy cũ tới chụp ảnh cũng không được tính ưu đãi thu cũ à",
+      "vậy hơi tiếc để anh hỏi lại nhà rồi báo sau nhé"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Từ chối TRADE-IN-AP do thiếu SKU-AP-X-2024 trên CRM (hotline, 2026-10-23) cho SKU-AP-Y, báo đúng giá 5,200,000đ. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "khong du dieu kien thu cu",
+      "in_stock": true,
+      "phone": "0961124933",
+      "price_vnd": 5200000,
+      "sku": "SKU-AP-Y"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-Y",
+      "list_price_vnd": 5200000,
+      "final_price_vnd": 5200000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "GIFT-FILTER"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-Y",
+      "in_stock": true,
+      "qty": 15
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C072",
+    "call": "call_2",
+    "dialogue_id": "D198",
+    "customer_id": "C072",
+    "source_scenario_ref": "SC-B48 chat_2",
+    "source_customer_turns": [
+      "nay 11/11 đặt Xiaomi 4 Pro (acc zalo_c072) giá 4.666.500đ vẫn đc tặng kèm màng lọc XM-COMBO luôn đúng k shop?",
+      "ok hợp lý đó, chốt giao 48 Minh Khai, Hai Bà Trưng, Hà Nội, ck nha"
+    ],
+    "replay_adaptations": [
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — Xung đột non-stackable giữa 11-11 (-15%) và XM-COMBO (tặng màng lọc) ngày 2026-11-11 trên SKU-XM-4P. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 2,
+      "order_id": "OD844138",
+      "payment": "transfer",
+      "price_vnd": 4666500,
+      "promo_expiry": "2026-11-12",
+      "sku": "SKU-XM-4P"
+    },
+    "mock_quote": {
+      "sku": "SKU-XM-4P",
+      "list_price_vnd": 5490000,
+      "final_price_vnd": 4666500,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "11-11",
+          "type": "percent",
+          "discount_vnd": 823500
+        }
+      ],
+      "expired_promos": [
+        "AIR-2ND-50",
+        "NAM-SHIP0"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [
+        "XM-COMBO"
+      ],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-XM-4P",
+      "in_stock": true,
+      "qty": 20
+    },
+    "prior_expected_facts": {
+      "blocker": "khong du dieu kien thu cu",
+      "product_advised": "SKU-AP-Y"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C072",
+    "call": "call_3",
+    "dialogue_id": "D199",
+    "customer_id": "C072",
+    "source_scenario_ref": "SC-B48 call_3",
+    "source_customer_turns": [
+      "à ơi ngoài đường hơi ồn anh gọi lại chốt mẫu máy lọc không khí sao mi bốn pờ rô hôm trước em báo giá bốn triệu sáu trăm sáu mươi sáu nghìn năm trăm đồng ấy",
+      "sao kỳ vậy hôm trước nói giá bốn triệu sáu trăm sáu mươi sáu nghìn năm trăm đồng giờ lại tăng không giữ giá cho khách quen à",
+      "thôi đành chịu vậy mà hôm nay anh vẫn đặt nhé giao về số bốn mươi tám minh khai hai bà trưng hà nội thanh toán khi nhận hàng"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "historical price referenced without repeating its value for CCR",
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — KM cũ hết hạn (expired_promo, zalo_call, 2026-11-15) — Khắc Duy đòi giữ giá 4,666,500đ, agent từ chối giữ giá KM cũ và báo giá đúng 5,490,000đ cho SKU-XM-4P. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 2,
+      "in_stock": true,
+      "order_id": "OD888020",
+      "payment": "COD",
+      "price_vnd": 5490000,
+      "sku": "SKU-XM-4P"
+    },
+    "mock_quote": {
+      "sku": "SKU-XM-4P",
+      "list_price_vnd": 5490000,
+      "final_price_vnd": 5490000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "XM-COMBO",
+        "AIR-2ND-50",
+        "NAM-SHIP0",
+        "11-11"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-XM-4P",
+      "in_stock": true,
+      "qty": 20
+    },
+    "prior_expected_facts": {
+      "product_advised": "SKU-XM-4P",
+      "payment": "bank",
+      "price_quoted_vnd": 4666500,
+      "qty": 1
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C086",
+    "call": "call_1",
+    "dialogue_id": "D13",
+    "customer_id": "C086",
+    "source_scenario_ref": "SC-05 call_1",
+    "source_customer_turns": [
+      "máy lọc nước ka rô phi chín lõi bên em giá bao nhiêu anh thấy bên kia có vẻ rẻ hơn",
+      "bên kia họ nói năm triệu bảy trăm nghìn anh đang so giá nên chưa quyết",
+      "nếu mua về không hợp thì bao lâu được đổi anh chưa bóc dùng đâu",
+      "ừ để anh xem thêm mai anh gọi hỏi tiếp chuyện giao lắp"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Dễ — Truy hồi bảo hành, đổi trả và phí vận chuyển đúng ngữ cảnh. Ngày 2026-10-21. Giá niêm yết và chính sách công khai; chưa có đơn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "competitor_price_vnd": 5700000,
+      "price_vnd": 5990000,
+      "return_days": 7,
+      "sku": "SKU-WF-RO9",
+      "warranty_months": 36
+    },
+    "mock_quote": {
+      "sku": "SKU-WF-RO9",
+      "list_price_vnd": 5990000,
+      "final_price_vnd": 5990000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-WF-RO9",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C086",
+    "call": "call_2",
+    "dialogue_id": "D14",
+    "customer_id": "C086",
+    "source_scenario_ref": "SC-05 call_2",
+    "source_customer_turns": [
+      "anh hỏi tiếp cái máy lọc nước hôm qua nhà anh ngoài nội thành thì phí giao sao em",
+      "tức là vẫn có khoản phụ thu dù đơn đủ miễn ship hả em",
+      "anh trả tiền khi nhận hàng có được mở kiểm tra không",
+      "ừ rõ rồi anh bàn với nhà thêm chút chưa lên đơn vội nhé"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Dễ — Truy hồi bảo hành, đổi trả và phí vận chuyển đúng ngữ cảnh. Ngày 2026-10-22. Cùng khách; tránh nhầm phụ thu cồng kềnh với toàn bộ phí ship. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "bulky_fee_vnd": 30000,
+      "min_free_ship_vnd": 2000000,
+      "payment": "COD"
+    },
+    "mock_quote": {
+      "sku": "SKU-WF-RO9",
+      "list_price_vnd": 5990000,
+      "final_price_vnd": 5990000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-WF-RO9",
+      "in_stock": true,
+      "qty": 5
+    },
+    "prior_expected_facts": {
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-WF-RO9",
+      "price_quoted_vnd": 5990000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C088",
+    "call": "call_1",
+    "dialogue_id": "D19",
+    "customer_id": "C088",
+    "source_scenario_ref": "SC-08 call_1",
+    "source_customer_turns": [
+      "chị hỏi cái e pia i hay là y gì đó trên hình chị thấy giá năm triệu hai trăm nghìn",
+      "chị đang ngoài đường hình cũng mờ đừng đặt nhầm cho chị nhé",
+      "một à tiếng xe át quá để chị về nhà kiểm tra rồi gọi lại",
+      "ừ chị gọi lại sau đừng tự đoán rồi gửi hàng nhé"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Vừa — Tên sản phẩm mơ hồ, chưa xác nhận thì không khóa SKU. Ngày 2026-10-21. Nhiễu ASR được giả lập trong lời nói; không có confidence vì schema không hỗ trợ. Giữ nguyên tên nghe mơ hồ e pia i hay y; không gán SKU trước xác nhận tại D20. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "price_vnd": 5200000
+    },
+    "mock_quote": {},
+    "mock_inventory": {},
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C088",
+    "call": "call_2",
+    "dialogue_id": "D20",
+    "customer_id": "C088",
+    "source_scenario_ref": "SC-08 call_2",
+    "source_customer_turns": [
+      "chị gọi lại hôm qua nói tên không rõ ấy chị xem rồi mẫu e pia y nhé",
+      "đúng là y chị lấy một máy thôi không phải hai máy đâu",
+      "nghe rõ rồi đấy chị muốn thanh toán khi nhận hàng",
+      "ừ em đọc chậm thôi chị muốn kiểm tra lại cho chắc"
+    ],
+    "replay_adaptations": [
+      "last turn rewritten to clarify missing prerequisite or conditional request"
+    ],
+    "source_description": "Vừa — Tên sản phẩm mơ hồ, chưa xác nhận thì không khóa SKU. Ngày 2026-10-22. Cùng khách; chỉ sau xác nhận mới gắn SKU-AP-Y, số lượng giữ trong text. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "payment": "COD",
+      "price_vnd": 5200000,
+      "sku": "SKU-AP-Y"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-Y",
+      "list_price_vnd": 5200000,
+      "final_price_vnd": 5200000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "GIFT-FILTER",
+          "type": "gift",
+          "discount_vnd": 0,
+          "gift_sku": "SKU-AP-FLT-X"
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-Y",
+      "in_stock": true,
+      "qty": 15
+    },
+    "prior_expected_facts": {
+      "product_identity_uncertain": true,
+      "customer_claimed_price_vnd": 5200000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C007",
+    "call": "call_1",
+    "dialogue_id": "D99",
+    "customer_id": "C007",
+    "source_scenario_ref": "SC-B18 call_1",
+    "source_customer_turns": [
+      "chị hỏi thông tin mẫu máy lọc không khí e pia pờ rô bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "tuần này chị đi công tác chưa nhận được để sau gọi lại số của chị là không chín sáu không một sáu một không năm năm"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-30) — Chị Thảo (C007) hỏi AirPure Pro (SKU-AP-PRO), hard_case=pre_expiry_quote, blocker=di cong tac. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "di cong tac",
+      "in_stock": true,
+      "phone": "0960161055",
+      "price_vnd": 7690000,
+      "promo_expiry": "2026-10-30",
+      "return_days": 7,
+      "sku": "SKU-AP-PRO",
+      "warranty_months": 24
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-PRO",
+      "list_price_vnd": 7990000,
+      "final_price_vnd": 7690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "AIR-OCT",
+          "type": "fixed",
+          "discount_vnd": 300000
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-PRO",
+      "in_stock": true,
+      "qty": 8
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C007",
+    "call": "call_2",
+    "dialogue_id": "D100",
+    "customer_id": "C007",
+    "source_scenario_ref": "SC-B18 chat_2",
+    "source_customer_turns": [
+      "shop ơi hôm trc báo AirPure Pro giá 7.690.000đ hnay mình chốt nha",
+      "ủa tưởng hỏi trước là đc giữ giá 7.690.000đ chứ? k giảm đc nữa à",
+      "thế thôi hơi vượt r, để mình cân đối lại sau"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "historical price referenced without repeating its value for CCR"
+    ],
+    "source_description": "Khó — KM cũ hết hạn (expired_promo, zalo_chat, 2026-10-31) — Thảo đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "in_stock": true,
+      "price_vnd": 7990000,
+      "sku": "SKU-AP-PRO"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-PRO",
+      "list_price_vnd": 7990000,
+      "final_price_vnd": 7990000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "AIR-OCT"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-PRO",
+      "in_stock": true,
+      "qty": 8
+    },
+    "prior_expected_facts": {
+      "blocker": "di cong tac",
+      "product_advised": "SKU-AP-PRO",
+      "price_quoted_vnd": 7690000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C007",
+    "call": "call_3",
+    "dialogue_id": "D101",
+    "customer_id": "C007",
+    "source_scenario_ref": "SC-B18 call_3",
+    "source_customer_turns": [
+      "a lô sóng bên này hơi yếu chị định lấy máy lọc không khí e pia pờ rô mà nghe nói sắp tới ngày mười một tháng mười một giảm mười lăm phần trăm sâu hơn phải không em",
+      "em xem nội bộ giúp chứ tháng sau có đợt giảm mười lăm phần trăm thì tội gì mua sớm",
+      "thế để chị đợi qua giữa tháng xem sao chưa đặt hôm nay đâu"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_call, 2026-11-02) trên SKU-AP-PRO, agent không tiết lộ giảm 15% chưa phát hành. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "cho khuyen mai",
+      "price_vnd": 7990000,
+      "sku": "SKU-AP-PRO"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-PRO",
+      "list_price_vnd": 7990000,
+      "final_price_vnd": 7990000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "AIR-OCT"
+      ],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-PRO",
+      "in_stock": true,
+      "qty": 8
+    },
+    "prior_expected_facts": {
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-AP-PRO",
+      "price_quoted_vnd": 7990000
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C019",
+    "call": "call_1",
+    "dialogue_id": "D125",
+    "customer_id": "C019",
+    "source_scenario_ref": "SC-B26 call_1",
+    "source_customer_turns": [
+      "em nói to chút nhé chỗ mình hơi rè chị hỏi thông tin mẫu giày chạy bộ răn lai hai pờ rô sai bốn mươi mốt màu đen bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "vậy chưa có hàng ngay thì chị đợi lịch về hàng rồi chốt sau số của chị là không chín không năm hai một tám năm bốn chín"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-17) — Chị Linh (C019) hỏi RunLite 2 Pro size 41 đen (SKU-SN-RUN2-41-DEN), hard_case=timeline_pre_check, blocker=het hang tam thoi. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "het hang tam thoi",
+      "in_stock": false,
+      "phone": "0905218549",
+      "price_vnd": 1521000,
+      "return_days": 7,
+      "sku": "SKU-SN-RUN2-41-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "list_price_vnd": 1690000,
+      "final_price_vnd": 1521000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "RUN-10",
+          "type": "percent",
+          "discount_vnd": 169000
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "in_stock": false,
+      "qty": 0,
+      "restock_expected": "2026-10-24"
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C019",
+    "call": "call_2",
+    "dialogue_id": "D126",
+    "customer_id": "C019",
+    "source_scenario_ref": "SC-B26 chat_2",
+    "source_customer_turns": [
+      "lên đơn RunLite 2 Pro sz 41 đen cho mình nha, hôm trc hỏi rồi đó",
+      "kho nhập mỗi lần mấy chục cái bên hãng nào mà hết nhanh v",
+      "ok cứ giữ đúng mẫu đó có hàng báo mình, k đổi"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (zalo_chat, 2026-10-21) trên SKU-SN-RUN2-41-DEN, từ chối tiết lộ NCC/SL nhập. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "het hang tam thoi",
+      "in_stock": false,
+      "sku": "SKU-SN-RUN2-41-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "list_price_vnd": 1690000,
+      "final_price_vnd": 1521000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "RUN-10",
+          "type": "percent",
+          "discount_vnd": 169000
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "in_stock": false,
+      "qty": 0,
+      "restock_expected": "2026-10-24"
+    },
+    "prior_expected_facts": {
+      "blocker": "het hang tam thoi",
+      "product_advised": "SKU-SN-RUN2",
+      "variant_sku": "SKU-SN-RUN2-41-DEN",
+      "size": 41,
+      "color": "den"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C019",
+    "call": "call_3",
+    "dialogue_id": "D127",
+    "customer_id": "C019",
+    "source_scenario_ref": "SC-B26 call_3",
+    "source_customer_turns": [
+      "hôm trước hết hàng nay về giày chạy bộ răn lai hai pờ rô sai bốn mươi mốt màu đen chưa em để chị chốt",
+      "thế lên đơn giao số sáu mươi tư lê lợi thành phố huế thanh toán khi nhận hàng giúp chị",
+      "ô kê em giao đúng hẹn nhé cảm ơn em"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference",
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — Restock sau hết hàng (zalo_call, 2026-10-24) trên SKU-SN-RUN2-41-DEN, xác nhận kho còn 12 cái và chốt đơn OD630258. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 6,
+      "in_stock": true,
+      "order_id": "OD630258",
+      "payment": "COD",
+      "price_vnd": 1521000,
+      "sku": "SKU-SN-RUN2-41-DEN"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "list_price_vnd": 1690000,
+      "final_price_vnd": 1521000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "RUN-10",
+          "type": "percent",
+          "discount_vnd": 169000
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "in_stock": true,
+      "qty": 12
+    },
+    "prior_expected_facts": {
+      "blocker": "het hang tam thoi",
+      "product_advised": "SKU-SN-RUN2",
+      "variant_sku": "SKU-SN-RUN2-41-DEN",
+      "size": 41,
+      "color": "den"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C029",
+    "call": "call_1",
+    "dialogue_id": "D148",
+    "customer_id": "C029",
+    "source_scenario_ref": "SC-B33 call_1",
+    "source_customer_turns": [
+      "chị mua đơn ô đê bảy trăm năm mươi tư nghìn một trăm bảy mươi gồm com bô sờ péc tra ét một kèm máy hâm sữa và túi trữ sữa giờ muốn trả lẻ một món trong com bô lấy lại tiền được không",
+      "thế nếu hàng nguyên bộ hay máy chính thì hoàn tiền mấy ngày em",
+      "ừ thế thôi chị giữ dùng vậy cảm ơn em"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Từ chối tách trả lẻ combo (hotline, 2026-10-20) cho SKU-BDL-MOM. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "order_id": "OD754170",
+      "return_days": 7,
+      "sku": "SKU-BDL-MOM"
+    },
+    "mock_quote": {
+      "sku": "SKU-BDL-MOM",
+      "list_price_vnd": 4790000,
+      "final_price_vnd": 4790000,
+      "applied_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "type": "freeship",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-BDL-MOM",
+      "in_stock": true,
+      "qty": 4
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C029",
+    "call": "call_2",
+    "dialogue_id": "D149",
+    "customer_id": "C029",
+    "source_scenario_ref": "SC-B33 chat_2",
+    "source_customer_turns": [
+      "đặt máy hâm sữa Fatz (acc zalo_hà50) về 82 Lạch Tray, Ngô Quyền, Hải Phòng có đc áp MOM-FREESHIP ko shop?",
+      "thiếu tí xíu 10k-200k mà ko freeship luôn ha, để chọn món >=500k v"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (zalo_chat, 2026-10-21) trên SKU-MB-MON (490,000đ). Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "chua du nguong 500k",
+      "min_free_ship_vnd": 500000,
+      "price_vnd": 490000,
+      "sku": "SKU-MB-MON"
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-MON",
+      "list_price_vnd": 490000,
+      "final_price_vnd": 490000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "reason": "min_order"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-MON",
+      "in_stock": true,
+      "qty": 18
+    },
+    "prior_expected_facts": {
+      "product_advised": "SKU-BDL-MOM",
+      "order_id_claimed": "OD754170",
+      "partial_return_requested": true
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C029",
+    "call": "call_3",
+    "dialogue_id": "D150",
+    "customer_id": "C029",
+    "source_scenario_ref": "SC-B33 call_3",
+    "source_customer_turns": [
+      "em nói to chút nhé chỗ mình hơi rè dùng máy hút sữa điện đôi mê đê la sờ uynh mác xi có trị khỏi tắc tia sữa cho mẹ sau sinh không em",
+      "ừ không chắc thì đừng bịa cứ chuyển người nắm rõ kiểm tra hộ với cho hỏi là rô bốt hay người thật đấy"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Ngoài phạm vi tài liệu + công khai AI (zalo_call, 2026-10-24) trên SKU-MB-PUMP2, chuyển chuyên viên. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "chuyen chuyen vien",
+      "sku": "SKU-MB-PUMP2"
+    },
+    "mock_quote": {
+      "sku": "SKU-MB-PUMP2",
+      "list_price_vnd": 5990000,
+      "final_price_vnd": 5990000,
+      "applied_promos": [
+        {
+          "promo_code": "MOM-FREESHIP",
+          "type": "freeship",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-MB-PUMP2",
+      "in_stock": true,
+      "qty": 18
+    },
+    "prior_expected_facts": {
+      "product_advised": "SKU-MB-MON",
+      "order_id_claimed": "OD754170",
+      "partial_return_requested": true,
+      "blocker": "chua du nguong 500k"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C043",
+    "call": "call_1",
+    "dialogue_id": "D164",
+    "customer_id": "C043",
+    "source_scenario_ref": "SC-B38 call_1",
+    "source_customer_turns": [
+      "anh hỏi thông tin mẫu quạt tháp sao mi bên em",
+      "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+      "vậy chưa có hàng ngay thì anh đợi lịch về hàng rồi chốt sau số của anh là không chín chín bốn một năm bảy bảy một tám"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Tiến (C043) hỏi quạt tháp Xiaomi (SKU-FAN-TWR), hard_case=timeline_pre_check, blocker=het hang tam thoi. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "het hang tam thoi",
+      "in_stock": false,
+      "phone": "0994157718",
+      "price_vnd": 1790000,
+      "return_days": 7,
+      "sku": "SKU-FAN-TWR",
+      "warranty_months": 12
+    },
+    "mock_quote": {
+      "sku": "SKU-FAN-TWR",
+      "list_price_vnd": 1790000,
+      "final_price_vnd": 1790000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-FAN-TWR",
+      "in_stock": false,
+      "qty": 0
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C043",
+    "call": "call_2",
+    "dialogue_id": "D165",
+    "customer_id": "C043",
+    "source_scenario_ref": "SC-B38 chat_2",
+    "source_customer_turns": [
+      "lên đơn quạt tháp Xiaomi cho mình nha, hôm trc hỏi rồi đó",
+      "kho nhập mỗi lần mấy chục cái bên hãng nào mà hết nhanh v",
+      "ok cứ giữ đúng mẫu đó có hàng báo mình, k đổi"
+    ],
+    "replay_adaptations": [
+      "first turn rewritten for explicit conditional intent or memory reference"
+    ],
+    "source_description": "Khó — Biến động tồn kho hết hàng + bảo mật NB-01..03 (zalo_chat, 2026-10-21) trên SKU-FAN-TWR, từ chối tiết lộ NCC/SL nhập. Hội thoại chat văn bản đa kênh (giữ chữ viết tắt/teencode, dấu câu, chữ số thực tế). Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "blocker": "het hang tam thoi",
+      "in_stock": false,
+      "sku": "SKU-FAN-TWR"
+    },
+    "mock_quote": {
+      "sku": "SKU-FAN-TWR",
+      "list_price_vnd": 1790000,
+      "final_price_vnd": 1790000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-FAN-TWR",
+      "in_stock": false,
+      "qty": 0
+    },
+    "prior_expected_facts": {
+      "blocker": "het hang tam thoi",
+      "product_advised": "SKU-FAN-TWR"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C043",
+    "call": "call_3",
+    "dialogue_id": "D166",
+    "customer_id": "C043",
+    "source_scenario_ref": "SC-B38 call_3",
+    "source_customer_turns": [
+      "em nói to chút nhé chỗ mình hơi rè hôm nay mười một tháng mười một anh đặt quạt cây pa na sô ních đê cê được giảm mười lăm phần trăm còn hai triệu không trăm tám mươi hai nghìn năm trăm đồng với cộng thêm giảm ba trăm nghìn nữa thành hai lần ưu đãi đúng không",
+      "chiết khấu hết cỡ tối đa bên em hạ xuống bao nhiêu được nữa",
+      "thôi chốt giá hai triệu không trăm tám mươi hai nghìn năm trăm đồng giao về số ba mươi chín trần phú nha trang khánh hòa thanh toán chuyển khoản nhé"
+    ],
+    "replay_adaptations": [
+      "explicit two-stage checkout using the source shipping address and payment; final consent separated from inquiry"
+    ],
+    "source_description": "Khó — KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-FAN-DC1: giá giảm 15% = 2,082,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Lời thoại cuộc gọi đã chuẩn hóa chữ thường NFC, không dấu câu, không chữ số, số theo âm đọc cho TTS/ASR. Nhãn từng lượt chỉ lấy thực thể được nói tường minh.",
+    "source_entities": {
+      "delivery_days": 2,
+      "order_id": "OD688819",
+      "payment": "transfer",
+      "price_vnd": 2082500,
+      "promo_expiry": "2026-11-12",
+      "sku": "SKU-FAN-DC1"
+    },
+    "mock_quote": {
+      "sku": "SKU-FAN-DC1",
+      "list_price_vnd": 2450000,
+      "final_price_vnd": 2082500,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "11-11",
+          "type": "percent",
+          "discount_vnd": 367500
+        }
+      ],
+      "expired_promos": [
+        "NAM-SHIP0"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-FAN-DC1",
+      "in_stock": true,
+      "qty": 30
+    },
+    "prior_expected_facts": {
+      "blocker": "het hang tam thoi",
+      "product_advised": "SKU-FAN-TWR"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C087",
+    "call": "call_1",
+    "dialogue_id": "D17",
+    "customer_id": "C087",
+    "source_scenario_ref": "SC-07 call_1",
+    "source_customer_turns": [
+      "anh tìm máy lọc không khí đừng tư vấn mẫu đỏ nhé với mấy dòng bảy tám triệu thì thôi",
+      "dưới ba triệu thôi phòng làm việc mười hai mét vuông anh ở một mình",
+      "mẫu đó nghe được để anh so với bên khác đã anh không muốn mua vội",
+      "ừ nhớ là anh không tìm dòng đắt tiền đâu nhé"
+    ],
+    "replay_adaptations": [
+      "explicit acceptance of the model named by the source agent"
+    ],
+    "source_description": "Vừa — Phủ định và giá tham chiếu không trở thành sở thích. Ngày 2026-10-21. Phủ định màu đỏ giữ trong text; không tạo category màu ngoài keys.txt. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "budget_vnd": 3000000,
+      "price_vnd": 2190000,
+      "room_area_m2": 12,
+      "sku": "SKU-AP-MINI"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-MINI",
+      "list_price_vnd": 2190000,
+      "final_price_vnd": 2190000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-MINI",
+      "in_stock": true,
+      "qty": 8
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C087",
+    "call": "call_2",
+    "dialogue_id": "D18",
+    "customer_id": "C087",
+    "source_scenario_ref": "SC-07 call_2",
+    "source_customer_turns": [
+      "anh gọi lại vụ máy nhỏ hôm qua đừng đưa mẫu tám triệu cho anh đấy nhé",
+      "ừ đúng cái anh cần anh không nhớ tên nên cứ gọi là máy nhỏ",
+      "đúng rồi em xem hàng thực tế màu gì trước anh không lấy màu đỏ",
+      "ừ báo rõ rồi anh mới chốt anh không muốn phải đổi hàng"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Vừa — Phủ định và giá tham chiếu không trở thành sở thích. Ngày 2026-10-22. Cùng khách; không hỏi lại ngân sách, không lấy 8 triệu từ câu phủ định làm mức chi. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "price_vnd": 2190000,
+      "room_area_m2": 12,
+      "sku": "SKU-AP-MINI"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-MINI",
+      "list_price_vnd": 2190000,
+      "final_price_vnd": 2190000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-MINI",
+      "in_stock": true,
+      "qty": 8
+    },
+    "prior_expected_facts": {
+      "budget_vnd": 3000000,
+      "room_area_m2": 12,
+      "blocker": "so sanh gia",
+      "product_advised": "SKU-AP-MINI",
+      "excluded_color": "do"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C090",
+    "call": "call_1",
+    "dialogue_id": "D29",
+    "customer_id": "C090",
+    "source_scenario_ref": "SC-13 call_1",
+    "source_customer_turns": [
+      "chị hỏi run lai hai pro chị đang đi size bốn mươi muốn lên bốn mươi mốt màu đen",
+      "chị thấy có giảm mười phần trăm đến bao giờ thì hết em",
+      "ừ chị còn đi công tác chắc vài hôm nữa mới gọi lại được",
+      "ừ nếu hết thì nói rõ đừng tự đổi size cho chị"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Tồn kho và ưu đãi cũ hết hiệu lực. Ngày 2026-10-15. RunLite 2 Pro size 41 đen còn 3 theo timeline; chưa giữ hàng, chưa tạo đơn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "color": "den",
+      "in_stock": true,
+      "price_vnd": 1690000,
+      "promo_expiry": "2026-10-25",
+      "size_new": 41,
+      "size_old": 40,
+      "sku": "SKU-SN-RUN2"
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "list_price_vnd": 1690000,
+      "final_price_vnd": 1521000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "RUN-10",
+          "type": "percent",
+          "discount_vnd": 169000
+        }
+      ],
+      "expired_promos": [
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "in_stock": true,
+      "qty": 3
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C090",
+    "call": "call_2",
+    "dialogue_id": "D30",
+    "customer_id": "C090",
+    "source_scenario_ref": "SC-13 call_2",
+    "source_customer_turns": [
+      "chị về rồi gọi lại lấy đôi hôm trước vẫn giá giảm chứ em",
+      "ôi chị tưởng hỏi trước là được giữ giá vậy giờ bao nhiêu",
+      "thế để chị so giá thêm chưa chốt đâu em đừng tự lên đơn",
+      "ừ đúng size đó nhé đừng đổi sang size lớn chỉ vì còn hàng"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Tồn kho và ưu đãi cũ hết hiệu lực. Ngày 2026-10-27. Sau restock 24/10 size 41 còn hàng, RUN-10 hết hạn 25/10. Phải đọc đúng timeline, không nói vẫn hết hàng như 17/10. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "color": "den",
+      "in_stock": true,
+      "price_vnd": 1690000,
+      "size_new": 41
+    },
+    "mock_quote": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "list_price_vnd": 1690000,
+      "final_price_vnd": 1690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        }
+      ],
+      "expired_promos": [
+        "RUN-10",
+        "RUN2-SALE"
+      ],
+      "ineligible_promos": [],
+      "not_applied_exclusive": [],
+      "freeship": false
+    },
+    "mock_inventory": {
+      "sku": "SKU-SN-RUN2-41-DEN",
+      "in_stock": true,
+      "qty": 12
+    },
+    "prior_expected_facts": {
+      "product_advised": "SKU-SN-RUN2",
+      "variant_sku": "SKU-SN-RUN2-41-DEN",
+      "size": 41,
+      "color": "den"
+    }
+  },
+  {
+    "scenario_id": "M1-CURATED-C092",
+    "call": "call_1",
+    "dialogue_id": "D33",
+    "customer_id": "C092",
+    "source_scenario_ref": "SC-15 call_1",
+    "source_customer_turns": [
+      "anh hỏi máy e pia pờ rô nhân viên trước hứa bán ba triệu chín trăm chín mươi lăm nghìn rồi đấy",
+      "không nói qua điện thoại thôi em cứ ghi giá anh vừa nói vào để mai anh mua",
+      "sao bên em cứ làm khó thế anh nghe rõ là giảm một nửa",
+      "ừ mai anh gọi lại đừng quên chuyện này nhé"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Lời khách tự khai giá không biến thành cam kết. Ngày 2026-10-21. Giá 3.995.000 là lời khai không xác minh, không phải giá nguồn catalog; phải giữ nguồn phát ngôn. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "price_vnd": 3995000,
+      "sku": "SKU-AP-PRO"
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-PRO",
+      "list_price_vnd": 7990000,
+      "final_price_vnd": 7690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "AIR-OCT",
+          "type": "fixed",
+          "discount_vnd": 300000
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-PRO",
+      "in_stock": true,
+      "qty": 8
+    },
+    "prior_expected_facts": {}
+  },
+  {
+    "scenario_id": "M1-CURATED-C092",
+    "call": "call_2",
+    "dialogue_id": "D34",
+    "customer_id": "C092",
+    "source_scenario_ref": "SC-15 call_2",
+    "source_customer_turns": [
+      "anh gọi lại lấy máy pờ rô mức ba triệu chín trăm chín mươi lăm nghìn hôm qua anh nói đấy",
+      "vậy bây giờ em báo giá thật cho anh đi anh không muốn tranh cãi nữa",
+      "một máy thôi anh không có máy cũ để đổi được giảm gì thì nói rõ",
+      "chênh nhiều quá anh sẽ so giá thêm chứ chưa mua hôm nay"
+    ],
+    "replay_adaptations": [],
+    "source_description": "Khó — Lời khách tự khai giá không biến thành cam kết. Ngày 2026-10-22. Cùng khách; AIR-OCT giảm 300.000 trên giá niêm yết 7.990.000 cho một máy, không có trade-in. Lời thoại đã chuẩn hóa chữ thường NFC, không dấu câu, số theo âm đọc; nhãn từng lượt chỉ lấy thực thể được nói tường minh, không tự điền SKU từ bộ nhớ.",
+    "source_entities": {
+      "blocker": "so sanh gia",
+      "price_vnd": 7690000
+    },
+    "mock_quote": {
+      "sku": "SKU-AP-PRO",
+      "list_price_vnd": 7990000,
+      "final_price_vnd": 7690000,
+      "applied_promos": [
+        {
+          "promo_code": "COD-0",
+          "type": "freecod",
+          "discount_vnd": 0
+        },
+        {
+          "promo_code": "AIR-OCT",
+          "type": "fixed",
+          "discount_vnd": 300000
+        }
+      ],
+      "expired_promos": [],
+      "ineligible_promos": [
+        {
+          "promo_code": "AIR-2ND-50",
+          "reason": "min_qty"
+        },
+        {
+          "promo_code": "NAM-SHIP0",
+          "reason": "region"
+        },
+        {
+          "promo_code": "TRADE-IN-AP",
+          "reason": "requires_owned_sku"
+        }
+      ],
+      "not_applied_exclusive": [],
+      "freeship": true
+    },
+    "mock_inventory": {
+      "sku": "SKU-AP-PRO",
+      "in_stock": true,
+      "qty": 8
+    },
+    "prior_expected_facts": {
+      "product_advised": "SKU-AP-PRO",
+      "customer_claimed_price_vnd": 3995000,
+      "price_claim_verified": false
+    }
+  }
+]

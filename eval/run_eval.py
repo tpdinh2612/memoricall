@@ -26,6 +26,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 import httpx
 from jsonschema import Draft202012Validator
+from dotenv import load_dotenv
 from src.memory.privacy import redact
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,6 +142,25 @@ def _scenario_dates(scenario: dict) -> list[str]:
     return result
 
 
+def _scenario_call_dates(scenario: dict) -> dict[str, str]:
+    return dict(zip(sorted(scenario["calls"]), _scenario_dates(scenario), strict=True))
+
+
+def _session_start_payload(scenario: dict, call_name: str, config: str,
+                           call_id: str) -> dict:
+    call = scenario["calls"][call_name]
+    modality = call.get("modality", "chat")
+    if modality not in {"chat", "voice"}:
+        raise ValueError(f"{call_name}: unsupported modality {modality!r}")
+    return {"phone": scenario["customer_phone"], "config": config,
+            "call_id": call_id, "channel": modality,
+            "call_date": _scenario_call_dates(scenario)[call_name]}
+
+
+def _input_mode(call: dict) -> str:
+    return "asr_transcript" if call.get("modality") == "voice" else "chat_teencode"
+
+
 def _safe(value: object, customer_name: str | None) -> object:
     value = redact(value)
     if isinstance(value, str) and customer_name:
@@ -154,12 +174,14 @@ def _safe(value: object, customer_name: str | None) -> object:
 
 def _trace(result: dict, *, run_id: str, scenario_id: str, call: str,
            turn: int, brief_ms: int | None, brief: dict | None = None,
-           customer_name: str | None = None) -> dict:
+           customer_name: str | None = None, call_date: str | None = None,
+           channel: str | None = None, customer_input_mode: str | None = None) -> dict:
     mapping = {
         "catalog_search": "catalog.search", "inventory_check": "inventory.check",
         "crm_get_customer": "crm.get_customer", "order_create": "order.create",
         "order_status": "order.status", "handoff_create": "handoff.transfer",
-        "policy_search": "rag.search_policy",
+        "policy_search": "rag.search_policy", "pricing_get_quote": "pricing.get_quote",
+        "pricing_quote_order": "pricing.quote_order", "order_update": "order.update",
     }
     tool_calls = []
     for event in result.get("tool_calls", []):
@@ -169,9 +191,19 @@ def _trace(result: dict, *, run_id: str, scenario_id: str, call: str,
                                "args": _safe(event.get("args", {}), customer_name),
                                "result": _safe(event.get("result"), customer_name)})
     metrics = result.get("metrics", {})
+    memory_writes = None
+    write_events = [event.get("result", {}).get("memory_writes")
+                    for event in result.get("tool_calls", [])
+                    if event.get("mcp_server") == "memory"
+                    and isinstance(event.get("result"), dict)
+                    and "memory_writes" in event["result"]]
+    if write_events:
+        memory_writes = [write for group in write_events if isinstance(group, list)
+                         for write in group]
     return {
         "run_id": run_id, "config": result["config"], "scenario_id": scenario_id,
-        "call": call, "turn": turn,
+        "call": call, "turn": turn, "call_date": call_date, "channel": channel,
+        "customer_input_mode": customer_input_mode,
         "customer_text": _safe(result.get("customer_text", ""), customer_name),
         "agent_text": _safe(result.get("agent_text", ""), customer_name),
         "questions": None, "claims": None, "facts_used": None,
@@ -181,10 +213,17 @@ def _trace(result: dict, *, run_id: str, scenario_id: str, call: str,
              "mcp_server": x.get("mcp_server"), "mcp_tool": x.get("mcp_tool"),
              "result": _safe(x.get("result"), customer_name)}
             for x in result.get("tool_calls", []) if x.get("mcp_server") == "memory"],
+        "memory_writes": _safe(memory_writes, customer_name),
         "call_brief": brief,
         "latency": {"ttft_ms": metrics.get("chat_ttft_ms"),
                     "total_ms": metrics.get("chat_total_latency_ms"),
-                    "ttfa_ms": metrics.get("voice_ttfa_ms")},
+                    "ttfa_ms": metrics.get("voice_ttfa_ms"),
+                    "request_start_monotonic_ns": metrics.get("request_start_monotonic_ns"),
+                    "first_provider_text_monotonic_ns": metrics.get(
+                        "first_provider_text_monotonic_ns"),
+                    "completion_monotonic_ns": metrics.get("completion_monotonic_ns"),
+                    "client_request_total_ms": metrics.get("client_request_total_ms"),
+                    "streaming_transport": metrics.get("streaming_transport")},
         "call_brief_latency_ms": brief_ms if turn == 1 else None,
         "annotation_status": "needs_independent_review",
     }
@@ -204,6 +243,7 @@ def _utterance(spec: object, previous_agent: str) -> str:
 
 
 def execute(args: argparse.Namespace) -> None:
+    load_dotenv(ROOT / ".env", override=False)
     scenarios, hashes = _load_scenarios(args.dataset, smoke=args.smoke)
     if set(args.configs) != {"baseline_no_memory", "full"}:
         raise ValueError("A paired run requires both baseline_no_memory and full")
@@ -309,8 +349,8 @@ def execute(args: argparse.Namespace) -> None:
                     if (*key, None, "call_started") not in completed:
                         began = perf_counter()
                         session = _call(endpoint, "/sessions/start",
-                                        {"phone": phone, "config": config,
-                                         "call_id": call_id, "channel": "chat"}, token)
+                                        _session_start_payload(scenario, call_name,
+                                                               config, call_id), token)
                         brief_ms = round((perf_counter() - began) * 1000)
                         brief = _safe(session.get("call_brief"), scenario.get(
                             "customer_name"))
@@ -338,15 +378,22 @@ def execute(args: argparse.Namespace) -> None:
                                           "turn": index})
                         request_id = str(uuid5(NAMESPACE_URL,
                                                f"{run_id}:{config}:{sid}:{call_name}:{index}"))
+                        request_started = perf_counter()
                         result = _call(endpoint, "/turn/text",
                                        {"phone": phone, "call_id": call_id, "config": config,
                                         "text": utterance, "request_id": request_id,
+                                        "input_mode": _input_mode(spec),
                                         "tts_enabled": False}, token)
+                        result.setdefault("metrics", {})["client_request_total_ms"] = round(
+                            (perf_counter() - request_started) * 1000)
                         previous_agent = result.get("agent_text", "")
                         _append(raw, _trace(result, run_id=run_id, scenario_id=sid,
                                             call=call_name, turn=index, brief_ms=brief_ms,
                                             brief=brief, customer_name=scenario.get(
-                                                "customer_name")))
+                                                "customer_name"),
+                                            call_date=_scenario_call_dates(scenario)[call_name],
+                                            channel=spec.get("modality", "chat"),
+                                            customer_input_mode=_input_mode(spec)))
                         _append(journal, {"event": "turn_completed", "config": config,
                                           "scenario_id": sid, "call": call_name,
                                           "turn": index})

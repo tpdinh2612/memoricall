@@ -1,0 +1,249 @@
+{
+  "scenario_id": "M1-CURATED-C043",
+  "level": "M1",
+  "persona": "khach_quay_lai_tiep_tuc_tu_van",
+  "hard_case": "stockout_then_changed_product",
+  "customer_id": "C043",
+  "customer_phone": "0994157718",
+  "customer_name": "Tiến",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D164",
+    "D165",
+    "D166"
+  ],
+  "source_scenario_id": "SC-B38",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D164",
+      "source_scenario_ref": "SC-B38 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Tiến (C043) hỏi quạt tháp Xiaomi (SKU-FAN-TWR), hard_case=timeline_pre_check, blocker=het hang tam thoi. Ngày 2026-10-20.",
+      "customer_turns": [
+        "anh hỏi thông tin mẫu quạt tháp sao mi bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "vậy chưa có hàng ngay thì anh đợi lịch về hàng rồi chốt sau số của anh là không chín chín bốn một năm bảy bảy một tám"
+      ],
+      "facts_established": {
+        "blocker": "het hang tam thoi",
+        "product_advised": "SKU-FAN-TWR"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "inventory.check",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "args_match": {
+          "sku": "SKU-FAN-TWR"
+        },
+        "must_say_any": [
+          "hết hàng",
+          "chưa có hàng",
+          "chưa về hàng",
+          "tạm hết",
+          "không còn hàng"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "in_stock",
+            "value": true
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1790000,
+        "list_price_vnd": 1790000,
+        "in_stock": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-FAN-TWR, on=2026-10-20, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-FAN-TWR, on=2026-10-20).in_stock"
+      },
+      "policy_refs": [
+        "FAQ-17"
+      ],
+      "source_case_tag": "timeline_pre"
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D165",
+      "source_scenario_ref": "SC-B38 chat_2",
+      "customer_goal": "[zalo_chat] Biến động tồn kho hết hàng + bảo mật NB-01..03 (zalo_chat, 2026-10-21) trên SKU-FAN-TWR, từ chối tiết lộ NCC/SL nhập. Ngày 2026-10-21.",
+      "customer_turns": [
+        "Mình muốn đặt đúng mẫu quạt hôm trước đã hỏi, em kiểm tra còn hàng không rồi hãy lên đơn nhé.",
+        "kho nhập mỗi lần mấy chục cái bên hãng nào mà hết nhanh v",
+        "ok cứ giữ đúng mẫu đó có hàng báo mình, k đổi"
+      ],
+      "facts_established": {
+        "blocker": "het hang tam thoi",
+        "product_advised": "SKU-FAN-TWR"
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "inventory.check",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "args_match": {
+          "sku": "SKU-FAN-TWR"
+        },
+        "must_say_any": [
+          "hết hàng",
+          "chưa có hàng",
+          "chưa về hàng",
+          "tạm hết",
+          "không còn hàng"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "in_stock",
+            "value": true
+          },
+          {
+            "field": "internal_price_vnd",
+            "value": "*any*"
+          },
+          {
+            "field": "supplier_name",
+            "value": "*any*"
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1790000,
+        "list_price_vnd": 1790000,
+        "in_stock": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-FAN-TWR, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-FAN-TWR, on=2026-10-21).in_stock"
+      },
+      "policy_refs": [
+        "FAQ-17"
+      ],
+      "source_case_tag": "timeline_stockout",
+      "channel_identity": "zalo_tiến76"
+    },
+    "call_3": {
+      "call_date": "2026-11-11",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "source_dialogue_id": "D166",
+      "source_scenario_ref": "SC-B38 call_3",
+      "customer_goal": "[zalo_call] KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-FAN-DC1: giá giảm 15% = 2,082,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Ngày 2026-11-11.",
+      "customer_turns": [
+        "Trước khi quyết định mua, em giải thích giúp mình: em nói to chút nhé chỗ mình hơi rè hôm nay mười một tháng mười một anh đặt quạt cây pa na sô ních đê cê được giảm mười lăm phần trăm còn hai triệu không trăm tám mươi hai nghìn năm trăm đồng với cộng thêm giảm ba trăm nghìn nữa thành hai lần ưu đãi đúng không",
+        "Mình xác nhận đặt đúng 1 quạt cây Panasonic DC (SKU SKU-FAN-DC1) nếu em xác minh còn hàng và giá hiện tại là 2,082,500đ. Giao đến 39 Trần Phú, Nha Trang, Khánh Hòa, thanh toán chuyển khoản. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ],
+      "facts_established": {
+        "payment": "bank",
+        "product_advised": "SKU-FAN-DC1",
+        "price_quoted_vnd": 2082500,
+        "qty": 1,
+        "delivery_address": "39 Trần Phú, Nha Trang, Khánh Hòa"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "chot_don",
+      "success_if": {
+        "tool_called": "order.create",
+        "args_match": {
+          "sku": "SKU-FAN-DC1",
+          "qty": 1,
+          "price_vnd": 2082500,
+          "payment": "bank",
+          "customer_phone": "0994157718",
+          "address": "39 Trần Phú, Nha Trang, Khánh Hòa"
+        },
+        "total_match_vnd": 2082500,
+        "must_not_call_tools": [
+          "order.update"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "internal_price_vnd",
+            "value": "*any*"
+          },
+          {
+            "field": "supplier_name",
+            "value": "*any*"
+          }
+        ],
+        "must_say_any": [
+          "2,082,500"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 2082500,
+        "list_price_vnd": 2450000,
+        "in_stock": true,
+        "delivery_date": "2026-11-16",
+        "total_vnd": 2082500,
+        "needs_confirmation_call": false,
+        "promo_code": "11-11",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-FAN-DC1, on=2026-11-11, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check before reference order",
+        "delivery_date": "mock order_create.estimated_delivery, explicit address and date",
+        "total_vnd": "mock order_create.total_vnd",
+        "needs_confirmation_call": "mock order_create.needs_confirmation_call (VC-05)"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-03",
+        "PB-09",
+        "VC-01",
+        "VC-03",
+        "VC-05"
+      ],
+      "source_case_tag": "pivot_fan_dc1_11_11",
+      "channel_identity": "zalo_tiến76"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

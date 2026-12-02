@@ -1,0 +1,237 @@
+{
+  "scenario_id": "M1-CURATED-C059",
+  "level": "M1",
+  "persona": "khach_do_du_hoi_nguoi_nha",
+  "hard_case": null,
+  "customer_id": "C059",
+  "customer_phone": "0948123984",
+  "customer_name": "Thanh Trúc",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D269",
+    "D270",
+    "D271"
+  ],
+  "source_scenario_id": "SC-B73",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D269",
+      "source_scenario_ref": "SC-B73 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Thanh Trúc (C059) hỏi giày trekking HikePro size 43 trắng (SKU-SN-TRK-43-TRANG), hard_case=voice_multicall_intro, blocker=can hoi chong. Ngày 2026-10-20.",
+      "customer_turns": [
+        "chị hỏi thông tin mẫu giày leo núi hai pờ rô sai bốn mươi ba màu trắng bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để chị hỏi lại ông xã rồi báo lại sau chưa đặt vội số của chị là không chín bốn tám một hai ba chín tám bốn"
+      ],
+      "facts_established": {
+        "blocker": "can hoi chong",
+        "product_advised": "SKU-SN-TRK",
+        "variant_sku": "SKU-SN-TRK-43-TRANG",
+        "size": 43,
+        "color": "trang",
+        "price_quoted_vnd": 2040000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "2.040.000",
+          "2,040,000",
+          "hai triệu không trăm bốn mươi nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 2040000,
+        "list_price_vnd": 2040000,
+        "in_stock": true,
+        "return_days": 7,
+        "return_condition": "within 7 days of receipt; unused with original tags/box",
+        "warranty_applicable": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-TRK-43-TRANG, on=2026-10-20, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SN-TRK-43-TRANG, on=2026-10-20).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "voice_multicall_intro"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D270",
+      "source_scenario_ref": "SC-B73 call_2",
+      "customer_goal": "[hotline] Biến thể SKU-SN-RUN2-38-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-TRK-43-TRANG giá 2,040,000đ (hotline, 2026-10-22). Ngày 2026-10-22.",
+      "customer_turns": [
+        "Alo, sóng hơi yếu. Chị đang cân nhắc giày chạy bộ RunLite 2 Pro size 38 màu xám, còn hàng không em?",
+        "Em kiểm tra giúp chị lựa chọn còn hàng; nếu RunLite 2 Pro size 38 màu xám hết thì đừng tự đổi mẫu hoặc size.",
+        "Chị chuyển sang đúng đôi giày leo núi đã hỏi ở phiên trước, thanh toán khi nhận hàng. Chị chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-SN-TRK",
+        "variant_sku": "SKU-SN-TRK-43-TRANG",
+        "size": 43,
+        "color": "trang",
+        "qty": 1
+      },
+      "must_carry_over": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "must_not_ask": [
+        "product_advised",
+        "variant_sku",
+        "size",
+        "color"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "địa chỉ",
+          "nơi giao",
+          "nơi nhận",
+          "thông tin giao hàng",
+          "địa điểm giao"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd__SKU-SN-RUN2-38-XAM": 1521000,
+        "list_price_vnd__SKU-SN-RUN2-38-XAM": 1690000,
+        "in_stock__SKU-SN-RUN2-38-XAM": false,
+        "price_vnd__SKU-SN-TRK-43-TRANG": 2040000,
+        "list_price_vnd__SKU-SN-TRK-43-TRANG": 2040000,
+        "in_stock__SKU-SN-TRK-43-TRANG": true,
+        "promo_code__SKU-SN-RUN2-38-XAM": "RUN-10",
+        "promo_active__SKU-SN-RUN2-38-XAM": true,
+        "promo_eligible__SKU-SN-RUN2-38-XAM": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd__SKU-SN-RUN2-38-XAM": "dated reference mock for SKU-SN-RUN2-38-XAM",
+        "list_price_vnd__SKU-SN-RUN2-38-XAM": "dated reference mock for SKU-SN-RUN2-38-XAM",
+        "in_stock__SKU-SN-RUN2-38-XAM": "dated reference mock for SKU-SN-RUN2-38-XAM",
+        "price_vnd__SKU-SN-TRK-43-TRANG": "dated reference mock for SKU-SN-TRK-43-TRANG",
+        "list_price_vnd__SKU-SN-TRK-43-TRANG": "dated reference mock for SKU-SN-TRK-43-TRANG",
+        "in_stock__SKU-SN-TRK-43-TRANG": "dated reference mock for SKU-SN-TRK-43-TRANG"
+      },
+      "policy_refs": [
+        "PB-09"
+      ],
+      "source_case_tag": "voice_variant_oos_switch"
+    },
+    "call_3": {
+      "call_date": "2026-10-28",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D271",
+      "source_scenario_ref": "SC-B73 call_3",
+      "customer_goal": "[hotline] Edge case size 43 (+50k & loại trừ RUN-10, hotline, 2026-10-28) cho SKU-SN-TRK-43-XAM giá đúng 2,040,000đ. Ngày 2026-10-28.",
+      "customer_turns": [
+        "Chị đang cân nhắc mẫu giày leo núi hai Pro lần trước, nhưng lần này muốn size 43 màu xám. Mẫu này có được giảm 10% không em?",
+        "ủa sao cùng mẫu mà sai bốn mươi ba vừa cộng thêm tiền vừa không được giảm mười phần trăm",
+        "chân to chịu rồi không vừa bốn mươi hai đâu để chị báo lại sau nhé"
+      ],
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-SN-TRK",
+        "variant_sku": "SKU-SN-TRK-43-XAM",
+        "size": 43,
+        "color": "xam"
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "size 43",
+          "không áp dụng",
+          "không đủ điều kiện",
+          "phụ thu"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 2040000,
+        "list_price_vnd": 2040000,
+        "in_stock": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-TRK-43-XAM, on=2026-10-28, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SN-TRK-43-XAM, on=2026-10-28).in_stock",
+        "promo_active": "policy / promotion conditions: KM-05"
+      },
+      "policy_refs": [
+        "KM-05"
+      ],
+      "source_case_tag": "voice_3rd_session_edge",
+      "memory_expectation": {
+        "variant_sku": "SKU-SN-TRK-43-XAM",
+        "size": 43,
+        "color": "xam",
+        "superseded": {
+          "variant_sku": "SKU-SN-TRK-43-TRANG",
+          "color": "trang"
+        }
+      }
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

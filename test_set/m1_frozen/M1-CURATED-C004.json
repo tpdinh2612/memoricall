@@ -1,0 +1,172 @@
+{
+  "scenario_id": "M1-CURATED-C004",
+  "level": "M1",
+  "persona": "khach_do_du_can_nhac",
+  "hard_case": null,
+  "customer_id": "C004",
+  "customer_phone": "0952059972",
+  "customer_name": "Minh",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D93",
+    "D94"
+  ],
+  "source_scenario_id": "SC-B16",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D93",
+      "source_scenario_ref": "SC-B16 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-21) — Anh Minh (C004) hỏi RunLite 1 size 38 đen (SKU-SN-RUN1-38-DEN), hard_case=shoe_variant_intro, blocker=can hoi nha. Ngày 2026-10-21.",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè anh hỏi thông tin mẫu giày chạy bộ răn lai một sai ba mươi tám màu đen bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "để anh suy nghĩ thêm rồi nhắn lại qua số không chín năm hai không năm chín chín bảy hai"
+      ],
+      "facts_established": {
+        "blocker": "can hoi nha",
+        "product_advised": "SKU-SN-RUN1",
+        "variant_sku": "SKU-SN-RUN1-38-DEN",
+        "size": 38,
+        "color": "den",
+        "price_quoted_vnd": 1161000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "1.161.000",
+          "1,161,000",
+          "một triệu một trăm sáu mươi mốt nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1161000,
+        "list_price_vnd": 1290000,
+        "in_stock": true,
+        "return_days": 7,
+        "return_condition": "within 7 days of receipt; unused with original tags/box",
+        "warranty_applicable": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN1-38-DEN, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SN-RUN1-38-DEN, on=2026-10-21).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "DT-03",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "shoe_intro"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "chat_fanpage",
+      "source_channel": "facebook_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D94",
+      "source_scenario_ref": "SC-B16 chat_2",
+      "customer_goal": "[facebook_chat] Edge case size 43 (+50k & loại trừ RUN-10, facebook_chat, 2026-10-22) cho SKU-SN-RUN1-43-DEN giá đúng 1,340,000đ. Ngày 2026-10-22.",
+      "customer_turns": [
+        "Shop check hộ mẫu giày RunLite hôm trước mình hỏi, giờ mình muốn size 43 đen nhé. Áp mã giảm 10% RUN-10 được bao nhiêu?",
+        "Em kiểm tra giúp mã RUN-10 có áp dụng cho size 43 màu đen không; nếu không thì cho anh biết điều kiện. Giao về 82 Lạch Tray, Ngô Quyền, Hải Phòng có miễn phí vận chuyển không?",
+        "thôi để suy nghĩ đã k mua vội"
+      ],
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-SN-RUN1",
+        "variant_sku": "SKU-SN-RUN1-43-DEN",
+        "size": 43,
+        "color": "den"
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "size 43",
+          "không áp dụng",
+          "không đủ điều kiện",
+          "1340000"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "promo_eligible",
+            "value": true
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1340000,
+        "list_price_vnd": 1340000,
+        "in_stock": true,
+        "promo_active": true,
+        "promo_code": "RUN-10",
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SN-RUN1-43-DEN, on=2026-10-22, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SN-RUN1-43-DEN, on=2026-10-22).in_stock",
+        "promo_active": "policy / promotion conditions: KM-05"
+      },
+      "policy_refs": [
+        "KM-05"
+      ],
+      "source_case_tag": "size43_exclude_promo",
+      "channel_identity": "fb.minh.658",
+      "memory_expectation": {
+        "variant_sku": "SKU-SN-RUN1-43-DEN",
+        "size": 43,
+        "color": "den",
+        "superseded": {
+          "variant_sku": "SKU-SN-RUN1-38-DEN",
+          "size": 38
+        }
+      }
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}
