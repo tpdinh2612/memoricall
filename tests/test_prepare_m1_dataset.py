@@ -92,7 +92,8 @@ def test_raw_trace_marks_unreviewed_metrics():
     trace = _trace(result, run_id="r", scenario_id="s", call="call_1",
                    turn=1, brief_ms=10)
     assert trace["questions"] is None and trace["claims"] is None
-    assert trace["latency"]["ttft_ms"] is None
+    # BTC defines non-streaming TTFT as total response time.
+    assert trace["latency"]["ttft_ms"] == 70
     assert trace["annotation_status"] == "needs_independent_review"
 
 
@@ -208,7 +209,10 @@ def test_reviewed_btc_export_requires_measured_latency_and_labels(tmp_path, monk
                       "metrics": {"chat_ttft_ms": None,
                                   "chat_total_latency_ms": 50}},
                      run_id="export-check", scenario_id="s", call="call_1",
-                     turn=1, brief_ms=10)
+                     turn=1, brief_ms=10, customer_input_mode="chat_teencode")
+        # Streaming traces need separately measured first-visible-content evidence.
+        raw["latency"]["streaming_transport"] = "streaming"
+        raw["latency"]["ttft_ms"] = None
         (out / f"{config}.raw.jsonl").write_text(
             json.dumps(raw, ensure_ascii=False) + "\n", encoding="utf-8")
         review = {"config": config, "scenario_id": "s", "call": "call_1", "turn": 1,
@@ -222,11 +226,12 @@ def test_reviewed_btc_export_requires_measured_latency_and_labels(tmp_path, monk
     for config in ("full", "baseline_no_memory"):
         path = out / "annotations" / f"{config}.jsonl"
         review = json.loads(path.read_text(encoding="utf-8"))
-        review.update({"ttft_ms": 20, "ttft_ms_evidence": "backend token timestamp"})
+        review.update({"ttft_ms": 20,
+                       "ttft_ms_evidence": "client streaming first-content timestamp"})
         path.write_text(json.dumps(review, ensure_ascii=False) + "\n", encoding="utf-8")
     run_eval.export_reviewed(args)
     for config in ("full", "baseline_no_memory"):
         row = json.loads((out / f"{config}.jsonl").read_text(encoding="utf-8"))
         assert row["latency"]["ttft_ms"] == 20
         assert row["questions"] == [] and row["claims"] == []
-        assert row["call_brief_latency_ms"] is None
+        assert row["call_brief_latency_ms"] == 10

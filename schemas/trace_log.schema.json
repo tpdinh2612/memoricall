@@ -150,8 +150,11 @@
         },
         "request_start_monotonic_ns": {"type": ["integer", "null"]},
         "first_provider_text_monotonic_ns": {"type": ["integer", "null"]},
+        "provider_first_text_ms": {"type": ["number", "null"]},
         "completion_monotonic_ns": {"type": ["integer", "null"]},
         "client_request_total_ms": {"type": ["integer", "null"]},
+        "call_brief_request_start_monotonic_ns": {"type": ["integer", "null"]},
+        "call_brief_completion_monotonic_ns": {"type": ["integer", "null"]},
         "streaming_transport": {"type": ["string", "null"]}
       }
     },

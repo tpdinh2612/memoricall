@@ -1,0 +1,21 @@
+{
+  "runtime_model": "Qwen/Qwen3-8B",
+  "revision": "f10d685dfcbadf685d622d920b04637e9cb81dd8",
+  "inference_engine": "vllm",
+  "quantization": "none (BF16 checkpoint)",
+  "tensor_parallel_size": 1,
+  "data_parallel_size": 4,
+  "max_model_len": 8192,
+  "max_num_seqs": 1,
+  "temperature": 0.2,
+  "top_p": 0.9,
+  "max_tokens": 768,
+  "reasoning_mode": "disabled",
+  "tool_call_parser": "qwen3",
+  "structured_outputs": "vLLM guided JSON schema",
+  "notes": [
+    "Same settings are required for Baseline and Full.",
+    "The 8B BF16 model is intended to fit on one 24 GB L4 with a bounded context; actual Kaggle memory use is unverified.",
+    "One independent model replica per L4 is planned for throughput; verify local data-parallel startup on the target Kaggle image before official replay."
+  ]
+}

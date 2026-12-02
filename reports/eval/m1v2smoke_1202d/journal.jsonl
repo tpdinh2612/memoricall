@@ -1,0 +1,2 @@
+{"event": "call_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "call_id": "411c0c19-1b61-5d95-9159-acacbea1db51", "brief_ms": 583, "brief_started_ns": 6986792017100, "brief_completed_ns": 6987374599600, "brief": {"last_contact": null, "summary": null, "next_action": "Xác nhận nhu cầu của khách để bắt đầu tư vấn.", "last_customer_message": null}}
+{"event": "turn_started", "config": "baseline_no_memory", "scenario_id": "SAMPLE-01", "call": "call_1", "turn": 1}

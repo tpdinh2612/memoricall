@@ -1,0 +1,13 @@
+{
+  "expected_turns_per_config": 39,
+  "completed_turns": {
+    "baseline_no_memory": 12,
+    "full": 0
+  },
+  "errors": [
+    {
+      "type": "HTTPStatusError",
+      "message": "HTTP 502 AGENT_UNAVAILABLE"
+    }
+  ]
+}

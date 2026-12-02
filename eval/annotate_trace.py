@@ -20,7 +20,7 @@ QUESTION_SLOT_RULES = (
     ("color", r"(?:màu sắc|màu nào)"),
     ("variant", r"(?:phiên bản|model|mẫu nào)"),
 )
-PRICE_RE = re.compile(r"(?<!\w)(\d[\d., ]{2,}\s*(?:₫|đồng|vnđ|vnd))(?!\w)", re.I)
+PRICE_RE = re.compile(r"(?<!\w)(\d[\d., ]{2,}\s*(?:₫|đ|đồng|vnđ|vnd))(?!\w)", re.I)
 SKU_RE = re.compile(r"\bSKU-[A-Z0-9-]+\b", re.I)
 
 

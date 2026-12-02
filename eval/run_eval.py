@@ -1,8 +1,7 @@
 """Replay reviewed customer turns through two live FastAPI instances.
 
-The runner writes raw evidence. BTC scoring requires independently reviewed
-question/claim/fact annotations and measured TTFT, which this API cannot yet
-produce for its non-streaming paths.
+The runner writes raw evidence. Buffered M1 responses use BTC's TTFT=Total
+convention; independent question/claim/fact annotation remains required.
 """
 
 from __future__ import annotations
@@ -20,7 +19,7 @@ import subprocess
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, perf_counter_ns
 from urllib.parse import urlsplit
 from uuid import NAMESPACE_URL, uuid5
 
@@ -36,6 +35,13 @@ REQUEST_TIMEOUT_SECONDS = float(os.getenv("EVAL_REQUEST_TIMEOUT_SECONDS", "420")
 
 def _hash(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _has_execution_artifacts(path: Path) -> bool:
+    """Preparation manifests may share the run directory before raw replay."""
+    return any((path / name).exists() for name in (
+        "manifest.json", "journal.jsonl", "full.raw.jsonl",
+        "baseline_no_memory.raw.jsonl"))
 
 
 def _write(path: Path, value: object) -> None:
@@ -104,10 +110,23 @@ def _load_scenarios(path: Path, *, smoke: bool) -> tuple[list[dict], dict]:
     return scenarios, {p.name: _hash(p) for p in files}
 
 
-def _call(endpoint: str, path: str, payload: dict, token: str) -> dict:
-    with httpx.Client(base_url=endpoint, timeout=REQUEST_TIMEOUT_SECONDS) as client:
+def _call(endpoint: str, path: str, payload: dict, token: str,
+          timeout: float = REQUEST_TIMEOUT_SECONDS) -> dict:
+    with httpx.Client(base_url=endpoint, timeout=timeout) as client:
         response = client.post(path, json=payload, headers={"x-agent-token": token})
-        response.raise_for_status()
+        if response.is_error:
+            try:
+                body = response.json()
+            except ValueError:
+                body = {}
+            error = ((body.get("error") or body.get("detail"))
+                     if isinstance(body, dict) else None)
+            code = error.get("code") if isinstance(error, dict) else None
+            if not isinstance(code, str) or not re.fullmatch(r"[A-Z0-9_]{1,64}", code):
+                code = "API_ERROR"
+            raise httpx.HTTPStatusError(
+                f"HTTP {response.status_code} {code}", request=response.request,
+                response=response)
         return response.json()
 
 
@@ -174,6 +193,7 @@ def _safe(value: object, customer_name: str | None) -> object:
 
 def _trace(result: dict, *, run_id: str, scenario_id: str, call: str,
            turn: int, brief_ms: int | None, brief: dict | None = None,
+           brief_started_ns: int | None = None, brief_completed_ns: int | None = None,
            customer_name: str | None = None, call_date: str | None = None,
            channel: str | None = None, customer_input_mode: str | None = None) -> dict:
     mapping = {
@@ -215,15 +235,20 @@ def _trace(result: dict, *, run_id: str, scenario_id: str, call: str,
             for x in result.get("tool_calls", []) if x.get("mcp_server") == "memory"],
         "memory_writes": _safe(memory_writes, customer_name),
         "call_brief": brief,
-        "latency": {"ttft_ms": metrics.get("chat_ttft_ms"),
+        # BTC latency guide, section 7: when the backend response is buffered,
+        # TTFT equals Total. Provider SSE first-text timing is diagnostic only.
+        "latency": {"ttft_ms": metrics.get("chat_total_latency_ms"),
                     "total_ms": metrics.get("chat_total_latency_ms"),
                     "ttfa_ms": metrics.get("voice_ttfa_ms"),
                     "request_start_monotonic_ns": metrics.get("request_start_monotonic_ns"),
                     "first_provider_text_monotonic_ns": metrics.get(
                         "first_provider_text_monotonic_ns"),
+                    "provider_first_text_ms": metrics.get("chat_ttft_ms"),
                     "completion_monotonic_ns": metrics.get("completion_monotonic_ns"),
                     "client_request_total_ms": metrics.get("client_request_total_ms"),
-                    "streaming_transport": metrics.get("streaming_transport")},
+                    "call_brief_request_start_monotonic_ns": brief_started_ns,
+                    "call_brief_completion_monotonic_ns": brief_completed_ns,
+                    "streaming_transport": metrics.get("response_transport", "buffered_json")},
         "call_brief_latency_ms": brief_ms if turn == 1 else None,
         "annotation_status": "needs_independent_review",
     }
@@ -280,7 +305,7 @@ def execute(args: argparse.Namespace) -> None:
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", run_id):
         raise ValueError("Invalid run ID")
     out = ROOT / "reports/eval" / run_id
-    if out.exists() and not args.resume:
+    if out.exists() and _has_execution_artifacts(out) and not args.resume:
         raise ValueError("Run directory exists; use --resume with same inputs")
     out.mkdir(parents=True, exist_ok=True)
     journal = out / "journal.jsonl"
@@ -347,22 +372,27 @@ def execute(args: argparse.Namespace) -> None:
                     if (*key, None, "call_ended") in completed:
                         continue
                     if (*key, None, "call_started") not in completed:
-                        began = perf_counter()
+                        brief_started_ns = perf_counter_ns()
                         session = _call(endpoint, "/sessions/start",
                                         _session_start_payload(scenario, call_name,
                                                                config, call_id), token)
-                        brief_ms = round((perf_counter() - began) * 1000)
+                        brief_completed_ns = perf_counter_ns()
+                        brief_ms = round((brief_completed_ns - brief_started_ns) / 1_000_000)
                         brief = _safe(session.get("call_brief"), scenario.get(
                             "customer_name"))
                         _append(journal, {"event": "call_started", "config": config,
                                           "scenario_id": sid, "call": call_name,
                                           "call_id": call_id, "brief_ms": brief_ms,
+                                          "brief_started_ns": brief_started_ns,
+                                          "brief_completed_ns": brief_completed_ns,
                                           "brief": brief})
                     else:
                         old_call = next(x for x in previous
                                         if (x["config"], x["scenario_id"], x["call"],
                                             x["event"]) == (*key, "call_started"))
                         brief_ms, brief = old_call["brief_ms"], old_call["brief"]
+                        brief_started_ns = old_call.get("brief_started_ns")
+                        brief_completed_ns = old_call.get("brief_completed_ns")
                     turns = spec.get("customer_turns_asr") or spec["customer_turns"]
                     existing_rows = {
                         row["turn"]: row for row in _events(raw)
@@ -391,6 +421,8 @@ def execute(args: argparse.Namespace) -> None:
                                             call=call_name, turn=index, brief_ms=brief_ms,
                                             brief=brief, customer_name=scenario.get(
                                                 "customer_name"),
+                                            brief_started_ns=brief_started_ns,
+                                            brief_completed_ns=brief_completed_ns,
                                             call_date=_scenario_call_dates(scenario)[call_name],
                                             channel=spec.get("modality", "chat"),
                                             customer_input_mode=_input_mode(spec)))
@@ -485,15 +517,21 @@ def export_reviewed(args: argparse.Namespace) -> None:
                     "annotation_status": "reviewed"}
             if "memory_writes" in review:
                 line["memory_writes"] = review["memory_writes"]
-            if line["call"] == "call_1":
-                line["call_brief_latency_ms"] = None
-            for metric in ("ttft_ms", "total_ms"):
-                if line["latency"].get(metric) is None:
-                    value = review.get(metric)
-                    if (type(value) is not int or value < 0
-                            or not review.get(metric + "_evidence")):
-                        raise ValueError(f"{config}: {metric} needs measured evidence")
-                    line["latency"][metric] = value
+            if line["latency"].get("total_ms") is None:
+                value = review.get("total_ms")
+                if (type(value) is not int or value < 0
+                        or not review.get("total_ms_evidence")):
+                    raise ValueError(f"{config}: total_ms needs measured evidence")
+                line["latency"]["total_ms"] = value
+            if line["latency"].get("streaming_transport") == "buffered_json":
+                # BTC non-streaming rule: TTFT is the measured total response time.
+                line["latency"]["ttft_ms"] = line["latency"]["total_ms"]
+            elif line["latency"].get("ttft_ms") is None:
+                value = review.get("ttft_ms")
+                if (type(value) is not int or value < 0
+                        or not review.get("ttft_ms_evidence")):
+                    raise ValueError(f"{config}: ttft_ms needs measured evidence")
+                line["latency"]["ttft_ms"] = value
             validator.validate(line)
             lines.append(line)
         prepared[config] = lines
@@ -513,6 +551,33 @@ def export_reviewed(args: argparse.Namespace) -> None:
     _write(out / "manifest.json", manifest)
     print(json.dumps({"status": "btc_trace_exported", "run_id": args.run_id,
                       "rows_per_config": len(prepared["full"])}, ensure_ascii=False))
+
+
+def _reference_rows_with_warmup_excluded(rows: list[dict], warmup: int = 3) -> list[dict]:
+    """Copy rows for the locked evaluator, nulling latency in first N turns.
+
+    The evaluator omits null latency values but has no warm-up parameter. The
+    reviewed source trace remains intact; this derived input implements the
+    BTC first-three-turn rule once, without altering labels or behavior evidence.
+    """
+    derived = []
+    for index, row in enumerate(rows):
+        item = dict(row)
+        if index < warmup:
+            latency = dict(row.get("latency") or {})
+            for field in ("ttft_ms", "total_ms", "ttfa_ms"):
+                latency[field] = None
+            item["latency"] = latency
+            item["call_brief_latency_ms"] = None
+        derived.append(item)
+    return derived
+
+
+def _write_reference_input(path: Path, rows: list[dict], warmup: int = 3) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as output:
+        for row in _reference_rows_with_warmup_excluded(rows, warmup):
+            output.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
 def score(args: argparse.Namespace) -> None:
@@ -573,9 +638,13 @@ def score(args: argparse.Namespace) -> None:
             }
         if len(measured) < 100:
             raise ValueError(f"{config}: need 100 measured turns after 3 warm-up")
+    reference_full = out / "reference_input_full.jsonl"
+    reference_baseline = out / "reference_input_baseline_no_memory.jsonl"
+    _write_reference_input(reference_full, _events(out / "full.jsonl"), 3)
+    _write_reference_input(reference_baseline, _events(out / "baseline_no_memory.jsonl"), 3)
     command = [sys.executable, str(ROOT / "eval/reference_eval.py"),
-               "--scenarios", str(args.dataset), "--trace", str(out / "full.jsonl"),
-               "--baseline", str(out / "baseline_no_memory.jsonl"),
+               "--scenarios", str(args.dataset), "--trace", str(reference_full),
+               "--baseline", str(reference_baseline),
                "--out", str(out / "reference_score.json")]
     subprocess.run(command, cwd=ROOT, check=True)
     _write(out / "latency.json", {"warmup_excluded": 3, "configs": latency_by_config})

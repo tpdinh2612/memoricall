@@ -1,0 +1,90 @@
+{
+  "run_id": "m1v4smoke_1202a",
+  "round": 0,
+  "status": "needs_reconciliation",
+  "started_at": "2026-12-02T12:47:39.435012+00:00",
+  "git_commit": "e047a731bcc816bc82ae23c5cffedf93a24e2cd2",
+  "scenario_hashes": {
+    "SAMPLE-01.json": "1602366d3e268ee918ceee3cbb6ef61bb0fecbc45d524257b8d311bd7a90ad90",
+    "SAMPLE-02.json": "119007d2e4812720f02ffbd5e0805303bc62ccffb5a11be87e88abcf1673767c",
+    "SAMPLE-03.json": "b010471d5c0c9c034b8ef3151e0639ac5b411a08ca8987692b9492616d25260a",
+    "SAMPLE-04.json": "35aa3a66c553797fa74ead57f67905caf1690b14d27d8448d8b9d2e81a6661ef",
+    "SAMPLE-05.json": "900a664f527fa989c8e5e9e1015997e24a5ebeb418f0b44d993010175574e6fa",
+    "SAMPLE-06.json": "b526a378610483d69baf31459ea9608d4b761843e63d817ef1eec47256e2da23",
+    "SAMPLE-07.json": "cc2d28aec00ca598122a963f317a39fae5206264fa9d514432e91a79a7a01ec0"
+  },
+  "trace_schema_hash": "7bb6e3268eca89641b1e5fe0d0aab665b656c6b69c33bc6e663a3426f616e377",
+  "evaluator_hash": "cca362cf74bc070a37493af756a2963d02bfca8004c5d964e9e4ca0a67b48807",
+  "test_split_hash": "bc00c94c6dc7a5941014b975a388c226a6471c0387cf8a4f07b07404722de508",
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel"
+  },
+  "environments": {
+    "baseline_no_memory": {
+      "database_fingerprint": "e07023863b057ccecf4175ef057d47807711a8d6467481857c1072d65a25dfb4",
+      "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+      "catalog_count": 136,
+      "live_call_count": 0,
+      "live_turn_count": 0,
+      "imported_customer_count": 0,
+      "memory_session_count": 0,
+      "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+      "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+      "rag_dense_ready": true,
+      "model_provider": "openai",
+      "model_id": "gpt-5-nano",
+      "business_date_mode": "scenario",
+      "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+    },
+    "full": {
+      "database_fingerprint": "a6c2b743edd6683e14dec18f10be83dd066e497047b1844e5a806c5ac67c7633",
+      "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+      "catalog_count": 136,
+      "live_call_count": 0,
+      "live_turn_count": 0,
+      "imported_customer_count": 0,
+      "memory_session_count": 0,
+      "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+      "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+      "rag_dense_ready": true,
+      "model_provider": "openai",
+      "model_id": "gpt-5-nano",
+      "business_date_mode": "scenario",
+      "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+    }
+  },
+  "endpoints": {
+    "baseline_no_memory": "http://127.0.0.1:8001",
+    "full": "http://127.0.0.1:8002"
+  },
+  "expected_turns_per_config": 39,
+  "expected_scenarios": 7,
+  "historical_call_dates": [
+    "2026-09-25",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-17",
+    "2026-10-18",
+    "2026-10-19",
+    "2026-10-20"
+  ],
+  "annotation": "pending",
+  "scoring": "blocked",
+  "request_timeout_seconds": 420.0,
+  "errors": [
+    {
+      "type": "HTTPStatusError",
+      "message": "HTTP 502 AGENT_UNAVAILABLE"
+    }
+  ],
+  "completed_turns": {
+    "baseline_no_memory": 12,
+    "full": 0
+  },
+  "completed_scenarios": {
+    "baseline_no_memory": 1,
+    "full": 0
+  },
+  "timeouts": 0
+}

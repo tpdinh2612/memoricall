@@ -1,0 +1,296 @@
+{
+  "run_id": "m1v4int_1202b",
+  "status": "completed_with_behavioral_failures",
+  "arms": {
+    "baseline_no_memory": {
+      "single_turn": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Tôi chưa xác minh được tồn kho hiện tại. Vui lòng cho tôi mã sản phẩm để kiểm tra.",
+        "tool_names": [
+          "catalog_search"
+        ],
+        "memory_events": [],
+        "latency": {
+          "ttft_ms": 38846,
+          "total_ms": 38846,
+          "provider_first_text_ms": 36134,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11209065434000,
+          "completion_monotonic_ns": 11247911138400
+        }
+      },
+      "same_call_followup": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Tôi chưa xác minh được tồn kho hiện tại. Vui lòng cho tôi mã sản phẩm để kiểm tra.",
+        "tool_names": [
+          "catalog_search",
+          "catalog_search"
+        ],
+        "memory_events": [],
+        "latency": {
+          "ttft_ms": 40753,
+          "total_ms": 40753,
+          "provider_first_text_ms": 39128,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11247920423400,
+          "completion_monotonic_ns": 11288672977600
+        }
+      },
+      "cross_call_retrieval": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Tôi chưa tìm thấy tài liệu chính sách đã được xác minh để trả lời câu này.",
+        "tool_names": [],
+        "memory_events": [],
+        "latency": {
+          "ttft_ms": 7823,
+          "total_ms": 7823,
+          "provider_first_text_ms": null,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11289089616900,
+          "completion_monotonic_ns": 11296912237400
+        }
+      },
+      "supersession": null,
+      "postgres": null,
+      "postgres_after_call_1": {
+        "call_count": 1,
+        "ended_call_count": 1,
+        "turn_count": 2,
+        "fact_values": {},
+        "memory_session_count": 0
+      },
+      "postgres_final": {
+        "call_count": 2,
+        "ended_call_count": 2,
+        "turn_count": 3,
+        "fact_values": {},
+        "memory_session_count": 0
+      }
+    },
+    "full": {
+      "single_turn": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Tôi chưa xác minh được tồn kho hiện tại. Vui lòng cho tôi mã sản phẩm để kiểm tra.",
+        "tool_names": [
+          "memory_call_brief",
+          "catalog_search",
+          "catalog_search",
+          "memory_observe_turn"
+        ],
+        "memory_events": [
+          {
+            "tool": "memory_call_brief",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": null
+          },
+          {
+            "tool": "memory_observe_turn",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": [
+              {
+                "key": "room_area_m2",
+                "value": "25",
+                "op": "set"
+              },
+              {
+                "key": "budget_vnd",
+                "value": "5000000",
+                "op": "set"
+              }
+            ]
+          }
+        ],
+        "latency": {
+          "ttft_ms": 32589,
+          "total_ms": 32589,
+          "provider_first_text_ms": 30368,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11297700597100,
+          "completion_monotonic_ns": 11330289195300
+        }
+      },
+      "same_call_followup": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Mình là AI chăm sóc khách hàng. Tiếp nối thông tin trước: diện tích phòng ngủ bạn đã nhắc là 25 m².\n\nDiện tích hiện tại là 25 mét vuông.\n\nBạn muốn mình gợi ý các mẫu nội thất phù hợp với 25 m² và ngân sách 5 triệu không? Mình có thể tra cứu ngay khi bạn cho biết loại sản phẩm và phong cách bạn thích (ví dụ: giường, tủ, bàn, tối giản hay hiện đại).",
+        "tool_names": [
+          "memory_call_brief",
+          "memory_observe_turn"
+        ],
+        "memory_events": [
+          {
+            "tool": "memory_call_brief",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": null
+          },
+          {
+            "tool": "memory_observe_turn",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": []
+          }
+        ],
+        "latency": {
+          "ttft_ms": 23254,
+          "total_ms": 23254,
+          "provider_first_text_ms": 22402,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11330297611200,
+          "completion_monotonic_ns": 11353551760400
+        }
+      },
+      "cross_call_retrieval": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Mình là AI chăm sóc khách hàng. Tiếp nối từ lần trước: diện tích phòng ngủ bạn đã nhắc là 25 m². Diện tích này đã được xác nhận.\n\nBạn muốn mình gợi ý các mẫu nội thất phù hợp với 25 m² và ngân sách 5 triệu không? Mình có thể tra cứu ngay khi bạn cho biết loại sản phẩm và phong cách bạn thích (ví dụ: giường, tủ, bàn; tối giản hay hiện đại).",
+        "tool_names": [
+          "memory_call_brief",
+          "memory_observe_turn"
+        ],
+        "memory_events": [
+          {
+            "tool": "memory_call_brief",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": null
+          },
+          {
+            "tool": "memory_observe_turn",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": []
+          }
+        ],
+        "latency": {
+          "ttft_ms": 26303,
+          "total_ms": 26303,
+          "provider_first_text_ms": 24553,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11353965980700,
+          "completion_monotonic_ns": 11380269406000
+        }
+      },
+      "supersession": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Tôi chưa xác minh được tồn kho hiện tại. Vui lòng cho tôi mã sản phẩm để kiểm tra.",
+        "tool_names": [
+          "memory_call_brief",
+          "catalog_search",
+          "memory_observe_turn"
+        ],
+        "memory_events": [
+          {
+            "tool": "memory_call_brief",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": null
+          },
+          {
+            "tool": "memory_observe_turn",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": [
+              {
+                "key": "room_area_m2",
+                "value": "30",
+                "op": "supersede"
+              },
+              {
+                "key": "budget_vnd",
+                "value": "6000000",
+                "op": "supersede"
+              }
+            ]
+          }
+        ],
+        "latency": {
+          "ttft_ms": 50732,
+          "total_ms": 50732,
+          "provider_first_text_ms": 47049,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11380273872700,
+          "completion_monotonic_ns": 11431006143600
+        }
+      },
+      "postgres": null,
+      "postgres_after_call_1": {
+        "call_count": 1,
+        "ended_call_count": 1,
+        "turn_count": 2,
+        "fact_values": {
+          "budget_vnd": "5000000",
+          "room_area_m2": "25"
+        },
+        "memory_session_count": 1
+      },
+      "after_supersession_retrieval": {
+        "status": "completed",
+        "provider": "openai",
+        "model": "gpt-5-nano",
+        "agent_text": "Tôi chưa xác minh được mức giá đó từ dữ liệu sản phẩm. Vui lòng cho tôi mã sản phẩm để kiểm tra.",
+        "tool_names": [
+          "memory_call_brief",
+          "memory_observe_turn"
+        ],
+        "memory_events": [
+          {
+            "tool": "memory_call_brief",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": null
+          },
+          {
+            "tool": "memory_observe_turn",
+            "status": "ok",
+            "memory_skipped": null,
+            "writes": []
+          }
+        ],
+        "latency": {
+          "ttft_ms": 28814,
+          "total_ms": 28814,
+          "provider_first_text_ms": 27730,
+          "transport": "buffered_json",
+          "request_start_monotonic_ns": 11431405003600,
+          "completion_monotonic_ns": 11460218706700
+        }
+      },
+      "postgres_final": {
+        "call_count": 3,
+        "ended_call_count": 3,
+        "turn_count": 5,
+        "fact_values": {
+          "budget_vnd": "6000000",
+          "room_area_m2": "30"
+        },
+        "memory_session_count": 3
+      }
+    }
+  },
+  "assertions": {
+    "baseline_no_cross_call_memory": true,
+    "full_persists_25m2": true,
+    "full_cross_call_answer_mentions_25": true,
+    "full_supersedes_to_30m2": true,
+    "full_after_supersession_answer_mentions_30": false,
+    "full_same_call_answer_mentions_25": true,
+    "baseline_same_call_answer_mentions_25": false,
+    "completed_single_turn_both_arms": true
+  },
+  "execution_status": "completed"
+}

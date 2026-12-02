@@ -9,8 +9,11 @@ from types import SimpleNamespace
 from jsonschema import Draft202012Validator
 
 from eval import run_eval, serve_text_eval
+from eval import prepare_text_eval
 from eval import run_text_paired
-from src.agent.live_system import LiveSystemAgent
+from src.agent.live_system import (LiveSystemAgent, _openai_tools,
+                                   ModelConfig, NativeToolModel,
+                                   _provider_safe_tool_result)
 from src.agent.mcp_gateway import MCPCatalogAdapter, MCPMemoryAdapter
 from src.tools import live_backend
 
@@ -36,7 +39,7 @@ def test_runner_routes_date_channel_and_voice_mode() -> None:
 def test_raw_trace_matches_pending_annotation_schema() -> None:
     trace = run_eval._trace({
         "config": "full", "customer_text": "hoi", "agent_text": "xin chao",
-        "tool_calls": [], "metrics": {"chat_ttft_ms": None,
+        "tool_calls": [], "metrics": {"chat_ttft_ms": 12,
                                        "chat_total_latency_ms": 20},
     }, run_id="r", scenario_id="s", call="call_1", turn=1, brief_ms=5,
        call_date="2026-10-20", channel="voice", customer_input_mode="asr_transcript")
@@ -44,6 +47,19 @@ def test_raw_trace_matches_pending_annotation_schema() -> None:
     Draft202012Validator(schema).validate(trace)
     assert trace["questions"] is None and trace["claims"] is None
     assert trace["tool_calls"] == []
+    assert trace["latency"]["ttft_ms"] == trace["latency"]["total_ms"] == 20
+    assert trace["latency"]["provider_first_text_ms"] == 12
+
+
+def test_reference_input_excludes_exactly_three_warmup_rows():
+    rows = [{"turn": n, "latency": {"ttft_ms": n, "total_ms": n + 10,
+                                     "ttfa_ms": None},
+             "call_brief_latency_ms": n + 20} for n in range(1, 6)]
+    result = run_eval._reference_rows_with_warmup_excluded(rows)
+    assert [row["latency"]["ttft_ms"] for row in result] == [None, None, None, 4, 5]
+    assert [row["latency"]["total_ms"] for row in result] == [None, None, None, 14, 15]
+    assert [row["call_brief_latency_ms"] for row in result] == [None, None, None, 24, 25]
+    assert rows[0]["latency"]["ttft_ms"] == 1  # source trace remains unchanged
 
 
 def test_eval_server_uses_role_specific_environment_dsns(monkeypatch, tmp_path) -> None:
@@ -63,6 +79,76 @@ def test_eval_server_uses_role_specific_environment_dsns(monkeypatch, tmp_path) 
     from psycopg.conninfo import conninfo_to_dict
     parsed = conninfo_to_dict(serve_text_eval._database_url("full", "manifest", values, "smoke"))
     assert parsed["dbname"] == "btc_m1_full_smoke" and parsed["host"] == "host"
+
+
+def test_local_vllm_provider_is_loopback_only_and_uses_responses(monkeypatch) -> None:
+    monkeypatch.setenv("LOCAL_LLM_MODEL", "Qwen/Qwen3-8B")
+    monkeypatch.setenv("LOCAL_LLM_BASE_URL", "http://127.0.0.1:8000/v1")
+    config = ModelConfig.from_env("local_vllm")
+    model = NativeToolModel(config)
+    url, headers = model._responses_endpoint()
+    assert url == "http://127.0.0.1:8000/v1/responses"
+    assert headers["Authorization"] == "Bearer local-only"
+    assert config.model == "Qwen/Qwen3-8B"
+    model.client.close()
+
+
+def test_local_vllm_rejects_non_loopback_endpoint(monkeypatch) -> None:
+    monkeypatch.setenv("LOCAL_LLM_BASE_URL", "https://provider.example/v1")
+    try:
+        ModelConfig.from_env("local_vllm")
+    except ValueError as error:
+        assert "loopback" in str(error)
+    else:
+        raise AssertionError("non-local inference endpoints must fail closed")
+
+
+def test_eval_server_reloads_openai_key_from_dotenv(monkeypatch) -> None:
+    monkeypatch.setenv("OPENAI_API_KEY", "stale-inherited-test-key")
+    monkeypatch.setenv("OPENAI_MODEL", "stale-test-model")
+    serve_text_eval._load_runtime_environment(
+        {"OPENAI_API_KEY": "fresh-dotenv-test-key"}, "openai")
+    assert __import__("os").environ["OPENAI_API_KEY"] == "fresh-dotenv-test-key"
+    assert __import__("os").environ["OPENAI_MODEL"] == "gpt-5-nano"
+    assert __import__("os").environ["LLM_PROVIDER"] == "openai"
+
+
+def test_tool_results_redact_direct_identifiers_before_provider_return() -> None:
+    result = _provider_safe_tool_result({
+        "customer": {"name": "Synthetic Customer", "phone": "0900000001"},
+        "orders": [{"order_id": "OD-SYNTHETIC", "address": "Synthetic Street 1",
+                    "lines": [{"sku": "SKU-X", "quantity": 1}]}],
+    })
+    assert result["customer"] == {"name": "[REDACTED]", "phone": "[REDACTED]"}
+    assert result["orders"][0]["address"] == "[REDACTED]"
+    assert result["orders"][0]["order_id"] == "OD-SYNTHETIC"
+    assert result["orders"][0]["lines"][0]["sku"] == "SKU-X"
+
+
+def test_openai_quote_order_tool_schema_is_strict_and_item_typed(monkeypatch) -> None:
+    monkeypatch.setenv("M1_EVAL_MODE", "1")
+    tools = {tool["name"]: tool for tool in _openai_tools()}
+    lines = tools["pricing_quote_order"]["parameters"]["properties"]["lines"]
+    assert lines["type"] == "array"
+    assert lines["items"]["type"] == "object"
+    assert lines["items"]["required"] == ["sku", "qty"]
+    assert lines["items"]["additionalProperties"] is False
+    assert tools["pricing_quote_order"]["parameters"]["additionalProperties"] is False
+
+
+def test_prepare_resume_counts_public_sample_scenario_filenames(tmp_path) -> None:
+    (tmp_path / "sample_a.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "sample_b.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "_manifest.json").write_text("{}", encoding="utf-8")
+    assert prepare_text_eval._scenario_count(tmp_path) == 2
+
+
+def test_prepared_database_manifests_do_not_block_first_replay(tmp_path) -> None:
+    (tmp_path / "dbs.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "rag_snapshot_manifest.json").write_text("{}", encoding="utf-8")
+    assert not run_eval._has_execution_artifacts(tmp_path)
+    (tmp_path / "journal.jsonl").write_text("", encoding="utf-8")
+    assert run_eval._has_execution_artifacts(tmp_path)
 
 
 def test_catalog_tool_binding_includes_actual_session_identity() -> None:

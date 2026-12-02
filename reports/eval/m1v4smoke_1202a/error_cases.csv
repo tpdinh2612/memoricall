@@ -1,0 +1,2 @@
+type,message
+HTTPStatusError,HTTP 502 AGENT_UNAVAILABLE

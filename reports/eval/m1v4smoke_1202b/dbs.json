@@ -1,0 +1,9 @@
+{
+  "run_id": "m1v4smoke_1202b",
+  "databases": {
+    "seed": "btc_m1_seed_m1v2smoke_1202b",
+    "full": "btc_m1_full_m1v4smoke_1202b",
+    "base": "btc_m1_base_m1v4smoke_1202b"
+  },
+  "source": "clean seed btc_m1_seed_m1v2smoke_1202b; cloned before live turns"
+}

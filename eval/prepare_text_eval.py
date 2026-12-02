@@ -23,12 +23,18 @@ from psycopg.conninfo import make_conninfo
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def _scenario_count(dataset: Path) -> int:
+    return sum(1 for path in dataset.glob("*.json") if not path.name.startswith("_"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--resume-seed", action="store_true",
                         help="Resume only an owned seed whose catalog/identity prep completed")
+    parser.add_argument("--rag-source-role", choices=("baseline", "full"), default="baseline",
+                        help="Verified read-only RAG snapshot source")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9_]{1,24}", args.run_id):
         raise ValueError("Run ID must be <=24 lowercase letters, digits or underscores")
@@ -55,13 +61,15 @@ def main() -> None:
         ["scripts/rag_cli.py", "migrate"],
         ["-m", "scripts.ingest_eval_catalog", "--apply"],
         ["-m", "eval.seed_identity", "--dataset", str(args.dataset), "--smoke", "--apply"],
-        ["scripts/rag_cli.py", "ingest", "--dense"],
+        ["-m", "eval.copy_rag_snapshot", "--run-id", args.run_id,
+         "--source-role", args.rag_source_role],
     )
     if args.resume_seed:
         with psycopg.connect(env["DATABASE_URL"]) as conn:
             catalog_count = conn.execute("SELECT count(*) FROM live_products").fetchone()[0]
             identity_count = conn.execute("SELECT count(*) FROM live_customers").fetchone()[0]
-            if catalog_count != 136 or identity_count != len(list(args.dataset.glob("M1-*.json"))):
+            scenario_count = _scenario_count(args.dataset)
+            if catalog_count != 136 or identity_count != scenario_count:
                 raise ValueError("Seed content does not match expected catalog/identities")
         commands = commands[-1:]
     for command in commands:

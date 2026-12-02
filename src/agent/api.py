@@ -6,6 +6,7 @@ import asyncio
 import base64
 import hashlib
 import json
+import logging
 import os
 import re
 import tempfile
@@ -33,6 +34,7 @@ from src.agent.remote_asr import RemoteASRError, transcribe_nemo_speech_cpp
 from src.tools.live_backend import LiveTools, init_live_db
 
 ROOT = Path(__file__).resolve().parents[2]
+LOGGER = logging.getLogger(__name__)
 load_dotenv(ROOT / ".env")
 
 
@@ -558,7 +560,17 @@ def _run(phone: str, text: str, provider: str | None, call_id: str | None,
             message="Công cụ hoặc bộ nhớ đang mất kết nối. Vui lòng thử lại sau.",
             execution_state="unknown",
         ).model_dump()) from None
-    except (RuntimeError, httpx.HTTPError):
+    except (RuntimeError, httpx.HTTPError) as exc:
+        match = re.search(r"LLM API HTTP (\d{3})", str(exc))
+        safe_error = ("upstream_http_" + match.group(1)) if match else type(exc).__name__
+        if match:
+            labels = re.findall(
+                r"(?:code|type|param|category)=([A-Za-z0-9_.\[\]-]{1,80})",
+                str(exc))
+            if labels:
+                safe_error += "_" + "_".join(labels)
+        LOGGER.warning("agent_provider_failure config=%s provider=%s error=%s",
+                       config, os.getenv("LLM_PROVIDER", "openai"), safe_error)
         raise HTTPException(502, AgentError(
             code="AGENT_UNAVAILABLE", source="provider", retryable=True,
             message="Chưa thể xử lý lượt này. Vui lòng thử lại hoặc chuyển nhân viên.",

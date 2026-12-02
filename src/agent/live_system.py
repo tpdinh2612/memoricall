@@ -32,11 +32,15 @@ TOOL_SPEC = [
     ("handoff_create", "Record a real pending human handoff", {"reason": "string"}),
 ]
 
-EVAL_TOOL_SPEC = [
+EVAL_TOOL_SPEC: list[tuple[str, str, dict[str, Any]]] = [
     ("pricing_get_quote", "Get the reference price, promotion and eligibility for this call date",
      {"sku": "string", "qty": "integer", "address": "string"}),
     ("pricing_quote_order", "Quote all items in one basket for this call date",
-     {"lines": "array", "address": "string"}),
+     {"lines": {"type": "array", "items": {
+         "type": "object", "properties": {"sku": {"type": "string"},
+                                              "qty": {"type": "integer"}},
+         "required": ["sku", "qty"], "additionalProperties": False}},
+      "address": "string"}),
     ("order_status", "Read an order belonging to the authenticated customer",
      {"order_id": "string"}),
     ("order_create", "Create a confirmed order using the quoted per-unit price",
@@ -48,7 +52,7 @@ EVAL_TOOL_SPEC = [
 ]
 
 
-def _active_tool_spec() -> list[tuple[str, str, dict[str, str]]]:
+def _active_tool_spec() -> list[tuple[str, str, dict[str, Any]]]:
     if os.getenv("M1_EVAL_MODE") == "1":
         by_name = {item[0]: item for item in TOOL_SPEC}
         by_name.update({item[0]: item for item in EVAL_TOOL_SPEC})
@@ -72,6 +76,26 @@ Trả lời ngắn gọn, bằng tiếng Việt, có nguồn cho thông tin chí
 
 def _safe_external_text(value: str) -> str:
     return redact_text(value)
+
+
+_PROVIDER_PRIVATE_KEYS = {
+    "name", "customer_name", "full_name", "phone", "customer_phone",
+    "address", "delivery_address", "email", "zalo_id", "fb_id",
+    "customer_id", "identity",
+}
+
+
+def _provider_safe_tool_result(value: Any) -> Any:
+    """Keep tool results useful while preventing direct identifiers reaching the model."""
+    if isinstance(value, dict):
+        return {key: ("[REDACTED]" if key.casefold() in _PROVIDER_PRIVATE_KEYS
+                      else _provider_safe_tool_result(item))
+                for key, item in value.items()}
+    if isinstance(value, list):
+        return [_provider_safe_tool_result(item) for item in value]
+    if isinstance(value, str):
+        return _safe_external_text(value)
+    return value
 
 
 def _live_facts(text: str) -> dict[str, str]:
@@ -173,8 +197,10 @@ def _known_fact_reply(text: str, facts: dict[str, str]) -> str | None:
     return None
 
 
-def _schema(properties: dict[str, str]) -> dict[str, Any]:
-    return {"type": "object", "properties": {k: {"type": v} for k, v in properties.items()},
+def _schema(properties: dict[str, Any]) -> dict[str, Any]:
+    shaped = {key: ({"type": value} if isinstance(value, str) else value)
+              for key, value in properties.items()}
+    return {"type": "object", "properties": shaped,
             "required": list(properties), "additionalProperties": False}
 
 
@@ -210,8 +236,16 @@ class ModelConfig:
             if model_id is not None:
                 raise ValueError("model_id is only supported for OpenAI")
             model, key = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite"), os.getenv("GEMINI_API_KEY", "")
+        elif selected == "local_vllm":
+            model = model_id or os.getenv("LOCAL_LLM_MODEL", "Qwen/Qwen3-8B")
+            key = os.getenv("LOCAL_LLM_API_KEY", "local-only")
+            base_url = os.getenv("LOCAL_LLM_BASE_URL", "http://127.0.0.1:8000/v1")
+            from urllib.parse import urlsplit
+            parsed = urlsplit(base_url)
+            if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}:
+                raise ValueError("LOCAL_LLM_BASE_URL must use loopback HTTP")
         else:
-            raise ValueError("LLM_PROVIDER must be openai or gemini")
+            raise ValueError("LLM_PROVIDER must be openai, gemini, or local_vllm")
         if not key:
             raise ValueError(f"Missing {selected.upper()}_API_KEY")
         return cls(selected, model, key)
@@ -224,28 +258,70 @@ class NativeToolModel:
         self.first_token_at: float | None = None
         self.stream_metrics = os.getenv("LLM_STREAM_METRICS", "true").lower() == "true"
 
+    @staticmethod
+    def _provider_error_label(response: httpx.Response) -> str:
+        """Extract bounded, non-content provider diagnostics for local error logs."""
+        try:
+            if not response.is_stream_consumed:
+                response.read()
+            error = response.json().get("error", {})
+        except (ValueError, TypeError, AttributeError):
+            error = {}
+        if not isinstance(error, dict):
+            return "provider_error"
+        labels = []
+        for key in ("code", "type", "param"):
+            value = error.get(key)
+            if isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_.\[\]-]{1,80}", value):
+                labels.append(f"{key}={value}")
+        if labels:
+            return " ".join(labels)
+        message = str(error.get("message", "")).casefold()
+        if "schema" in message:
+            return "category=schema_error"
+        if "stream" in message:
+            return "category=streaming_error"
+        if "tool" in message:
+            return "category=tool_error"
+        if "model" in message:
+            return "category=model_error"
+        return "category=provider_error"
+
     def _post(self, url: str, headers: dict[str, str], body: dict[str, Any]) -> dict[str, Any]:
         response = self.client.post(url, headers=headers, json=body)
         if response.is_error:
-            try:
-                message = response.json().get("error", {}).get("message", "API error")
-            except (ValueError, TypeError, AttributeError):
-                message = "API error"
-            raise RuntimeError(f"LLM API HTTP {response.status_code}: "
-                               f"{message.replace(self.config.api_key, '[REDACTED]')[:500]}")
+            detail = self._provider_error_label(response)
+            raise RuntimeError(f"LLM API HTTP {response.status_code} {detail}")
         return response.json()
 
     def run(self, prompt: str, call_tool: Any, max_rounds: int = 8) -> tuple[str, list[dict[str, Any]]]:
         self.first_token_at = None
-        if self.config.provider == "openai":
+        if self.config.provider in {"openai", "local_vllm"}:
             return self._openai(prompt, call_tool, max_rounds)
         return self._gemini(prompt, call_tool, max_rounds)
+
+    def _responses_endpoint(self) -> tuple[str, dict[str, str]]:
+        if self.config.provider == "local_vllm":
+            base = os.getenv("LOCAL_LLM_BASE_URL", "http://127.0.0.1:8000/v1").rstrip("/")
+            return f"{base}/responses", {"Authorization": f"Bearer {self.config.api_key}"}
+        return "https://api.openai.com/v1/responses", {
+            "Authorization": f"Bearer {self.config.api_key}"}
+
+    def _local_generation_options(self) -> dict[str, Any]:
+        if self.config.provider != "local_vllm":
+            return {}
+        return {
+            "temperature": float(os.getenv("LOCAL_LLM_TEMPERATURE", "0.2")),
+            "top_p": float(os.getenv("LOCAL_LLM_TOP_P", "0.9")),
+            "max_output_tokens": int(os.getenv("LOCAL_LLM_MAX_TOKENS", "768")),
+            "chat_template_kwargs": {"enable_thinking": False},
+        }
 
     def _stream_post(self, url: str, headers: dict[str, str], body: dict[str, Any]) -> dict[str, Any]:
         """Collect a provider response while marking the first visible text delta."""
         if not self.stream_metrics:
             return self._post(url, headers, body)
-        is_openai = self.config.provider == "openai"
+        is_openai = self.config.provider in {"openai", "local_vllm"}
         stream_url = (url if is_openai else url.replace(":generateContent", ":streamGenerateContent")
                       + ("" if is_openai else "?alt=sse"))
         stream_body = {**body, "stream": True} if is_openai else body
@@ -253,9 +329,8 @@ class NativeToolModel:
         parts: list[dict[str, Any]] = []
         with self.client.stream("POST", stream_url, headers=headers, json=stream_body) as response:
             if response.is_error:
-                message = response.read().decode("utf-8", errors="replace")[:500]
-                raise RuntimeError(f"LLM API HTTP {response.status_code}: "
-                                   + message.replace(self.config.api_key, "[REDACTED]"))
+                detail = self._provider_error_label(response)
+                raise RuntimeError(f"LLM API HTTP {response.status_code} {detail}")
             data_lines: list[str] = []
             for line in response.iter_lines():
                 if line.startswith("data:"):
@@ -308,15 +383,16 @@ class NativeToolModel:
             "giữ nguyên sản phẩm, SKU, số tiền, ngày tháng và ý định. "
             'Chỉ trả JSON dạng {"query":"..."}, không trả lời câu hỏi.'
         )
-        if self.config.provider == "openai":
+        if self.config.provider in {"openai", "local_vllm"}:
+            url, headers = self._responses_endpoint()
             response = self._post(
-                "https://api.openai.com/v1/responses",
-                {"Authorization": f"Bearer {self.config.api_key}"},
+                url, headers,
                 {
                     "model": self.config.model,
                     "instructions": instruction,
                     "input": query,
                     "store": False,
+                    **self._local_generation_options(),
                 },
             )
             text = "".join(
@@ -362,12 +438,13 @@ class NativeToolModel:
             "Không trả lời câu hỏi, không lặp số điện thoại hay dữ liệu cá nhân."
         )
         payload = json.dumps(context, ensure_ascii=False)
-        if self.config.provider == "openai":
+        if self.config.provider in {"openai", "local_vllm"}:
+            url, headers = self._responses_endpoint()
             response = self._post(
-                "https://api.openai.com/v1/responses",
-                {"Authorization": f"Bearer {self.config.api_key}"},
+                url, headers,
                 {"model": self.config.model, "instructions": instruction,
-                 "input": payload, "store": False},
+                 "input": payload, "store": False,
+                 **self._local_generation_options()},
             )
             output = "".join(
                 part.get("text", "") for item in response.get("output", [])
@@ -394,10 +471,11 @@ class NativeToolModel:
         body: dict[str, Any] = {
             "model": self.config.model, "instructions": INSTRUCTIONS,
             "input": history, "tools": _openai_tools(), "store": False,
+            **self._local_generation_options(),
         }
         for _ in range(max_rounds):
-            response = self._stream_post("https://api.openai.com/v1/responses",
-                                  {"Authorization": f"Bearer {self.config.api_key}"}, body)
+            url, headers = self._responses_endpoint()
+            response = self._stream_post(url, headers, body)
             calls = [x for x in response.get("output", []) if x.get("type") == "function_call"]
             history.extend(response.get("output", []))
             if not calls:
@@ -414,10 +492,12 @@ class NativeToolModel:
                 result = call_tool(call.get("name", ""), args)
                 trace.append({"name": call.get("name"), "args": args, "result": result})
                 outputs.append({"type": "function_call_output", "call_id": call["call_id"],
-                                "output": json.dumps(result, ensure_ascii=False, default=str)})
+                                "output": json.dumps(_provider_safe_tool_result(result),
+                                                     ensure_ascii=False, default=str)})
             history.extend(outputs)
             body = {"model": self.config.model, "instructions": INSTRUCTIONS,
-                    "input": history, "tools": _openai_tools(), "store": False}
+                    "input": history, "tools": _openai_tools(), "store": False,
+                    **self._local_generation_options()}
         raise RuntimeError("LLM tool loop exceeded max_rounds")
 
     def _gemini(self, prompt: str, call_tool: Any, max_rounds: int) -> tuple[str, list[dict[str, Any]]]:
@@ -442,7 +522,8 @@ class NativeToolModel:
                 name, args = call.get("name", ""), call.get("args", {})
                 result = call_tool(name, args)
                 trace.append({"name": name, "args": args, "result": result})
-                parts.append({"functionResponse": {"name": name, "response": result}})
+                parts.append({"functionResponse": {
+                    "name": name, "response": _provider_safe_tool_result(result)}})
             contents.append({"role": "user", "parts": parts})
         raise RuntimeError("LLM tool loop exceeded max_rounds")
 
@@ -623,7 +704,7 @@ class LiveSystemAgent:
                     result = {"error": "one_order_per_turn"}
                     executed_calls.append({"name": name, "args": dict(args), "result": result})
                     return result
-                if self.eval_business:
+                if getattr(self, "eval_business", None):
                     args = {"sku": args.get("sku"),
                             "qty": args.get("qty", args.get("quantity")),
                             "price_vnd": args.get("price_vnd"),
@@ -636,7 +717,7 @@ class LiveSystemAgent:
                             "delivery_address": state["delivery_address"],
                             "idempotency_key": f"{self.call_id}:{state.get('request_id') or state['turn']}"}
             try:
-                if self.eval_business and name in {
+                if getattr(self, "eval_business", None) and name in {
                         "catalog_search", "inventory_check", "crm_get_customer",
                         "pricing_get_quote", "pricing_quote_order", "order_status",
                         "order_create", "order_update"}:
@@ -780,7 +861,7 @@ class LiveSystemAgent:
         # An independent output gate for prices: a numeric price requires actual catalog evidence.
         evidence_prices = {str(item["price_vnd"]) for c in calls if c["name"] == "catalog_search"
                            for item in c["result"].get("items", []) if item.get("price_vnd") is not None}
-        if self.eval_business:
+        if getattr(self, "eval_business", None):
             evidence_prices.update(
                 str(price) for c in calls if c["name"] in {"pricing_get_quote", "pricing_quote_order"}
                 for price in (c["result"].get("final_price_vnd"), c["result"].get("total_vnd"))
