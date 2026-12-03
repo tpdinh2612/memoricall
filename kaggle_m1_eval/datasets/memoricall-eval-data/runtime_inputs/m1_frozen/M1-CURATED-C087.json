@@ -1,0 +1,33 @@
+{
+  "scenario_id": "M1-CURATED-C087",
+  "customer_id": "C087",
+  "customer_phone": "0912000087",
+  "customer_name": "Anh Tuấn",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh tìm máy lọc không khí đừng tư vấn mẫu đỏ nhé với mấy dòng bảy tám triệu thì thôi",
+        "dưới ba triệu thôi phòng làm việc mười hai mét vuông anh ở một mình",
+        "Ừ, mẫu AirPure Mini đó nghe được, để anh so với bên khác đã, anh không muốn mua vội.",
+        "ừ nhớ là anh không tìm dòng đắt tiền đâu nhé"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh gọi lại vụ máy nhỏ hôm qua đừng đưa mẫu tám triệu cho anh đấy nhé",
+        "Anh đang nói mẫu máy nhỏ dưới 3 triệu đã trao đổi hôm qua; em kiểm tra lại model theo nhu cầu, đừng đoán nếu chưa chắc.",
+        "Anh không lấy màu đỏ. Em kiểm tra màu thực tế trước; nếu chưa xác minh được màu thì báo anh, đừng tự chọn.",
+        "ừ báo rõ rồi anh mới chốt anh không muốn phải đổi hàng"
+      ]
+    }
+  }
+}

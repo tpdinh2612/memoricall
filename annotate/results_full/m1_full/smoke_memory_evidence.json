@@ -1,0 +1,7 @@
+{
+  "arm": "full",
+  "turns": 7,
+  "memory_events": 14,
+  "status": "targeted_smoke_pass",
+  "note": "MCP events demonstrate transport; correctness of retrieved facts requires review."
+}

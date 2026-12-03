@@ -1,0 +1,32 @@
+{
+  "run_id": "kf_7c6ca0dd081b_smoke",
+  "arm": "full",
+  "status": "needs_annotation",
+  "started_at": "2026-12-02T18:02:14.793641+00:00",
+  "scenario_hashes": {
+    "SAMPLE-01.json": "b0e9d5cd297eb947abe9629b0c589fc6add83c4b249178793fa65d8e70d3a4df"
+  },
+  "environment": {
+    "database_fingerprint": "c7d48938fa2a365c7b4722475b0b691cd674c67b2189a60f31fb68c347cbb570",
+    "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+    "catalog_count": 136,
+    "live_call_count": 0,
+    "live_turn_count": 0,
+    "imported_customer_count": 0,
+    "memory_session_count": 0,
+    "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+    "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+    "rag_dense_ready": true,
+    "model_provider": "local_vllm",
+    "model_id": "Qwen/Qwen3-4B-AWQ",
+    "business_date_mode": "scenario",
+    "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+  },
+  "expected_scenarios": 1,
+  "expected_calls": 2,
+  "expected_turns": 7,
+  "annotation": "pending",
+  "scoring": "blocked_until_reviewed",
+  "completed_turns": 7,
+  "error": null
+}

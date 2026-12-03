@@ -1,0 +1,16 @@
+{
+  "database_fingerprint": "58bdc3d4b5f77985aeb7df21c317424ba4e28877c9a270bdf55aef0ed05b768e",
+  "catalog_fingerprint": "b1ba46d48269d9437b0a5ab86b43bec909188e06a0bf339bc8f63944dcd33509",
+  "catalog_count": 136,
+  "live_call_count": 0,
+  "live_turn_count": 0,
+  "imported_customer_count": 0,
+  "memory_session_count": 0,
+  "rag_corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+  "rag_space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+  "rag_dense_ready": true,
+  "model_provider": "local_vllm",
+  "model_id": "Qwen/Qwen3-4B-AWQ",
+  "business_date_mode": "scenario",
+  "policy_source_fingerprint": "45ffb77b88bd5faf1157e6dd91f4771613267ab3f5a440e34e9731ff808032c1"
+}

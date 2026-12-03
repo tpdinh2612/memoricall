@@ -1,0 +1,33 @@
+{
+  "scenario_id": "M1-CURATED-C090",
+  "customer_id": "C090",
+  "customer_phone": "0912000090",
+  "customer_name": "Bảo Ngọc",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-15",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị hỏi run lai hai pro chị đang đi size bốn mươi muốn lên bốn mươi mốt màu đen",
+        "chị thấy có giảm mười phần trăm đến bao giờ thì hết em",
+        "ừ chị còn đi công tác chắc vài hôm nữa mới gọi lại được",
+        "ừ nếu hết thì nói rõ đừng tự đổi size cho chị"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-27",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị về rồi gọi lại lấy đôi hôm trước vẫn giá giảm chứ em",
+        "Em kiểm tra giúp giá hiện tại và cho chị biết ưu đãi hôm trước còn hiệu lực không; chị chưa chốt theo giá cũ.",
+        "thế để chị so giá thêm chưa chốt đâu em đừng tự lên đơn",
+        "ừ đúng size đó nhé đừng đổi sang size lớn chỉ vì còn hàng"
+      ]
+    }
+  }
+}

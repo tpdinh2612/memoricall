@@ -1,0 +1,68 @@
+{
+  "format": "memoricall-m1-annotation-repair-v1",
+  "gold_access": false,
+  "human_reviewed": false,
+  "rubric": "questions, claims, facts_used; source evidence retained",
+  "arms": {
+    "baseline_no_memory": {
+      "raw_trace_path": "annotate\\results_baseline\\m1_baseline\\replay\\baseline_no_memory.raw.jsonl",
+      "raw_trace_sha256": "483de5964eb85f6808de14eab8b078d0e33ad5e2c929408c223dc9d1cbba570b",
+      "annotation_sha256": "6aef45bee0931d06229a1b091f62b53ae608662359f80dfbb62891d531c3ab7e",
+      "run_manifest_sha256": "b05b3981a82b1d4535e03900835a5cfb71287bc86a7806ad7d56e5bb454dbb79",
+      "run_ids": [
+        "kb_28927a345fdd"
+      ],
+      "rows": 186,
+      "turn_keys": 186,
+      "coverage": {
+        "fields": {
+          "questions": {
+            "complete": 186,
+            "unresolved": 0
+          },
+          "claims": {
+            "complete": 186,
+            "unresolved": 0
+          },
+          "facts_used": {
+            "complete": 186,
+            "unresolved": 0
+          }
+        },
+        "complete_turns": 186,
+        "unresolved_case_count": 0
+      }
+    },
+    "full": {
+      "raw_trace_path": "annotate\\results_full\\m1_full\\replay\\full.raw.jsonl",
+      "raw_trace_sha256": "a0ff544c2d700aa99b9e9a82fad0bfdaf110e988666b756c0a6a2b881a338613",
+      "annotation_sha256": "f82cc148a0c076a0558c4e649110c1ab32a5c905ff4e5aa384848330c8964849",
+      "run_manifest_sha256": "f51afbefb3e4195c6e92f8ec5467f3cf2a0df2573c23c427c714f6e247bba869",
+      "run_ids": [
+        "kf_7c6ca0dd081b"
+      ],
+      "rows": 186,
+      "turn_keys": 186,
+      "coverage": {
+        "fields": {
+          "questions": {
+            "complete": 186,
+            "unresolved": 0
+          },
+          "claims": {
+            "complete": 186,
+            "unresolved": 0
+          },
+          "facts_used": {
+            "complete": 186,
+            "unresolved": 0
+          }
+        },
+        "complete_turns": 186,
+        "unresolved_case_count": 0
+      }
+    }
+  },
+  "trace_schema_sha256": "7bb6e3268eca89641b1e5fe0d0aab665b656c6b69c33bc6e663a3426f616e377",
+  "reference_evaluator_sha256": "cca362cf74bc070a37493af756a2963d02bfca8004c5d964e9e4ca0a67b48807"
+}

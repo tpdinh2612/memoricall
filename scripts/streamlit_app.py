@@ -19,8 +19,14 @@ from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 load_dotenv(ROOT / ".env")
-API_URL = os.getenv("AGENT_API_BASE_URL", "http://127.0.0.1:8001").rstrip("/")
+APP_PROFILE = os.getenv("APP_PROFILE", "live").lower()
+DEFAULT_API_PORT = "8004"
+API_URL = os.getenv("AGENT_API_BASE_URL", f"http://127.0.0.1:{DEFAULT_API_PORT}").rstrip("/")
 LOGO = ROOT / "src/agent/static/memoricall-mark.svg"
+
+if APP_PROFILE != "live":
+    st.error("Only the LIVE API is available from the default demo. The DEV database is preserved and offline.")
+    st.stop()
 
 
 def model_options() -> dict[str, tuple[str, bool]]:
@@ -323,6 +329,13 @@ def main() -> None:
     logo = _logo_data_uri()
 
     with st.sidebar:
+        environment = os.getenv("AGENT_ENVIRONMENT", APP_PROFILE.upper())
+        color = "#35c88a" if environment == "LIVE" else "#69aaf5" if environment == "DEV" else "#f0b44d"
+        st.markdown(
+            f'<div style="border:1px solid {color};color:{color};padding:.35rem .6rem;'
+            f'border-radius:.45rem;font-weight:700;display:inline-block">{environment}</div>',
+            unsafe_allow_html=True,
+        )
         st.markdown(
             f'<div class="mc-brand"><img src="{logo}" alt="">'
             '<div><strong>MemoriCall</strong><span>Không gian tư vấn khách hàng</span></div></div>',
@@ -338,11 +351,17 @@ def main() -> None:
             format_func=lambda p: f"{'Gemini' if p == 'gemini' else 'GPT'} · {choices[p][0]}"
             + ("" if choices[p][1] else " · chưa cấu hình"),
         )
-        with st.expander("Chế độ thử nghiệm", expanded=False):
-            config = st.radio("Bộ nhớ", ["full", "baseline_no_memory"],
-                              format_func=lambda c: "Có bộ nhớ xuyên phiên" if c == "full"
-                              else "Không nhớ xuyên phiên")
-            st.caption("Cả hai chế độ vẫn dùng RAG; chỉ lịch sử xuyên phiên thay đổi.")
+        fixed_config = os.getenv("APP_MEMORY_CONFIG")
+        if fixed_config:
+            config = fixed_config
+            st.caption("Bộ nhớ: " + ("Có nhớ xuyên phiên" if config == "full"
+                                    else "Không nhớ xuyên phiên"))
+        else:
+            with st.expander("Chế độ thử nghiệm", expanded=False):
+                config = st.radio("Bộ nhớ", ["full", "baseline_no_memory"],
+                                  format_func=lambda c: "Có bộ nhớ xuyên phiên" if c == "full"
+                                  else "Không nhớ xuyên phiên")
+                st.caption("Cả hai chế độ vẫn dùng RAG; chỉ lịch sử xuyên phiên thay đổi.")
         session_key = (phone, config, selected)
         if st.session_state.get("session_key") != session_key:
             st.session_state.session_key = session_key

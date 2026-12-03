@@ -9,8 +9,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from src.agent.live_system import LiveSystemAgent, ModelConfig
-from src.agent.mcp_gateway import LiveMCPGateway
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -46,9 +44,12 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=ROOT / "results/live_turn.jsonl")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env")
-    dsn = os.getenv("DATABASE_URL")
-    if not dsn:
-        parser.error("DATABASE_URL missing")
+    from src.agent.runtime_profile import configure_process, resolve_profile
+
+    profile, dsn = resolve_profile("live")
+    configure_process(profile, dsn)
+    from src.agent.live_system import LiveSystemAgent, ModelConfig
+    from src.agent.mcp_gateway import LiveMCPGateway
     if args.confirm_order and not args.delivery_address:
         parser.error("--confirm-order requires --delivery-address")
     if args.text is not None:

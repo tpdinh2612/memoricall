@@ -1,0 +1,13 @@
+{
+  "status": "provider_pass",
+  "model": "Qwen/Qwen3-4B-AWQ",
+  "revision": "deacb7edc2788f35b6a23e88d0d4d235d3b01c9c",
+  "data_parallel": 4,
+  "gpu": [
+    "NVIDIA L4, 23034 MiB, 580.178.04",
+    "NVIDIA L4, 23034 MiB, 580.178.04",
+    "NVIDIA L4, 23034 MiB, 580.178.04",
+    "NVIDIA L4, 23034 MiB, 580.178.04"
+  ],
+  "transport": "loopback_responses_to_chat_bridge"
+}

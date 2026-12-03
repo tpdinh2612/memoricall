@@ -1,0 +1,31 @@
+{
+  "scenario_id": "M1-CURATED-C004",
+  "customer_id": "C004",
+  "customer_phone": "0952059972",
+  "customer_name": "Minh",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè anh hỏi thông tin mẫu giày chạy bộ răn lai một sai ba mươi tám màu đen bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "để anh suy nghĩ thêm rồi nhắn lại qua số không chín năm hai không năm chín chín bảy hai"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "chat_fanpage",
+      "source_channel": "facebook_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Shop check hộ mẫu giày RunLite hôm trước mình hỏi, giờ mình muốn size 43 đen nhé. Áp mã giảm 10% RUN-10 được bao nhiêu?",
+        "Em kiểm tra giúp mã RUN-10 có áp dụng cho size 43 màu đen không; nếu không thì cho anh biết điều kiện. Giao về 82 Lạch Tray, Ngô Quyền, Hải Phòng có miễn phí vận chuyển không?",
+        "thôi để suy nghĩ đã k mua vội"
+      ]
+    }
+  }
+}

@@ -1,0 +1,504 @@
+{"event": "call_started", "scenario_id": "M1-CURATED-C002", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C002", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C002", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C002", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C002", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C002", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C002", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C002", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C002", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C002", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C002", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C002", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C002", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C002", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C002", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C002", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C004", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C004", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C004", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C004", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C004", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C004", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C004", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C004", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C004", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C004", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C004", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C004", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C004", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C004", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C004", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C004", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C007", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C007", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C007", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C007", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C007", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_3", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C007", "call": "call_3", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C007", "call": "call_3", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C007", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C016", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C016", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C016", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C016", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C016", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_3", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C016", "call": "call_3", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C016", "call": "call_3", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C016", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C017", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C017", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C017", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C017", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C017", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C017", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C017", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C017", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C017", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C017", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C017", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C017", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C017", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C017", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C017", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C017", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C017", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C017", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C017", "call": "call_3", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C017", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C018", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C018", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C018", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C018", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C018", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C018", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C018", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C018", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C018", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C018", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C018", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C018", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C018", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C018", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C019", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C019", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C019", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C019", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C019", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C019", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C019", "call": "call_3", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C019", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C021", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C021", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C021", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C021", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C021", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C021", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C021", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C021", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C021", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C021", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C021", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C021", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C021", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C021", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C022", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C022", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C022", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C022", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C022", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C022", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C022", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C022", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C022", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C022", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C022", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C022", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C022", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C022", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C022", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C022", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C026", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C026", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C026", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C026", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C026", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C026", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C026", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C026", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C026", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C026", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C026", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C026", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C026", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C026", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C026", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C026", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C028", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C028", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C028", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C028", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C028", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C028", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C028", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C028", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C028", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C028", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C028", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C028", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C028", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C028", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C029", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C029", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C029", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C029", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C029", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C029", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C029", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C029", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C029", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C029", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C029", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C029", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C029", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C029", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C029", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C029", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C029", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C029", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C029", "call": "call_3", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C029", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C039", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C039", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C039", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C039", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C039", "call": "call_1", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C039", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C039", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C039", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C039", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C039", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C039", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C039", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C039", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C039", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C039", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C039", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C039", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C039", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C039", "call": "call_3", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C039", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C041", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C041", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C041", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C041", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C041", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C041", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C041", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C041", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C041", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C041", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C041", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C041", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C041", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C041", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C041", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C041", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C041", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C041", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C041", "call": "call_3", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C041", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C043", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C043", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C043", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C043", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C043", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C043", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C043", "call": "call_3", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C043", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C045", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C045", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C045", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C045", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C045", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C045", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C045", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C045", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C045", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C045", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C045", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C045", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C045", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C045", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C053", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C053", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C053", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C053", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C053", "call": "call_1", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C053", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C053", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C053", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C053", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C053", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C053", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C053", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C053", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C053", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C053", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C053", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C053", "call": "call_3", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C053", "call": "call_3", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C053", "call": "call_3", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C053", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C059", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C059", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C059", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C059", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C059", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_3", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C059", "call": "call_3", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C059", "call": "call_3", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C059", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C064", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C064", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C064", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C064", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C064", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C064", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C064", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C064", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C064", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C064", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C064", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C064", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C064", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C064", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C068", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C068", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C068", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C068", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C068", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C068", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C068", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C068", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C068", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C068", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C068", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C068", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C068", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C068", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C071", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C071", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C071", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C071", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C071", "call": "call_1", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C071", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C071", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C071", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C071", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C071", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C071", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C071", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C071", "call": "call_2", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C071", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C071", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C071", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C071", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C071", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C071", "call": "call_3", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C071", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C072", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_1", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C072", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C072", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_2", "turn": 2}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C072", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C072", "call": "call_3"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_3", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_3", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_3", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_3", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C072", "call": "call_3", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C072", "call": "call_3", "turn": 3}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C072", "call": "call_3"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C086", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_1", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C086", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C086", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C086", "call": "call_2", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C086", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C087", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_1", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C087", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C087", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C087", "call": "call_2", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C087", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C088", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_1", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C088", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C088", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C088", "call": "call_2", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C088", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C090", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_1", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C090", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C090", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C090", "call": "call_2", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C090", "call": "call_2"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C092", "call": "call_1"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_1", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C092", "call": "call_1"}
+{"event": "call_started", "scenario_id": "M1-CURATED-C092", "call": "call_2"}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 1}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 1}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 2}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 2}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 3}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 3}
+{"event": "turn_started", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 4}
+{"event": "turn_completed", "scenario_id": "M1-CURATED-C092", "call": "call_2", "turn": 4}
+{"event": "call_ended", "scenario_id": "M1-CURATED-C092", "call": "call_2"}

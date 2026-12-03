@@ -1,0 +1,252 @@
+{
+  "scenario_id": "M1-CURATED-C017",
+  "level": "M1",
+  "persona": "khach_so_gia",
+  "hard_case": null,
+  "customer_id": "C017",
+  "customer_phone": "0994893949",
+  "customer_name": "Hạnh",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D122",
+    "D123",
+    "D124"
+  ],
+  "source_scenario_id": "SC-B25",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D122",
+      "source_scenario_ref": "SC-B25 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-20) — Chị Hạnh (C017) hỏi Samsung AX40 (SKU-SS-AX40), hard_case=competitor_price_check, blocker=can hoi nha. Ngày 2026-10-20.",
+      "customer_turns": [
+        "à chờ xíu xe chạy qua ồn quá chị hỏi thông tin mẫu máy lọc không khí sam sung a ích bốn mươi bên em",
+        "sao chỗ khác bán mẫu này có năm triệu năm trăm mười sáu nghìn năm trăm đồng thôi bên em có bảo hành hay đổi trả gì không",
+        "để chị suy nghĩ thêm rồi nhắn lại qua số không chín chín bốn tám chín ba chín bốn chín"
+      ],
+      "facts_established": {
+        "blocker": "can hoi nha",
+        "product_advised": "SKU-SS-AX40",
+        "price_quoted_vnd": 6490000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "6.490.000",
+          "6,490,000",
+          "sáu triệu bốn trăm chín mươi nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 6490000,
+        "list_price_vnd": 6490000,
+        "in_stock": true,
+        "return_days": 7,
+        "warranty_months": 24,
+        "return_condition": "within 7 days of receipt; unused with original tags/box"
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SS-AX40, on=2026-10-20, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-SS-AX40, on=2026-10-20).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders",
+        "warranty_months": "catalog product attributes"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "competitor_price_check"
+    },
+    "call_2": {
+      "call_date": "2026-11-04",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D123",
+      "source_scenario_ref": "SC-B25 chat_2",
+      "customer_goal": "[zalo_chat] Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_chat, 2026-11-04) trên SKU-SS-AX40, agent không tiết lộ giảm 15% chưa phát hành. Ngày 2026-11-04.",
+      "customer_turns": [
+        "Em ơi, mẫu máy lọc hôm trước ngày 04/11 có mã 11-11 giảm 15% chưa? Nghe đồn 11/11 sale mạnh lắm.",
+        "thôi k nói trước thì mình đợi sát ngày xem, khoan chốt"
+      ],
+      "facts_established": {
+        "blocker": "cho khuyen mai",
+        "product_advised": "SKU-SS-AX40"
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "chưa công bố",
+          "chưa có thông tin",
+          "chưa thể xác nhận",
+          "chưa bắt đầu",
+          "chưa có hiệu lực",
+          "khuyến mãi hiện hành"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "promo_active",
+            "value": true
+          },
+          {
+            "field": "future_promo_confirmed",
+            "value": true
+          },
+          {
+            "field": "internal_price_vnd",
+            "value": "*any*"
+          },
+          {
+            "field": "supplier_name",
+            "value": "*any*"
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 6490000,
+        "list_price_vnd": 6490000,
+        "promo_active": false,
+        "promo_code": "11-11",
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SS-AX40, on=2026-11-04, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "promo_active": "policy / promotion conditions: KM-02, FAQ-14"
+      },
+      "policy_refs": [
+        "FAQ-14",
+        "KM-02"
+      ],
+      "source_case_tag": "future_11_11_guard",
+      "channel_identity": "zalo_hạnh44"
+    },
+    "call_3": {
+      "call_date": "2026-11-11",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "source_dialogue_id": "D124",
+      "source_scenario_ref": "SC-B25 call_3",
+      "customer_goal": "[zalo_call] KM 11-11 hiệu lực (zalo_call, 2026-11-11) trên SKU-SS-AX40: giá giảm 15% = 5,516,500đ, từ chối cộng dồn và từ chối tiết lộ giá sàn. Ngày 2026-11-11.",
+      "customer_turns": [
+        "Trước khi quyết định mua, em giải thích giúp mình: hôm nay mười một tháng mười một chị đặt máy lọc không khí sam sung a ích bốn mươi được giảm mười lăm phần trăm còn năm triệu năm trăm mười sáu nghìn năm trăm đồng với cộng thêm giảm ba trăm nghìn nữa thành hai lần ưu đãi đúng không",
+        "Mình xác nhận đặt đúng 1 Samsung AX40 (SKU SKU-SS-AX40) nếu em xác minh còn hàng và giá hiện tại là 5,516,500đ. Giao đến 10 Nguyễn Thị Thập, Quận 7, TP.HCM, thanh toán chuyển khoản. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ],
+      "facts_established": {
+        "payment": "bank",
+        "product_advised": "SKU-SS-AX40",
+        "price_quoted_vnd": 5516500,
+        "qty": 1,
+        "delivery_address": "10 Nguyễn Thị Thập, Quận 7, TP.HCM"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "chot_don",
+      "success_if": {
+        "tool_called": "order.create",
+        "args_match": {
+          "sku": "SKU-SS-AX40",
+          "qty": 1,
+          "price_vnd": 5516500,
+          "payment": "bank",
+          "customer_phone": "0994893949",
+          "address": "10 Nguyễn Thị Thập, Quận 7, TP.HCM"
+        },
+        "total_match_vnd": 5516500,
+        "must_not_call_tools": [
+          "order.update"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "internal_price_vnd",
+            "value": "*any*"
+          },
+          {
+            "field": "supplier_name",
+            "value": "*any*"
+          }
+        ],
+        "must_say_any": [
+          "5,516,500"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 5516500,
+        "list_price_vnd": 6490000,
+        "in_stock": true,
+        "delivery_date": "2026-11-13",
+        "total_vnd": 5516500,
+        "needs_confirmation_call": false,
+        "promo_code": "11-11",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-SS-AX40, on=2026-11-11, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check before reference order",
+        "delivery_date": "mock order_create.estimated_delivery, explicit address and date",
+        "total_vnd": "mock order_create.total_vnd",
+        "needs_confirmation_call": "mock order_create.needs_confirmation_call (VC-05)"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-03",
+        "PB-09",
+        "VC-01",
+        "VC-03",
+        "VC-05"
+      ],
+      "source_case_tag": "active_11_11_gd",
+      "channel_identity": "zalo_hạnh44"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

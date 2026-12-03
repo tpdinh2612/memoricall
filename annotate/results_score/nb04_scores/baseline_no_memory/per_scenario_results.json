@@ -1,0 +1,164 @@
+[
+  {
+    "scenario_id": "M1-CURATED-C002",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C004",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C007",
+    "hard_case": true,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C016",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": true
+  },
+  {
+    "scenario_id": "M1-CURATED-C017",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": true
+  },
+  {
+    "scenario_id": "M1-CURATED-C018",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C019",
+    "hard_case": true,
+    "redacted_trace_status": "fail",
+    "privacy_limited": true
+  },
+  {
+    "scenario_id": "M1-CURATED-C021",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C022",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C026",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C028",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C029",
+    "hard_case": true,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C039",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C041",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": true
+  },
+  {
+    "scenario_id": "M1-CURATED-C043",
+    "hard_case": true,
+    "redacted_trace_status": "fail",
+    "privacy_limited": true
+  },
+  {
+    "scenario_id": "M1-CURATED-C045",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C053",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": true
+  },
+  {
+    "scenario_id": "M1-CURATED-C059",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C064",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C068",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C071",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C072",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": true
+  },
+  {
+    "scenario_id": "M1-CURATED-C086",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C087",
+    "hard_case": true,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C088",
+    "hard_case": false,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C090",
+    "hard_case": true,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  },
+  {
+    "scenario_id": "M1-CURATED-C092",
+    "hard_case": true,
+    "redacted_trace_status": "fail",
+    "privacy_limited": false
+  }
+]

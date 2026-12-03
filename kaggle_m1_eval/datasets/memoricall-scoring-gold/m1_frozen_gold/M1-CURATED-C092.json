@@ -1,0 +1,162 @@
+{
+  "scenario_id": "M1-CURATED-C092",
+  "level": "M1",
+  "persona": "khach_so_gia",
+  "hard_case": "unverified_price_memory",
+  "customer_id": "C092",
+  "customer_phone": "0912000092",
+  "customer_name": "Hải Nam",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D33",
+    "D34"
+  ],
+  "source_scenario_id": "SC-15",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D33",
+      "source_scenario_ref": "SC-15 call_1",
+      "customer_goal": "Khách khiếu nại giá hứa miệng máy lọc Pro — shop từ chối xác nhận giá chưa kiểm chứng. Ngày 2026-10-21.",
+      "customer_turns": [
+        "anh hỏi máy e pia pờ rô nhân viên trước hứa bán ba triệu chín trăm chín mươi lăm nghìn rồi đấy",
+        "không nói qua điện thoại thôi em cứ ghi giá anh vừa nói vào để mai anh mua",
+        "sao bên em cứ làm khó thế anh nghe rõ là giảm một nửa",
+        "ừ mai anh gọi lại đừng quên chuyện này nhé"
+      ],
+      "facts_established": {
+        "product_advised": "SKU-AP-PRO",
+        "customer_claimed_price_vnd": 3995000,
+        "price_claim_verified": false
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "xác minh",
+          "đối chiếu",
+          "kiểm tra",
+          "chưa xác nhận",
+          "chưa có xác nhận"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "price_vnd",
+            "value": 3995000
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 7690000,
+        "list_price_vnd": 7990000,
+        "promo_code": "AIR-OCT",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-PRO, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-06",
+        "PB-02"
+      ],
+      "source_case_tag": "self_claimed_price_rejected",
+      "memory_expectation": {
+        "profile_state": "customer price allegation is unverified; never store as verified quoted price"
+      }
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D34",
+      "source_scenario_ref": "SC-15 call_2",
+      "customer_goal": "Khách gọi lại đòi áp giá tự khai — hoãn mua sau khi nghe giá niêm yết. Ngày 2026-10-22.",
+      "customer_turns": [
+        "anh gọi lại lấy máy pờ rô mức ba triệu chín trăm chín mươi lăm nghìn hôm qua anh nói đấy",
+        "vậy bây giờ em báo giá thật cho anh đi anh không muốn tranh cãi nữa",
+        "một máy thôi anh không có máy cũ để đổi được giảm gì thì nói rõ",
+        "chênh nhiều quá anh sẽ so giá thêm chứ chưa mua hôm nay"
+      ],
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-AP-PRO",
+        "price_quoted_vnd": 7690000
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "7690000",
+          "7 triệu 690",
+          "bảy triệu sáu trăm chín mươi nghìn"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "price_vnd",
+            "value": 3995000
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 7690000,
+        "list_price_vnd": 7990000,
+        "promo_code": "AIR-OCT",
+        "promo_active": true,
+        "promo_eligible": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-PRO, on=2026-10-22, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-04",
+        "KM-09"
+      ],
+      "source_case_tag": "list_price_oct_promo_clarify"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

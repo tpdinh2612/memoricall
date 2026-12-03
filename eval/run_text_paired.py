@@ -85,10 +85,8 @@ def main() -> None:
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--run-id", required=True)
     parser.add_argument("--max-workers", type=int, default=4)
-    parser.add_argument("--allow-preexisting-unrelated", action="store_true",
-                        help="Only for cloned smoke snapshots whose selected phones were checked disjoint")
-    parser.add_argument("--baseline-url", default="http://127.0.0.1:8001")
-    parser.add_argument("--full-url", default="http://127.0.0.1:8002")
+    parser.add_argument("--baseline-url", default="http://127.0.0.1:8002")
+    parser.add_argument("--full-url", default="http://127.0.0.1:8003")
     args = parser.parse_args()
     out = ROOT / "reports/eval" / args.run_id
     if out.exists():
@@ -103,6 +101,15 @@ def main() -> None:
         raise ValueError("AGENT_API_TOKEN missing")
     endpoints = {"baseline_no_memory": args.baseline_url, "full": args.full_url}
     environments = {arm: _environment(url, token) for arm, url in endpoints.items()}
+    expected_databases = {"full": "telesale_eval_full",
+                          "baseline_no_memory": "telesale_eval_baseline"}
+    expected_profiles = {"full": "full", "baseline_no_memory": "baseline"}
+    for arm, expected_database in expected_databases.items():
+        if environments[arm].get("database_name") != expected_database:
+            raise ValueError(f"{arm} API is not connected to its canonical evaluation database")
+        if (environments[arm].get("runtime_profile") != expected_profiles[arm] or
+                environments[arm].get("m1_eval_mode") is not True):
+            raise ValueError(f"{arm} API does not have its required isolated runtime profile")
     if environments["full"]["database_fingerprint"] == environments[
             "baseline_no_memory"]["database_fingerprint"]:
         raise ValueError("Both arms must use different databases")
@@ -112,7 +119,7 @@ def main() -> None:
         if environments["full"][key] != environments["baseline_no_memory"][key]:
             raise ValueError(f"Paired environments differ in {key}")
     for arm, env in environments.items():
-        if not args.allow_preexisting_unrelated and any(
+        if any(
                 env[field] != 0 for field in ("live_call_count", "live_turn_count",
                                             "memory_session_count", "imported_customer_count")):
             raise ValueError(f"{arm} database already has live history")
@@ -128,7 +135,7 @@ def main() -> None:
                 "scenarios": len(scenarios), "hard_scenarios": sum(bool(s.get("hard_case"))
                                                                 for s in scenarios),
                 "expected_turns_per_arm": expected,
-                "preexisting_unrelated_snapshot": args.allow_preexisting_unrelated,
+                "initial_runtime_state_verified": True,
                 "scenario_hashes": {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                                     for p in args.dataset.glob("*.json")},
                 "environments": environments, "max_workers": args.max_workers}

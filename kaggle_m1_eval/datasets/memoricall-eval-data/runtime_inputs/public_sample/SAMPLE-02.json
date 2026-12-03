@@ -1,0 +1,24 @@
+{
+  "scenario_id": "SAMPLE-02",
+  "customer_id": "EVAL-14bc5e2cd8888068",
+  "customer_phone": "0960161055",
+  "customer_name": "Thảo",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "customer_turns": [
+        "Em ơi Máy lọc không khí AirPure X bên em giá bao nhiêu?",
+        "Bên kia chị thấy đang bán 4590k thôi, sao bên em đắt hơn?",
+        "Thế bảo hành thế nào? chị cân nhắc thêm rồi báo lại."
+      ]
+    },
+    "call_2": {
+      "days_later": 3,
+      "customer_turns": [
+        "Chị gọi lại vụ Máy lọc không khí AirPure X hôm trước.",
+        "Nếu bên em không giảm thêm được thì có tặng gì kèm không?",
+        "Thôi được, chị lấy cái đó, giao trong tuần này nhé."
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "format": "memoricall-nb04-v1",
+  "judge": {
+    "backend": "compatible_api",
+    "model": "gpt-4.1-mini",
+    "revision": "provider_model_identifier_only",
+    "protocol_sha256": "f1c4fb815f04492f06acab3dcd71e9f35d04cb94f562ac635cf5a0dfcb0b7767",
+    "response_format": "json_schema",
+    "temperature": 0,
+    "max_tokens": 1200,
+    "max_attempts": 3
+  },
+  "source_manifest_sha256": "7c9bdefed3d77461bb76f00a0dcbdc2406068e8e327b61aad9d4c271177fccac",
+  "runtime_patch_sha256": "b6ec1d3a733410402c50105b8a2dfb7d4a40a4d004c8b189493aa2bb39188d4b",
+  "gold_access": false,
+  "pilot_only": false,
+  "arms": {
+    "baseline_no_memory": {
+      "raw_sha256": "483de5964eb85f6808de14eab8b078d0e33ad5e2c929408c223dc9d1cbba570b",
+      "annotation_sha256": "f47bebb24c0fa8bc34dae1118b338024f3eb33e08cc9758b64558010f6c7a61a",
+      "coverage": {
+        "total_rows": 186,
+        "complete_turns": 70,
+        "fields": {
+          "questions": {
+            "complete": 155,
+            "unresolved": 31
+          },
+          "claims": {
+            "complete": 107,
+            "unresolved": 79
+          },
+          "facts_used": {
+            "complete": 112,
+            "unresolved": 74
+          }
+        },
+        "error_counts": {
+          "judge_uncertain": 506,
+          "unknown_evidence_id": 80,
+          "claim_numeric_type": 1,
+          "prior_evidence_missing": 9,
+          "claim_boolean_type": 5,
+          "sku_not_observed": 2
+        }
+      },
+      "run_id": "kb_28927a345fdd"
+    },
+    "full": {
+      "raw_sha256": "a0ff544c2d700aa99b9e9a82fad0bfdaf110e988666b756c0a6a2b881a338613",
+      "annotation_sha256": "abd3185ba17b4dc9114eeb8a08a8e4af215722f8d8f27793b684d6a0f76cad05",
+      "coverage": {
+        "total_rows": 186,
+        "complete_turns": 57,
+        "fields": {
+          "questions": {
+            "complete": 156,
+            "unresolved": 30
+          },
+          "claims": {
+            "complete": 97,
+            "unresolved": 89
+          },
+          "facts_used": {
+            "complete": 101,
+            "unresolved": 85
+          }
+        },
+        "error_counts": {
+          "judge_uncertain": 532,
+          "unknown_evidence_id": 111,
+          "prior_evidence_missing": 10
+        }
+      },
+      "run_id": "kf_7c6ca0dd081b"
+    }
+  }
+}

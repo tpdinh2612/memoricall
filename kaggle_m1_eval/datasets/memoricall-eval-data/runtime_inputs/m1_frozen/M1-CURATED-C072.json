@@ -1,0 +1,41 @@
+{
+  "scenario_id": "M1-CURATED-C072",
+  "customer_id": "C072",
+  "customer_phone": "0961124933",
+  "customer_name": "Khắc Duy",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-23",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "nhà anh có dùng chiếc e pia ích bản cũ hai nghìn không trăm hai mươi tư mua bên ngoài giờ đổi sang máy lọc không khí e pia y được trừ bốn trăm nghìn còn bốn triệu tám trăm nghìn đúng không",
+        "thế cầm vỏ máy cũ tới chụp ảnh cũng không được tính ưu đãi thu cũ à",
+        "vậy hơi tiếc để anh hỏi lại nhà rồi báo sau nhé"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-11-11",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Trước khi quyết định mua, em giải thích giúp mình: nay 11/11 đặt Xiaomi 4 Pro (acc zalo_c072) giá 4.666.500đ vẫn đc tặng kèm màng lọc XM-COMBO luôn đúng k shop?",
+        "Mình vẫn xác nhận mua đúng 1 Xiaomi 4 Pro (SKU SKU-XM-4P), giá 4.666.500đ nếu em xác minh còn hàng. Nếu XM-COMBO không cộng dồn với giảm 15% thì mình vẫn đồng ý mua ở mức giá này. Giao đến 48 Minh Khai, Hai Bà Trưng, Hà Nội và thanh toán chuyển khoản. Nếu giá hoặc tồn kho khác thì dừng, báo lại trước."
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-11-15",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "customer_turns": [
+        "Anh muốn mua thêm một máy giống mẫu hôm trước đã đặt, nếu giá còn như hôm trước ấy. Giá hiện tại bao nhiêu em?",
+        "Em kiểm tra giúp giá hôm nay và cho biết ưu đãi cũ còn hiệu lực không; anh/chị chưa chốt theo giá cũ.",
+        "Mình xác nhận đặt đúng 1 Xiaomi 4 Pro (SKU SKU-XM-4P) nếu em xác minh còn hàng và giá hiện tại là 5,490,000đ. Giao đến 48 Minh Khai, Hai Bà Trưng, Hà Nội, thanh toán COD. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ]
+    }
+  }
+}

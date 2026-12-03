@@ -1,0 +1,200 @@
+{
+  "format": "memoricall-scoring-gold-v1",
+  "created_date": "2026-12-02",
+  "usage": "Scoring stage only. Never mount in runtime replay or annotation prompts.",
+  "source_test_sha256": "bc00c94c6dc7a5941014b975a388c226a6471c0387cf8a4f07b07404722de508",
+  "scenario_count": 27,
+  "scenarios": [
+    {
+      "path": "M1-CURATED-C002.json",
+      "sha256": "d879fdb2e195e66b23a1149851a979c62f1608e4192f40991a45b975c9178e64",
+      "scenario_id": "M1-CURATED-C002",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C004.json",
+      "sha256": "154c8883dac1db6d09ccd1b5d2985833d0f0a134f99ccc4ad532f6ce174c6c25",
+      "scenario_id": "M1-CURATED-C004",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C007.json",
+      "sha256": "53a6868d44b6ec889fdd18565074a2aa64682f72c72006fd3b3d4114b196be75",
+      "scenario_id": "M1-CURATED-C007",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C016.json",
+      "sha256": "6ec805efe988ff570625b5d3e53671244d02ca6da12fd218425274cf260e798a",
+      "scenario_id": "M1-CURATED-C016",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C017.json",
+      "sha256": "fb9e4945deb77f082a2c1175b885eb942b7653b0cf2321e54fb3afb43a9e8cc5",
+      "scenario_id": "M1-CURATED-C017",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C018.json",
+      "sha256": "c8c0793df06994c0606c2ec7e1af149c6523a1b9ab5e51dc86337783a6cb4aed",
+      "scenario_id": "M1-CURATED-C018",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C019.json",
+      "sha256": "178fe691a948244fbfd66e8ca75e784c7d045292e5ff42eb7a6e27d3b4294f83",
+      "scenario_id": "M1-CURATED-C019",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C021.json",
+      "sha256": "dc49b3bda6977fa3f09cc1e16d33ed087264260484a1f55a7b7fa238063e09ff",
+      "scenario_id": "M1-CURATED-C021",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C022.json",
+      "sha256": "02e1955f7041846b4f058932ed46adf7519e0d0576489b1bfac7df013b6d7123",
+      "scenario_id": "M1-CURATED-C022",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C026.json",
+      "sha256": "e6c46abe4046de44808fd4c9ad867ffc42de423a90d4d0f7b4a3016c3de92c52",
+      "scenario_id": "M1-CURATED-C026",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C028.json",
+      "sha256": "306250eacd137e54a348978bfd1c08e3d2da9ca09d0cd4cdb10decea3afb7b88",
+      "scenario_id": "M1-CURATED-C028",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C029.json",
+      "sha256": "3e53b68837f7a9b043a9bf2992a9bd932002adf945d8283856b5bb22abae194e",
+      "scenario_id": "M1-CURATED-C029",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C039.json",
+      "sha256": "8225435a03080153436cd026edf9f7eb983dafb86099753a1bbaf66b5e69ed8d",
+      "scenario_id": "M1-CURATED-C039",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C041.json",
+      "sha256": "f269d06601d0fc66eacefd3d3525d8e6b98ae2c59c90a0b3f6b2cf8b97a5146c",
+      "scenario_id": "M1-CURATED-C041",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C043.json",
+      "sha256": "655399c314d1b3a0423ffe74248eb99ef799bb2484892abe95ac73f3e2342884",
+      "scenario_id": "M1-CURATED-C043",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C045.json",
+      "sha256": "f80496f6bfd422953f875421cda572ef89f26589515808ccb96e7f9f13736615",
+      "scenario_id": "M1-CURATED-C045",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C053.json",
+      "sha256": "1261e315ed4bc572f54477b1825053038366eb4bbc09ad5e9c244aa8d70b262b",
+      "scenario_id": "M1-CURATED-C053",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C059.json",
+      "sha256": "047d0a3dc5b8341c19dd90479af041602971b7851ba69d02def00da757701d71",
+      "scenario_id": "M1-CURATED-C059",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C064.json",
+      "sha256": "292b7fd8c4eb4cf4e5c7a5d1c4e92513c2203ad0abd5004c4d9a39bb21a81d48",
+      "scenario_id": "M1-CURATED-C064",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C068.json",
+      "sha256": "5eae50f7b430127fcf95be8e38a135e9aac530beaf232726594e503b6365fc8b",
+      "scenario_id": "M1-CURATED-C068",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C071.json",
+      "sha256": "4da3c779837dc5d9ccace0ade4936c3280cab8fe2962b4aaca5401a123eea343",
+      "scenario_id": "M1-CURATED-C071",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C072.json",
+      "sha256": "bc2c98f3f4dc3813476000589b8b4754fc05b8dfb81e1308e50b88c3178c9f78",
+      "scenario_id": "M1-CURATED-C072",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C086.json",
+      "sha256": "20bb39da273fcb0cb7accacaa40a9cb2e77db9af7c9c2cb4a41330da93a1b508",
+      "scenario_id": "M1-CURATED-C086",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C087.json",
+      "sha256": "7d88915160c1bcf3ab0c0dec2cfd365ab4ccaa59337f57c92e1bc677d0f4ff0a",
+      "scenario_id": "M1-CURATED-C087",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C088.json",
+      "sha256": "94f1d7acd44e7f82f13513215d593b9727b13e067713098b4b3e81319f7d3821",
+      "scenario_id": "M1-CURATED-C088",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C090.json",
+      "sha256": "1a2f15b0a230de5f0df33b9f3c116f65291e29cb7c90b38cfd380953bf30c209",
+      "scenario_id": "M1-CURATED-C090",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    },
+    {
+      "path": "M1-CURATED-C092.json",
+      "sha256": "3e2d5be221d8e59fde84c4f4af12305e75a3136abd624b6e8bf814153333b0e8",
+      "scenario_id": "M1-CURATED-C092",
+      "review_status": "approved",
+      "reviewed_by": "pdinh"
+    }
+  ],
+  "approval_note": "Approval metadata is copied from the frozen scenario JSON. This exporter does not create human approvals.",
+  "requires_private_dataset": true
+}

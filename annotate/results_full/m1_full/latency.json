@@ -1,0 +1,28 @@
+{
+  "warmup_excluded": 3,
+  "ttft": {
+    "n": 183,
+    "p50_ms": 14814,
+    "p95_ms": 28372,
+    "max_ms": 55446
+  },
+  "total": {
+    "n": 183,
+    "p50_ms": 14814,
+    "p95_ms": 28372,
+    "max_ms": 55446
+  },
+  "call_brief_returning_calls": {
+    "n": 39,
+    "p50_ms": 40,
+    "p95_ms": 46,
+    "max_ms": 50
+  },
+  "session_start_all_calls": {
+    "n": 65,
+    "p50_ms": 40,
+    "p95_ms": 50,
+    "max_ms": 53
+  },
+  "protocol": "sequential; buffered TTFT=total; returning-call brief measured at session start"
+}

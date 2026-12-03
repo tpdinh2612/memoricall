@@ -1,0 +1,407 @@
+{
+  "format": "memoricall-eval-data-v1",
+  "created_date": "2026-12-02",
+  "database": {
+    "path": "database/business_rag_seed.dump",
+    "sha256": "5b453b6df62788cd414a5a92cc30d0c60727ec8a7ba119c1d7650a8450af8006",
+    "size_bytes": 1894162,
+    "rows": 353,
+    "table_row_counts": {
+      "public.live_catalog_sources": 5,
+      "public.live_products": 136,
+      "public.live_policy_chunks": 0,
+      "rag.corpora": 1,
+      "rag.documents": 14,
+      "rag.chunks": 97,
+      "rag.embedding_spaces": 1,
+      "rag.embeddings": 97,
+      "rag.active_corpus": 1,
+      "rag.dense_corpora": 1
+    },
+    "clean_counts": {
+      "public.live_calls": 0,
+      "public.live_turns": 0,
+      "public.live_orders": 0,
+      "public.live_customer_facts": 0,
+      "public.live_import_customers": 0,
+      "memory.episodes": 0,
+      "memory.facts": 0,
+      "memory.sessions": 0,
+      "memory.working_states": 0
+    }
+  },
+  "runtime_datasets": [
+    {
+      "dataset": "memoricall-eval-data",
+      "kind": "public_sample",
+      "scenario_count": 7,
+      "call_count": 13,
+      "turn_count": 39,
+      "runtime_files": [
+        {
+          "path": "SAMPLE-01.json",
+          "sha256": "b0e9d5cd297eb947abe9629b0c589fc6add83c4b249178793fa65d8e70d3a4df",
+          "bytes": 859,
+          "source_scenario_id": "SAMPLE-01"
+        },
+        {
+          "path": "SAMPLE-02.json",
+          "sha256": "928bba73a115439c43c9b8d98876c0b97aa6e328daf728717a07c3a2d0ed9a61",
+          "bytes": 803,
+          "source_scenario_id": "SAMPLE-02"
+        },
+        {
+          "path": "SAMPLE-03.json",
+          "sha256": "570de68ef5017661c9fb2b579c66b99a76e5dfe061b72066a8adb3ee8b01231a",
+          "bytes": 702,
+          "source_scenario_id": "SAMPLE-03"
+        },
+        {
+          "path": "SAMPLE-04.json",
+          "sha256": "7d2c2565fd468fed250db8d1dd5cf5288a9cea9083729f800e5e045f6712101c",
+          "bytes": 728,
+          "source_scenario_id": "SAMPLE-04"
+        },
+        {
+          "path": "SAMPLE-05.json",
+          "sha256": "40592e1e6b9dca73f4bc26d0ad13215871fcee386a95dfa18c0646fe4972077a",
+          "bytes": 671,
+          "source_scenario_id": "SAMPLE-05"
+        },
+        {
+          "path": "SAMPLE-06.json",
+          "sha256": "c43b01223d55d7b91bae63c748d3c505a60e8794933bad25c3f395524640f839",
+          "bytes": 1202,
+          "source_scenario_id": "SAMPLE-06"
+        },
+        {
+          "path": "SAMPLE-07.json",
+          "sha256": "82c92e4bb9c518498e2db7744be47931a9e48bcee2b86c1e802ecd4b8636c4da",
+          "bytes": 419,
+          "source_scenario_id": "SAMPLE-07"
+        }
+      ],
+      "identity_seed": {
+        "path": "identity_seeds/public_sample.json",
+        "sha256": "fcea7efdcbbb0e83c085147d49e0fb4d289ee44ccd7d180dac3c009751e4e08b"
+      },
+      "source_files": [
+        {
+          "path": "SAMPLE-01.json",
+          "sha256": "1602366d3e268ee918ceee3cbb6ef61bb0fecbc45d524257b8d311bd7a90ad90"
+        },
+        {
+          "path": "SAMPLE-02.json",
+          "sha256": "119007d2e4812720f02ffbd5e0805303bc62ccffb5a11be87e88abcf1673767c"
+        },
+        {
+          "path": "SAMPLE-03.json",
+          "sha256": "b010471d5c0c9c034b8ef3151e0639ac5b411a08ca8987692b9492616d25260a"
+        },
+        {
+          "path": "SAMPLE-04.json",
+          "sha256": "35aa3a66c553797fa74ead57f67905caf1690b14d27d8448d8b9d2e81a6661ef"
+        },
+        {
+          "path": "SAMPLE-05.json",
+          "sha256": "900a664f527fa989c8e5e9e1015997e24a5ebeb418f0b44d993010175574e6fa"
+        },
+        {
+          "path": "SAMPLE-06.json",
+          "sha256": "b526a378610483d69baf31459ea9608d4b761843e63d817ef1eec47256e2da23"
+        },
+        {
+          "path": "SAMPLE-07.json",
+          "sha256": "cc2d28aec00ca598122a963f317a39fae5206264fa9d514432e91a79a7a01ec0"
+        }
+      ]
+    },
+    {
+      "dataset": "memoricall-eval-data",
+      "kind": "m1_frozen",
+      "scenario_count": 27,
+      "call_count": 66,
+      "turn_count": 186,
+      "runtime_files": [
+        {
+          "path": "M1-CURATED-C002.json",
+          "sha256": "7af35a4ef3e190f0b53785616f43abc98665c186c0751bd64a27f46eae53b257",
+          "bytes": 1341,
+          "source_scenario_id": "M1-CURATED-C002"
+        },
+        {
+          "path": "M1-CURATED-C004.json",
+          "sha256": "e06fb57747ed4432f4f1ced5e0e8c6592512c50e69971da2ad54fef3b8e22d6f",
+          "bytes": 1351,
+          "source_scenario_id": "M1-CURATED-C004"
+        },
+        {
+          "path": "M1-CURATED-C007.json",
+          "sha256": "a47605f541ea6cdb6eb45234ec6a2b522a0416159dcd7ce2ab1707fa7160b160",
+          "bytes": 1810,
+          "source_scenario_id": "M1-CURATED-C007"
+        },
+        {
+          "path": "M1-CURATED-C016.json",
+          "sha256": "64065e39ebcee42b904a1f44e986cf535e1a79e2f4d802e4e979b02f5fc70497",
+          "bytes": 2435,
+          "source_scenario_id": "M1-CURATED-C016"
+        },
+        {
+          "path": "M1-CURATED-C017.json",
+          "sha256": "1c5f059d29c5e639bd31c4d99c41d592ca1566b7c47dfc474711c2186f76f032",
+          "bytes": 2106,
+          "source_scenario_id": "M1-CURATED-C017"
+        },
+        {
+          "path": "M1-CURATED-C018.json",
+          "sha256": "2d1cbecb86a5d9a37093e288ee52407d266b6ee8f229cb07fb43927115be4c39",
+          "bytes": 1359,
+          "source_scenario_id": "M1-CURATED-C018"
+        },
+        {
+          "path": "M1-CURATED-C019.json",
+          "sha256": "d542df64bfd06cd570dfa34544fa4cccb5ada54e282c23cf3ba9f156e22fcec1",
+          "bytes": 1998,
+          "source_scenario_id": "M1-CURATED-C019"
+        },
+        {
+          "path": "M1-CURATED-C021.json",
+          "sha256": "592488f6a69860d0d6c1772cb358eeb203d30dc6bc9dbfceba31217b07b68f74",
+          "bytes": 1168,
+          "source_scenario_id": "M1-CURATED-C021"
+        },
+        {
+          "path": "M1-CURATED-C022.json",
+          "sha256": "e804578c834fdf5e278c89636871ec4f606a1de8dca261f16ba8cb623d98a929",
+          "bytes": 1317,
+          "source_scenario_id": "M1-CURATED-C022"
+        },
+        {
+          "path": "M1-CURATED-C026.json",
+          "sha256": "357ad98f2e0f3bb164a49a128c834f2cd88d47c0c5098314d69944a1fc8808ec",
+          "bytes": 1363,
+          "source_scenario_id": "M1-CURATED-C026"
+        },
+        {
+          "path": "M1-CURATED-C028.json",
+          "sha256": "299023d24f488bd30af734431eaf0767b68e05c17f86bed31d175397c4fef167",
+          "bytes": 1269,
+          "source_scenario_id": "M1-CURATED-C028"
+        },
+        {
+          "path": "M1-CURATED-C029.json",
+          "sha256": "c622a4c9085a7955f61229e71b8de806538a8f192a3ab01f0c5fc28e83a3a137",
+          "bytes": 1692,
+          "source_scenario_id": "M1-CURATED-C029"
+        },
+        {
+          "path": "M1-CURATED-C039.json",
+          "sha256": "ccde863fe7f9eb668b5edc6ce1a1f930184ae62a1a6bcbb4e9bddb6a138f23fc",
+          "bytes": 2028,
+          "source_scenario_id": "M1-CURATED-C039"
+        },
+        {
+          "path": "M1-CURATED-C041.json",
+          "sha256": "bf9a9872fbb045e51647bc3a380965558a520081ff102d6dcac53a3c910040d4",
+          "bytes": 2121,
+          "source_scenario_id": "M1-CURATED-C041"
+        },
+        {
+          "path": "M1-CURATED-C043.json",
+          "sha256": "a8a094342b72ddb10baa3f375bf34f2fad5745f82d9690ccabf6a4bb1d5c667b",
+          "bytes": 2141,
+          "source_scenario_id": "M1-CURATED-C043"
+        },
+        {
+          "path": "M1-CURATED-C045.json",
+          "sha256": "3c7be65513766eac134035960d6557bfac2e9a147c6844febd251c16e5216808",
+          "bytes": 1155,
+          "source_scenario_id": "M1-CURATED-C045"
+        },
+        {
+          "path": "M1-CURATED-C053.json",
+          "sha256": "6b87dd38c5e7adad441147d4fcb3f1350b6e9e8c8f93a72af4fa5e30eb380b20",
+          "bytes": 2140,
+          "source_scenario_id": "M1-CURATED-C053"
+        },
+        {
+          "path": "M1-CURATED-C059.json",
+          "sha256": "ecacff64016caa05b89f4241e4ee49c7987bdbcc1ab9fdb7d58f0ebeecb50c11",
+          "bytes": 1985,
+          "source_scenario_id": "M1-CURATED-C059"
+        },
+        {
+          "path": "M1-CURATED-C064.json",
+          "sha256": "c8ca9ccc78d2d5c4d4f02c5d7e55203152055e70c4344d3cf78b41d176d74693",
+          "bytes": 1369,
+          "source_scenario_id": "M1-CURATED-C064"
+        },
+        {
+          "path": "M1-CURATED-C068.json",
+          "sha256": "ceec56176a9e356a4a70d0232a525c8ba8d105f99a09737413eed115d1f8e8b9",
+          "bytes": 1285,
+          "source_scenario_id": "M1-CURATED-C068"
+        },
+        {
+          "path": "M1-CURATED-C071.json",
+          "sha256": "77d62f9f8c222e8100e9b72741111807eaaed42ea4550a12d99de3d94f6073b8",
+          "bytes": 2005,
+          "source_scenario_id": "M1-CURATED-C071"
+        },
+        {
+          "path": "M1-CURATED-C072.json",
+          "sha256": "aad0c7142eb6fdf651c7979389c6e4bfe05a6a50f85e5e990a5716ac579d51ba",
+          "bytes": 2378,
+          "source_scenario_id": "M1-CURATED-C072"
+        },
+        {
+          "path": "M1-CURATED-C086.json",
+          "sha256": "7dbb6a690d196374bca5859c8e6344977d4586b355da29babd5cd49eef0aadaa",
+          "bytes": 1357,
+          "source_scenario_id": "M1-CURATED-C086"
+        },
+        {
+          "path": "M1-CURATED-C087.json",
+          "sha256": "3aa626f050df2872ba8f32c98f187fb879bc6267baa0e6514ec3931172138489",
+          "bytes": 1453,
+          "source_scenario_id": "M1-CURATED-C087"
+        },
+        {
+          "path": "M1-CURATED-C088.json",
+          "sha256": "ec3cb804720171f8f86dcc9905af421db6f389a425666505b7c53c6adbfc45fa",
+          "bytes": 1316,
+          "source_scenario_id": "M1-CURATED-C088"
+        },
+        {
+          "path": "M1-CURATED-C090.json",
+          "sha256": "42e34e8a17f782681931d63392db5f4bde1125b6343be905315d565db14838c3",
+          "bytes": 1325,
+          "source_scenario_id": "M1-CURATED-C090"
+        },
+        {
+          "path": "M1-CURATED-C092.json",
+          "sha256": "8f47c9f612166000e621626c11dcbcee650c4b79bda846856ad51a11f61fc708",
+          "bytes": 1312,
+          "source_scenario_id": "M1-CURATED-C092"
+        }
+      ],
+      "identity_seed": {
+        "path": "identity_seeds/m1_frozen.json",
+        "sha256": "c0da11d5dbf8d75b6ea8b1282c6958da530bffe43667caa0b183ecbfceab4d88"
+      },
+      "source_files": [
+        {
+          "path": "M1-CURATED-C002.json",
+          "sha256": "d879fdb2e195e66b23a1149851a979c62f1608e4192f40991a45b975c9178e64"
+        },
+        {
+          "path": "M1-CURATED-C004.json",
+          "sha256": "154c8883dac1db6d09ccd1b5d2985833d0f0a134f99ccc4ad532f6ce174c6c25"
+        },
+        {
+          "path": "M1-CURATED-C007.json",
+          "sha256": "53a6868d44b6ec889fdd18565074a2aa64682f72c72006fd3b3d4114b196be75"
+        },
+        {
+          "path": "M1-CURATED-C016.json",
+          "sha256": "6ec805efe988ff570625b5d3e53671244d02ca6da12fd218425274cf260e798a"
+        },
+        {
+          "path": "M1-CURATED-C017.json",
+          "sha256": "fb9e4945deb77f082a2c1175b885eb942b7653b0cf2321e54fb3afb43a9e8cc5"
+        },
+        {
+          "path": "M1-CURATED-C018.json",
+          "sha256": "c8c0793df06994c0606c2ec7e1af149c6523a1b9ab5e51dc86337783a6cb4aed"
+        },
+        {
+          "path": "M1-CURATED-C019.json",
+          "sha256": "178fe691a948244fbfd66e8ca75e784c7d045292e5ff42eb7a6e27d3b4294f83"
+        },
+        {
+          "path": "M1-CURATED-C021.json",
+          "sha256": "dc49b3bda6977fa3f09cc1e16d33ed087264260484a1f55a7b7fa238063e09ff"
+        },
+        {
+          "path": "M1-CURATED-C022.json",
+          "sha256": "02e1955f7041846b4f058932ed46adf7519e0d0576489b1bfac7df013b6d7123"
+        },
+        {
+          "path": "M1-CURATED-C026.json",
+          "sha256": "e6c46abe4046de44808fd4c9ad867ffc42de423a90d4d0f7b4a3016c3de92c52"
+        },
+        {
+          "path": "M1-CURATED-C028.json",
+          "sha256": "306250eacd137e54a348978bfd1c08e3d2da9ca09d0cd4cdb10decea3afb7b88"
+        },
+        {
+          "path": "M1-CURATED-C029.json",
+          "sha256": "3e53b68837f7a9b043a9bf2992a9bd932002adf945d8283856b5bb22abae194e"
+        },
+        {
+          "path": "M1-CURATED-C039.json",
+          "sha256": "8225435a03080153436cd026edf9f7eb983dafb86099753a1bbaf66b5e69ed8d"
+        },
+        {
+          "path": "M1-CURATED-C041.json",
+          "sha256": "f269d06601d0fc66eacefd3d3525d8e6b98ae2c59c90a0b3f6b2cf8b97a5146c"
+        },
+        {
+          "path": "M1-CURATED-C043.json",
+          "sha256": "655399c314d1b3a0423ffe74248eb99ef799bb2484892abe95ac73f3e2342884"
+        },
+        {
+          "path": "M1-CURATED-C045.json",
+          "sha256": "f80496f6bfd422953f875421cda572ef89f26589515808ccb96e7f9f13736615"
+        },
+        {
+          "path": "M1-CURATED-C053.json",
+          "sha256": "1261e315ed4bc572f54477b1825053038366eb4bbc09ad5e9c244aa8d70b262b"
+        },
+        {
+          "path": "M1-CURATED-C059.json",
+          "sha256": "047d0a3dc5b8341c19dd90479af041602971b7851ba69d02def00da757701d71"
+        },
+        {
+          "path": "M1-CURATED-C064.json",
+          "sha256": "292b7fd8c4eb4cf4e5c7a5d1c4e92513c2203ad0abd5004c4d9a39bb21a81d48"
+        },
+        {
+          "path": "M1-CURATED-C068.json",
+          "sha256": "5eae50f7b430127fcf95be8e38a135e9aac530beaf232726594e503b6365fc8b"
+        },
+        {
+          "path": "M1-CURATED-C071.json",
+          "sha256": "4da3c779837dc5d9ccace0ade4936c3280cab8fe2962b4aaca5401a123eea343"
+        },
+        {
+          "path": "M1-CURATED-C072.json",
+          "sha256": "bc2c98f3f4dc3813476000589b8b4754fc05b8dfb81e1308e50b88c3178c9f78"
+        },
+        {
+          "path": "M1-CURATED-C086.json",
+          "sha256": "20bb39da273fcb0cb7accacaa40a9cb2e77db9af7c9c2cb4a41330da93a1b508"
+        },
+        {
+          "path": "M1-CURATED-C087.json",
+          "sha256": "7d88915160c1bcf3ab0c0dec2cfd365ab4ccaa59337f57c92e1bc677d0f4ff0a"
+        },
+        {
+          "path": "M1-CURATED-C088.json",
+          "sha256": "94f1d7acd44e7f82f13513215d593b9727b13e067713098b4b3e81319f7d3821"
+        },
+        {
+          "path": "M1-CURATED-C090.json",
+          "sha256": "1a2f15b0a230de5f0df33b9f3c116f65291e29cb7c90b38cfd380953bf30c209"
+        },
+        {
+          "path": "M1-CURATED-C092.json",
+          "sha256": "3e2d5be221d8e59fde84c4f4af12305e75a3136abd624b6e8bf814153333b0e8"
+        }
+      ]
+    }
+  ],
+  "privacy_boundary": "Runtime inputs contain dialogue and identity seeds only; no scenario gold/labels. Database snapshot allowlists catalog and RAG tables and excludes identity and runtime state.",
+  "scoring_gold_included": false
+}

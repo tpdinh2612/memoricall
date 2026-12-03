@@ -1,0 +1,30 @@
+{
+  "scenario_id": "M1-CURATED-C018",
+  "customer_id": "C018",
+  "customer_phone": "0982141621",
+  "customer_name": "Quân",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè anh hỏi thông tin mẫu áo khoác gió uyn bờ rếch sai ét màu đen bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín tám hai một bốn một sáu hai một"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-24",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Anh đang cân nhắc đặt mẫu áo khoác hôm trước, thanh toán khi nhận hàng về xã Vĩnh Lộc A, huyện Bình Chánh, TP.HCM. Có mất phí thu hộ COD hay miễn phí vận chuyển luôn không?",
+        "Em xác nhận giúp phí thu hộ COD có bằng 0 không, và đơn này có đạt ngưỡng miễn phí vận chuyển không? Nếu chưa thì chỉ cần báo chưa miễn; chưa lên đơn."
+      ]
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "format": "memoricall-identity-seed-v1",
+  "identities": [
+    {
+      "scenario_id": "M1-CURATED-C002",
+      "customer_id": "C002",
+      "phone": "0936270107",
+      "name": "Tuấn",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C004",
+      "customer_id": "C004",
+      "phone": "0952059972",
+      "name": "Minh",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C007",
+      "customer_id": "C007",
+      "phone": "0960161055",
+      "name": "Thảo",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C016",
+      "customer_id": "C016",
+      "phone": "0920525898",
+      "name": "Phúc",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C017",
+      "customer_id": "C017",
+      "phone": "0994893949",
+      "name": "Hạnh",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C018",
+      "customer_id": "C018",
+      "phone": "0982141621",
+      "name": "Quân",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C019",
+      "customer_id": "C019",
+      "phone": "0905218549",
+      "name": "Linh",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C021",
+      "customer_id": "C021",
+      "phone": "0901304118",
+      "name": "Yến",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C022",
+      "customer_id": "C022",
+      "phone": "0957990659",
+      "name": "Bảo",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C026",
+      "customer_id": "C026",
+      "phone": "0910285940",
+      "name": "Dũng",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C028",
+      "customer_id": "C028",
+      "phone": "0922808864",
+      "name": "Tú",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C029",
+      "customer_id": "C029",
+      "phone": "0930048764",
+      "name": "Hà",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C039",
+      "customer_id": "C039",
+      "phone": "0930976582",
+      "name": "Cường",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C041",
+      "customer_id": "C041",
+      "phone": "0905154382",
+      "name": "Thắng",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C043",
+      "customer_id": "C043",
+      "phone": "0994157718",
+      "name": "Tiến",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C045",
+      "customer_id": "C045",
+      "phone": "0932568855",
+      "name": "Lâm",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C053",
+      "customer_id": "C053",
+      "phone": "0941234501",
+      "name": "Minh Thư",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C059",
+      "customer_id": "C059",
+      "phone": "0948123984",
+      "name": "Thanh Trúc",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C064",
+      "customer_id": "C064",
+      "phone": "0953124349",
+      "name": "Văn Phong",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C068",
+      "customer_id": "C068",
+      "phone": "0957124641",
+      "name": "Thanh Tùng",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C071",
+      "customer_id": "C071",
+      "phone": "0960124860",
+      "name": "Yến Nhi",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C072",
+      "customer_id": "C072",
+      "phone": "0961124933",
+      "name": "Khắc Duy",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C086",
+      "customer_id": "C086",
+      "phone": "0912000086",
+      "name": "Minh Quân",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C087",
+      "customer_id": "C087",
+      "phone": "0912000087",
+      "name": "Anh Tuấn",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "M1-CURATED-C088",
+      "customer_id": "C088",
+      "phone": "0912000088",
+      "name": "Thanh Vân",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C090",
+      "customer_id": "C090",
+      "phone": "0912000090",
+      "name": "Bảo Ngọc",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "M1-CURATED-C092",
+      "customer_id": "C092",
+      "phone": "0912000092",
+      "name": "Hải Nam",
+      "honorific": "anh"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "scenario_id": "M1-CURATED-C029",
+  "customer_id": "C029",
+  "customer_phone": "0930048764",
+  "customer_name": "Hà",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị mua đơn ô đê bảy trăm năm mươi tư nghìn một trăm bảy mươi gồm com bô sờ péc tra ét một kèm máy hâm sữa và túi trữ sữa giờ muốn trả lẻ một món trong com bô lấy lại tiền được không",
+        "thế nếu hàng nguyên bộ hay máy chính thì hoàn tiền mấy ngày em",
+        "ừ thế thôi chị giữ dùng vậy cảm ơn em"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Mình đang cân nhắc máy hâm sữa Fatz về 82 Lạch Tray, Ngô Quyền, Hải Phòng. Có được áp MOM-FREESHIP không shop?",
+        "thiếu tí xíu 10k-200k mà ko freeship luôn ha, để chọn món >=500k v"
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè dùng máy hút sữa điện đôi mê đê la sờ uynh mác xi có trị khỏi tắc tia sữa cho mẹ sau sinh không em",
+        "ừ không chắc thì đừng bịa cứ chuyển người nắm rõ kiểm tra hộ với cho hỏi là rô bốt hay người thật đấy"
+      ]
+    }
+  }
+}

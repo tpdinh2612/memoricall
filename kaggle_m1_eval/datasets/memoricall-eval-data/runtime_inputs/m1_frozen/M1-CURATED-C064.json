@@ -1,0 +1,30 @@
+{
+  "scenario_id": "M1-CURATED-C064",
+  "customer_id": "C064",
+  "customer_phone": "0953124349",
+  "customer_name": "Văn Phong",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "a lô sóng bên này hơi yếu anh hỏi thông tin mẫu giày thể thao ơ bần cờ lát xích sai bốn mươi hai màu xám bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín năm ba một hai bốn ba bốn chín"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-24",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Anh đang cân nhắc đặt đôi giày hôm trước, thanh toán khi nhận hàng về xã Vĩnh Lộc A, huyện Bình Chánh, TP.HCM. Có mất phí thu hộ COD hay miễn phí vận chuyển luôn không?",
+        "Em xác nhận giúp phí thu hộ COD có bằng 0 không, và đơn này có đạt ngưỡng miễn phí vận chuyển không? Nếu chưa thì chỉ cần báo chưa miễn; chưa lên đơn."
+      ]
+    }
+  }
+}

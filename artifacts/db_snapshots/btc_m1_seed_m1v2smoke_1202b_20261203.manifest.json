@@ -1,0 +1,26 @@
+{
+  "snapshot": "historical evaluation seed archive",
+  "source_database": "btc_m1_seed_m1v2smoke_1202b",
+  "created_at_utc": "2026-12-02T18:55:30.463115+00:00",
+  "archive_format": "pg_dump custom",
+  "archive_bytes": 341708,
+  "archive_sha256": "14edf77f2c5e99bd69ad2776225b294296282fd6ee1244f163eddb288d7c26f1",
+  "pg_restore_list_entries": 150,
+  "restore_test_database": "btc_m1_restore_verify_1203",
+  "restore_status": "verified",
+  "source_vs_restore_table_row_fingerprints_equal": true,
+  "application_table_count": 31,
+  "total_rows": 385,
+  "extensions": [
+    "plpgsql 1.0",
+    "vector 0.8.7"
+  ],
+  "verified_counts": {
+    "live_catalog_sources": 5,
+    "live_products": 136,
+    "rag_documents": 14,
+    "rag_chunks": 97,
+    "rag_embeddings": 97,
+    "rag_dense_corpora": 1
+  }
+}

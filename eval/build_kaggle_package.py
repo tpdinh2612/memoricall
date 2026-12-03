@@ -128,6 +128,7 @@ source_root = WORK / 'source'
 source_root.mkdir(exist_ok=True)
 with zipfile.ZipFile(SOURCE_ZIP) as zf:
     zf.extractall(source_root)
+sys.path.insert(0, str(source_root))
 MODEL = json.loads((source_root / 'eval/kaggle_model_config.json').read_text())
 """),
         _cell("""models = WORK / 'models'
@@ -149,14 +150,19 @@ subprocess.run([sys.executable, '-m', 'pip', 'download', '--only-binary=:all:',
                 'mcp>=2,<3', 'transformers==4.57.1', 'safetensors==0.6.2',
                 'huggingface-hub<1'], check=True)
 """),
-        _cell("""# Database assets are intentionally a separate, verified input. This cell refuses to
-# manufacture a database from scenario labels or to include calls/orders/profile facts.
-DB_INPUT = ASSET_INPUT / 'clean_database_assets.tar'
-if not DB_INPUT.is_file():
-    raise FileNotFoundError('Attach a reviewed clean PostgreSQL business+RAG snapshot archive; no DB dump is bundled.')
-db_target = WORK / 'database'
-db_target.mkdir(exist_ok=True)
-shutil.copy2(DB_INPUT, db_target / DB_INPUT.name)
+        _cell("""# Attach memoricall-eval-data as a separate private Kaggle Dataset.
+# This loader verifies hashes and copies label-free runtime inputs only. It never opens
+# memoricall-scoring-gold, which must remain detached until the separate scoring stage.
+from eval.kaggle_dataset_loader import verify_eval_root
+EVAL_INPUT = Path('/kaggle/input/memoricall-eval-data')
+eval_root, eval_payload = verify_eval_root(EVAL_INPUT)
+data_target = WORK / 'evaluation_data'
+shutil.copytree(eval_root, data_target, dirs_exist_ok=True)
+assert not (data_target / 'm1_frozen_gold').exists()
+assert not (data_target / 'scoring_manifest.json').exists()
+print(json.dumps({'runtime_datasets': [x['kind'] for x in
+    json.loads((eval_root / 'seed_manifest.json').read_text())['runtime_datasets']],
+    'database_tables': len(eval_payload['tables']), 'gold_loaded': False}, indent=2))
 """),
         _cell("""# Hash every prepared artifact for NB02/NB03. No upload is performed.
 rows=[]

@@ -1,0 +1,40 @@
+{
+  "scenario_id": "M1-CURATED-C041",
+  "customer_id": "C041",
+  "customer_phone": "0905154382",
+  "customer_name": "Thắng",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh hỏi thông tin mẫu máy lọc nước ka rô phi chín lõi bên em",
+        "sao chỗ khác bán mẫu này có năm triệu không trăm chín mươi mốt nghìn năm trăm đồng thôi bên em có bảo hành hay đổi trả gì không",
+        "để anh suy nghĩ thêm rồi nhắn lại qua số không chín không năm một năm bốn ba tám hai"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-11-04",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Em ơi, mẫu máy lọc nước hôm trước ngày 04/11 có mã 11-11 giảm 15% chưa? Nghe đồn 11/11 sale mạnh lắm.",
+        "thôi k nói trước thì mình đợi sát ngày xem, khoan chốt"
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-11-11",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "customer_turns": [
+        "Trước khi quyết định mua, em giải thích giúp mình: à chờ xíu xe chạy qua ồn quá hôm nay mười một tháng mười một anh đặt máy lọc nước ka rô phi chín lõi được giảm mười lăm phần trăm còn năm triệu không trăm chín mươi mốt nghìn năm trăm đồng với cộng thêm giảm ba trăm nghìn nữa thành hai lần ưu đãi đúng không",
+        "Mình xác nhận đặt đúng 1 Karofi RO 9 lõi (SKU SKU-WF-RO9) nếu em xác minh còn hàng và giá hiện tại là 5,091,500đ. Giao đến 98 Đại lộ Bình Dương, Thủ Dầu Một, Bình Dương, thanh toán chuyển khoản. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ]
+    }
+  }
+}

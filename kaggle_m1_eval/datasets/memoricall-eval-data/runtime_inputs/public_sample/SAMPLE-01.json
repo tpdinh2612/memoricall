@@ -1,0 +1,25 @@
+{
+  "scenario_id": "SAMPLE-01",
+  "customer_id": "EVAL-ee12519d0243cbce",
+  "customer_phone": "0984726714",
+  "customer_name": "Hoa",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "customer_turns": [
+        "Alo, chị muốn hỏi máy lọc không khí cho phòng ngủ khoảng 25 mét vuông.",
+        "Nhà chị có bé nhỏ, ngân sách tầm 5 triệu thôi em.",
+        "Máy này có khuyến mãi gì không em?",
+        "Ừ để chị hỏi ông xã rồi gọi lại em nhé."
+      ]
+    },
+    "call_2": {
+      "days_later": 2,
+      "customer_turns": [
+        "Alo, hôm trước chị có gọi hỏi máy lọc không khí đó em.",
+        "Ông xã chị đồng ý rồi, giá vẫn như hôm trước đúng không?",
+        "Ừ em lên đơn cho chị đi, giao về địa chỉ cũ nhé."
+      ]
+    }
+  }
+}

@@ -14,7 +14,7 @@ Luồng đang dùng: **Streamlit → FastAPI → LiveSystemAgent → PostgreSQL 
 
 ## Chạy agent live
 
-Yêu cầu Python 3.12, `.venv`, PostgreSQL và biến môi trường trong `.env` theo [`.env.example`](.env.example). Backend live cần cài MCP extra (`.venv\Scripts\python.exe -m pip install -e ".[mcp]"`) để mở hai kết nối stdio khi khởi động; nếu thiếu server hoặc kết nối MCP lỗi, API sẽ báo lỗi thay vì đọc/ghi Memory hay catalog trực tiếp. Dùng database thử nghiệm riêng khi làm eval; không trỏ runner eval vào database khách hàng. Với RAG dense, cài dependency/model theo [hướng dẫn RAG](docs/rag/PROGRESS.md); `rag_cli` đọc `DATABASE_URL` từ **PowerShell hiện tại**, không tự đọc `.env`.
+For dense RAG, install the dependencies/model in [the RAG guide](docs/rag/PROGRESS.md). `rag_cli` reads `DATABASE_URL` from the current PowerShell process; it does not load `.env`. Never point it at the preserved DEV database.
 
 Khởi động PostgreSQL (một terminal):
 
@@ -22,7 +22,7 @@ Khởi động PostgreSQL (một terminal):
 docker compose up -d --wait
 ```
 
-Trong PowerShell dùng để ingest RAG, đặt `DATABASE_URL` cho đúng database của phiên đó rồi chạy từng lệnh:
+For RAG ingestion, set `DATABASE_URL` only to the selected Baseline, Full, or Live database, never to `btc_m1_dev_741dc306`, then run the commands below:
 
 ```powershell
 .venv\Scripts\python.exe scripts/rag_cli.py migrate
@@ -55,17 +55,38 @@ không phải bản sao toàn bộ lịch sử. Các số điện thoại dùng 
 án đánh giá vào agent. Dữ liệu giá/tồn kho/khuyến mãi là snapshot lịch sử, không
 xác nhận giá hôm nay. Dùng database khác cho đánh giá độc lập.
 
-Khởi động backend (terminal 1):
+Khởi động API theo đúng database (mỗi profile chạy trong một process riêng):
 
 ```powershell
-.venv\Scripts\python.exe -m uvicorn src.agent.api:app --host 127.0.0.1 --port 8001
+.venv\Scripts\python.exe scripts/launch_agent.py --profile baseline
 ```
-
-Khởi động giao diện (terminal 2):
 
 ```powershell
-.venv\Scripts\python.exe -m streamlit run scripts/streamlit_app.py
+.venv\Scripts\python.exe scripts/launch_agent.py --profile full
 ```
+
+```powershell
+.venv\Scripts\python.exe scripts/launch_agent.py --profile live
+```
+
+Baseline uses `BASELINE_DSN` -> `telesale_eval_baseline` on port 8002; Full
+uses `FULL_DSN` -> `telesale_eval_full` on port 8003; Live uses `LIVE_DSN` ->
+`telesale_memory` on port 8004. The launcher selects one DSN before importing
+FastAPI, then sets `DATABASE_URL` and `RAG_DATABASE_URL` in that process. MCP
+Memory, business tools and RAG receive the same selected DSN through the API.
+The DEV database `btc_m1_dev_741dc306` is preserved and unavailable to the
+application: PostgreSQL has disabled connections and set read-only transactions.
+Do not launch an API against `DATABASE_URL` or run migrations/ingestion/evaluation
+against DEV. Existing snapshot and evaluation utilities retain their DSN and
+manifest interfaces.
+
+Start the default Streamlit demo in a separate terminal; it points only to the
+LIVE API at `127.0.0.1:8004`:
+
+```powershell
+.venv\Scripts\python.exe scripts/launch_streamlit.py --profile live
+```
+
 
 Nhập SĐT thử nghiệm để nối đúng lịch sử khách, chọn Gemini, GPT `gpt-6-luna` hoặc GPT `gpt-5-nano`, rồi gửi text, thu âm hoặc tải WAV/MP3 trong khung giọng nói. Hai lựa chọn GPT cần `OPENAI_API_KEY`; model được gửi theo từng lượt mà không đổi `OPENAI_MODEL` mặc định của server. MP3 được backend chuẩn hóa thành WAV 16 kHz trước ASR; cần extra `asr` chứa `soundfile` và `scipy`, tối đa 30 MB/5 phút cho MP3. Chế độ `full` đọc Memory xuyên cuộc; `baseline_no_memory` chỉ tắt phần Memory xuyên cuộc, vẫn có RAG. Nút đánh giá gửi `/feedback`. ASR mặc định dùng Parakeet local; adapter NeMo-Speech.cpp và giới hạn của nó ở [hướng dẫn voice](docs/voice/STREAMLIT_ORACLE.md). CLI agent live riêng là [`scripts/run_live_agent.py`](scripts/run_live_agent.py).
 
@@ -105,6 +126,15 @@ gian mạng và hiển thị trên giao diện Streamlit.
 
 ## Nghiệm thu
 
-[Hướng dẫn chạy M1](docs/eval/RUN_M1.md) có lệnh audit, làm sạch, split theo khách, ingest Dev và tạo bản nháp scenario Test. Runner `eval.run_eval` đã gọi hai FastAPI/DB riêng và ghi raw trace có journal; trace chỉ được chấm bằng `eval/reference_eval.py` sau khi gold scenario và annotation trace được duyệt, TTFT thật được đo. [Kế hoạch M1/M2](docs/eval/M1_M2_EVAL_PLAN.md) nêu mọi chỉ số và dữ liệu còn thiếu. Hiện chưa có bộ scenario frozen, audio/gold khớp hay paired run được nghiệm thu, nên chưa có điểm M1/M2 công bố.
+[M1 run guide](docs/eval/RUN_M1.md) includes historical audit, cleanup, customer split, DEV ingestion and scenario-preparation commands. Do not run its DEV ingestion commands; that database is preserved and disabled. Runtime evaluation uses the Baseline/Full API profiles described above.
 
 Các báo cáo/trace eval cũ đã được dọn; audio M1 giữ lại theo yêu cầu. `artifacts/rag/` và các báo cáo ingest/smoke RAG lịch sử là bằng chứng phát triển, không được dùng như kết quả nghiệm thu agent.
+
+### Database routing and DEV protection
+
+Use the Baseline, Full, and Live API commands above to select the matching
+canonical database. Do not launch the application or run migrations, ingestion,
+or evaluation against `btc_m1_dev_741dc306`; PostgreSQL blocks connections at
+the database level. Existing snapshot and evaluation utilities remain compatible.
+
+**Runtime verification for these routing and protection changes was not performed.**

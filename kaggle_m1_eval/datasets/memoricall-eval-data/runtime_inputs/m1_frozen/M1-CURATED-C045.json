@@ -1,0 +1,30 @@
+{
+  "scenario_id": "M1-CURATED-C045",
+  "customer_id": "C045",
+  "customer_phone": "0932568855",
+  "customer_name": "Lâm",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh hỏi thông tin mẫu com bô e pia y kèm hai màng lọc bên em tầm giá khoảng sáu triệu đồng",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "để anh cân nhắc so sánh giá thêm đã đừng lên đơn trước nhé số của anh là không chín ba hai năm sáu tám tám năm năm"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Mình muốn mua 3 cái Combo AirPure Y + 2 màng lọc tổng 19.170.000đ nếu được ship COD hết. Kiểm tra điều kiện trước, chưa tạo đơn nhé.",
+        "giảm sỉ 20% đi k đc thì hủy k mua nữa"
+      ]
+    }
+  }
+}

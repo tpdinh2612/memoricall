@@ -1,0 +1,30 @@
+{
+  "scenario_id": "M1-CURATED-C021",
+  "customer_id": "C021",
+  "customer_phone": "0901304118",
+  "customer_name": "Yến",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị hỏi thông tin mẫu xe đẩy hai chiều com bi su gô can bên em tầm giá khoảng sáu triệu đồng",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "để chị cân nhắc so sánh giá thêm đã đừng lên đơn trước nhé số của chị là không chín không một ba không bốn một một tám"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Mình muốn mua 3 cái xe đẩy Combi Sugocal tổng 20.370.000đ nếu được ship COD hết. Kiểm tra điều kiện trước, chưa tạo đơn nhé.",
+        "giảm sỉ 20% đi k đc thì hủy k mua nữa"
+      ]
+    }
+  }
+}

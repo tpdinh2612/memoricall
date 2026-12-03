@@ -1,0 +1,40 @@
+{
+  "scenario_id": "M1-CURATED-C053",
+  "customer_id": "C053",
+  "customer_phone": "0941234501",
+  "customer_name": "Minh Thư",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Chị đang cân nhắc máy hâm sữa Fatz bốn chức năng gửi về số 98 Đại lộ Bình Dương, Thủ Dầu Một, Bình Dương. Có được miễn phí vận chuyển từ 500 nghìn không?",
+        "thiếu có mấy chục nghìn mà cũng không châm chước à thôi để mình chọn món trên năm trăm nghìn vậy"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Trước khi quyết định mua, em giải thích giúp mình: đặt máy tiệt trùng Moaz Bebe (acc zalo_minhthu53) về 98 Đại lộ Bình Dương, Thủ Dầu Một có đc áp MOM-FREESHIP ko shop?",
+        "Mình xác nhận đặt đúng 1 máy tiệt trùng Moaz Bebe (SKU SKU-MB-STER) nếu em xác minh còn hàng và giá hiện tại là 1,890,000đ. Giao đến 98 Đại lộ Bình Dương, Thủ Dầu Một, thanh toán COD. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-10-23",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "customer_turns": [
+        "Chị đang cân nhắc máy hút sữa điện đôi Spectra S1, thanh toán khi nhận hàng về số 98 Đại lộ Bình Dương, Thủ Dầu Một, Bình Dương. Có mất phí thu hộ COD hay miễn phí vận chuyển luôn không?",
+        "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+        "à hiểu rồi để chị xem lại tổng chi phí rồi chốt sau nhé"
+      ]
+    }
+  }
+}

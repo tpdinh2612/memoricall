@@ -1,0 +1,16 @@
+{
+  "arm": "baseline_no_memory",
+  "prior_nb04_rows": 186,
+  "prior_nb04_status_counts": {
+    "unresolved_fields": 116,
+    "candidate_needs_review": 70
+  },
+  "fields_changed_vs_nb04": {
+    "questions": 167,
+    "claims": 160,
+    "facts_used": 98
+  },
+  "prior_nb04_unknown_evidence_id_errors": 80,
+  "prior_nb04_annotation_manifest": "annotate/results_annotate/nb04_annotations/annotation_manifest.json",
+  "interpretation": "NB04 values were compared with the trace-derived repair; documented diagnostics were tallied, and candidates were not copied wholesale."
+}

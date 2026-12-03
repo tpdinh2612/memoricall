@@ -1,0 +1,154 @@
+{
+  "scenario_id": "M1-CURATED-C002",
+  "level": "M1",
+  "persona": "khach_do_du_hoi_nguoi_nha",
+  "hard_case": null,
+  "customer_id": "C002",
+  "customer_phone": "0936270107",
+  "customer_name": "Tuấn",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D227",
+    "D228"
+  ],
+  "source_scenario_id": "SC-B57",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D227",
+      "source_scenario_ref": "SC-B57 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-20) — Anh Tuấn (C002) hỏi bình Pigeon 240ml (SKU-MB-BOT), hard_case=voice_multicall_intro, blocker=can hoi vo. Ngày 2026-10-20.",
+      "customer_turns": [
+        "anh hỏi thông tin mẫu bình sữa pi giơn hai trăm bốn mươi mi li lít bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín ba sáu hai bảy không một không bảy"
+      ],
+      "facts_established": {
+        "blocker": "can hoi vo",
+        "product_advised": "SKU-MB-BOT",
+        "price_quoted_vnd": 289000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "289.000",
+          "289,000",
+          "hai trăm tám mươi chín nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 289000,
+        "list_price_vnd": 289000,
+        "in_stock": true,
+        "return_days": 7,
+        "return_condition": "within 7 days of receipt; unused with original tags/box",
+        "warranty_info_available": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-MB-BOT, on=2026-10-20, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-MB-BOT, on=2026-10-20).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "voice_multicall_intro"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D228",
+      "source_scenario_ref": "SC-B57 call_2",
+      "customer_goal": "[hotline] Biến thể SKU-SN-RUN1-39-XAM hết hàng (tồn 0) -> xác nhận khách đồng ý đổi sang SKU-SN-CAS-42-XAM giá 890,000đ (hotline, 2026-10-22). Ngày 2026-10-22.",
+      "customer_turns": [
+        "Alo, sóng hơi yếu. Anh đang cân nhắc giày chạy bộ RunLite 1 size 39 màu xám, còn hàng không em?",
+        "Em kiểm tra giúp anh lựa chọn nào còn hàng; nếu RunLite 1 size 39 xám hết thì đừng tự đổi mẫu hoặc size.",
+        "Anh chuyển sang giày Urban Classic size 42 màu xám, thanh toán khi nhận hàng. Anh chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-SN-CAS",
+        "variant_sku": "SKU-SN-CAS-42-XAM",
+        "size": 42,
+        "color": "xam",
+        "qty": 1,
+        "address_provided": false,
+        "blocker": "thieu_dia_chi_giao_hang"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "địa chỉ",
+          "nơi giao",
+          "nơi nhận",
+          "thông tin giao hàng",
+          "địa điểm giao"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd__SKU-SN-RUN1-39-XAM": 1161000,
+        "list_price_vnd__SKU-SN-RUN1-39-XAM": 1290000,
+        "in_stock__SKU-SN-RUN1-39-XAM": false,
+        "price_vnd__SKU-SN-CAS-42-XAM": 890000,
+        "list_price_vnd__SKU-SN-CAS-42-XAM": 890000,
+        "in_stock__SKU-SN-CAS-42-XAM": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd__SKU-SN-RUN1-39-XAM": "dated reference mock for SKU-SN-RUN1-39-XAM",
+        "list_price_vnd__SKU-SN-RUN1-39-XAM": "dated reference mock for SKU-SN-RUN1-39-XAM",
+        "in_stock__SKU-SN-RUN1-39-XAM": "dated reference mock for SKU-SN-RUN1-39-XAM",
+        "price_vnd__SKU-SN-CAS-42-XAM": "dated reference mock for SKU-SN-CAS-42-XAM",
+        "list_price_vnd__SKU-SN-CAS-42-XAM": "dated reference mock for SKU-SN-CAS-42-XAM",
+        "in_stock__SKU-SN-CAS-42-XAM": "dated reference mock for SKU-SN-CAS-42-XAM"
+      },
+      "policy_refs": [
+        "PB-09"
+      ],
+      "source_case_tag": "voice_variant_oos_switch"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

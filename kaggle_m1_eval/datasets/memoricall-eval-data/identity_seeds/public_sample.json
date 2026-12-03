@@ -1,0 +1,54 @@
+{
+  "format": "memoricall-identity-seed-v1",
+  "identities": [
+    {
+      "scenario_id": "SAMPLE-01",
+      "customer_id": "EVAL-ee12519d0243cbce",
+      "phone": "0984726714",
+      "name": "Hoa",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "SAMPLE-02",
+      "customer_id": "EVAL-14bc5e2cd8888068",
+      "phone": "0960161055",
+      "name": "Thảo",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "SAMPLE-03",
+      "customer_id": "EVAL-0fda9c052ea3790a",
+      "phone": "0922264686",
+      "name": "Khoa",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "SAMPLE-04",
+      "customer_id": "EVAL-9de06ec246ff90cf",
+      "phone": "0994893949",
+      "name": "Hạnh",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "SAMPLE-05",
+      "customer_id": "EVAL-d17f85b9455eb896",
+      "phone": "0976158464",
+      "name": "Thu",
+      "honorific": "chị"
+    },
+    {
+      "scenario_id": "SAMPLE-06",
+      "customer_id": "EVAL-32e39bad1c8983c0",
+      "phone": "0991280845",
+      "name": "Việt",
+      "honorific": "anh"
+    },
+    {
+      "scenario_id": "SAMPLE-07",
+      "customer_id": "EVAL-b6e190694d09df98",
+      "phone": "0905154382",
+      "name": "Thắng",
+      "honorific": "anh"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "raw_complete_annotation_candidates",
+  "arm": "baseline_no_memory",
+  "run_id": "kb_28927a345fdd",
+  "source_commit": "c5e9c800bc0e1b0206065e2433509d582c361d35",
+  "runtime_patch_sha256": "b6ec1d3a733410402c50105b8a2dfb7d4a40a4d004c8b189493aa2bb39188d4b",
+  "runtime_patch_version": "mcp-input-modes-v1",
+  "smoke_only": false,
+  "source_manifest_sha256": "7c9bdefed3d77461bb76f00a0dcbdc2406068e8e327b61aad9d4c271177fccac",
+  "asset_manifest_sha256": "d68dbf6ddb4c5825c1a98900f83cedd132b1c7b7a76052f971e16c85cc0f30bb",
+  "asset_part_sha256": {
+    "vllm_wheels": "eee81b7719f1780f55a8baf990aac84df531ff14e4c9bbef527fce219a710be6",
+    "runtime_assets": "0741a756fc0e31db6dbf2879dc0d228192f642a8da3387a2795c0e385a8dcd10"
+  },
+  "model": {
+    "quantization": "awq",
+    "dtype": "half",
+    "max_model_len": 8192,
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_output_tokens": 768,
+    "tool_parser": "hermes"
+  },
+  "model_revision": "deacb7edc2788f35b6a23e88d0d4d235d3b01c9c",
+  "data_parallel": 4,
+  "scenario_concurrency": 1,
+  "eval_data_manifest_sha256": "305ef4054295cc539b8724d62d09d5dd3d3e7735736229575a1514795965b3ac",
+  "snapshot_sha256": "5b453b6df62788cd414a5a92cc30d0c60727ec8a7ba119c1d7650a8450af8006",
+  "raw_sha256": "483de5964eb85f6808de14eab8b078d0e33ad5e2c929408c223dc9d1cbba570b",
+  "annotation_sha256": "108d2257753cc46595e8f0208d0b121dd273afdd1d12895b7f8f34e3c55ed1de",
+  "official_scoring": "BLOCKED pending independent review and protected exact arguments; score_only produces explicitly provisional reference metrics"
+}

@@ -7,9 +7,11 @@ import json
 import os
 from pathlib import Path
 
-import uvicorn
 from dotenv import dotenv_values
-from psycopg.conninfo import make_conninfo
+from psycopg.conninfo import conninfo_to_dict, make_conninfo
+import psycopg
+
+from src.agent.runtime_profile import PROFILES, configure_process, resolve_profile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,11 +63,24 @@ def main() -> None:
     args = parser.parse_args()
     values = dotenv_values(ROOT / ".env")
     _load_runtime_environment(values, args.provider)
-    os.environ["DATABASE_URL"] = _database_url(
-        args.role, args.dsn_source, values, args.run_id)
-    os.environ["M1_EVAL_MODE"] = "1"
+    profile_name = "full" if args.role == "full" else "baseline"
+    profile = PROFILES[profile_name]
+    if args.dsn_source == "env":
+        profile, dsn = resolve_profile(profile_name)
+    else:
+        dsn = _database_url(args.role, args.dsn_source, values, args.run_id)
+        expected_prefix = "btc_m1_full_" if args.role == "full" else "btc_m1_base"
+        with psycopg.connect(dsn, connect_timeout=5) as conn:
+            actual = conn.execute("SELECT current_database()").fetchone()[0]
+        if actual != conninfo_to_dict(dsn).get("dbname"):
+            raise ValueError("Manifest database identity could not be verified")
+        if not actual.startswith(expected_prefix):
+            raise ValueError("Manifest database is not an owned evaluation database")
+    configure_process(profile, dsn)
+    import uvicorn
+
     uvicorn.run("src.agent.api:app", host="127.0.0.1",
-                port=8002 if args.role == "full" else 8001,
+                port=profile.port,
                 access_log=False, log_level="warning")
 
 

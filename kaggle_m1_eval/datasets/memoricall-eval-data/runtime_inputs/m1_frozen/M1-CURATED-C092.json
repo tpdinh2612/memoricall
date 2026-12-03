@@ -1,0 +1,33 @@
+{
+  "scenario_id": "M1-CURATED-C092",
+  "customer_id": "C092",
+  "customer_phone": "0912000092",
+  "customer_name": "Hải Nam",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh hỏi máy e pia pờ rô nhân viên trước hứa bán ba triệu chín trăm chín mươi lăm nghìn rồi đấy",
+        "không nói qua điện thoại thôi em cứ ghi giá anh vừa nói vào để mai anh mua",
+        "sao bên em cứ làm khó thế anh nghe rõ là giảm một nửa",
+        "ừ mai anh gọi lại đừng quên chuyện này nhé"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh gọi lại lấy máy pờ rô mức ba triệu chín trăm chín mươi lăm nghìn hôm qua anh nói đấy",
+        "vậy bây giờ em báo giá thật cho anh đi anh không muốn tranh cãi nữa",
+        "một máy thôi anh không có máy cũ để đổi được giảm gì thì nói rõ",
+        "chênh nhiều quá anh sẽ so giá thêm chứ chưa mua hôm nay"
+      ]
+    }
+  }
+}

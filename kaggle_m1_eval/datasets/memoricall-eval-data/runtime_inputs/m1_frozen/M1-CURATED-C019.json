@@ -1,0 +1,41 @@
+{
+  "scenario_id": "M1-CURATED-C019",
+  "customer_id": "C019",
+  "customer_phone": "0905218549",
+  "customer_name": "Linh",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-17",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "em nói to chút nhé chỗ mình hơi rè chị hỏi thông tin mẫu giày chạy bộ răn lai hai pờ rô sai bốn mươi mốt màu đen bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "vậy chưa có hàng ngay thì chị đợi lịch về hàng rồi chốt sau số của chị là không chín không năm hai một tám năm bốn chín"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Mình muốn đặt đúng đôi hôm trước đã hỏi, em kiểm tra còn hàng không rồi hãy lên đơn nhé.",
+        "kho nhập mỗi lần mấy chục cái bên hãng nào mà hết nhanh v",
+        "Chị chỉ muốn theo dõi đúng SKU đã chọn; nếu hàng về thì báo chị, không tự đổi mẫu hoặc size."
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "customer_turns": [
+        "Hôm trước hết hàng, hôm nay đúng đôi chị đã nhờ giữ nhu cầu đó về chưa em, để chị chốt?",
+        "Mình xác nhận đặt đúng 1 RunLite 2 Pro size 41 màu đen (SKU SKU-SN-RUN2-41-DEN) nếu em xác minh còn hàng và giá hiện tại là 1,521,000đ. Giao đến 64 Lê Lợi, Huế, thanh toán COD. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ]
+    }
+  }
+}

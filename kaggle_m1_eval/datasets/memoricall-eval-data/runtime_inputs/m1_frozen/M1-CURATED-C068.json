@@ -1,0 +1,30 @@
+{
+  "scenario_id": "M1-CURATED-C068",
+  "customer_id": "C068",
+  "customer_phone": "0957124641",
+  "customer_name": "Thanh Tùng",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-19",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Anh hỏi áo phao lông vũ Warmly size XL màu be, em kiểm tra còn hàng không?",
+        "Em kiểm tra giúp anh lựa chọn nào còn hàng; nếu áo Warmly XL màu be hết thì đừng tự đổi sang màu khác.",
+        "Anh chọn áo phao lông vũ Warmly size XL màu đen, thanh toán khi nhận hàng. Anh chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "chat_fanpage",
+      "source_channel": "facebook_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "shop ơi đơn OD681053 hôm trc đổi 1 lần r, h cho mình đổi tiếp lần 2 sang sneaker Urban Classic sz 39 trắng đc ko",
+        "Nếu đúng là lần đổi thứ hai thì phí vận chuyển bao nhiêu? Nếu mất 60 nghìn thì mình chưa đổi, cứ kiểm tra điều kiện trước nhé."
+      ]
+    }
+  }
+}

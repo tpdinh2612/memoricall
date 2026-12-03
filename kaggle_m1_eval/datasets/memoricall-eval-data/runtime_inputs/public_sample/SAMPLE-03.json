@@ -1,0 +1,24 @@
+{
+  "scenario_id": "SAMPLE-03",
+  "customer_id": "EVAL-0fda9c052ea3790a",
+  "customer_phone": "0922264686",
+  "customer_name": "Khoa",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "customer_turns": [
+        "Em ơi Giày sneaker Urban Classic còn size 39 màu den không?",
+        "Giá bao nhiêu, có giảm gì không em?",
+        "Ok em lên đơn cho anh, thanh toán COD nhé."
+      ]
+    },
+    "call_2": {
+      "days_later": 4,
+      "customer_turns": [
+        "Alo, anh mới nhận giày hôm qua mà size 39 hơi chật.",
+        "Đổi lên size 40 được không em? Mất phí gì không?",
+        "Ừ em làm thủ tục đổi cho anh nhé."
+      ]
+    }
+  }
+}

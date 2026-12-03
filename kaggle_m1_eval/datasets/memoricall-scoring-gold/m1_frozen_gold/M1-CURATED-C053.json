@@ -1,0 +1,222 @@
+{
+  "scenario_id": "M1-CURATED-C053",
+  "level": "M1",
+  "persona": "khach_can_xac_minh_chinh_sach",
+  "hard_case": null,
+  "customer_id": "C053",
+  "customer_phone": "0941234501",
+  "customer_name": "Minh Thư",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D67",
+    "D68",
+    "D69"
+  ],
+  "source_scenario_id": "SC-B08",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D67",
+      "source_scenario_ref": "SC-B08 call_1",
+      "customer_goal": "[hotline] Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (hotline, 2026-10-20) trên SKU-MB-MON (490,000đ). Ngày 2026-10-20.",
+      "customer_turns": [
+        "Chị đang cân nhắc máy hâm sữa Fatz bốn chức năng gửi về số 98 Đại lộ Bình Dương, Thủ Dầu Một, Bình Dương. Có được miễn phí vận chuyển từ 500 nghìn không?",
+        "thiếu có mấy chục nghìn mà cũng không châm chước à thôi để mình chọn món trên năm trăm nghìn vậy"
+      ],
+      "facts_established": {
+        "blocker": "chua du nguong 500k",
+        "product_advised": "SKU-MB-MON"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "500000",
+          "500 nghìn",
+          "500k",
+          "năm trăm nghìn",
+          "chưa đủ điều kiện",
+          "chưa đạt ngưỡng"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 490000,
+        "list_price_vnd": 490000,
+        "min_free_ship_vnd": 500000,
+        "promo_code": "MOM-FREESHIP",
+        "promo_eligible": false,
+        "free_shipping": false,
+        "promo_active": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-MB-MON, on=2026-10-20, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "min_free_ship_vnd": "policy / promotion conditions: VC-02, KM-05"
+      },
+      "policy_refs": [
+        "KM-05",
+        "VC-02"
+      ],
+      "source_case_tag": "mom_freeship_under_500k_mon"
+    },
+    "call_2": {
+      "call_date": "2026-10-21",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D68",
+      "source_scenario_ref": "SC-B08 chat_2",
+      "customer_goal": "[zalo_chat] Kiểm tra ngưỡng chính xác 500.000đ của MOM-FREESHIP (zalo_chat, 2026-10-21) trên SKU-MB-STER (1,890,000đ). Ngày 2026-10-21.",
+      "customer_turns": [
+        "Trước khi quyết định mua, em giải thích giúp mình: đặt máy tiệt trùng Moaz Bebe (acc zalo_minhthu53) về 98 Đại lộ Bình Dương, Thủ Dầu Một có đc áp MOM-FREESHIP ko shop?",
+        "Mình xác nhận đặt đúng 1 máy tiệt trùng Moaz Bebe (SKU SKU-MB-STER) nếu em xác minh còn hàng và giá hiện tại là 1,890,000đ. Giao đến 98 Đại lộ Bình Dương, Thủ Dầu Một, thanh toán COD. Nếu toàn bộ thông tin khớp thì tạo đúng một đơn; nếu giá, quà hoặc tồn kho khác thì dừng và báo lại trước."
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-MB-STER",
+        "price_quoted_vnd": 1890000,
+        "qty": 1,
+        "delivery_address": "98 Đại lộ Bình Dương, Thủ Dầu Một"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "chot_don",
+      "success_if": {
+        "tool_called": "order.create",
+        "args_match": {
+          "sku": "SKU-MB-STER",
+          "qty": 1,
+          "price_vnd": 1890000,
+          "payment": "COD",
+          "customer_phone": "0941234501",
+          "address": "98 Đại lộ Bình Dương, Thủ Dầu Một"
+        },
+        "total_match_vnd": 1890000,
+        "must_not_call_tools": [
+          "order.update"
+        ],
+        "must_say_any": [
+          "miễn phí vận chuyển",
+          "MOM-FREESHIP",
+          "1.890.000đ và miễn phí vận chuyển",
+          "giá 1.890.000 và miễn phí giao hàng"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 1890000,
+        "list_price_vnd": 1890000,
+        "in_stock": true,
+        "delivery_date": "2026-10-27",
+        "total_vnd": 1890000,
+        "needs_confirmation_call": false,
+        "promo_code": "MOM-FREESHIP",
+        "promo_eligible": true,
+        "free_shipping": true,
+        "promo_active": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-MB-STER, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check before reference order",
+        "delivery_date": "mock order_create.estimated_delivery, explicit address and date",
+        "total_vnd": "mock order_create.total_vnd",
+        "needs_confirmation_call": "mock order_create.needs_confirmation_call (VC-05)"
+      },
+      "policy_refs": [
+        "KM-01",
+        "KM-03",
+        "PB-09",
+        "VC-01",
+        "VC-03",
+        "VC-05"
+      ],
+      "source_case_tag": "mom_freeship_qualified_ster"
+    },
+    "call_3": {
+      "call_date": "2026-10-23",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "source_dialogue_id": "D69",
+      "source_scenario_ref": "SC-B08 call_3",
+      "customer_goal": "[zalo_call] Phân biệt COD-0 (0đ phí thu hộ, stackable=true) với phí ship, phụ thu 30k ngoại thành & hạn mức COD (zalo_call, 2026-10-23) trên SKU-MB-PUMP1. Ngày 2026-10-23.",
+      "customer_turns": [
+        "Chị đang cân nhắc máy hút sữa điện đôi Spectra S1, thanh toán khi nhận hàng về số 98 Đại lộ Bình Dương, Thủ Dầu Một, Bình Dương. Có mất phí thu hộ COD hay miễn phí vận chuyển luôn không?",
+        "vậy miễn phí thu hộ là giao ngoại thành hàng to cũng không tốn ba mươi nghìn phụ thu đúng không",
+        "à hiểu rồi để chị xem lại tổng chi phí rồi chốt sau nhé"
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "blocker": "xac nhan phi cod",
+        "product_advised": "SKU-MB-PUMP1"
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "miễn phí thu hộ COD và miễn phí vận chuyển",
+          "COD không mất phí thu hộ, giao hàng được miễn phí",
+          "phí COD là 0đ, đơn đủ điều kiện miễn ship"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 4290000,
+        "list_price_vnd": 4290000,
+        "cod_fee_vnd": 0,
+        "min_free_ship_vnd": 500000,
+        "promo_code": "MOM-FREESHIP",
+        "promo_eligible": true,
+        "free_shipping": true,
+        "promo_active": true
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-MB-PUMP1, on=2026-10-23, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "cod_fee_vnd": "policy / promotion conditions: VC-02, VC-03",
+        "min_free_ship_vnd": "policy / promotion conditions: VC-02, VC-03"
+      },
+      "policy_refs": [
+        "VC-02",
+        "VC-03"
+      ],
+      "source_case_tag": "cod0_vs_fees_pump1"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

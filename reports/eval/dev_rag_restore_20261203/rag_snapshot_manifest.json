@@ -1,0 +1,38 @@
+{
+  "status": "copied_and_verified",
+  "source_role": "baseline",
+  "source_database": "telesale_eval_baseline",
+  "target_database": "btc_m1_dev_741dc306",
+  "corpus_version": "c503431af06ddee63c204c7f3ae5f24c302ff5112205e4ff9d91d35747f4c5ee",
+  "snapshot_fingerprint": "bc1c6a1d353b1d4969baf0e7a7c14d0b422f7e66b1ee4081054936b2de585299",
+  "source_fingerprint_after": "bc1c6a1d353b1d4969baf0e7a7c14d0b422f7e66b1ee4081054936b2de585299",
+  "target_fingerprint": "bc1c6a1d353b1d4969baf0e7a7c14d0b422f7e66b1ee4081054936b2de585299",
+  "source_arms_equal": true,
+  "target_read_only_probe_counts": {
+    "corpora": 1,
+    "documents": 14,
+    "chunks": 97,
+    "active_corpus": 1,
+    "embedding_spaces": 1,
+    "embeddings": 97,
+    "dense_corpora": 1
+  },
+  "table_names": [
+    "corpora",
+    "documents",
+    "chunks",
+    "active_corpus",
+    "embedding_spaces",
+    "embeddings",
+    "dense_corpora"
+  ],
+  "dimension": 384,
+  "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e",
+  "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "chunking": {
+    "target_tokens": 256,
+    "overlap_tokens": 32
+  },
+  "privacy_scope": "rag.* only; no customer or evaluation rows read/copied",
+  "restore_mode": "transactional, resumable, no embedding recomputation"
+}

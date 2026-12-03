@@ -1,0 +1,42 @@
+{
+  "scenario_id": "M1-CURATED-C059",
+  "customer_id": "C059",
+  "customer_phone": "0948123984",
+  "customer_name": "Thanh Trúc",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị hỏi thông tin mẫu giày leo núi hai pờ rô sai bốn mươi ba màu trắng bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để chị hỏi lại ông xã rồi báo lại sau chưa đặt vội số của chị là không chín bốn tám một hai ba chín tám bốn"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Alo, sóng hơi yếu. Chị đang cân nhắc giày chạy bộ RunLite 2 Pro size 38 màu xám, còn hàng không em?",
+        "Em kiểm tra giúp chị lựa chọn còn hàng; nếu RunLite 2 Pro size 38 màu xám hết thì đừng tự đổi mẫu hoặc size.",
+        "Chị chuyển sang đúng đôi giày leo núi đã hỏi ở phiên trước, thanh toán khi nhận hàng. Chị chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-10-28",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Chị đang cân nhắc mẫu giày leo núi hai Pro lần trước, nhưng lần này muốn size 43 màu xám. Mẫu này có được giảm 10% không em?",
+        "ủa sao cùng mẫu mà sai bốn mươi ba vừa cộng thêm tiền vừa không được giảm mười phần trăm",
+        "chân to chịu rồi không vừa bốn mươi hai đâu để chị báo lại sau nhé"
+      ]
+    }
+  }
+}

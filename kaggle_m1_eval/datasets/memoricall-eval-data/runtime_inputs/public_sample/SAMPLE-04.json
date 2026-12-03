@@ -1,0 +1,26 @@
+{
+  "scenario_id": "SAMPLE-04",
+  "customer_id": "EVAL-9de06ec246ff90cf",
+  "customer_phone": "0994893949",
+  "customer_name": "Hạnh",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "channel": "chat_fanpage",
+      "customer_turns": [
+        "shop oi Giày chạy bộ RunLite 2 Pro gia bn v",
+        "co giam k",
+        "sdt minh 0994893949 de minh goi hotline sau nhe"
+      ]
+    },
+    "call_2": {
+      "channel": "hotline",
+      "days_later": 1,
+      "customer_turns": [
+        "Alo, chị vừa nhắn Facebook bên em hỏi giày đó.",
+        "Bên Facebook báo chị giá 1521k đúng không? Còn giảm không?",
+        "Ok lấy size 41 màu đen, lên đơn cho chị."
+      ]
+    }
+  }
+}

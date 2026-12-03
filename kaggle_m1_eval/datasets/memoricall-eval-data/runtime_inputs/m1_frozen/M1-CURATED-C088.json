@@ -1,0 +1,33 @@
+{
+  "scenario_id": "M1-CURATED-C088",
+  "customer_id": "C088",
+  "customer_phone": "0912000088",
+  "customer_name": "Thanh Vân",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị hỏi cái e pia i hay là y gì đó trên hình chị thấy giá năm triệu hai trăm nghìn",
+        "chị đang ngoài đường hình cũng mờ đừng đặt nhầm cho chị nhé",
+        "một à tiếng xe át quá để chị về nhà kiểm tra rồi gọi lại",
+        "ừ chị gọi lại sau đừng tự đoán rồi gửi hàng nhé"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị gọi lại hôm qua nói tên không rõ ấy chị xem rồi mẫu e pia y nhé",
+        "đúng là y chị lấy một máy thôi không phải hai máy đâu",
+        "Chị chọn thanh toán khi nhận hàng (COD).",
+        "Ừ em đọc chậm thôi, chị muốn kiểm tra lại cho chắc. Chị chưa cung cấp địa chỉ, cần xác nhận gì trước khi lên đơn?"
+      ]
+    }
+  }
+}

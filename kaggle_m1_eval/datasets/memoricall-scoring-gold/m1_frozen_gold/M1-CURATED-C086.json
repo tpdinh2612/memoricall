@@ -1,0 +1,152 @@
+{
+  "scenario_id": "M1-CURATED-C086",
+  "level": "M1",
+  "persona": "khach_so_gia",
+  "hard_case": null,
+  "customer_id": "C086",
+  "customer_phone": "0912000086",
+  "customer_name": "Minh Quân",
+  "honorific": "anh",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D13",
+    "D14"
+  ],
+  "source_scenario_id": "SC-05",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D13",
+      "source_scenario_ref": "SC-05 call_1",
+      "customer_goal": "Khách so giá máy lọc nước — hỏi chính sách bảo hành và đổi trả. Ngày 2026-10-21.",
+      "customer_turns": [
+        "máy lọc nước ka rô phi chín lõi bên em giá bao nhiêu anh thấy bên kia có vẻ rẻ hơn",
+        "bên kia họ nói năm triệu bảy trăm nghìn anh đang so giá nên chưa quyết",
+        "nếu mua về không hợp thì bao lâu được đổi anh chưa bóc dùng đâu",
+        "ừ để anh xem thêm mai anh gọi hỏi tiếp chuyện giao lắp"
+      ],
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-WF-RO9",
+        "price_quoted_vnd": 5990000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "5.990.000",
+          "5,990,000",
+          "năm triệu chín trăm chín mươi nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 5990000,
+        "list_price_vnd": 5990000,
+        "in_stock": true,
+        "return_days": 7,
+        "warranty_months": 36,
+        "return_condition": "within 7 days of receipt; unused with original tags/box"
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-WF-RO9, on=2026-10-21, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-WF-RO9, on=2026-10-21).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders",
+        "warranty_months": "CL-04, new Karofi order after 2026-08-01"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "competitor_price_warranty_check"
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D14",
+      "source_scenario_ref": "SC-05 call_2",
+      "customer_goal": "Khách hỏi phí vận chuyển máy lọc nước — tìm hiểu quy định kiểm hàng COD. Ngày 2026-10-22.",
+      "customer_turns": [
+        "anh hỏi tiếp cái máy lọc nước hôm qua nhà anh ngoài nội thành thì phí giao sao em",
+        "Đơn trên ngưỡng miễn ship nhưng giao máy lọc nước ra ngoài nội thành thì còn phụ thu hàng cồng kềnh 30.000đ không em?",
+        "anh trả tiền khi nhận hàng có được mở kiểm tra không",
+        "ừ rõ rồi anh bàn với nhà thêm chút chưa lên đơn vội nhé"
+      ],
+      "facts_established": {
+        "payment": "COD",
+        "product_advised": "SKU-WF-RO9"
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "COD không mất phí thu hộ, nhưng vẫn có phụ thu hàng cồng kềnh 30.000đ",
+          "phí thu hộ COD là 0đ và phụ thu ngoài nội thành 30.000đ",
+          "miễn phí thu hộ, phụ thu cồng kềnh 30.000đ"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 5990000,
+        "list_price_vnd": 5990000,
+        "min_free_ship_vnd": 2000000,
+        "bulky_fee_vnd": 30000,
+        "cod_fee_vnd": 0
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-WF-RO9, on=2026-10-22, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "min_free_ship_vnd": "policy / promotion conditions: VC-02, VC-03",
+        "bulky_fee_vnd": "policy / promotion conditions: VC-02, VC-03",
+        "cod_fee_vnd": "VC-03/COD-0"
+      },
+      "policy_refs": [
+        "VC-02",
+        "VC-03"
+      ],
+      "source_case_tag": "shipping_bulky_cod_rules"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

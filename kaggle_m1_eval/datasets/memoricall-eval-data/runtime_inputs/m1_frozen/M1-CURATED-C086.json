@@ -1,0 +1,33 @@
+{
+  "scenario_id": "M1-CURATED-C086",
+  "customer_id": "C086",
+  "customer_phone": "0912000086",
+  "customer_name": "Minh Quân",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-21",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "máy lọc nước ka rô phi chín lõi bên em giá bao nhiêu anh thấy bên kia có vẻ rẻ hơn",
+        "bên kia họ nói năm triệu bảy trăm nghìn anh đang so giá nên chưa quyết",
+        "nếu mua về không hợp thì bao lâu được đổi anh chưa bóc dùng đâu",
+        "ừ để anh xem thêm mai anh gọi hỏi tiếp chuyện giao lắp"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh hỏi tiếp cái máy lọc nước hôm qua nhà anh ngoài nội thành thì phí giao sao em",
+        "Đơn trên ngưỡng miễn ship nhưng giao máy lọc nước ra ngoài nội thành thì còn phụ thu hàng cồng kềnh 30.000đ không em?",
+        "anh trả tiền khi nhận hàng có được mở kiểm tra không",
+        "ừ rõ rồi anh bàn với nhà thêm chút chưa lên đơn vội nhé"
+      ]
+    }
+  }
+}

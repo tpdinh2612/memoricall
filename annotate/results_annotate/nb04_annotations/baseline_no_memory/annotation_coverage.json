@@ -1,0 +1,26 @@
+{
+  "total_rows": 186,
+  "complete_turns": 70,
+  "fields": {
+    "questions": {
+      "complete": 155,
+      "unresolved": 31
+    },
+    "claims": {
+      "complete": 107,
+      "unresolved": 79
+    },
+    "facts_used": {
+      "complete": 112,
+      "unresolved": 74
+    }
+  },
+  "error_counts": {
+    "judge_uncertain": 506,
+    "unknown_evidence_id": 80,
+    "claim_numeric_type": 1,
+    "prior_evidence_missing": 9,
+    "claim_boolean_type": 5,
+    "sku_not_observed": 2
+  }
+}

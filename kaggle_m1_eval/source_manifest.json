@@ -1,46 +1,24 @@
 {
   "created_date": "2026-12-02",
-  "git_commit": "e047a731bcc816bc82ae23c5cffedf93a24e2cd2",
+  "git_commit": "c5e9c800bc0e1b0206065e2433509d582c361d35",
   "dirty": true,
   "dirty_paths": [
-    "eval/annotate_trace.py",
-    "eval/prepare_text_eval.py",
-    "eval/run_eval.py",
-    "eval/serve_text_eval.py",
-    "schemas/trace_log.schema.json",
-    "src/agent/api.py",
-    "src/agent/live_system.py",
-    "tests/test_m1_eval_routing.py",
-    "tests/test_prepare_m1_dataset.py",
-    ".pytest_tmp_nano_20261128_01/",
     "eval/build_kaggle_package.py",
-    "eval/clone_eval_arms.py",
-    "eval/copy_rag_snapshot.py",
-    "eval/kaggle_model_config.json",
-    "eval/kaggle_offline_assets.py",
-    "eval/m1_local_execution_handoff.md",
-    "eval/provider_preflight.py",
-    "eval/provider_runtime_probe.py",
-    "eval/run_m1_runtime_probe.py",
     "eval/run_single_arm.py",
-    "eval/validate_kaggle_package.py",
-    "kaggle_m1_eval/",
-    "m1_eval_readiness_report_v2.md",
-    "m1_eval_readiness_report_v3.md",
-    "m1_eval_readiness_report_v4.md",
-    "reports/eval/m1v2smoke_1202b/",
-    "reports/eval/m1v2smoke_1202c/",
-    "reports/eval/m1v2smoke_1202d/",
-    "reports/eval/m1v2smoke_1202e/",
-    "reports/eval/m1v4int_1202a/",
-    "reports/eval/m1v4int_1202b/",
-    "reports/eval/m1v4smoke_1202a/",
-    "reports/eval/m1v4smoke_1202b/",
-    "tests/test_m1_scoring_privacy.py"
+    "kaggle_m1_eval/01_prepare_offline_assets.ipynb",
+    "kaggle_m1_eval/KAGGLE_READINESS_REPORT.md",
+    "kaggle_m1_eval/README_KAGGLE.md",
+    "kaggle_m1_eval/checksums.sha256",
+    "kaggle_m1_eval/memoricall_kaggle_eval_source.zip",
+    "kaggle_m1_eval/source_manifest.json",
+    ".pytest_tmp_nano_20261128_01/",
+    "eval/export_kaggle_datasets.py",
+    "eval/kaggle_dataset_loader.py",
+    "kaggle_m1_eval/datasets/"
   ],
-  "dirty_diff_sha256": "46fd0f63bff8f01f3f738e367939b139baf4e0a32a3f08261304fd48228a731c",
+  "dirty_diff_sha256": "df2075595bd1b75c59bcbea5fcf2989ae278358af70ac2b596f34cb82d0f971e",
   "archive": "memoricall_kaggle_eval_source.zip",
-  "archive_sha256": "fec791f520bd786340153b87f9042994a001ad4cf96b384a4e84c20754d22b70",
+  "archive_sha256": "6b96ac0db9877671d42123a31fea3435305914adb9adaf27c4f9f782530481a0",
   "included_files": [
     {
       "path": "catalog/inventory_timeline.json",
@@ -89,8 +67,8 @@
     },
     {
       "path": "eval/build_kaggle_package.py",
-      "sha256": "6df78576c73bf2e43830b500be9d319eababc9336ce37343a6902789365909d0",
-      "size_bytes": 13291
+      "sha256": "c2391695a67a90db2b41a4c7bc48312f002ccfb280acc1853d5c06353b891542",
+      "size_bytes": 13696
     },
     {
       "path": "eval/build_scenarios.py",
@@ -108,6 +86,11 @@
       "size_bytes": 10869
     },
     {
+      "path": "eval/export_kaggle_datasets.py",
+      "sha256": "f8752916e096b44ec6ecde0d8de982c458f09d51ba70fc4c19ce738f6c8b5f3f",
+      "size_bytes": 15735
+    },
+    {
       "path": "eval/freeze_scenarios.py",
       "sha256": "5dd1e754c46ba24cd30d24169d6b88b46442aea2e3c30916d8ed36278c94f19b",
       "size_bytes": 5193
@@ -116,6 +99,11 @@
       "path": "eval/huong-dan-do-latency.md",
       "sha256": "f3e0512a99ddc36f4123b993ad510102216fb120d06a9fbf86e7e37e5305c30a",
       "size_bytes": 2115
+    },
+    {
+      "path": "eval/kaggle_dataset_loader.py",
+      "sha256": "302d909249f4fbdc0bebbde7e16de55e5ced67d38dde1fef44a3655227698a9f",
+      "size_bytes": 7374
     },
     {
       "path": "eval/kaggle_model_config.json",
@@ -179,8 +167,8 @@
     },
     {
       "path": "eval/run_single_arm.py",
-      "sha256": "aa85ce925ebf427935114f7f91b7ccb1c4aca4a8d0010d030077e9ef1e216b61",
-      "size_bytes": 7006
+      "sha256": "d7aff9526f273ea8e85629bdf69bb07fde000fb59c3462ca469d96ae6e5c271f",
+      "size_bytes": 7419
     },
     {
       "path": "eval/run_text_paired.py",
@@ -1213,7 +1201,9 @@
     "eval/__pycache__/build_scenarios.cpython-312.pyc",
     "eval/__pycache__/clone_eval_arms.cpython-312.pyc",
     "eval/__pycache__/copy_rag_snapshot.cpython-312.pyc",
+    "eval/__pycache__/export_kaggle_datasets.cpython-312.pyc",
     "eval/__pycache__/freeze_scenarios.cpython-312.pyc",
+    "eval/__pycache__/kaggle_dataset_loader.cpython-312.pyc",
     "eval/__pycache__/kaggle_offline_assets.cpython-312.pyc",
     "eval/__pycache__/mock_tools.cpython-312.pyc",
     "eval/__pycache__/mock_tools.cpython-313.pyc",

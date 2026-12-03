@@ -1,0 +1,107 @@
+{
+  "status": "PROVISIONAL_NOT_OFFICIAL",
+  "annotation_source": "nb04",
+  "comparison": {
+    "RQR": {
+      "baseline": null,
+      "full": null,
+      "delta_pp": null
+    },
+    "CCR": {
+      "baseline": null,
+      "full": null,
+      "delta_pp": null
+    },
+    "TSR": {
+      "baseline": null,
+      "full": null,
+      "delta_pp": null
+    },
+    "HR": {
+      "baseline": null,
+      "full": null,
+      "delta_pp": null
+    },
+    "HR_price_promo": {
+      "baseline": null,
+      "full": null,
+      "delta_pp": null
+    },
+    "TSR_normal": {
+      "baseline": null,
+      "full": null,
+      "delta_pp": null
+    },
+    "TSR_hard": {
+      "baseline": null,
+      "full": null,
+      "delta_pp": null
+    },
+    "RQR_relative_reduction_pct": null,
+    "thresholds_provisional": {
+      "RQR_reduction_ge_40": null,
+      "full_TSR_ge_70": null,
+      "full_HR_price_promo_le_5": null
+    },
+    "ttft": {
+      "baseline_no_memory": {
+        "n": 183,
+        "p50_ms": 14274,
+        "p95_ms": 28151,
+        "max_ms": 40990
+      },
+      "full": {
+        "n": 183,
+        "p50_ms": 14814,
+        "p95_ms": 28372,
+        "max_ms": 55446
+      }
+    },
+    "total": {
+      "baseline_no_memory": {
+        "n": 183,
+        "p50_ms": 14274,
+        "p95_ms": 28151,
+        "max_ms": 40990
+      },
+      "full": {
+        "n": 183,
+        "p50_ms": 14814,
+        "p95_ms": 28372,
+        "max_ms": 55446
+      }
+    },
+    "call_brief_returning_calls": {
+      "baseline_no_memory": {
+        "n": 39,
+        "p50_ms": 21,
+        "p95_ms": 26,
+        "max_ms": 33
+      },
+      "full": {
+        "n": 39,
+        "p50_ms": 40,
+        "p95_ms": 46,
+        "max_ms": 50
+      }
+    }
+  },
+  "tsr_redacted_bounds": {
+    "baseline_no_memory": {
+      "known_pass": 0,
+      "known_fail": 27,
+      "unknown": 0,
+      "total": 27,
+      "lower_pct": 0.0,
+      "upper_pct": 0.0
+    },
+    "full": {
+      "known_pass": 0,
+      "known_fail": 27,
+      "unknown": 0,
+      "total": 27,
+      "lower_pct": 0.0,
+      "upper_pct": 0.0
+    }
+  }
+}

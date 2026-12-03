@@ -15,10 +15,12 @@ import httpx
 from dotenv import load_dotenv
 
 from eval import run_eval as paired
+from eval.kaggle_dataset_loader import load_runtime_scenarios
 
 
 def run(dataset: Path, arm: str, api_url: str, run_id: str, output: Path,
-        *, smoke: bool = False, timeout: float = 420.0) -> dict:
+        *, smoke: bool = False, runtime_only: bool = False,
+        timeout: float = 420.0) -> dict:
     if arm not in {"baseline_no_memory", "full"}:
         raise ValueError("arm must be baseline_no_memory or full")
     if not re.fullmatch(r"[A-Za-z0-9_-]{1,80}", run_id):
@@ -27,8 +29,19 @@ def run(dataset: Path, arm: str, api_url: str, run_id: str, output: Path,
     token = os.getenv("AGENT_API_TOKEN")
     if not token:
         raise ValueError("AGENT_API_TOKEN missing")
-    scenarios, hashes = paired._load_scenarios(dataset, smoke=smoke)
+    if runtime_only:
+        scenarios, hashes = load_runtime_scenarios(dataset)
+    else:
+        scenarios, hashes = paired._load_scenarios(dataset, smoke=smoke)
     environment = paired._environment(api_url, token)
+    expected_database = ("telesale_eval_full" if arm == "full"
+                         else "telesale_eval_baseline")
+    expected_profile = "full" if arm == "full" else "baseline"
+    if environment.get("database_name") != expected_database:
+        raise ValueError("API is not connected to the canonical database for this arm")
+    if (environment.get("runtime_profile") != expected_profile or
+            environment.get("m1_eval_mode") is not True):
+        raise ValueError("API runtime profile does not match the selected evaluation arm")
     if not environment.get("catalog_count") or not environment.get("rag_dense_ready"):
         raise ValueError("The arm is missing catalog or dense RAG data")
     if not smoke:
@@ -123,9 +136,12 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--timeout", type=float, default=420.0)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--runtime-only", action="store_true",
+                        help="Load label-free replay inputs; never requires or reads scoring gold")
     args = parser.parse_args()
     print(json.dumps(run(args.dataset, args.arm, args.api_url, args.run_id,
-                         args.output, smoke=args.smoke, timeout=args.timeout),
+                         args.output, smoke=args.smoke, runtime_only=args.runtime_only,
+                         timeout=args.timeout),
                      ensure_ascii=False))
 
 

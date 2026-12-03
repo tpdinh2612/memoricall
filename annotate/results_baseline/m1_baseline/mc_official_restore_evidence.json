@@ -1,0 +1,17 @@
+{
+  "status": "restored_readback_and_dense_query_pass",
+  "counts": {
+    "public.live_catalog_sources": 5,
+    "public.live_products": 136,
+    "public.live_policy_chunks": 0,
+    "rag.corpora": 1,
+    "rag.documents": 14,
+    "rag.chunks": 97,
+    "rag.embedding_spaces": 1,
+    "rag.embeddings": 97,
+    "rag.active_corpus": 1,
+    "rag.dense_corpora": 1
+  },
+  "snapshot_sha256": "5b453b6df62788cd414a5a92cc30d0c60727ec8a7ba119c1d7650a8450af8006",
+  "space_id": "0efc08c384554dbf940dc7989422cac711339d842593cfe39ede65611f62831e"
+}

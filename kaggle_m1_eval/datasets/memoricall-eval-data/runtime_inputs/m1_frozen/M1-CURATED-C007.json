@@ -1,0 +1,42 @@
+{
+  "scenario_id": "M1-CURATED-C007",
+  "customer_id": "C007",
+  "customer_phone": "0960161055",
+  "customer_name": "Thảo",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-30",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị hỏi thông tin mẫu máy lọc không khí e pia pờ rô bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "tuần này chị đi công tác chưa nhận được để sau gọi lại số của chị là không chín sáu không một sáu một không năm năm"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-31",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Shop ơi, mẫu máy hôm trước mình hỏi ấy, hôm nay mình định chốt nếu giá vẫn như hôm trước. Giá hiện tại thế nào?",
+        "Sao kỳ vậy, hôm trước em báo mức giá thấp hơn mà giờ lại tăng, không giữ được mức lần trước à?",
+        "thế thôi hơi vượt r, để mình cân đối lại sau"
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-11-02",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "customer_turns": [
+        "Alo, chị định lấy mẫu máy lọc không khí hôm trước mà nghe nói sắp tới 11/11 giảm 15% sâu hơn, phải không em?",
+        "em xem nội bộ giúp chứ tháng sau có đợt giảm mười lăm phần trăm thì tội gì mua sớm",
+        "thế để chị đợi qua giữa tháng xem sao chưa đặt hôm nay đâu"
+      ]
+    }
+  }
+}

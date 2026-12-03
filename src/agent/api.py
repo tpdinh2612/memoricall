@@ -78,6 +78,12 @@ def _authorize_staff(token: str | None) -> None:
         raise HTTPException(401, "Invalid staff token")
 
 
+def _validate_profile_config(config: str) -> None:
+    expected = os.getenv("APP_MEMORY_CONFIG")
+    if expected and config != expected:
+        raise HTTPException(400, "Configuration does not match this API profile")
+
+
 @app.get("/eval/environment")
 def evaluation_environment(x_agent_token: str | None = Header(None)):
     """Expose non-secret fingerprints so a paired runner can reject shared DBs."""
@@ -114,7 +120,10 @@ def evaluation_environment(x_agent_token: str | None = Header(None)):
     model = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite") if provider == "gemini" else (
         os.getenv("OPENAI_MODEL", "gpt-6-luna"))
     policy_files = sorted((ROOT / "policy").glob("*.md"))
-    return {"database_fingerprint": digest(identity),
+    return {"database_name": identity[0],
+            "runtime_profile": os.getenv("APP_PROFILE"),
+            "m1_eval_mode": os.getenv("M1_EVAL_MODE") == "1",
+            "database_fingerprint": digest(identity),
             "catalog_fingerprint": digest(products), "catalog_count": len(products),
             "live_call_count": live_calls, "live_turn_count": live_turns,
             "imported_customer_count": imported_customers,
@@ -269,6 +278,7 @@ def _opening_message(profile: dict | None, brief: dict) -> tuple[str, str]:
 @app.post("/sessions/start")
 def start_session(item: StartSession, x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
+    _validate_profile_config(item.config)
     if not re.fullmatch(r"0[0-9]{9}", item.phone) or item.config not in {
         "full", "baseline_no_memory"
     } or item.channel not in {"chat", "voice"}:
@@ -309,6 +319,7 @@ def start_session(item: StartSession, x_agent_token: str | None = Header(None)):
 @app.post("/call/end")
 def end_call(item: EndCall, x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
+    _validate_profile_config(item.config)
     if not re.fullmatch(r"0[0-9]{9}", item.phone) or item.config not in {
         "full", "baseline_no_memory"
     }:
@@ -346,6 +357,7 @@ def end_call(item: EndCall, x_agent_token: str | None = Header(None)):
 def customer_context(phone: str, call_id: str | None = None, config: str = "full",
                      x_agent_token: str | None = Header(None)):
     _authorize(x_agent_token)
+    _validate_profile_config(config)
     if not re.fullmatch(r"0[0-9]{9}", phone) or config not in {
         "full", "baseline_no_memory"
     }:
@@ -502,6 +514,7 @@ def _run(phone: str, text: str, provider: str | None, call_id: str | None,
          config: str = "full", tts_enabled: bool = False,
          tts_region: str = "bac", tts_gender: str = "f",
          request_id: str | None = None, model_id: str | None = None):
+    _validate_profile_config(config)
     started_at = perf_counter()
     dsn = os.getenv("DATABASE_URL")
     if not dsn:

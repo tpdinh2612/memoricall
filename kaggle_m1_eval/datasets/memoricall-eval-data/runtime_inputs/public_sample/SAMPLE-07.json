@@ -1,0 +1,16 @@
+{
+  "scenario_id": "SAMPLE-07",
+  "customer_id": "EVAL-b6e190694d09df98",
+  "customer_phone": "0905154382",
+  "customer_name": "Thắng",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "customer_turns": [
+        "Bên em cho đổi trả trong 14 ngày đúng không? Chị đọc trên web thấy thế.",
+        "Thế phí đổi size 20 nghìn à?",
+        "Ok chị hiểu rồi."
+      ]
+    }
+  }
+}

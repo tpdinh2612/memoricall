@@ -1,0 +1,24 @@
+{
+  "scenario_id": "SAMPLE-05",
+  "customer_id": "EVAL-d17f85b9455eb896",
+  "customer_phone": "0976158464",
+  "customer_name": "Thu",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-09-25",
+      "customer_turns": [
+        "Em ơi AirPure X đang giảm 500k đúng không?",
+        "Ok để chị tính rồi gọi lại."
+      ]
+    },
+    "call_2": {
+      "days_later": 20,
+      "customer_turns": [
+        "Chị gọi lại lấy cái AirPure X giảm 500k hôm trước nhé.",
+        "Sao hôm trước em bảo giảm 500k mà?",
+        "Thế giờ có gì bù không? Thôi cũng được, lên đơn."
+      ]
+    }
+  }
+}

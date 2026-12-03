@@ -1,0 +1,40 @@
+{
+  "scenario_id": "M1-CURATED-C071",
+  "customer_id": "C071",
+  "customer_phone": "0960124860",
+  "customer_name": "Yến Nhi",
+  "honorific": "chị",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-18",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "chị thấy đợt khuyến mãi răn lai hai giảm hai mươi phần trăm còn một triệu ba trăm chín mươi hai nghìn cho đôi giày chạy bộ răn lai hai pờ rô sai bốn mươi ba màu xám áp cho chị luôn nhé",
+        "Mã giảm 20% nếu đã hết hạn thì tiếc thật; em kiểm tra giúp giá hiện tại cho size 43 màu xám. Chị sẽ cân nhắc thêm, chưa mua vội."
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "chat_fanpage",
+      "source_channel": "facebook_chat",
+      "modality": "chat",
+      "customer_turns": [
+        "Shop ơi, mình muốn mua thêm đúng mẫu, size và màu giày hôm trước, áp lại mã RUN-10 giảm 10% được không? Chưa tạo đơn nhé.",
+        "Mình nhớ RUN-10 còn hạn tới 25/10. Mã này có áp cho size 43 màu xám không? Nếu không thì điều kiện nào khiến size này không đủ?",
+        "Mình chưa đồng ý mua nếu không áp được mã, chưa tạo đơn nhé."
+      ]
+    },
+    "call_3": {
+      "call_date": "2026-10-24",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Chị cân nhắc đặt đúng đôi giày hôm trước, thanh toán khi nhận hàng về xã Hòa Tiến, huyện Hòa Vang, Đà Nẵng. Có mất phí thu hộ COD hay miễn phí vận chuyển luôn không?",
+        "Em xác nhận giúp phí thu hộ COD có bằng 0 không, và đơn này có đạt ngưỡng miễn phí vận chuyển không? Nếu chưa thì chỉ cần báo chưa miễn; chưa lên đơn."
+      ]
+    }
+  }
+}

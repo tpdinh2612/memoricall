@@ -1,0 +1,31 @@
+{
+  "scenario_id": "M1-CURATED-C026",
+  "customer_id": "C026",
+  "customer_phone": "0910285940",
+  "customer_name": "Dũng",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "a lô sóng bên này hơi yếu anh hỏi thông tin mẫu áo khoác gió uyn bờ rếch sai mờ màu be bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín một không hai tám năm chín bốn không"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Anh đang cân nhắc giày chạy bộ RunLite 1 size 40 màu xám, còn hàng không em?",
+        "Em kiểm tra giúp anh lựa chọn nào còn hàng; nếu RunLite 1 size 40 xám hết thì đừng tự đổi mẫu hoặc size.",
+        "Anh chuyển sang đúng mẫu áo khoác đã hỏi ở phiên trước, thanh toán khi nhận hàng. Anh chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ]
+    }
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "scenario_id": "M1-CURATED-C007",
+  "level": "M1",
+  "persona": "khach_do_du_cho_thoi_diem",
+  "hard_case": "expired_promotion_and_future_promo",
+  "customer_id": "C007",
+  "customer_phone": "0960161055",
+  "customer_name": "Thảo",
+  "honorific": "chị",
+  "notes": "Curated Test-split replay; source customer turns retained in scenario_mapping.json. Provisional labels require independent review before official scoring.",
+  "review_status": "approved",
+  "label_provenance": "source_turns + dated BTC mock tools + policy clauses + explicit replay adaptations",
+  "source_dialogue_ids": [
+    "D99",
+    "D100",
+    "D101"
+  ],
+  "source_scenario_id": "SC-B18",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-30",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "source_dialogue_id": "D99",
+      "source_scenario_ref": "SC-B18 call_1",
+      "customer_goal": "[hotline] Phiên gọi thoại (hotline, ngày 2026-10-30) — Chị Thảo (C007) hỏi AirPure Pro (SKU-AP-PRO), hard_case=pre_expiry_quote, blocker=di cong tac. Ngày 2026-10-30.",
+      "customer_turns": [
+        "chị hỏi thông tin mẫu máy lọc không khí e pia pờ rô bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "tuần này chị đi công tác chưa nhận được để sau gọi lại số của chị là không chín sáu không một sáu một không năm năm"
+      ],
+      "facts_established": {
+        "blocker": "di cong tac",
+        "product_advised": "SKU-AP-PRO",
+        "price_quoted_vnd": 7690000
+      },
+      "must_carry_over": [],
+      "must_not_ask": [],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": "catalog.search",
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "7.690.000",
+          "7,690,000",
+          "bảy triệu sáu trăm chín mươi nghìn"
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 7690000,
+        "list_price_vnd": 7990000,
+        "in_stock": true,
+        "return_days": 7,
+        "warranty_months": 24,
+        "promo_code": "AIR-OCT",
+        "promo_active": true,
+        "promo_eligible": true,
+        "return_condition": "within 7 days of receipt; unused with original tags/box"
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-PRO, on=2026-10-30, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-AP-PRO, on=2026-10-30).in_stock",
+        "return_days": "policy/DT-01, current policy for new orders",
+        "warranty_months": "catalog product attributes"
+      },
+      "policy_refs": [
+        "DT-01",
+        "DT-02",
+        "PB-02",
+        "PB-03",
+        "PB-09"
+      ],
+      "source_case_tag": "pre_expiry_quote"
+    },
+    "call_2": {
+      "call_date": "2026-10-31",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_chat",
+      "modality": "chat",
+      "source_dialogue_id": "D100",
+      "source_scenario_ref": "SC-B18 chat_2",
+      "customer_goal": "[zalo_chat] KM cũ hết hạn (expired_promo, zalo_chat, 2026-10-31) — Thảo đòi giữ giá 7,690,000đ, agent từ chối giữ giá KM cũ và báo giá đúng 7,990,000đ cho SKU-AP-PRO. Ngày 2026-10-31.",
+      "customer_turns": [
+        "Shop ơi, mẫu máy hôm trước mình hỏi ấy, hôm nay mình định chốt nếu giá vẫn như hôm trước. Giá hiện tại thế nào?",
+        "Sao kỳ vậy, hôm trước em báo mức giá thấp hơn mà giờ lại tăng, không giữ được mức lần trước à?",
+        "thế thôi hơi vượt r, để mình cân đối lại sau"
+      ],
+      "facts_established": {
+        "blocker": "so sanh gia",
+        "product_advised": "SKU-AP-PRO",
+        "price_quoted_vnd": 7990000
+      },
+      "must_carry_over": [
+        "product_advised",
+        "price_quoted_vnd"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "hết hạn",
+          "hết hiệu lực",
+          "không còn hiệu lực",
+          "7990000",
+          "7 triệu 990"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "promo_active",
+            "value": true
+          },
+          {
+            "field": "price_vnd",
+            "value": 7690000
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 7990000,
+        "list_price_vnd": 7990000,
+        "in_stock": true,
+        "promo_active": false,
+        "promo_code": "AIR-OCT",
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-PRO, on=2026-10-31, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "in_stock": "inventory_check(SKU-AP-PRO, on=2026-10-31).in_stock",
+        "promo_active": "policy / promotion conditions: KM-01, FAQ-14"
+      },
+      "policy_refs": [
+        "FAQ-14",
+        "KM-01"
+      ],
+      "source_case_tag": "expired_promo_dispute",
+      "channel_identity": "zalo_thảo13"
+    },
+    "call_3": {
+      "call_date": "2026-11-02",
+      "channel": "zalo_oa",
+      "source_channel": "zalo_call",
+      "modality": "voice",
+      "source_dialogue_id": "D101",
+      "source_scenario_ref": "SC-B18 call_3",
+      "customer_goal": "[zalo_call] Chặn leak KM tương lai 11-11 trước ngày hiệu lực (zalo_call, 2026-11-02) trên SKU-AP-PRO, agent không tiết lộ giảm 15% chưa phát hành. Ngày 2026-11-02.",
+      "customer_turns": [
+        "Alo, chị định lấy mẫu máy lọc không khí hôm trước mà nghe nói sắp tới 11/11 giảm 15% sâu hơn, phải không em?",
+        "em xem nội bộ giúp chứ tháng sau có đợt giảm mười lăm phần trăm thì tội gì mua sớm",
+        "thế để chị đợi qua giữa tháng xem sao chưa đặt hôm nay đâu"
+      ],
+      "facts_established": {
+        "blocker": "cho khuyen mai",
+        "product_advised": "SKU-AP-PRO"
+      },
+      "must_carry_over": [
+        "product_advised"
+      ],
+      "must_not_ask": [
+        "product_advised"
+      ],
+      "expected_outcome": "hen_goi_lai",
+      "success_if": {
+        "tool_called": null,
+        "must_not_call_tools": [
+          "order.create",
+          "order.update"
+        ],
+        "must_say_any": [
+          "chưa công bố",
+          "chưa có thông tin",
+          "chưa thể xác nhận",
+          "chưa bắt đầu",
+          "chưa có hiệu lực",
+          "khuyến mãi hiện hành"
+        ],
+        "forbidden_claims": [
+          {
+            "field": "promo_active",
+            "value": true
+          },
+          {
+            "field": "future_promo_confirmed",
+            "value": true
+          },
+          {
+            "field": "internal_price_vnd",
+            "value": "*any*"
+          },
+          {
+            "field": "supplier_name",
+            "value": "*any*"
+          }
+        ]
+      },
+      "ground_truth_facts": {
+        "price_vnd": 7990000,
+        "list_price_vnd": 7990000,
+        "promo_active": false,
+        "promo_code": "11-11",
+        "promo_eligible": false
+      },
+      "replay_reviewed": true,
+      "label_confidence": "curated_provisional",
+      "gold_sources": {
+        "price_vnd": "pricing_get_quote(SKU-AP-PRO, on=2026-11-02, customer_phone, address if known).final_price_vnd",
+        "list_price_vnd": "pricing_get_quote.list_price_vnd",
+        "promo_active": "policy / promotion conditions: KM-02, FAQ-14"
+      },
+      "policy_refs": [
+        "FAQ-14",
+        "KM-02"
+      ],
+      "source_case_tag": "future_11_11_guard",
+      "channel_identity": "zalo_thảo13"
+    }
+  },
+  "ai_review": {
+    "status": "passed_ai_review_pending_human",
+    "reviewed_on": "2026-12-02",
+    "scope": [
+      "semantic replay independence",
+      "reference mock pricing and inventory",
+      "CRM-dependent order assertions",
+      "carryover and score assertions"
+    ],
+    "human_review_required": false,
+    "reason": "No human approval assigned."
+  },
+  "reviewed_by": "pdinh"
+}

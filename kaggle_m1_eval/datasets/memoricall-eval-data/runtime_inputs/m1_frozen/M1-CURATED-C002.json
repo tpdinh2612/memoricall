@@ -1,0 +1,31 @@
+{
+  "scenario_id": "M1-CURATED-C002",
+  "customer_id": "C002",
+  "customer_phone": "0936270107",
+  "customer_name": "Tuấn",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "call_date": "2026-10-20",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "anh hỏi thông tin mẫu bình sữa pi giơn hai trăm bốn mươi mi li lít bên em",
+        "mẫu này bảo hành và đổi trả bên sóp tính sao em số của mình giữ nguyên nhé",
+        "ừ để anh bàn lại với bà xã rồi liên hệ lại sau số của anh là không chín ba sáu hai bảy không một không bảy"
+      ]
+    },
+    "call_2": {
+      "call_date": "2026-10-22",
+      "channel": "hotline",
+      "source_channel": "hotline",
+      "modality": "voice",
+      "customer_turns": [
+        "Alo, sóng hơi yếu. Anh đang cân nhắc giày chạy bộ RunLite 1 size 39 màu xám, còn hàng không em?",
+        "Em kiểm tra giúp anh lựa chọn nào còn hàng; nếu RunLite 1 size 39 xám hết thì đừng tự đổi mẫu hoặc size.",
+        "Anh chuyển sang giày Urban Classic size 42 màu xám, thanh toán khi nhận hàng. Anh chưa cung cấp địa chỉ, em cần xác nhận gì trước khi tạo đơn?"
+      ]
+    }
+  }
+}

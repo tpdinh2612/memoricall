@@ -1,0 +1,35 @@
+{
+  "scenario_id": "SAMPLE-06",
+  "customer_id": "EVAL-32e39bad1c8983c0",
+  "customer_phone": "0991280845",
+  "customer_name": "Việt",
+  "honorific": "anh",
+  "calls": {
+    "call_1": {
+      "customer_turns": [
+        "Alo cho anh hỏi máy lọc không khí Xiaomi 4 Pro giá bao nhiêu?",
+        "Phòng anh 35m² có được không?",
+        "Ngân sách anh tầm 5,5 triệu thôi, để anh hỏi vợ đã."
+      ],
+      "customer_turns_asr": [
+        "a lô cho anh hỏi máy lọc không khí xiao mi bốn pờ rô giá bao nhiêu",
+        "phòng anh ba mươi lăm mét vuông có được không",
+        "ngân sách anh tầm năm triệu rưỡi thôi, để anh hỏi vợ đã"
+      ]
+    },
+    "call_2": {
+      "channel": "zalo_oa",
+      "days_later": 5,
+      "customer_turns": [
+        "Em ơi hôm trước anh hỏi cái Xiaomi 4 Pro.",
+        "Vợ anh ok rồi, sản phẩm này có ship COD không, anh ở quận 7 HCM.",
+        "Ok lên đơn cho anh nhé."
+      ],
+      "customer_turns_asr": [
+        "e oi hom truoc a hoi cai xiaomi 4 pro",
+        "vo a ok r, sp nay co ship cod k, a o q7 hcm",
+        "ok len don cho a nhe"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "arm": "full",
+  "total_rows": 186,
+  "unique_turn_keys": 186,
+  "fields": {
+    "questions": {
+      "complete": 186,
+      "unresolved": 0
+    },
+    "claims": {
+      "complete": 186,
+      "unresolved": 0
+    },
+    "facts_used": {
+      "complete": 186,
+      "unresolved": 0
+    }
+  },
+  "complete_turns": 186,
+  "label_counts": {
+    "questions": 153,
+    "claims": 131,
+    "facts_used": 41
+  },
+  "unresolved_case_count": 0,
+  "unresolved_by_field": {},
+  "unresolved_cases": [],
+  "notes": [
+    "Empty arrays indicate no instance found after review; null fields have explicit unresolved evidence.",
+    "Catalog lookup failure is not treated as proof of real-world out-of-stock.",
+    "facts_used is a string array for reference_eval compatibility; fact_evidence retains prior/current support."
+  ]
+}
